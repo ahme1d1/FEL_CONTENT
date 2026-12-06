@@ -504,3 +504,7 @@
 {"ts":"2026-12-05T13:03:05.740Z","id":"gw10-d2-1400-fb-feed","state":"scheduled","remoteId":"122132064345405259","scheduledFor":"2026-12-07T12:00:00Z"}
 {"ts":"2026-12-05T21:13:32.026Z","id":"gw10-d2-2000-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"3160317507e1f6ec7190310e6cbd3c679f3e7b128ac87c66b317fa193ee927cb"}
 {"ts":"2026-12-05T21:13:35.430Z","id":"gw10-d2-2000-fb-feed","state":"scheduled","remoteId":"122132098101405259","scheduledFor":"2026-12-07T18:00:00Z"}
+{"ts":"2026-12-06T11:38:34.071Z","id":"gw10-d3-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"099fca48219fe6421fb75c05a8963f40b025cbf1a86b186bd43399292fd59b92"}
+{"ts":"2026-12-06T11:38:36.901Z","id":"gw10-d3-1200-fb-feed","state":"scheduled","remoteId":"122132153859405259","scheduledFor":"2026-12-08T10:00:00Z"}
+{"ts":"2026-12-06T11:38:36.902Z","id":"gw10-d3-1300-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"b8e054782dd9b8016827b9c69b907f424a5773e659f1b1106d97b78ee0edb824"}
+{"ts":"2026-12-06T11:38:39.313Z","id":"gw10-d3-1300-fb-feed","state":"scheduled","remoteId":"122132153913405259","scheduledFor":"2026-12-08T11:00:00Z"}
