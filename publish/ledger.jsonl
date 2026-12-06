@@ -508,3 +508,11 @@
 {"ts":"2026-12-06T11:38:36.901Z","id":"gw10-d3-1200-fb-feed","state":"scheduled","remoteId":"122132153859405259","scheduledFor":"2026-12-08T10:00:00Z"}
 {"ts":"2026-12-06T11:38:36.902Z","id":"gw10-d3-1300-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"b8e054782dd9b8016827b9c69b907f424a5773e659f1b1106d97b78ee0edb824"}
 {"ts":"2026-12-06T11:38:39.313Z","id":"gw10-d3-1300-fb-feed","state":"scheduled","remoteId":"122132153913405259","scheduledFor":"2026-12-08T11:00:00Z"}
+{"ts":"2026-12-06T19:23:07.707Z","id":"gw10-d2-2000-fb-feed","state":"unscheduled","remoteId":"122132098101405259"}
+{"ts":"2026-12-06T19:23:11.072Z","id":"gw10-d3-1200-fb-feed","state":"unscheduled","remoteId":"122132153859405259"}
+{"ts":"2026-12-06T19:23:11.074Z","id":"gw10-d2-2000-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"f2f7c35f4ff943f560eb0c0d6b729380965458f35d9e7874bdebdf982f6e6363"}
+{"ts":"2026-12-06T19:23:13.126Z","id":"gw10-d2-2000-fb-feed","state":"scheduled","remoteId":"122132190693405259","scheduledFor":"2026-12-07T18:00:00Z"}
+{"ts":"2026-12-06T19:23:13.126Z","id":"gw10-d3-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"926c5d7f65eb995730f8d6e27281cbee25a35a11c0f05dd0559f7df0bb7ad470"}
+{"ts":"2026-12-06T19:23:15.139Z","id":"gw10-d3-1200-fb-feed","state":"scheduled","remoteId":"122132190741405259","scheduledFor":"2026-12-08T10:00:00Z"}
+{"ts":"2026-12-06T19:23:15.140Z","id":"gw10-d3-1400-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"1dd9bc57c70dbf49f93485e3ae31b8b5897ce2dc9e9c08d73004ca51cbf2c38a"}
+{"ts":"2026-12-06T19:23:17.067Z","id":"gw10-d3-1400-fb-feed","state":"scheduled","remoteId":"122132190789405259","scheduledFor":"2026-12-08T12:00:00Z"}
