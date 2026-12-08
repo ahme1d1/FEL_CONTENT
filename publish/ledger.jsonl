@@ -522,3 +522,5 @@
 {"ts":"2026-12-07T12:00:24.195Z","id":"gw10-d2-1400-ig-feed","state":"published","remoteId":"18136559257666059"}
 {"ts":"2026-12-07T18:00:26.869Z","id":"gw10-d2-2000-ig-feed","state":"claimed","strategy":"ig-feed","mediaSha256":"f2f7c35f4ff943f560eb0c0d6b729380965458f35d9e7874bdebdf982f6e6363"}
 {"ts":"2026-12-07T18:00:38.276Z","id":"gw10-d2-2000-ig-feed","state":"published","remoteId":"17941628037126887"}
+{"ts":"2026-12-08T10:00:16.343Z","id":"gw10-d3-1200-ig-feed","state":"claimed","strategy":"ig-feed","mediaSha256":"926c5d7f65eb995730f8d6e27281cbee25a35a11c0f05dd0559f7df0bb7ad470"}
+{"ts":"2026-12-08T10:00:25.969Z","id":"gw10-d3-1200-ig-feed","state":"published","remoteId":"18027380366712165"}
