@@ -583,6 +583,168 @@
       "maxLatenessMinutes": 60
     },
     {
+      "id": "gw10-d3-results-fb-feed",
+      "publishAt": "2026-12-09T00:17:52Z",
+      "slotCairo": "2026-12-09 02:17 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "0217-results-707c5810.jpg",
+        "sha256": "707c5810f49b66488300eb8438da32ef91a5784ff570acdfe79bf618b46d9913",
+        "bytes": 109213,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة العاشرة",
+          "1": "نتايج النهاردة",
+          "2": "البنك",
+          "3": "3",
+          "5": "0",
+          "6": "الجونة",
+          "7": "الطلائع",
+          "8": "1",
+          "10": "1",
+          "11": "دجلة",
+          "12": "سيراميكا",
+          "13": "0",
+          "15": "0",
+          "16": "مقاولون",
+          "17": "الاتحاد",
+          "18": "2",
+          "20": "2",
+          "21": "إنبي"
+        },
+        "assets": {
+          "0": "NBE",
+          "1": "GON",
+          "2": "TLG",
+          "3": "WDY",
+          "4": "CRA",
+          "5": "MOK",
+          "6": "ITT",
+          "7": "ENP"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw10-d3-results-ig-feed",
+      "publishAt": "2026-12-09T00:17:52Z",
+      "slotCairo": "2026-12-09 02:17 Africa/Cairo",
+      "platform": "instagram",
+      "strategy": "ig-feed",
+      "kind": "results",
+      "media": {
+        "file": "0217-results-707c5810.jpg",
+        "sha256": "707c5810f49b66488300eb8438da32ef91a5784ff570acdfe79bf618b46d9913",
+        "bytes": 109213,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة العاشرة",
+          "1": "نتايج النهاردة",
+          "2": "البنك",
+          "3": "3",
+          "5": "0",
+          "6": "الجونة",
+          "7": "الطلائع",
+          "8": "1",
+          "10": "1",
+          "11": "دجلة",
+          "12": "سيراميكا",
+          "13": "0",
+          "15": "0",
+          "16": "مقاولون",
+          "17": "الاتحاد",
+          "18": "2",
+          "20": "2",
+          "21": "إنبي"
+        },
+        "assets": {
+          "0": "NBE",
+          "1": "GON",
+          "2": "TLG",
+          "3": "WDY",
+          "4": "CRA",
+          "5": "MOK",
+          "6": "ITT",
+          "7": "ENP"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw10-d3-results-tiktok",
+      "publishAt": "2026-12-09T00:17:52Z",
+      "slotCairo": "2026-12-09 02:17 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "0217-results-story-c7ef5069.jpg",
+        "sha256": "c7ef50695bb53f2407516e073b438fe641f612556aaa040c7d945296d0fa0c1b",
+        "bytes": 116490,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة العاشرة",
+          "1": "نتايج النهاردة",
+          "2": "البنك",
+          "3": "3",
+          "5": "0",
+          "6": "الجونة",
+          "7": "الطلائع",
+          "8": "1",
+          "10": "1",
+          "11": "دجلة",
+          "12": "سيراميكا",
+          "13": "0",
+          "15": "0",
+          "16": "مقاولون",
+          "17": "الاتحاد",
+          "18": "2",
+          "20": "2",
+          "21": "إنبي"
+        },
+        "assets": {
+          "0": "NBE",
+          "1": "GON",
+          "2": "TLG",
+          "3": "WDY",
+          "4": "CRA",
+          "5": "MOK",
+          "6": "ITT",
+          "7": "ENP"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw10-d4-1200-fb-feed",
       "publishAt": "2026-12-09T10:00:00Z",
       "slotCairo": "2026-12-09 12:00 Africa/Cairo",
