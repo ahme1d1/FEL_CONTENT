@@ -862,6 +862,132 @@
       "dependsOn": null
     },
     {
+      "id": "gw10-d4-results-fb-feed",
+      "publishAt": "2026-12-10T01:41:04Z",
+      "slotCairo": "2026-12-10 03:41 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "0341-results-3dff3b22.jpg",
+        "sha256": "3dff3b226d67d45716b6c21691055db0c56760376dc7f38eecd43efcc299dc28",
+        "bytes": 76867,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS_2_rows",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة العاشرة",
+          "1": "نتايج النهاردة",
+          "2": "مودرن",
+          "3": "0",
+          "5": "0",
+          "6": "القناة",
+          "7": "الزمالك",
+          "8": "1",
+          "10": "1",
+          "11": "المصري"
+        },
+        "assets": {
+          "0": "MOD",
+          "1": "QAN",
+          "2": "ZAM",
+          "3": "MAS"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 4 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw10-d4-results-ig-feed",
+      "publishAt": "2026-12-10T01:41:04Z",
+      "slotCairo": "2026-12-10 03:41 Africa/Cairo",
+      "platform": "instagram",
+      "strategy": "ig-feed",
+      "kind": "results",
+      "media": {
+        "file": "0341-results-3dff3b22.jpg",
+        "sha256": "3dff3b226d67d45716b6c21691055db0c56760376dc7f38eecd43efcc299dc28",
+        "bytes": 76867,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS_2_rows",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة العاشرة",
+          "1": "نتايج النهاردة",
+          "2": "مودرن",
+          "3": "0",
+          "5": "0",
+          "6": "القناة",
+          "7": "الزمالك",
+          "8": "1",
+          "10": "1",
+          "11": "المصري"
+        },
+        "assets": {
+          "0": "MOD",
+          "1": "QAN",
+          "2": "ZAM",
+          "3": "MAS"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 4 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw10-d4-results-tiktok",
+      "publishAt": "2026-12-10T01:41:04Z",
+      "slotCairo": "2026-12-10 03:41 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "0341-results-story-6316d733.jpg",
+        "sha256": "6316d7330428175a79c23d7f07058c365aa2e6121d4c230940ec85d7e04a04d9",
+        "bytes": 79358,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920_2_rows",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة العاشرة",
+          "1": "نتايج النهاردة",
+          "2": "مودرن",
+          "3": "0",
+          "5": "0",
+          "6": "القناة",
+          "7": "الزمالك",
+          "8": "1",
+          "10": "1",
+          "11": "المصري"
+        },
+        "assets": {
+          "0": "MOD",
+          "1": "QAN",
+          "2": "ZAM",
+          "3": "MAS"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 4 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw10-d5-1200-fb-feed",
       "publishAt": "2026-12-10T10:00:00Z",
       "slotCairo": "2026-12-10 12:00 Africa/Cairo",
