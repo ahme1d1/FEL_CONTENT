@@ -588,3 +588,5 @@
 {"ts":"2026-12-14T11:00:34.178Z","id":"gw11-d3-1300-ig-feed","state":"published","remoteId":"18344355547274901"}
 {"ts":"2026-12-14T12:00:15.363Z","id":"gw11-d3-1400-ig-feed","state":"claimed","strategy":"ig-feed","mediaSha256":"ee517cd83ffacde66183bb440cc056cfc7ea9bbfd5321669be2d378cde7fd8a8"}
 {"ts":"2026-12-14T12:00:26.981Z","id":"gw11-d3-1400-ig-feed","state":"published","remoteId":"18015195984037288"}
+{"ts":"2026-12-14T13:00:45.629Z","id":"gw11-d5-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"126b5374e5c77d49e6ae24d501069dd36be61a3dcbf6433513ddceb45ec5c910"}
+{"ts":"2026-12-14T13:00:49.527Z","id":"gw11-d5-1200-fb-feed","state":"scheduled","remoteId":"122133185511405259","scheduledFor":"2026-12-16T10:00:00Z"}
