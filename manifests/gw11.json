@@ -700,6 +700,168 @@
       "dependsOn": null
     },
     {
+      "id": "gw11-d3-results-fb-feed",
+      "publishAt": "2026-12-15T10:58:47Z",
+      "slotCairo": "2026-12-15 12:58 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "1258-results-d6be942d.jpg",
+        "sha256": "d6be942d48e389619cab207adba915caa059cfd76cad6f6ed5ecc980a7d4f563",
+        "bytes": 105504,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "زد",
+          "3": "5",
+          "5": "2",
+          "6": "بتروجيت",
+          "7": "سموحة",
+          "8": "1",
+          "10": "0",
+          "11": "الزمالك",
+          "12": "الأهلي",
+          "13": "4",
+          "15": "1",
+          "16": "أسيوط",
+          "17": "بيراميدز",
+          "18": "2",
+          "20": "0",
+          "21": "البنك"
+        },
+        "assets": {
+          "0": "ZED",
+          "1": "PTJ",
+          "2": "SMC",
+          "3": "ZAM",
+          "4": "AHL",
+          "5": "ASY",
+          "6": "PYR",
+          "7": "NBE"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 6 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw11-d3-results-ig-feed",
+      "publishAt": "2026-12-15T10:58:47Z",
+      "slotCairo": "2026-12-15 12:58 Africa/Cairo",
+      "platform": "instagram",
+      "strategy": "ig-feed",
+      "kind": "results",
+      "media": {
+        "file": "1258-results-d6be942d.jpg",
+        "sha256": "d6be942d48e389619cab207adba915caa059cfd76cad6f6ed5ecc980a7d4f563",
+        "bytes": 105504,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "زد",
+          "3": "5",
+          "5": "2",
+          "6": "بتروجيت",
+          "7": "سموحة",
+          "8": "1",
+          "10": "0",
+          "11": "الزمالك",
+          "12": "الأهلي",
+          "13": "4",
+          "15": "1",
+          "16": "أسيوط",
+          "17": "بيراميدز",
+          "18": "2",
+          "20": "0",
+          "21": "البنك"
+        },
+        "assets": {
+          "0": "ZED",
+          "1": "PTJ",
+          "2": "SMC",
+          "3": "ZAM",
+          "4": "AHL",
+          "5": "ASY",
+          "6": "PYR",
+          "7": "NBE"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 6 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw11-d3-results-tiktok",
+      "publishAt": "2026-12-15T10:58:47Z",
+      "slotCairo": "2026-12-15 12:58 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "1258-results-story-56a334b5.jpg",
+        "sha256": "56a334b5158000ec6c92234f9f063dd63048a513a515ac933b3a645f99acba2a",
+        "bytes": 112236,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "زد",
+          "3": "5",
+          "5": "2",
+          "6": "بتروجيت",
+          "7": "سموحة",
+          "8": "1",
+          "10": "0",
+          "11": "الزمالك",
+          "12": "الأهلي",
+          "13": "4",
+          "15": "1",
+          "16": "أسيوط",
+          "17": "بيراميدز",
+          "18": "2",
+          "20": "0",
+          "21": "البنك"
+        },
+        "assets": {
+          "0": "ZED",
+          "1": "PTJ",
+          "2": "SMC",
+          "3": "ZAM",
+          "4": "AHL",
+          "5": "ASY",
+          "6": "PYR",
+          "7": "NBE"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 6 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw11-d5-1200-fb-feed",
       "publishAt": "2026-12-16T10:00:00Z",
       "slotCairo": "2026-12-16 12:00 Africa/Cairo",
