@@ -595,3 +595,5 @@
 {"ts":"2026-12-14T17:08:34.579Z","id":"gw11-d4-1200-fb-feed","state":"scheduled","remoteId":"122133204825405259","scheduledFor":"2026-12-15T10:00:00Z"}
 {"ts":"2026-12-15T10:00:12.448Z","id":"gw11-d4-1200-ig-feed","state":"claimed","strategy":"ig-feed","mediaSha256":"295556fbb3b1b6ac6265b271285d021e77a111da7687c0ebfe0ddac531d64568"}
 {"ts":"2026-12-15T10:00:28.776Z","id":"gw11-d4-1200-ig-feed","state":"failed","error":"Composio publish failed: Failed to create post (status 400). Response: {\"error\":{\"message\":\"Media ID is not available\",\"type\":\"OAuthException\",\"code\":9007,\"error_subcode\":2207027,\"is_transient\":false,\"error_user_title\":\"Cannot Publish\",\"error_user_msg\":\"The media is not ready for publishing, please wait for a moment\",\"fbtrace_id\":\"Ah07S2Vg5fTE4qOtabFLvG4\"}}"}
+{"ts":"2026-12-15T10:39:45.372Z","id":"gw11-d3-results-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"d6be942d48e389619cab207adba915caa059cfd76cad6f6ed5ecc980a7d4f563"}
+{"ts":"2026-12-15T10:39:46.729Z","id":"gw11-d3-results-fb-feed","state":"scheduled","remoteId":"122133275949405259","scheduledFor":"2026-12-15T10:58:47Z"}
