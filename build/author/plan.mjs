@@ -301,9 +301,10 @@ function candidatesFor(entry, day) {
   const start = (ordinal - 1) % entry.kinds.length
   const rotated = [...entry.kinds.slice(start), ...entry.kinds.slice(0, start)]
   // A `once` kind draws data that does not move between rounds (a leaderboard, the season leaders),
-  // so it is eligible only on the first pass through the list. A long gap leaves the slot quiet
-  // rather than publish the same picture again.
-  return rotated.filter((k) => !k.once || ordinal <= entry.kinds.length)
+  // so it runs on ITS OWN turn of the first pass and nowhere else: not on a later lap, and not as
+  // another day's fall-through either, or it would post twice in one gap. Owner call, 2026-12-16:
+  // no repeats at all; a long break posts fewer cards rather than the same card again.
+  return rotated.filter((k) => !k.once || entry.kinds.indexOf(k) === ordinal - 1)
 }
 
 /** The first candidate whose builder can draw today, or every reason none could. */

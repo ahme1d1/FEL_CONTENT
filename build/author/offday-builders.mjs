@@ -28,8 +28,15 @@ import {
   roundNumbersV2Card,
 } from './cards-v2-engage.mjs'
 
-/** How many times this kind has come round before, for a two-kind rotation. */
-const turn = (day) => Math.floor(((day.offOrdinal ?? 1) - 1) / 2)
+/**
+ * Which page of its data a paging card shows today: the day's own place in the break.
+ *
+ * Not "how many times this kind ran before": a fall-through can put the same kind on two days in
+ * a row, and counting its turns would hand both days the same page. Keyed on the day, every day
+ * reads a different page, so no card is ever drawn twice in a break (owner call, 2026-12-16). Some
+ * pages are skipped; a card that runs out of pages is refused and its slot goes quiet.
+ */
+const turn = (day) => (day.offOrdinal ?? 1) - 1
 
 const roundsPlayed = (window) => roundCount(Math.max(1, window.gameweek - 1))
 
@@ -74,7 +81,7 @@ export const OFFDAY_BUILDERS = {
   quizAnswerV2: (ctx) => quizAnswerV2Card(quizInput(ctx)),
 
   pollV2: ({ window, day, data }) =>
-    pollV2Card({ standings: data.standings, ordinal: day.offOrdinal ?? 1, roundsPlayed: roundsPlayed(window) }),
+    pollV2Card({ standings: data.standings, turn: turn(day), roundsPlayed: roundsPlayed(window) }),
   compareV2: ({ window, day, data }) =>
     beforeDeadline({ window, day }) ??
     compareV2Card({ gameweek: window.gameweek, players: data.players, fixtures: data.fixtures, pair: turn(day) }),

@@ -106,8 +106,12 @@ export function mostSelectedV2Card({ gameweek, players }) {
 }
 
 /** The best in form per position. `rank` 1 is the runner-up, for a second post in a long gap. */
+/** Down to the third best: past that the card stops being a list of the best picks. */
+const BEST_PICK_RANKS = 3
+
 export function bestPicksV2Card({ gameweek, players, rank = 0 }) {
   need(players, 'players')
+  if (rank >= BEST_PICK_RANKS) throw new Error(`best picks stop at rank ${BEST_PICK_RANKS}`)
   const picks = POSITIONS.map((pos) => {
     const best = players
       .filter((p) => p.pos === pos && p.form > 0)

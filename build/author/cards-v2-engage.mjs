@@ -37,7 +37,10 @@ export function quizPick({ players, seasonStats, gameweek, ordinal }) {
     .filter((p) => p.total >= QUIZ_MIN_POINTS && stats.has(p.id))
     .sort((a, b) => a.id - b.id)
   need(pool, `players with ${QUIZ_MIN_POINTS}+ points`)
-  const player = pool[(gameweek * 7 + ordinal * 13) % pool.length]
+  // Stride 1 through the id-ordered pool: every day of a break gets a different player until the
+  // pool runs out, which a break never reaches (100+ players qualify).
+  if (ordinal > pool.length) throw new Error('every quiz player has been used in this break')
+  const player = pool[(gameweek * 37 + ordinal) % pool.length]
   return { player, stats: stats.get(player.id) }
 }
 
@@ -71,10 +74,15 @@ const POLL_TOPICS = [
   { title: 'أقوى دفاع\nفي الدوري؟', stat: 'ga', unit: 'هدف عليه', note: 'الأهداف اللي دخلت مرماهم', best: (a, b) => a.ga - b.ga },
 ]
 
-export const pollTopicFor = (ordinal) => POLL_TOPICS[(ordinal - 1) % POLL_TOPICS.length]
+/** The poll's question for its `turn`-th run in a break. Each question is asked once, never again. */
+export function pollTopicFor(turn) {
+  const topic = POLL_TOPICS[turn]
+  if (!topic) throw new Error(`all ${POLL_TOPICS.length} poll questions have been asked in this break`)
+  return topic
+}
 
-export function pollV2Card({ standings, ordinal, roundsPlayed }) {
-  const topic = pollTopicFor(ordinal)
+export function pollV2Card({ standings, turn, roundsPlayed }) {
+  const topic = pollTopicFor(turn)
   const [a, b] = [...need(standings, 'league table')].sort((x, y) => topic.best(x, y) || x.club.localeCompare(y.club))
   if (!b) throw new Error('the poll needs two clubs')
   const side = (row) => ({ club: row.club, name: row.clubShort ?? row.club, value: row[topic.stat] })

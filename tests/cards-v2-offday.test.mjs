@@ -128,7 +128,7 @@ test('best picks are the top form in each of the four positions', () => {
 })
 
 test('a position with nobody in form at that rank refuses the card', () => {
-  assert.throws(() => bestPicksV2Card({ gameweek: 12, players: MARKET, rank: 5 }), /rank 6/)
+  assert.throws(() => bestPicksV2Card({ gameweek: 12, players: MARKET, rank: 1 }), /GK in form at rank 2/)
 })
 
 const fx = (home, away, dh, da) => ({ home, away, homeClub: { short: home }, awayClub: { short: away }, difficultyHome: dh, difficultyAway: da, status: 'SCHEDULED' })
@@ -171,13 +171,18 @@ const TABLE = [
   { club: 'ZAM', clubShort: 'الزمالك', gf: 18, ga: 5, pts: 27 },
 ]
 
-test('each poll in a gap asks a different question of the table', () => {
-  const titles = [1, 2, 3].map((o) => pollTopicFor(o).title)
+test('each poll in a break asks a different question, and none is asked twice', () => {
+  const titles = [0, 1, 2].map((t) => pollTopicFor(t).title)
   assert.equal(new Set(titles).size, 3)
-  const attack = pollV2Card({ standings: TABLE, ordinal: 1, roundsPlayed: '11 جولة' })
+  const attack = pollV2Card({ standings: TABLE, turn: 0, roundsPlayed: '11 جولة' })
   assert.deepEqual([attack.data.like.club, attack.data.love.club], ['PYR', 'AHL'])
-  const defence = pollV2Card({ standings: TABLE, ordinal: 3, roundsPlayed: '11 جولة' })
+  const defence = pollV2Card({ standings: TABLE, turn: 2, roundsPlayed: '11 جولة' })
   assert.deepEqual([defence.data.like.club, defence.data.love.club], ['ZAM', 'AHL'])
+  assert.throws(() => pollV2Card({ standings: TABLE, turn: 3, roundsPlayed: '11 جولة' }), /asked/)
+})
+
+test('best picks stop at the third best rather than call the fourth best a best pick', () => {
+  assert.throws(() => bestPicksV2Card({ gameweek: 12, players: MARKET, rank: 3 }), /rank 3/)
 })
 
 test('a comparison puts two in-form players from different clubs side by side', () => {

@@ -532,3 +532,39 @@ test('the quiz and its answer open in the same authoring pass', () => {
   const answer = CALENDAR.days.offDay.find((e) => e.slot === '22:30')
   assert.equal(answer.freshWithinHours - quiz.freshWithinHours, 4.5)
 })
+
+// Owner call, 2026-12-16: "i dont want any repeats at all". Over a two-week break with the shipped
+// calendar, no card may be drawn twice: a static card runs once, a paging card shows new content.
+test('a two-week break never posts the same card twice', () => {
+  const window = contentWindow({
+    gameweek: 12,
+    fixtures: [fx('AHL', 'ZAM', '2026-12-30T15:00:00.000Z')],
+    previousFixtures: [fx('AHL', 'ZAM', '2026-12-15T15:00:00.000Z', { status: 'FINISHED', homeScore: 1, awayScore: 0 })],
+  })
+  const P = (id, over = {}) => ({ id, name: `لاعب ${id}`, club: id % 2 ? 'ZAM' : 'AHL', clubShort: id % 2 ? 'الزمالك' : 'الأهلي', pos: ['GK', 'DEF', 'MID', 'FWD'][id % 4], price: 6, form: 3 + (id % 5), total: 40 + id, sel: id % 12, newsStatus: id === 3 ? 'INJURED' : 'AVAILABLE', photoUrl: null, ...over })
+  const players = Array.from({ length: 60 }, (_, i) => P(i + 1))
+  const data = {
+    ...DATA,
+    fixtures: [{ ...fx('AHL', 'ZAM', '2026-12-30T15:00:00.000Z'), difficultyHome: 3, difficultyAway: 2 }],
+    previousFixtures: [fx('AHL', 'ZAM', '2026-12-15T15:00:00.000Z', { status: 'FINISHED', homeScore: 1, awayScore: 0 })],
+    players,
+    seasonStats: players.map((p) => ({ playerId: p.id, name: p.name, club: p.club, pos: p.pos, points: p.total, goals: p.id % 4, assists: p.id % 3, cleanSheets: p.id % 2 })),
+    standings: [
+      { club: 'AHL', clubShort: 'الأهلي', gf: 20, ga: 6, pts: 24, p: 11 },
+      { club: 'ZAM', clubShort: 'الزمالك', gf: 18, ga: 5, pts: 25, p: 11 },
+    ],
+    priceChangesToday: null,
+    leaderboard: [{ rank: 1, name: 'مدير', teamName: 'فريق', totalPts: 600, movement: 0 }],
+    previousRound: { topPlayer: { name: 'لاعب', club: 'AHL', points: 16 }, topManager: { gwPts: 92 } },
+  }
+  // Freshness is what spreads authoring over the break; lift it here to see the whole break at once.
+  const calendar = { ...CALENDAR, days: { ...CALENDAR.days, offDay: CALENDAR.days.offDay.map(({ freshWithinHours, ...e }) => e) } }
+  const { posts } = planPosts({ window, data, authoredAt: '2026-12-16T08:00:00Z', calendar })
+  const off = posts.filter((p) => /-o\d{4}-/.test(p.id))
+  assert.ok(new Set(off.map((p) => p.id.slice(5, 10))).size >= 12, 'the break is covered day after day')
+  const drawn = off.map((p) => JSON.stringify(p.source))
+  const twice = drawn.filter((d, i) => drawn.indexOf(d) !== i)
+  assert.deepEqual(twice, [], 'a card was drawn twice')
+  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders']
+  for (const kind of once) assert.ok(off.filter((p) => p.kind === kind).length <= 1, `${kind} ran twice`)
+})
