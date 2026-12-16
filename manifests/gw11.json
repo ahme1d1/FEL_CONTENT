@@ -862,6 +862,150 @@
       "anchor": "fixturesFinished"
     },
     {
+      "id": "gw11-d4-results-fb-feed",
+      "publishAt": "2026-12-16T05:18:06Z",
+      "slotCairo": "2026-12-16 07:18 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "0718-results-92b7ae6b.jpg",
+        "sha256": "92b7ae6bf95f4efd8e44cdd089ea8b3c5fcdb374d075675d5bf1316141f41182",
+        "bytes": 87965,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS_3_rows",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "الجونة",
+          "3": "1",
+          "5": "1",
+          "6": "أبو قير",
+          "7": "دجلة",
+          "8": "1",
+          "10": "1",
+          "11": "سيراميكا",
+          "12": "القناة",
+          "13": "0",
+          "15": "2",
+          "16": "الاتحاد"
+        },
+        "assets": {
+          "0": "GON",
+          "1": "ABQ",
+          "2": "WDY",
+          "3": "CRA",
+          "4": "QAN",
+          "5": "ITT"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw11-d4-results-ig-feed",
+      "publishAt": "2026-12-16T05:18:06Z",
+      "slotCairo": "2026-12-16 07:18 Africa/Cairo",
+      "platform": "instagram",
+      "strategy": "ig-feed",
+      "kind": "results",
+      "media": {
+        "file": "0718-results-92b7ae6b.jpg",
+        "sha256": "92b7ae6bf95f4efd8e44cdd089ea8b3c5fcdb374d075675d5bf1316141f41182",
+        "bytes": 87965,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "B_RESULTS_3_rows",
+        "slug": "results",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "الجونة",
+          "3": "1",
+          "5": "1",
+          "6": "أبو قير",
+          "7": "دجلة",
+          "8": "1",
+          "10": "1",
+          "11": "سيراميكا",
+          "12": "القناة",
+          "13": "0",
+          "15": "2",
+          "16": "الاتحاد"
+        },
+        "assets": {
+          "0": "GON",
+          "1": "ABQ",
+          "2": "WDY",
+          "3": "CRA",
+          "4": "QAN",
+          "5": "ITT"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw11-d4-results-tiktok",
+      "publishAt": "2026-12-16T05:18:06Z",
+      "slotCairo": "2026-12-16 07:18 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "0718-results-story-52776790.jpg",
+        "sha256": "5277679048cad9ead2f55d3e665fa231da0e34aebe00bd1c22a3b810b943cdf4",
+        "bytes": 92980,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920_3_rows",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "الجونة",
+          "3": "1",
+          "5": "1",
+          "6": "أبو قير",
+          "7": "دجلة",
+          "8": "1",
+          "10": "1",
+          "11": "سيراميكا",
+          "12": "القناة",
+          "13": "0",
+          "15": "2",
+          "16": "الاتحاد"
+        },
+        "assets": {
+          "0": "GON",
+          "1": "ABQ",
+          "2": "WDY",
+          "3": "CRA",
+          "4": "QAN",
+          "5": "ITT"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw11-d5-1200-fb-feed",
       "publishAt": "2026-12-16T10:00:00Z",
       "slotCairo": "2026-12-16 12:00 Africa/Cairo",
