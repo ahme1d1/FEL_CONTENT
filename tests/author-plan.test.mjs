@@ -562,11 +562,27 @@ test('a two-week break never posts the same card twice', () => {
   // Freshness is what spreads authoring over the break; lift it here to see the whole break at once.
   const calendar = { ...CALENDAR, days: { ...CALENDAR.days, offDay: CALENDAR.days.offDay.map(({ freshWithinHours, ...e }) => e) } }
   const { posts } = planPosts({ window, data, authoredAt: '2026-12-16T08:00:00Z', calendar })
-  const off = posts.filter((p) => /-o\d{4}-/.test(p.id))
+  // The deadline eve (the round's middle day) belongs to the break as well.
+  const eve = window.days.find((d) => d.roles.includes('middle'))
+  // Facebook only: the same post going to TikTok as well is one post, not a repeat on the page.
+  const off = posts.filter((p) => p.platform === 'facebook' && (/-o\d{4}-/.test(p.id) || p.id.startsWith(`gw12-d${eve.index}-`)))
   assert.ok(new Set(off.map((p) => p.id.slice(5, 10))).size >= 12, 'the break is covered day after day')
   const drawn = off.map((p) => JSON.stringify(p.source))
   const twice = drawn.filter((d, i) => drawn.indexOf(d) !== i)
   assert.deepEqual(twice, [], 'a card was drawn twice')
-  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders']
+  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders', 'question']
   for (const kind of once) assert.ok(off.filter((p) => p.kind === kind).length <= 1, `${kind} ran twice`)
+})
+
+test('the deadline eve carries eight posts, continuing the break’s count', () => {
+  const window = contentWindow({
+    gameweek: 12,
+    fixtures: [fx('AHL', 'ZAM', '2026-12-22T15:00:00.000Z')],
+    previousFixtures: [fx('AHL', 'ZAM', '2026-12-15T15:00:00.000Z', { status: 'FINISHED', homeScore: 1, awayScore: 0 })],
+  })
+  const eve = window.days.find((d) => d.roles.includes('middle'))
+  const lastOff = window.days.filter((d) => d.roles.includes('off')).at(-1)
+  assert.equal(eve.offOrdinal, lastOff.offOrdinal + 1)
+  const slots = CALENDAR.days.middle.map((e) => e.slot)
+  assert.deepEqual(slots, ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00', '22:30'])
 })
