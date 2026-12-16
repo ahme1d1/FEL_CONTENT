@@ -36,6 +36,7 @@ import {
   resultsCardStory,
   winnerCardStory,
 } from './cards.mjs'
+import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
 
 export const CALENDAR = JSON.parse(
   readFileSync(fileURLToPath(new URL('./calendar.json', import.meta.url)), 'utf8'),
@@ -176,6 +177,13 @@ const BUILDERS = {
     }
     return resultsCard({ gameweek: window.gameweek, fixtures })
   },
+
+  // v2 cards (build/cards-v2): same data and the same refusals, the approved 2026-12 design.
+  // The calendar picks v1 or v2 per entry through its `card` field; rolling back is that one word.
+  matchdayV2: ({ window, day }) =>
+    matchdayV2Card({ gameweek: window.gameweek, fixtures: need(day.fixtures, 'fixtures') }),
+
+  resultsV2: ({ window, day }) => resultsV2Card({ gameweek: window.gameweek, fixtures: need(day.fixtures, 'fixtures') }),
 
   question: ({ window, data }) =>
     questionCard({

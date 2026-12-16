@@ -38,7 +38,7 @@
       {
         "slot": "12:00",
         "kind": "matchday",
-        "card": "matchday",
+        "card": "matchdayV2",
         "platforms": [
           "facebook",
           "tiktok"
@@ -70,7 +70,7 @@
         "leadMinutes": 20,
         "staleAfterHours": 24,
         "kind": "results",
-        "card": "results",
+        "card": "resultsV2",
         "platforms": [
           "facebook",
           "tiktok"
@@ -81,7 +81,7 @@
       {
         "slot": "12:00",
         "kind": "matchday",
-        "card": "matchday",
+        "card": "matchdayV2",
         "platforms": [
           "facebook",
           "tiktok"
@@ -92,7 +92,7 @@
         "leadMinutes": 20,
         "staleAfterHours": 24,
         "kind": "results",
-        "card": "results",
+        "card": "resultsV2",
         "platforms": [
           "facebook",
           "tiktok"

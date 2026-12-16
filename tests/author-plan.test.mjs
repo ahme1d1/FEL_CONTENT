@@ -388,3 +388,17 @@ test('no post is authored for instagram', () => {
   const { posts } = plan()
   assert.equal(posts.filter((p) => p.platform === 'instagram' || p.strategy?.startsWith('ig-')).length, 0)
 })
+
+// 2026-12-16: matchday and results moved to the approved v2 design (build/cards-v2). The feed
+// post carries data for the v2 renderer; TikTok keeps its own vertical card, untouched.
+test('matchday and results feed posts render with the v2 engine', () => {
+  const { posts } = plan()
+  const feed = posts.filter((p) => p.platform === 'facebook' && ['matchday', 'matchdayFinal', 'results', 'resultsFinal'].includes(p.kind))
+  assert.ok(feed.length > 0, 'the plan has matchday or results posts')
+  for (const p of feed) {
+    assert.equal(p.source.engine, 'v2', p.id)
+    assert.match(p.source.card, /^V2_(MATCHDAY|RESULTS)$/, p.id)
+  }
+  const tiktok = posts.filter((p) => p.platform === 'tiktok' && p.kind.startsWith('matchday'))
+  for (const p of tiktok) assert.notEqual(p.source.engine, 'v2', p.id)
+})

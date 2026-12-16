@@ -31,6 +31,17 @@ const slugify = (card) =>
     .replace(/-+$/, '')
 
 /**
+ * A v2 source carries data for build/cards-v2, not slots for FEL_WEBSITE's tool. Its job says so,
+ * and render-manifest sends it to the v2 renderer; a job without `engine` is v1, unchanged.
+ */
+const v2Job = (key, post) => ({
+  file: `${key.length}-${post.id}.png`.replace(/[^\w.-]/g, '_'),
+  engine: 'v2',
+  card: post.source.card,
+  data: post.source.data ?? {},
+})
+
+/**
  * Group posts by identical source content.
  * @returns {Array<{key: string, postIds: string[], slotTag: string, slug: string, job: object}>}
  */
@@ -54,7 +65,7 @@ export function planRenders(manifest) {
       postIds: [post.id],
       slotTag: slotTag(post.slotCairo),
       slug: post.source.slug ?? slugify(post.source.card),
-      job: {
+      job: post.source.engine === 'v2' ? v2Job(key, post) : {
         // The tool always exports PNG; render-manifest converts afterwards.
         file: `${key.length}-${post.id}.png`.replace(/[^\w.-]/g, '_'),
         card: post.source.card,

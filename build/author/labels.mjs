@@ -69,3 +69,23 @@ export function deadlinePhrase(iso) {
   const clock = minute === 0 ? `${twelve}` : `${twelve}:${String(minute).padStart(2, '0')}`
   return `${day} ${clock} ${clockPeriod(hour)}`
 }
+
+const CAIRO_DMY = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Africa/Cairo',
+  day: 'numeric',
+  month: 'numeric',
+})
+
+/** The Cairo weekday as the cards say it: «الاتنين». */
+export function cairoDay(iso) {
+  return COPY.cairoDays[WEEKDAY_INDEX[CAIRO_WEEKDAY.format(new Date(iso))]]
+}
+
+/** The Cairo calendar date as the cards say it: «22 ديسمبر». */
+export function cairoDate(iso) {
+  const [day, month] = CAIRO_DMY.format(new Date(iso)).split('/').map(Number)
+  return `${day} ${COPY.cairoMonths[month - 1]}`
+}
+
+/** The Cairo hour of an instant, for `clockPeriod`. */
+export const cairoHour = (iso) => cairoHourMinute(iso).hour

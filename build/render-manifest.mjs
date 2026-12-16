@@ -21,11 +21,13 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { validateManifest } from './manifest-schema.mjs'
 import { mediaName, planRenders, stampManifest } from './render-plan.mjs'
 
 const WEBSITE = process.env.FEL_WEBSITE_DIR ?? resolve(process.cwd(), '../FEL_WEBSITE')
 const RENDER_CARDS = join(WEBSITE, 'docs/marketing/build/render-cards.mjs')
+const RENDER_V2 = fileURLToPath(new URL('./cards-v2/render.mjs', import.meta.url))
 
 /** Instagram downscales above this; we do it ourselves with a filter we control. */
 const TARGET_WIDTH = 1080
@@ -115,8 +117,19 @@ async function main() {
       group.job = job
     }
 
-    writeFileSync(jobsPath, JSON.stringify(jobs, null, 2))
-    run('node', [RENDER_CARDS, jobsPath, work])
+    // v2 jobs carry data for build/cards-v2; everything else is a v1 slot job for FEL_WEBSITE's
+    // tool, exactly as before. Each engine gets its own jobs file and only runs if it has work.
+    const v1 = jobs.filter((j) => j.engine !== 'v2')
+    const v2 = jobs.filter((j) => j.engine === 'v2')
+    if (v1.length) {
+      writeFileSync(jobsPath, JSON.stringify(v1, null, 2))
+      run('node', [RENDER_CARDS, jobsPath, work])
+    }
+    if (v2.length) {
+      const v2Path = join(work, 'jobs-v2.json')
+      writeFileSync(v2Path, JSON.stringify(v2, null, 2))
+      run('node', [RENDER_V2, v2Path, work])
+    }
 
     const results = plan.map((group) => {
       const png = join(work, group.job.file)
