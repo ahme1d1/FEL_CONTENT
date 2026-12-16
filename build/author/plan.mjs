@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { sourceKey } from '../render-plan.mjs'
 import { anchoredInstant, slotInstant } from './slots.mjs'
 import { captionBrief, captionFor } from './captions.mjs'
-import { deadlinePhrase, gameweekLabel, roundCount } from './labels.mjs'
+import { deadlinePhrase, gameweekLabel, hoursUntil, roundCount } from './labels.mjs'
 import {
   buildUpCard,
   deadlineCard,
@@ -38,6 +38,7 @@ import {
 } from './cards.mjs'
 import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
 import { OFFDAY_BUILDERS } from './offday-builders.mjs'
+import { ROUND_V2_BUILDERS } from './round-builders.mjs'
 
 export const CALENDAR = JSON.parse(
   readFileSync(fileURLToPath(new URL('./calendar.json', import.meta.url)), 'utf8'),
@@ -71,20 +72,7 @@ export function theseMatches(n) {
   return 'الماتشات دي'
 }
 
-/**
- * «ساعة» · «ساعتين» · «6 ساعات» — how long is left before the deadline, from a given slot.
- *
- * Computed, never written down. «الديدلاين كمان ساعتين» is true of a 14:00 post against a 16:00
- * deadline and false of the same post in GW18, whose deadline is 20:30. The runbook records
- * exactly this going wrong: on 2026-08-26 a queued card still read «فاضل ساعة» after the deadline
- * moved. Floored, so the number is never larger than the time actually remaining.
- */
-export function hoursUntil(fromIso, deadlineIso) {
-  const hours = Math.floor((Date.parse(deadlineIso) - Date.parse(fromIso)) / 3_600_000)
-  if (hours <= 1) return 'ساعة'
-  if (hours === 2) return 'ساعتين'
-  return `${hours} ساعات`
-}
+export { hoursUntil } from './labels.mjs'
 
 export { roundCount } from './labels.mjs'
 
@@ -234,6 +222,9 @@ const BUILDERS = {
 
   // The off-day slate: tips, leaders, quiz, poll, comparison, leaderboard (offday-builders.mjs).
   ...OFFDAY_BUILDERS,
+
+  // The round's own posts on the v2 designs (round-builders.mjs). The calendar picks v1 or v2 per entry.
+  ...ROUND_V2_BUILDERS,
 }
 
 /**
@@ -407,7 +398,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
 
       const candidates = candidatesFor(entry, day)
       if (!candidates.length) continue
-      const chosen = firstBuildable(candidates, { window, day, data })
+      const chosen = firstBuildable(candidates, { window, day, data, publishAt })
       if (!chosen.source) {
         skipped.push({ id: idPrefix, reason: chosen.reasons.join('; ') })
         continue

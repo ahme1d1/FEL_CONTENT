@@ -8,6 +8,7 @@
 
 import { matchday, results } from './fixtures.mjs'
 import { bestPicks, differentials, difficulty, injuries, leaders, mostSelected, priceDay } from './tips.mjs'
+import { buildUp, captain, deadline, playerOfRound, podium, table, teamOfWeek, topPlayers, winner } from './round.mjs'
 import { compare, goldenMatch, joinApp, leaderboard, poll, predict, quiz, quizAnswer, roundNumbers } from './engage.mjs'
 
 export const V2_CARDS = {
@@ -30,6 +31,16 @@ export const V2_CARDS = {
   V2_JOIN_APP: joinApp,
   V2_PREDICT: predict,
   V2_GOLDEN_MATCH: goldenMatch,
+  // The round's own posts (2026-12-16).
+  V2_CAPTAIN: captain,
+  V2_BUILD_UP: buildUp,
+  V2_DEADLINE: deadline,
+  V2_TABLE: table,
+  V2_WINNER: winner,
+  V2_PODIUM: podium,
+  V2_PLAYER_OF_ROUND: playerOfRound,
+  V2_TOP_PLAYERS: topPlayers,
+  V2_TEAM_OF_WEEK: teamOfWeek,
 }
 
 export function renderCardHtml(card, data, ctx) {

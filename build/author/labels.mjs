@@ -100,3 +100,18 @@ export function roundCount(n) {
   if (n === 2) return 'جولتين'
   return n <= 10 ? `${n} جولات` : `${n} جولة`
 }
+
+/**
+ * «ساعة» · «ساعتين» · «6 ساعات» — how long is left before the deadline, from a given slot.
+ *
+ * Computed, never written down. «الديدلاين كمان ساعتين» is true of a 14:00 post against a 16:00
+ * deadline and false of the same post in GW18, whose deadline is 20:30. The runbook records
+ * exactly this going wrong: on 2026-08-26 a queued card still read «فاضل ساعة» after the deadline
+ * moved. Floored, so the number is never larger than the time actually remaining.
+ */
+export function hoursUntil(fromIso, deadlineIso) {
+  const hours = Math.floor((Date.parse(deadlineIso) - Date.parse(fromIso)) / 3_600_000)
+  if (hours <= 1) return 'ساعة'
+  if (hours === 2) return 'ساعتين'
+  return `${hours} ساعات`
+}

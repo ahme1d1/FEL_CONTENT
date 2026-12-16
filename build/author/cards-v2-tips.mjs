@@ -51,13 +51,13 @@ export const forRound = (gameweek) => {
 }
 
 /** The day's biggest riser and biggest faller. One side alone is still a card. */
-export function priceDayV2Card({ date, changes }) {
+export function priceDayV2Card({ date, changes, label = null }) {
   need(changes, 'price moves today')
   const risers = changes.filter((c) => c.change > 0).sort((a, b) => b.change - a.change)
   const fallers = changes.filter((c) => c.change < 0).sort((a, b) => a.change - b.change)
   const side = (c) => (c ? { ...playerView(c), price: one(c.price), change: signed(c.change) } : null)
   return card('V2_PRICE_DAY', 'prices', {
-    label: `${cairoDay(`${date}T10:00:00Z`)} ${cairoDate(`${date}T10:00:00Z`)}`,
+    label: label ?? `${cairoDay(`${date}T10:00:00Z`)} ${cairoDate(`${date}T10:00:00Z`)}`,
     riser: side(risers[0]),
     faller: side(fallers[0]),
   })

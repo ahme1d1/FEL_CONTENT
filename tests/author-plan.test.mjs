@@ -33,6 +33,8 @@ const squad = () =>
   )
 
 const DATA = {
+  // The round's own fixtures: the v2 build-up card draws them.
+  fixtures: GW4,
   captainCandidates: Array.from({ length: 8 }, (_, i) => player({ playerId: i, name: `لاعب رقم ${i}` })),
   standings: Array.from({ length: 20 }, (_, i) => ({ club: 'AHL', clubShort: 'الأهلي', p: 4, pts: 12 - i })),
   gwStandings: [1, 2, 3].map((n) => ({ name: `مدير ${n}`, teamName: `فريق ${n}`, gwPts: 90 - n })),
@@ -87,7 +89,7 @@ test('the podium still ranks the board, chips and all', () => {
   const { posts } = plan()
   const podium = posts.find((p) => p.source?.slug === 'podium')
   assert.ok(podium, 'the settle day plans a podium')
-  assert.ok(JSON.stringify(podium.source.texts).includes('مدير 1'))
+  assert.ok(JSON.stringify(podium.source.data).includes('مدير 1'))
 })
 
 test('a day wears one calendar role even when it holds two', () => {
@@ -234,14 +236,14 @@ test('a card whose data has not arrived is skipped by name, not crashed on', () 
 test('the deadline post carries a tighter lateness budget than the six-hour default', () => {
   // Selected by card, not by slot tag: since the day starts at noon the deadline post shares
   // 14:00 with the league table, and an id-suffix match would silently grab the wrong one.
-  const deadline = plan().posts.find((p) => p.source?.card === 'H_DEADLINE' && p.platform === 'facebook')
+  const deadline = plan().posts.find((p) => p.kind === 'deadline' && p.platform === 'facebook')
   assert.equal(deadline.maxLatenessMinutes, 60)
 })
 
 // Reversed 2026-09-02: the settle-day posts are templated, so a settled round authors unattended.
 test('the settle-day posts arrive captioned, so nothing blocks a settled round', () => {
   const { posts } = plan()
-  const podium = posts.find((p) => p.source?.card === 'E_PODIUM')
+  const podium = posts.find((p) => p.kind === 'podium')
   assert.match(podium.caption, /\S/)
   assert.equal('captionBrief' in podium, false)
   assert.deepEqual(missingCaptions(posts), [])
