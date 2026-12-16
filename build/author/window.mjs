@@ -97,7 +97,9 @@ function withOffDays(days) {
   const out = []
   let ordinal = 0
   for (let i = 0; i < days.length; i += 1) {
-    out.push(days[i])
+    // The deadline eve continues the count: it carries paging cards too, and its own number keeps
+    // them on a page no earlier day of the gap used (no repeats, owner call 2026-12-16).
+    out.push(days[i].roles.includes('middle') ? { ...days[i], offOrdinal: ++ordinal } : days[i])
     const next = days[i + 1]
     if (!next) break
     for (let date = addCairoDays(days[i].date, 1); date < next.date; date = addCairoDays(date, 1)) {
