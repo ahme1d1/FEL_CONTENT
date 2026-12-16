@@ -12,30 +12,51 @@
       "strategy": "fb-scheduled",
       "kind": "question",
       "media": {
-        "file": "2000-question-793dc8fa.jpg",
-        "sha256": "793dc8fa913950ae3767667a204b13f3f46cdd6485bd8bb21a83f45f1921341f",
-        "bytes": 77327,
+        "file": "2000-question-f0d62034.jpg",
+        "sha256": "f0d62034dbaec69db068a06ff66fd718049e8ad9e4c7153fefab42fae41c9b41",
+        "bytes": 108234,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
       },
       "source": {
-        "card": "J_QUESTION",
+        "card": "V2_CAPTAIN",
+        "engine": "v2",
         "slug": "question",
-        "keepNames": true,
-        "texts": {
-          "0": "الجولة 12",
-          "1": "كابتنك مين؟",
-          "2": "زيكو",
-          "3": "محسن",
-          "4": "ريان",
-          "5": "الدباغ"
-        },
-        "assets": {
-          "0": "PYR",
-          "1": "MAS",
-          "2": "NBE",
-          "3": "ZAM"
+        "data": {
+          "label": "الجولة 12",
+          "rows": [
+            {
+              "name": "مصطفى زيكو",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "وسط",
+              "price": "10.6",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a",
+              "form": "6.6",
+              "against": "ضد سموحة"
+            },
+            {
+              "name": "صلاح محسن",
+              "club": "MAS",
+              "clubName": "المصري",
+              "pos": "هجوم",
+              "price": "9.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9",
+              "form": "6.4",
+              "against": "ضد الجونة"
+            },
+            {
+              "name": "أحمد ياسر ريان",
+              "club": "NBE",
+              "clubName": "البنك",
+              "pos": "هجوم",
+              "price": "11.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d",
+              "form": "6.0",
+              "against": "ضد القناة"
+            }
+          ]
         }
       },
       "caption": "مين كابتن فريقك في الجولة 12؟ 👀",
@@ -287,22 +308,85 @@
       "strategy": "fb-scheduled",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-25883a9a.jpg",
-        "sha256": "25883a9aa54cff7a3debd0f6ced3fd13bc57acdd98fc7fc939d5e3fbc283d775",
-        "bytes": 48246,
+        "file": "1300-buildup-e77b3356.jpg",
+        "sha256": "e77b3356c36d14cfdf19746899e887d0f8c3c0c8a03a550c9bd8ccb402f05848",
+        "bytes": 149777,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
       },
       "source": {
-        "card": "D_STAT",
+        "card": "V2_BUILD_UP",
+        "engine": "v2",
         "slug": "buildup",
-        "texts": {
-          "0": "الجولة 12",
-          "1": "التلات 4 العصر",
-          "2": "الديدلاين"
-        },
-        "assets": {}
+        "data": {
+          "gameweek": "الجولة 12",
+          "deadlineDay": "التلات 22 ديسمبر",
+          "deadlineTime": "4:00",
+          "deadlinePeriod": "العصر",
+          "fixtures": [
+            {
+              "home": "ABQ",
+              "homeName": "أبو قير",
+              "away": "WDY",
+              "awayName": "دجلة"
+            },
+            {
+              "home": "ASY",
+              "homeName": "أسيوط",
+              "away": "ENP",
+              "awayName": "إنبي"
+            },
+            {
+              "home": "GHZ",
+              "homeName": "المحلة",
+              "away": "MOK",
+              "awayName": "مقاولون"
+            },
+            {
+              "home": "NBE",
+              "homeName": "البنك",
+              "away": "QAN",
+              "awayName": "القناة"
+            },
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "away": "GON",
+              "awayName": "الجونة"
+            },
+            {
+              "home": "SMC",
+              "homeName": "سموحة",
+              "away": "PYR",
+              "awayName": "بيراميدز"
+            },
+            {
+              "home": "ZAM",
+              "homeName": "الزمالك",
+              "away": "TLG",
+              "awayName": "الطلائع"
+            },
+            {
+              "home": "ITT",
+              "homeName": "الاتحاد",
+              "away": "ZED",
+              "awayName": "زد"
+            },
+            {
+              "home": "CRA",
+              "homeName": "سيراميكا",
+              "away": "AHL",
+              "awayName": "الأهلي"
+            },
+            {
+              "home": "PTJ",
+              "homeName": "بتروجيت",
+              "away": "MOD",
+              "awayName": "مودرن"
+            }
+          ]
+        }
       },
       "caption": "الجولة 12 قربت ⏰\nجهّز فريقك على fantasyeg.com ⚽",
       "link": "https://fantasyeg.com/",
@@ -374,22 +458,25 @@
       "strategy": "fb-scheduled",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-a2e4906c.jpg",
-        "sha256": "a2e4906cd616ef919807bed7a3692259225e18cdee4235ddf7fb8bbbdf49bf78",
-        "bytes": 54429,
+        "file": "1400-deadline-de916009.jpg",
+        "sha256": "de91600922c23ee852821f11466a0b0bb3e6f540dc823106c22aa019f603a087",
+        "bytes": 66123,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
       },
       "source": {
-        "card": "H_DEADLINE",
+        "card": "V2_DEADLINE",
+        "engine": "v2",
         "slug": "deadline",
-        "texts": {
-          "0": "الجولة 12",
-          "1": "التلات 4 العصر",
-          "2": "آخر ميعاد لتغيير فريقك"
-        },
-        "assets": {}
+        "data": {
+          "label": "الجولة 12",
+          "title": "فاضل ساعتين",
+          "share": 0.08333333333333333,
+          "time": "4:00",
+          "period": "العصر",
+          "day": "التلات 22 ديسمبر"
+        }
       },
       "caption": "الديدلاين كمان ساعتين ⏰",
       "link": null,
