@@ -12,7 +12,9 @@ import {
 } from '../build/author/cards-v2-tips.mjs'
 import {
   compareV2Card,
+  goldenMatchV2Card,
   joinAppV2Card,
+  predictV2Card,
   leaderboardV2Card,
   pollTopicFor,
   pollV2Card,
@@ -235,7 +237,7 @@ test('every off-day template renders without a placeholder left in it', () => {
     players: MARKET,
     seasonStats: STATS,
     standings: TABLE,
-    fixtures: [fx('MOD', 'PTJ', 2, 3)],
+    fixtures: [...ROUND, { ...fx('MOD', 'PTJ', 2, 3), kickoffAt: '2026-12-24T15:00:00Z' }],
     priceChangesToday: [{ ...MARKET[0], change: 0.1 }],
     leaderboard: [{ rank: 1, name: 'x', teamName: 'y', totalPts: 1, movement: 0 }],
     previousFixtures: [done(1, 0)],
@@ -266,4 +268,27 @@ test('advice for the coming round is refused on a gap day inside the round', () 
   for (const name of ['injuriesV2', 'differentialsV2', 'mostSelectedV2', 'bestPicksV2', 'difficultyV2', 'compareV2']) {
     assert.throws(() => OFFDAY_BUILDERS[name](inRound), /under way/, name)
   }
+})
+
+const coming = (home, away, kickoffAt) => ({ ...fx(home, away, 2, 2), kickoffAt })
+const ROUND = [coming('CRA', 'AHL', '2026-12-24T18:00:00Z'), coming('ZAM', 'TLG', '2026-12-23T18:00:00Z'), coming('SMC', 'PYR', '2026-12-23T18:00:00Z'), coming('ABQ', 'WDY', '2026-12-22T15:00:00Z')]
+
+test('each predict card asks about the next fixture in kickoff order, and never makes a prize claim', () => {
+  const first = predictV2Card({ gameweek: 12, fixtures: ROUND, page: 0 })
+  const second = predictV2Card({ gameweek: 12, fixtures: ROUND, page: 1 })
+  assert.equal(first.data.home.club, 'ABQ')
+  assert.notEqual(JSON.stringify(first.data), JSON.stringify(second.data))
+  assert.equal(first.data.when, 'التلات 22 ديسمبر · 5:00 العصر')
+  assert.doesNotMatch(render(first), /اكسب/)
+  assert.throws(() => predictV2Card({ gameweek: 12, fixtures: ROUND, page: 4 }), /no fixture left/)
+})
+
+test('the golden match vote offers the three fixtures between the highest clubs, and promises no double points', () => {
+  const table = [
+    { club: 'PYR', pts: 33 }, { club: 'AHL', pts: 26 }, { club: 'ZAM', pts: 23 }, { club: 'CRA', pts: 20 },
+    { club: 'SMC', pts: 12 }, { club: 'TLG', pts: 10 }, { club: 'ABQ', pts: 5 }, { club: 'WDY', pts: 4 },
+  ]
+  const src = goldenMatchV2Card({ gameweek: 12, fixtures: ROUND, standings: table })
+  assert.deepEqual(src.data.rows.map((r) => r.home), ['SMC', 'ZAM', 'CRA'])
+  assert.doesNotMatch(render(src), /دبل/)
 })

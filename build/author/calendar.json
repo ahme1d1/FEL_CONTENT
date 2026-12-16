@@ -156,6 +156,10 @@
             "kind": "injuries",
             "card": "injuriesV2",
             "once": true
+          },
+          {
+            "kind": "predict",
+            "card": "predictV2"
           }
         ],
         "platforms": [
@@ -185,6 +189,11 @@
           {
             "kind": "cleanSheetLeaders",
             "card": "cleanSheetLeadersV2",
+            "once": true
+          },
+          {
+            "kind": "goldenMatch",
+            "card": "goldenMatchV2",
             "once": true
           }
         ],
@@ -303,5 +312,5 @@
   "_settleDay": "The prize post leads the day. Owner call, 2026-09-02: the round's winner is what the audience is waiting for once a gameweek settles, so it goes out first rather than third. Settlement itself runs around 01:00 Cairo and the day starts at noon, so 12:00 is as immediate as the grid allows.",
   "_freshness": "freshWithinHours holds back a card whose data keeps moving until its slot is close. A card is a snapshot and mergePosts keeps it, so one authored four days early publishes what was true when it rendered. Prices are a rolling 168h window, hence 24h; the table needs the previous round finished, hence 48h plus its own completeness check in plan.mjs.",
   "_buildUp": "Owner call, 2026-09-04: the build-up moved to the DEADLINE DAY. It used to have its own day — the morning after the previous round's last match — which put «الجولة الرابعة قربت» in front of people three days before the deadline it was announcing. The day itself is deliberately KEPT and left empty: `day.index` is part of every post id and `mergePosts` keys on that id, so dropping the day would renumber every later day and mint a duplicate of every post in the week.",
-  "_offDay": "Owner call, 2026-12-16: the page posts every day, including the days between rounds, 8 posts a day. Each slot rotates through its kinds by the day's place in the gap (offOrdinal) and falls through to the next kind when one cannot be drawn. NO REPEATS (owner call, 2026-12-16): a kind marked `once` holds data that does not move between rounds and runs only on its own turn of the first pass, never as a fall-through and never on a later lap. The paging kinds (differentials, best picks, comparison, poll, quiz) show new content each run and stop when they run out. A long break posts fewer cards rather than the same card twice. The quiz (18:00) and its answer (22:30) are drawn from the same snapshot by quizPick, so they always name the same player. No fan-league card: the API has no club fan leagues with join codes (2026-12-16). Memes stay manual. Every off-day slot is authored within 24h of its slot: a card drawn days ahead would carry numbers from before the previous round settled."
+  "_offDay": "Owner call, 2026-12-16: the page posts every day, including the days between rounds, 8 posts a day. Each slot rotates through its kinds by the day's place in the gap (offOrdinal) and falls through to the next kind when one cannot be drawn. NO REPEATS (owner call, 2026-12-16): a kind marked `once` holds data that does not move between rounds and runs only on its own turn of the first pass, never as a fall-through and never on a later lap. The paging kinds (differentials, best picks, comparison, poll, quiz) show new content each run and stop when they run out. A long break posts fewer cards rather than the same card twice. The quiz (18:00) and its answer (22:30) are drawn from the same snapshot by quizPick, so they always name the same player. No fan-league card: the API has no club fan leagues with join codes (2026-12-16). Memes stay manual. Every off-day slot is authored within 24h of its slot: a card drawn days ahead would carry numbers from before the previous round settled. Predict the score (12:00, one coming fixture per day) and the golden match vote (13:00, once) fill long breaks (owner call, 2026-12-16: only the formats already approved on the canvas)."
 }

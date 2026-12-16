@@ -7,7 +7,7 @@
  * refusal rather than a card with a hole in it.
  */
 
-import { gameweekLabel } from './labels.mjs'
+import { cairoDate, cairoDay, cairoHour, clockPeriod, gameweekLabel, kickoffTime } from './labels.mjs'
 import { cardName } from './names.mjs'
 import { POSITION, playerView } from './cards-v2-tips.mjs'
 
@@ -172,4 +172,59 @@ export function roundNumbersV2Card({ gameweek, fixtures, topPlayer, topManager }
 /** The standing invitation. Static: it says what the game is, not what happened. */
 export function joinAppV2Card() {
   return card('V2_JOIN_APP', 'join-app', {})
+}
+
+/* ─────────────────────────── predict & golden match ─────────────────────────── */
+
+/** «الخميس 24 ديسمبر · 8:00 بالليل». */
+const kickoffLine = (iso) => `${cairoDay(iso)} ${cairoDate(iso)} · ${kickoffTime(iso)} ${clockPeriod(cairoHour(iso))}`
+
+const upcoming = (fixtures) =>
+  need(fixtures, 'fixtures')
+    .filter((f) => f.status === 'SCHEDULED' && f.kickoffAt)
+    .sort((a, b) => a.kickoffAt.localeCompare(b.kickoffAt) || a.home.localeCompare(b.home))
+
+/**
+ * One coming fixture to predict. `page` is the day's place in the break, so each day asks about a
+ * different match, and the card stops once every fixture has had its day.
+ *
+ * Copy note: the approved design's tag read «توقع واكسب». There is no prediction prize, so the
+ * card never promises one.
+ */
+export function predictV2Card({ gameweek, fixtures, page = 0 }) {
+  const f = upcoming(fixtures)[page]
+  if (!f) throw new Error(`no fixture left to predict on page ${page + 1}`)
+  return card('V2_PREDICT', 'predict', {
+    label: gameweekLabel(gameweek),
+    home: { club: f.home, name: f.homeClub?.short ?? f.home },
+    away: { club: f.away, name: f.awayClub?.short ?? f.away },
+    when: kickoffLine(f.kickoffAt),
+  })
+}
+
+const GOLDEN_ROWS = 3
+
+/**
+ * The three coming fixtures between the clubs highest in the table, to vote on. Copy note: the
+ * design promised double points for predicting it; no such feature exists, so the card asks only
+ * which match will be the round's best.
+ */
+export function goldenMatchV2Card({ gameweek, fixtures, standings }) {
+  const pts = new Map(need(standings, 'league table').map((r) => [r.club, r.pts]))
+  const weight = (f) => (pts.get(f.home) ?? 0) + (pts.get(f.away) ?? 0)
+  const picks = [...upcoming(fixtures)].sort((a, b) => weight(b) - weight(a) || a.kickoffAt.localeCompare(b.kickoffAt)).slice(0, GOLDEN_ROWS)
+  if (picks.length < GOLDEN_ROWS) throw new Error(`only ${picks.length} fixtures to vote on`)
+  return card('V2_GOLDEN_MATCH', 'golden-match', {
+    label: gameweekLabel(gameweek),
+    rows: picks
+      .sort((a, b) => a.kickoffAt.localeCompare(b.kickoffAt))
+      .map((f, i) => ({
+        n: i + 1,
+        home: f.home,
+        homeName: f.homeClub?.short ?? f.home,
+        away: f.away,
+        awayName: f.awayClub?.short ?? f.away,
+        when: `${cairoDay(f.kickoffAt)} ${kickoffTime(f.kickoffAt)} ${clockPeriod(cairoHour(f.kickoffAt))}`,
+      })),
+  })
 }

@@ -8,7 +8,7 @@
 
 import { matchday, results } from './fixtures.mjs'
 import { bestPicks, differentials, difficulty, injuries, leaders, mostSelected, priceDay } from './tips.mjs'
-import { compare, joinApp, leaderboard, poll, quiz, quizAnswer, roundNumbers } from './engage.mjs'
+import { compare, goldenMatch, joinApp, leaderboard, poll, predict, quiz, quizAnswer, roundNumbers } from './engage.mjs'
 
 export const V2_CARDS = {
   V2_MATCHDAY: matchday,
@@ -28,6 +28,8 @@ export const V2_CARDS = {
   V2_LEADERBOARD: leaderboard,
   V2_ROUND_NUMBERS: roundNumbers,
   V2_JOIN_APP: joinApp,
+  V2_PREDICT: predict,
+  V2_GOLDEN_MATCH: goldenMatch,
 }
 
 export function renderCardHtml(card, data, ctx) {

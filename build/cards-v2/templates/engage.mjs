@@ -182,3 +182,54 @@ export function joinApp() {
     </div>`,
   })
 }
+
+/* ── predict the score ── */
+
+const qBox = `<span style="width:150px;height:180px;border-radius:24px;background:linear-gradient(150deg,${T.goldLight},${T.gold});color:${T.goldInk};font-size:110px;font-weight:800;display:flex;align-items:center;justify-content:center">؟</span>`
+
+export function predict(data, ctx) {
+  const side = (s) => `<div style="display:flex;flex-direction:column;align-items:center;gap:20px;width:250px">${crest(ctx, s.club, 220)}<span style="font-size:44px;font-weight:800">${esc(s.name)}</span></div>`
+  return feedShell({
+    tag: 'توقع النتيجة',
+    tone: 'engage',
+    label: data.label,
+    body: `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px">
+      <div style="font-size:120px;font-weight:800;line-height:1.2">توقع النتيجة</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        ${side(data.home)}
+        <div dir="ltr" style="display:flex;align-items:center;gap:20px">${qBox}<span style="font-size:60px;color:${T.decor};font-weight:800">–</span>${qBox}</div>
+        ${side(data.away)}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div style="font-size:40px;font-weight:700">${esc(data.when)}</div>
+        <div style="font-size:30px;color:${T.dim}">اكتب توقعك في الكومنت</div>
+      </div>
+    </div>`,
+  })
+}
+
+/* ── golden match vote ── */
+
+export function goldenMatch(data, ctx) {
+  const rows = data.rows.map(
+    (r) => `<div style="display:flex;align-items:center;gap:28px;background:${T.surface};border-radius:24px;padding:24px 32px;height:150px;box-sizing:border-box">
+      <span style="width:96px;height:96px;border-radius:18px;background:linear-gradient(150deg,${T.goldLight},${T.gold});color:${T.goldInk};font-size:56px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">${esc(r.n)}</span>
+      <div style="flex:1;display:flex;align-items:center;gap:16px;min-width:0">
+        ${crest(ctx, r.home, 64)}<span style="font-size:38px;font-weight:700">${esc(r.homeName)}</span>
+        <span style="font-size:28px;color:${T.decor}">×</span>
+        <span style="font-size:38px;font-weight:700">${esc(r.awayName)}</span>${crest(ctx, r.away, 64)}
+      </div>
+      <span style="font-size:26px;color:${T.dim};white-space:nowrap">${esc(r.when)}</span>
+    </div>`,
+  )
+  return feedShell({
+    tag: 'تصويت',
+    tone: 'engage',
+    label: data.label,
+    body: `<div style="display:flex;flex-direction:column;gap:24px">
+        <div style="font-size:100px;font-weight:800;line-height:1.3">ماتش الجولة<br><span style="color:${T.goldLight}">الذهبي</span></div>
+        <div style="font-size:32px;color:${T.dim}">مين أقوى ماتش في الجولة؟ اكتب رقمه في الكومنت</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">${rows.join('')}</div>`,
+  })
+}

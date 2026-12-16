@@ -20,7 +20,9 @@ import {
 } from './cards-v2-tips.mjs'
 import {
   compareV2Card,
+  goldenMatchV2Card,
   joinAppV2Card,
+  predictV2Card,
   leaderboardV2Card,
   pollV2Card,
   quizAnswerV2Card,
@@ -102,4 +104,10 @@ export const OFFDAY_BUILDERS = {
   },
 
   joinAppV2: () => joinAppV2Card(),
+
+  predictV2: (ctx) =>
+    beforeDeadline(ctx) ?? predictV2Card({ gameweek: ctx.window.gameweek, fixtures: ctx.data.fixtures, page: turn(ctx.day) }),
+  goldenMatchV2: (ctx) =>
+    beforeDeadline(ctx) ??
+    goldenMatchV2Card({ gameweek: ctx.window.gameweek, fixtures: ctx.data.fixtures, standings: ctx.data.standings }),
 }

@@ -56,6 +56,8 @@ const ENGAGEMENT_KINDS = new Set([
   'quizAnswer',
   'poll',
   'compare',
+  'predict',
+  'goldenMatch',
 ])
 
 /** Whether this kind of post may close on a question. */
