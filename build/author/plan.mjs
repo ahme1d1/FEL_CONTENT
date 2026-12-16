@@ -44,7 +44,6 @@ export const CALENDAR = JSON.parse(
 /** How each platform's post is made, and what its id ends with. */
 const PLATFORMS = {
   facebook: { strategy: 'fb-scheduled', suffix: 'fb-feed' },
-  instagram: { strategy: 'ig-feed', suffix: 'ig-feed' },
   tiktok: { strategy: 'tiktok-draft', suffix: 'tiktok' },
 }
 

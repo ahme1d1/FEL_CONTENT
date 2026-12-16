@@ -24,7 +24,11 @@ const TERMINAL = new Set(['published', 'drafted', 'failed', 'skipped'])
  * token. That last part is the real work - the refresh token rotates on nearly every use and
  * retires the one you sent, so the routine must persist the new one before it publishes anything.
  */
-const ROUTINE_FIRED = new Set(['fb-story', 'ig-feed', 'ig-story', 'ig-reel'])
+//
+// Instagram was retired on 2026-12-15: Facebook is the page's home. ig-feed, ig-story and ig-reel
+// left this set on purpose, which also makes every ig-* post already in a manifest (gw11, gw12) inert:
+// it is never selected, never claimed, and never raises a watchdog alarm. No ledger rewrite needed.
+const ROUTINE_FIRED = new Set(['fb-story'])
 
 /**
  * How late a post may be and still be worth publishing. Six hours lets the next

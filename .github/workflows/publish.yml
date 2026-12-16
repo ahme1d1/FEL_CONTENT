@@ -57,11 +57,7 @@ jobs:
       # Zero npm dependencies on purpose, so there is no install step to fail.
       - name: Publish what is due
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          COMPOSIO_IG_ACCOUNT_ID: ${{ secrets.COMPOSIO_IG_ACCOUNT_ID }}
-          COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           DRY: ${{ inputs.dry_run }}
         run: |

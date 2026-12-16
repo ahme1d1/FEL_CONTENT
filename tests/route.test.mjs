@@ -2,8 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { routeFor } from '../publish/route.mjs'
 
-test('instagram strategies route to instagram', () => {
-  for (const s of ['ig-feed', 'ig-story', 'ig-reel']) assert.equal(routeFor(s), 'instagram')
+// Instagram was retired on 2026-12-15; the refusal says so, so nobody hunts for a lost credential.
+test('instagram strategies are refused because instagram is retired', () => {
+  for (const s of ['ig-feed', 'ig-story', 'ig-reel']) assert.throws(() => routeFor(s), /retired/)
 })
 
 test('a facebook story routes to its own two-step', () => {

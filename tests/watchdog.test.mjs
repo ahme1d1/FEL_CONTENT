@@ -6,10 +6,10 @@ import { assess, BACKLOG_GRACE_MINUTES } from '../publish/watchdog-plan.mjs'
 // rather than keeping its own idea of lateness, so there is exactly one definition of "late" in
 // the repo and the alarm cannot drift away from what the publisher actually does.
 const post = (over = {}) => ({
-  id: 'gw03-d7-1200-ig-feed',
+  id: 'gw03-d7-1200-fb-story',
   publishAt: '2026-09-04T09:00:00Z',
-  platform: 'instagram',
-  strategy: 'ig-feed',
+  platform: 'facebook',
+  strategy: 'fb-story',
   caption: 'بطل الجولة 🏆',
   ...over,
 })
@@ -21,7 +21,7 @@ const kinds = (r) => r.alarms.map((a) => a.kind)
 test('a quiet day is quiet: nothing due, no alarm', () => {
   const r = assess({
     manifests: [manifest([post()])],
-    ledger: [{ id: 'gw03-d7-1200-ig-feed', state: 'published' }],
+    ledger: [{ id: 'gw03-d7-1200-fb-story', state: 'published' }],
     now: at('2026-09-04T20:00:00Z'),
   })
   assert.equal(r.ok, true)
@@ -56,7 +56,7 @@ test('a post past the grace period raises a backlog alarm', () => {
   })
   assert.equal(r.ok, false)
   assert.deepEqual(kinds(r), ['backlog'])
-  assert.equal(r.alarms[0].posts[0].id, 'gw03-d7-1200-ig-feed')
+  assert.equal(r.alarms[0].posts[0].id, 'gw03-d7-1200-fb-story')
   assert.equal(r.alarms[0].posts[0].lateMinutes, 91)
 })
 
@@ -74,13 +74,13 @@ test('a post already deleted for lateness is the loudest alarm', () => {
   })
   assert.equal(r.ok, false)
   assert.ok(kinds(r).includes('lost'))
-  assert.equal(r.alarms.find((a) => a.kind === 'lost').posts[0].id, 'gw03-d7-1200-ig-feed')
+  assert.equal(r.alarms.find((a) => a.kind === 'lost').posts[0].id, 'gw03-d7-1200-fb-story')
 })
 
 test('a post claimed but never closed out needs reconciling, never re-posting', () => {
   const r = assess({
     manifests: [manifest([post()])],
-    ledger: [{ id: 'gw03-d7-1200-ig-feed', state: 'claimed' }],
+    ledger: [{ id: 'gw03-d7-1200-fb-story', state: 'claimed' }],
     now: at('2026-09-04T10:00:00Z'),
   })
   assert.equal(r.ok, false)
@@ -100,16 +100,16 @@ test('a post held for a caption is reported but is not an alarm', () => {
 test('every manifest is checked, and the alarm names the one at fault', () => {
   const r = assess({
     manifests: [
-      manifest([post({ id: 'gw03-a-ig-feed' })], 3),
-      manifest([post({ id: 'gw04-b-ig-feed' })], 4),
+      manifest([post({ id: 'gw03-a-fb-story' })], 3),
+      manifest([post({ id: 'gw04-b-fb-story' })], 4),
     ],
-    ledger: [{ id: 'gw03-a-ig-feed', state: 'published' }],
+    ledger: [{ id: 'gw03-a-fb-story', state: 'published' }],
     now: at('2026-09-04T10:31:00Z'),
   })
   assert.equal(r.ok, false)
   assert.deepEqual(
     r.alarms[0].posts.map((p) => p.id),
-    ['gw04-b-ig-feed'],
+    ['gw04-b-fb-story'],
   )
   assert.equal(r.alarms[0].posts[0].gameweek, 4)
 })
@@ -141,7 +141,7 @@ test('the summary carries enough to write an issue without re-reading the ledger
     ledger: [],
     now: at('2026-09-04T10:31:00Z'),
   })
-  assert.match(r.summary, /gw03-d7-1200-ig-feed/)
+  assert.match(r.summary, /gw03-d7-1200-fb-story/)
   assert.match(r.summary, /91/)
 })
 

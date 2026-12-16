@@ -7,7 +7,7 @@
 
 /**
  * @param {string} strategy
- * @returns {'instagram'|'fb-story'} throws for anything the routine must not send
+ * @returns {'fb-story'} throws for anything the routine must not send
  */
 export function routeFor(strategy) {
   if (strategy === 'tiktok-direct') {
@@ -24,7 +24,11 @@ export function routeFor(strategy) {
     )
   }
   if (strategy === 'fb-story') return 'fb-story'
-  if (strategy === 'ig-feed' || strategy === 'ig-story' || strategy === 'ig-reel') return 'instagram'
+  if (strategy?.startsWith('ig-')) {
+    throw new Error(
+      `"${strategy}" is not published: Instagram was retired on 2026-12-15 and Facebook is the page's only home.`,
+    )
+  }
 
   throw new Error(`"${strategy}" has no publisher here; it is scheduled at authoring time, not by the routine.`)
 }

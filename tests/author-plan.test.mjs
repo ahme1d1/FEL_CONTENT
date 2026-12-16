@@ -131,13 +131,13 @@ test('one link in the whole gameweek, on the build-up post, on Facebook only', (
 // keys on that id. Renumbering the days would mint a duplicate of every post in the week.
 test('moving the build-up did not renumber the days', () => {
   const { posts } = plan()
-  assert.ok(posts.some((p) => p.id === 'gw04-d3-1200-ig-feed'), 'the deadline day is still d3')
+  assert.ok(posts.some((p) => p.id === 'gw04-d3-1200-fb-feed'), 'the deadline day is still d3')
 })
 
 test('a post id names its gameweek, day, slot and destination', () => {
   const { posts } = plan()
-  assert.ok(posts.some((p) => p.id === 'gw04-d3-1200-ig-feed'))
-  assert.ok(posts.every((p) => /^gw04-d\d+-\d{4}-(fb-feed|ig-feed|tiktok)$/.test(p.id)))
+  assert.ok(posts.some((p) => p.id === 'gw04-d3-1200-fb-feed'))
+  assert.ok(posts.every((p) => /^gw04-d\d+-\d{4}-(fb-feed|tiktok)$/.test(p.id)))
 })
 
 test('every post id is unique, which the validator would otherwise reject', () => {
@@ -152,7 +152,7 @@ test('every post id is unique, which the validator would otherwise reject', () =
 test('the feed platforms share one image while tiktok takes its own vertical', () => {
   const { posts } = plan()
   const slot = posts.filter((p) => p.id.includes('-d3-1200-'))
-  assert.deepEqual(slot.map((p) => p.strategy).sort(), ['fb-scheduled', 'ig-feed', 'tiktok-draft'])
+  assert.deepEqual(slot.map((p) => p.strategy).sort(), ['fb-scheduled', 'tiktok-draft'])
 
   const feed = slot.filter((p) => p.platform !== 'tiktok')
   assert.equal(new Set(feed.map((p) => JSON.stringify(p.source))).size, 1)
@@ -257,7 +257,7 @@ test('posts are ordered by when they publish', () => {
 // for a week that deserves better words. It is linted exactly the same either way.
 test('a supplied caption overrides the generated one and is linted like any other', () => {
   const { posts } = plan()
-  const id = posts.find((p) => p.platform === 'instagram').id
+  const id = posts.find((p) => p.platform === 'facebook').id
   const merged = applyHumanCaptions({ posts, captions: { [id]: 'مبروك يا كابتن 🏆' } })
 
   const post = merged.posts.find((p) => p.id === id)
@@ -268,7 +268,7 @@ test('a supplied caption overrides the generated one and is linted like any othe
 
 test('a supplied caption that breaks the rules is reported, not accepted', () => {
   const { posts } = plan()
-  const id = posts.find((p) => p.platform === 'instagram').id
+  const id = posts.find((p) => p.platform === 'facebook').id
   const { findings } = applyHumanCaptions({ posts, captions: { [id]: 'شوف الترتيب 👇' } })
   assert.ok(findings.some((f) => f.ruleId === 'pointer-emoji'))
 })
@@ -380,4 +380,11 @@ test('a retired post is kept by the merge, which is why a moved link post must b
     validateManifest(manifest).some((f) => f.ruleId === 'too-many-links'),
     'the validator is what caught it, and it must keep catching it',
   )
+})
+
+// Instagram was retired on 2026-12-15: Facebook is the page's home, and the routine that fired
+// ig-* posts is gone. A calendar entry naming instagram again must not quietly resurrect it.
+test('no post is authored for instagram', () => {
+  const { posts } = plan()
+  assert.equal(posts.filter((p) => p.platform === 'instagram' || p.strategy?.startsWith('ig-')).length, 0)
 })

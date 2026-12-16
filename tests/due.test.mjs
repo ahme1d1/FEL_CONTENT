@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import { selectDue, isTerminal, latestState } from '../publish/due.mjs'
 
 // A caption is part of a publishable post, not decoration: selectDue holds anything without one,
-// because instagram.mjs sends `post.caption ?? ''` and would otherwise post a bare image.
+// because a publisher sending `post.caption ?? ''` would otherwise post a bare image.
 const post = (over = {}) => ({
-  id: 'gw03-d1-1100-ig-feed',
+  id: 'gw03-d1-1100-fb-story',
   publishAt: '2026-09-03T08:00:00Z',
-  platform: 'instagram',
-  strategy: 'ig-feed',
+  platform: 'facebook',
+  strategy: 'fb-story',
   caption: 'بدأنا 🔴',
   ...over,
 })
@@ -24,13 +24,13 @@ test('nothing is due before its publishAt', () => {
 
 test('a post is due at its publishAt', () => {
   const r = selectDue({ manifest: manifest([post()]), ledger: [], now: at('2026-09-03T08:00:00Z') })
-  assert.deepEqual(ids(r.due), ['gw03-d1-1100-ig-feed'])
+  assert.deepEqual(ids(r.due), ['gw03-d1-1100-fb-story'])
 })
 
 test('a post already published is not due again', () => {
   const ledger = [
-    { id: 'gw03-d1-1100-ig-feed', state: 'claimed' },
-    { id: 'gw03-d1-1100-ig-feed', state: 'published', remoteId: '123' },
+    { id: 'gw03-d1-1100-fb-story', state: 'claimed' },
+    { id: 'gw03-d1-1100-fb-story', state: 'published', remoteId: '123' },
   ]
   const r = selectDue({ manifest: manifest([post()]), ledger, now: at('2026-09-03T08:05:00Z') })
   assert.deepEqual(ids(r.due), [])
@@ -39,21 +39,21 @@ test('a post already published is not due again', () => {
 // A duplicate on a public brand account is much worse than a miss, so a run that
 // claimed and then died is never retried blind. It is reported for reconciliation.
 test('a claimed post with no terminal record is reported crashed, never retried', () => {
-  const ledger = [{ id: 'gw03-d1-1100-ig-feed', state: 'claimed' }]
+  const ledger = [{ id: 'gw03-d1-1100-fb-story', state: 'claimed' }]
   const r = selectDue({ manifest: manifest([post()]), ledger, now: at('2026-09-03T08:30:00Z') })
   assert.deepEqual(ids(r.due), [], 'must not re-post')
-  assert.deepEqual(ids(r.crashed), ['gw03-d1-1100-ig-feed'])
+  assert.deepEqual(ids(r.crashed), ['gw03-d1-1100-fb-story'])
 })
 
 test('a post past its lateness budget is skipped, not posted', () => {
   const r = selectDue({ manifest: manifest([post()]), ledger: [], now: at('2026-09-03T15:00:00Z') })
   assert.deepEqual(ids(r.due), [])
-  assert.deepEqual(ids(r.skipped), ['gw03-d1-1100-ig-feed'])
+  assert.deepEqual(ids(r.skipped), ['gw03-d1-1100-fb-story'])
 })
 
 test('a later routine picks up an earlier slot that never fired', () => {
   const r = selectDue({ manifest: manifest([post()]), ledger: [], now: at('2026-09-03T12:00:00Z') })
-  assert.deepEqual(ids(r.due), ['gw03-d1-1100-ig-feed'], 'within the 6h budget, so it self-heals')
+  assert.deepEqual(ids(r.due), ['gw03-d1-1100-fb-story'], 'within the 6h budget, so it self-heals')
 })
 
 // A deadline reminder five hours late is worse than silence, so time-critical
@@ -78,8 +78,8 @@ test('strategies that fire at authoring time are never picked up by a routine', 
 
 test('a failed post is terminal and is not retried automatically', () => {
   const ledger = [
-    { id: 'gw03-d1-1100-ig-feed', state: 'claimed' },
-    { id: 'gw03-d1-1100-ig-feed', state: 'failed', error: 'container rejected' },
+    { id: 'gw03-d1-1100-fb-story', state: 'claimed' },
+    { id: 'gw03-d1-1100-fb-story', state: 'failed', error: 'container rejected' },
   ]
   const r = selectDue({ manifest: manifest([post()]), ledger, now: at('2026-09-03T08:30:00Z') })
   assert.deepEqual(ids(r.due), [])
@@ -141,7 +141,7 @@ test('a post with no caption is held, not published', () => {
       now: at('2026-09-03T08:00:00Z'),
     })
     assert.deepEqual(ids(r.due), [], `caption ${JSON.stringify(caption)} should not publish`)
-    assert.deepEqual(ids(r.needsCaption), ['gw03-d1-1100-ig-feed'])
+    assert.deepEqual(ids(r.needsCaption), ['gw03-d1-1100-fb-story'])
   }
 })
 
@@ -154,6 +154,14 @@ test('a held post stays publishable once its caption arrives', () => {
     ledger: [],
     now: at('2026-09-03T08:00:00Z'),
   })
-  assert.deepEqual(ids(r.due), ['gw03-d1-1100-ig-feed'])
+  assert.deepEqual(ids(r.due), ['gw03-d1-1100-fb-story'])
   assert.deepEqual(ids(r.needsCaption), [])
+})
+
+// Instagram was retired on 2026-12-15. Posts already in a manifest (gw11, gw12) must go inert
+// rather than fire: the routine no longer selects any ig-* strategy, due or not.
+test('an instagram post is never selected, even when it is due', () => {
+  const ig = post({ id: 'gw12-d3-1200-ig-feed', platform: 'instagram', strategy: 'ig-feed' })
+  const r = selectDue({ manifest: manifest([ig]), ledger: [], now: at('2026-09-03T08:00:00Z') })
+  assert.deepEqual([r.due, r.skipped, r.crashed, r.needsCaption].map(ids), [[], [], [], []])
 })

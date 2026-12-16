@@ -224,11 +224,6 @@
       "message": "SHOW_SIMULATED_COMPETITION is false."
     },
     {
-      "id": "app-download",
-      "pattern": "حمّل\\s+التطبيق|حمل\\s+التطبيق|App\\s*Store|Google\\s*Play|جوجل\\s+بلاي|آب\\s*ستور|المتجر",
-      "message": "nativeAppLive is false. Web only."
-    },
-    {
       "id": "device-requirements",
       "pattern": "آيفون|أندرويد|iPhone|Android",
       "message": "App-store requirements for an app that does not exist."
@@ -249,9 +244,9 @@
       "message": "Reversed 2026-08-26. The deadline is one hour before the first kickoff."
     },
     {
-      "id": "notifications",
-      "pattern": "هنفكّرك|هنفكرك|إشعارات|تنبيهات|نوتيفيكيشن",
-      "message": "Unverified. Keep notifications and goal alerts out of copy."
+      "id": "goal-alerts",
+      "pattern": "(تنبيهات|إشعارات|اشعارات|نوتيفيكيشن)\\s+(ال)?(أهداف|اهداف|جول)|تنبيه\\s+(ال)?هدف",
+      "message": "Goal alerts are not sent. Deadline, result, injury and price reminders may be mentioned as the app's (content-design-kit §5, retired 2026-12-05)."
     },
     {
       "id": "monday-revision",

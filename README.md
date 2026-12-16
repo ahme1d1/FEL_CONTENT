@@ -4,6 +4,10 @@ Social content for [Fantasy EG](https://fantasyeg.com): the weekly plan, the ren
 and the publisher. Separate from `FEL_WEBSITE` so that no image, video or ledger entry ever
 lands in the product's Docker image or its git history.
 
+> **Instagram was retired on 2026-12-15. Facebook is the page's only home.** The calendar authors
+> no `ig-*` posts, `due.mjs` no longer fires them (so any left in gw11/gw12 are inert and raise no
+> watchdog alarm), and `route.mjs` refuses them by name. The Instagram notes below are history.
+
 This repo is public for two reasons, both structural:
 
 - **Instagram can only fetch media from a public HTTPS URL**, and TikTok's `PULL_FROM_URL`

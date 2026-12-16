@@ -79,8 +79,19 @@ test('the two-hour deadline claim is rejected', () => {
   assert.ok(idsFor('الديدلاين قبل أول ماتش بساعتين 🔥⚽').includes('two-hour-deadline'))
 })
 
-test('app download mentions are rejected', () => {
-  assert.ok(idsFor('حمّل التطبيق دلوقتي 🔥⚽').includes('app-download'))
+// content-design-kit §5 retired this ban on 2026-12-03: the app is live on both stores.
+test('an app download mention passes now that the app is live', () => {
+  assert.deepEqual(idsFor('حمّل التطبيق من جوجل بلاي 🔥⚽'), [])
+})
+
+// Retired 2026-12-05 except for goal alerts: the app sends deadline, result, injury and price
+// reminders (FEL_APP docs/ALERT-WORDS.md), so saying so is true. Goal alerts are still not sent.
+test('a deadline reminder mention passes', () => {
+  assert.deepEqual(idsFor('التطبيق هيفكرك قبل الديدلاين 🔥⚽'), [])
+})
+
+test('goal alerts are still rejected', () => {
+  assert.ok(idsFor('هتوصلك تنبيهات الأهداف 🔥⚽').includes('goal-alerts'))
 })
 
 test('instagram captions over 120 characters are rejected', () => {

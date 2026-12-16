@@ -10,8 +10,7 @@
         "kind": "priceChanges",
         "card": "priceChanges",
         "platforms": [
-          "facebook",
-          "instagram"
+          "facebook"
         ],
         "_note": "Conditional. The card holds eight rows, so it is skipped until eight prices have moved.",
         "freshWithinHours": 24
@@ -21,8 +20,7 @@
         "kind": "leagueTable",
         "card": "leagueTable",
         "platforms": [
-          "facebook",
-          "instagram"
+          "facebook"
         ],
         "freshWithinHours": 48
       },
@@ -32,7 +30,6 @@
         "card": "question",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ]
       }
@@ -44,7 +41,6 @@
         "card": "matchday",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ]
       },
@@ -54,7 +50,6 @@
         "card": "buildUp",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ],
         "carriesLink": true,
@@ -66,7 +61,6 @@
         "card": "deadline",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ],
         "maxLatenessMinutes": 60
@@ -79,7 +73,6 @@
         "card": "results",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ]
       }
@@ -91,7 +84,6 @@
         "card": "matchday",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ]
       },
@@ -103,7 +95,6 @@
         "card": "results",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ]
       }
@@ -115,7 +106,6 @@
         "card": "winner",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ],
         "_note": "The weekly prize. STAT card, not P_WINNER_THEIR_TEAM: that one needs the winner's XI from an auth-gated endpoint."
@@ -125,8 +115,7 @@
         "kind": "podium",
         "card": "podium",
         "platforms": [
-          "facebook",
-          "instagram"
+          "facebook"
         ]
       },
       {
@@ -134,8 +123,7 @@
         "kind": "playerOfRound",
         "card": "playerOfRound",
         "platforms": [
-          "facebook",
-          "instagram"
+          "facebook"
         ]
       },
       {
@@ -144,7 +132,6 @@
         "card": "teamOfWeek",
         "platforms": [
           "facebook",
-          "instagram",
           "tiktok"
         ]
       },
@@ -153,8 +140,7 @@
         "kind": "topPlayers",
         "card": "topPlayers",
         "platforms": [
-          "facebook",
-          "instagram"
+          "facebook"
         ]
       }
     ]
