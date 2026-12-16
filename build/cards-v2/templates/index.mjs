@@ -7,10 +7,27 @@
  */
 
 import { matchday, results } from './fixtures.mjs'
+import { bestPicks, differentials, difficulty, injuries, leaders, mostSelected, priceDay } from './tips.mjs'
+import { compare, joinApp, leaderboard, poll, quiz, quizAnswer, roundNumbers } from './engage.mjs'
 
 export const V2_CARDS = {
   V2_MATCHDAY: matchday,
   V2_RESULTS: results,
+  // The off-day slate (2026-12-16).
+  V2_PRICE_DAY: priceDay,
+  V2_INJURIES: injuries,
+  V2_DIFFERENTIALS: differentials,
+  V2_MOST_SELECTED: mostSelected,
+  V2_BEST_PICKS: bestPicks,
+  V2_DIFFICULTY: difficulty,
+  V2_LEADERS: leaders,
+  V2_QUIZ: quiz,
+  V2_QUIZ_ANSWER: quizAnswer,
+  V2_POLL: poll,
+  V2_COMPARE: compare,
+  V2_LEADERBOARD: leaderboard,
+  V2_ROUND_NUMBERS: roundNumbers,
+  V2_JOIN_APP: joinApp,
 }
 
 export function renderCardHtml(card, data, ctx) {

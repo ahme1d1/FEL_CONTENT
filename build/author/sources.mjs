@@ -12,6 +12,7 @@
 
 import { DRAWABLE_FORMATIONS } from './cards.mjs'
 import { withRetry } from '../../publish/retry.mjs'
+import { fetchOffDayData } from './sources-offday.mjs'
 
 export const DEFAULT_API_BASE = 'https://api.fantasyeg.com/api/v1'
 
@@ -148,6 +149,7 @@ export async function fetchGameweekData({ gameweek, read, apiBase = DEFAULT_API_
   const withClubName = (row) => ({ ...row, clubShort: shortById.get(row.club) ?? row.club })
 
   const moves = prices ? [...(prices.risers ?? []), ...(prices.fallers ?? [])] : []
+  const offDay = await fetchOffDayData({ gameweek, take, clubs, apiBase })
 
   return {
     fetchedAt: new Date().toISOString(),
@@ -171,6 +173,7 @@ export async function fetchGameweekData({ gameweek, read, apiBase = DEFAULT_API_
       : null,
     shirtWinner,
     teamOfWeek,
+    ...offDay,
     notes,
   }
 }

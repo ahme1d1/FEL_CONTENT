@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { sourceKey } from '../render-plan.mjs'
 import { anchoredInstant, slotInstant } from './slots.mjs'
 import { captionBrief, captionFor } from './captions.mjs'
-import { deadlinePhrase, gameweekLabel } from './labels.mjs'
+import { deadlinePhrase, gameweekLabel, roundCount } from './labels.mjs'
 import {
   buildUpCard,
   deadlineCard,
@@ -37,6 +37,7 @@ import {
   winnerCardStory,
 } from './cards.mjs'
 import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
+import { OFFDAY_BUILDERS } from './offday-builders.mjs'
 
 export const CALENDAR = JSON.parse(
   readFileSync(fileURLToPath(new URL('./calendar.json', import.meta.url)), 'utf8'),
@@ -85,12 +86,7 @@ export function hoursUntil(fromIso, deadlineIso) {
   return `${hours} ساعات`
 }
 
-/** «جولة» · «جولتين» · «3 جولات», for «ترتيب الدوري بعد جولتين». */
-export function roundCount(n) {
-  if (n === 1) return 'جولة'
-  if (n === 2) return 'جولتين'
-  return `${n} جولات`
-}
+export { roundCount } from './labels.mjs'
 
 /**
  * The real values a caption interpolates, per day.
@@ -128,6 +124,7 @@ function captionVars({ window: w, day, data, publishAt }) {
 
 /** A day holds one calendar role even when it wears several hats; the busiest wins. */
 export function primaryRole(day) {
+  if (day.roles.includes('off')) return 'offDay'
   if (day.roles.includes('buildUp')) return 'buildUp'
   if (day.roles.includes('settle')) return 'settleDay'
   if (day.roles.includes('deadline')) return 'deadlineDay'
@@ -234,6 +231,9 @@ const BUILDERS = {
   topPlayers: ({ data }) => topPlayersCard({ players: need(data.topPlayers, 'gameweek points') }),
 
   priceChanges: ({ data }) => priceChangesCard({ changes: need(data.priceChanges, 'price moves') }),
+
+  // The off-day slate: tips, leaders, quiz, poll, comparison, leaderboard (offday-builders.mjs).
+  ...OFFDAY_BUILDERS,
 }
 
 /**
@@ -280,6 +280,47 @@ const STORY_BUILDERS = {
   },
 }
 
+/**
+ * What names a day inside a post id: `d3` for a role day, `o1217` for an off day.
+ *
+ * Off days have no index on purpose (window.mjs), and their date is as stable as an index: the
+ * same gap day is the same date on every pass, so mergePosts still recognises its own posts.
+ */
+const dayTag = (day) => (day.index != null ? `d${day.index}` : `o${day.date.slice(5).replace('-', '')}`)
+
+/**
+ * The kinds a calendar entry may draw, in the order to try them.
+ *
+ * A plain entry names one. An off-day entry names a rotation, `kinds: [{kind, card}, …]`, entered
+ * at the day's place in the gap so consecutive quiet days lead with different cards; the rest of
+ * the list is the fall-through for a day whose first choice cannot be drawn.
+ */
+function candidatesFor(entry, day) {
+  if (!entry.kinds) return [{ kind: entry.kind, card: entry.card }]
+  const ordinal = day.offOrdinal ?? 1
+  const start = (ordinal - 1) % entry.kinds.length
+  const rotated = [...entry.kinds.slice(start), ...entry.kinds.slice(0, start)]
+  // A `once` kind draws data that does not move between rounds (a leaderboard, the season leaders),
+  // so it is eligible only on the first pass through the list. A long gap leaves the slot quiet
+  // rather than publish the same picture again.
+  return rotated.filter((k) => !k.once || ordinal <= entry.kinds.length)
+}
+
+/** The first candidate whose builder can draw today, or every reason none could. */
+function firstBuildable(candidates, ctx) {
+  const reasons = []
+  for (const candidate of candidates) {
+    const build = BUILDERS[candidate.card]
+    try {
+      if (!build) throw new Error('no builder registered')
+      return { ...candidate, source: build(ctx) }
+    } catch (err) {
+      reasons.push(`${candidate.card}: ${err.message}`)
+    }
+  }
+  return { reasons }
+}
+
 /** Platforms that prefer a vertical card when one of fixed shape exists for the kind. */
 const VERTICAL_PLATFORMS = new Set(['tiktok'])
 
@@ -297,6 +338,10 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
     const entries = calendar.days[primaryRole(day)] ?? []
 
     for (const entry of entries) {
+      // A once-per-gap card shows something that does not move while no football is played (the
+      // overall leaderboard), so one day of the gap carries it and the rest leave the slot quiet.
+      if (entry.oncePerGap && day.offOrdinal !== 1) continue
+
       // Two ways a post gets its instant. A SLOTTED entry lands on one of the six calendar slots,
       // which is right for anything the calendar can predict — a matchday card in the morning, a
       // deadline reminder. An ANCHORED entry has no wall clock at all: it is authored on the first
@@ -317,8 +362,8 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
       // its slot; an anchored id names its KIND, because its instant is different every pass and a
       // time-derived id would mint a fresh duplicate each time instead of recognising itself.
       const idPrefix = anchored
-        ? `${gwTag(window.gameweek)}-d${day.index}-${entry.kind}`
-        : `${gwTag(window.gameweek)}-d${day.index}-${entry.slot.replace(':', '')}`
+        ? `${gwTag(window.gameweek)}-${dayTag(day)}-${entry.kind}`
+        : `${gwTag(window.gameweek)}-${dayTag(day)}-${entry.slot.replace(':', '')}`
 
       // publishAt must be after authoredAt or the manifest is invalid. Re-authoring mid-round is
       // normal, so a slot that has already gone is expected, not an error. An anchored instant is
@@ -354,20 +399,21 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
       if (freshMs && Date.parse(publishAt) - Date.parse(authoredAt) > freshMs) {
         skipped.push({
           id: idPrefix,
-          reason: `too early — ${entry.kind} is authored within ${entry.freshWithinHours}h of its slot`,
+          reason: `too early — ${entry.kind ?? 'this slot'} is authored within ${entry.freshWithinHours}h of its slot`,
         })
         continue
       }
 
-      let source
-      try {
-        source = BUILDERS[entry.card]({ window, day, data })
-      } catch (err) {
-        skipped.push({ id: idPrefix, reason: `${entry.card}: ${err.message}` })
+      const candidates = candidatesFor(entry, day)
+      if (!candidates.length) continue
+      const chosen = firstBuildable(candidates, { window, day, data })
+      if (!chosen.source) {
+        skipped.push({ id: idPrefix, reason: chosen.reasons.join('; ') })
         continue
       }
+      const { source } = chosen
 
-      const kind = day.date === finalDate ? (FINAL_KIND[entry.kind] ?? entry.kind) : entry.kind
+      const kind = day.date === finalDate ? (FINAL_KIND[chosen.kind] ?? chosen.kind) : chosen.kind
       const vars = captionVars({ window, day, data, publishAt })
 
       for (const platform of entry.platforms) {
@@ -381,7 +427,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
           kind,
           platform,
           gameweek: window.gameweek,
-          dayIndex: day.index,
+          dayIndex: day.index ?? day.offOrdinal,
           vars,
         })
 

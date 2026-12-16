@@ -47,6 +47,15 @@ function stubApi(overrides = {}) {
       risers: [{ name: 'أ', club: 'AHL', price: 10.7, change: 0.2 }],
       fallers: [{ name: 'ب', club: 'ZAM', price: 7.4, change: -0.5 }],
     }),
+    // The off-day slate's reads (sources-offday.mjs).
+    '/players?per_page=1000': ok({
+      data: [{ id: 7, name: 'حسام غانم', club: 'ZAM', pos: 'FWD', sel: 1.9, form: 6.2, photoUrl: '/api/v1/assets/players/7.jpg' }],
+    }),
+    '/players/season-stats': ok([{ playerId: 7, name: 'حسام غانم', club: 'ZAM', goals: 4, assists: 2 }]),
+    '/leagues/global?per_page=5': ok({ data: [{ rank: 1, name: 'Mohamed Samy', teamName: 'Smsm', totalPts: 598 }] }),
+    '/players/price-changes?window=24h': ok({ risers: [], fallers: [] }),
+    '/gameweeks/3/top-players?limit=1': ok([{ playerId: 7, name: 'حسام غانم', points: 16 }]),
+    '/gameweeks/3/standings?limit=1': ok({ data: [{ rank: 1, name: 'مدير', gwPts: 92 }] }),
     ...overrides,
   }
   const fetchFn = async (url) => {
@@ -214,4 +223,25 @@ test('it gives up after the attempt budget rather than hanging the run', async (
   const read = apiReader({ fetchFn: async () => { calls += 1; throw netError() }, sleep: async () => {} })
   await assert.rejects(() => read('/fixtures'), /fetch failed/)
   assert.equal(calls, 4)
+})
+
+// ── off days ─────────────────────────────────────────────────────────────────
+
+test('the off-day slate reads the market, season totals, the board and the round just played', async () => {
+  const { read } = stubApi()
+  const data = await fetchGameweekData({ gameweek: 4, read })
+  assert.equal(data.players[0].clubShort, 'الزمالك')
+  assert.equal(data.players[0].photoUrl, 'https://api.fantasyeg.com/api/v1/assets/players/7.jpg')
+  assert.equal(data.seasonStats[0].clubShort, 'الزمالك')
+  assert.equal(data.leaderboard[0].teamName, 'Smsm')
+  assert.equal(data.priceChangesToday, null, 'a quiet day of prices is no card, not an empty one')
+  assert.equal(data.previousRound.topPlayer.points, 16)
+  assert.equal(data.previousRound.topManager.gwPts, 92)
+})
+
+test('a missing off-day endpoint costs its cards, not the pass', async () => {
+  const { read } = stubApi({ '/players/season-stats': fail(404, 'Not Found') })
+  const data = await fetchGameweekData({ gameweek: 4, read })
+  assert.equal(data.seasonStats, null)
+  assert.ok(data.notes.some((n) => n.startsWith('seasonStats')))
 })

@@ -21,7 +21,7 @@ const byDate = (a, b) => a.date.localeCompare(b.date)
 
 /**
  * @param {{gameweek: number, fixtures: object[], previousFixtures?: object[]}} input
- * @returns {{gameweek: number, deadline: string, days: Array<{date: string, index: number, roles: string[], fixtures: object[]}>}}
+ * @returns {{gameweek: number, deadline: string, days: Array<{date: string, index: number|null, offOrdinal?: number, roles: string[], fixtures: object[]}>}}
  */
 export function contentWindow({ gameweek, fixtures, previousFixtures = [] }) {
   const playable = (fixtures ?? []).filter(isPlayable)
@@ -78,9 +78,32 @@ export function contentWindow({ gameweek, fixtures, previousFixtures = [] }) {
   const ordered = [...days.values()].sort(byDate)
   for (const day of ordered) day.fixtures.sort((a, b) => a.kickoffAt.localeCompare(b.kickoffAt))
 
-  return {
-    gameweek,
-    deadline,
-    days: ordered.map((day, i) => ({ ...day, index: i + 1 })),
+  // `index` counts role days only, exactly as it did before off days existed: it names every post
+  // id, and mergePosts keys on that id, so numbering an off day would shift each later day and
+  // mint a duplicate of every post already scheduled.
+  const indexed = ordered.map((day, i) => ({ ...day, index: i + 1 }))
+
+  return { gameweek, deadline, days: withOffDays(indexed) }
+}
+
+/**
+ * Every date inside the window with no role of its own becomes an `off` day.
+ *
+ * Between rounds the page used to go silent for days at a time (GW11 → GW12: 17–20 Dec, nothing).
+ * An off day has no index; `offOrdinal` numbers it through the window instead, which is what
+ * rotates its slate so two quiet days in a row do not carry the same cards.
+ */
+function withOffDays(days) {
+  const out = []
+  let ordinal = 0
+  for (let i = 0; i < days.length; i += 1) {
+    out.push(days[i])
+    const next = days[i + 1]
+    if (!next) break
+    for (let date = addCairoDays(days[i].date, 1); date < next.date; date = addCairoDays(date, 1)) {
+      ordinal += 1
+      out.push({ date, roles: ['off'], fixtures: [], index: null, offOrdinal: ordinal })
+    }
   }
+  return out
 }

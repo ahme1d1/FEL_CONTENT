@@ -79,7 +79,7 @@ test('a build-up day that would land on or after the deadline day is dropped', (
 test('days are ordered and indexed, which is what names a post id', () => {
   const w = contentWindow({ gameweek: 4, fixtures: GW4, previousFixtures: GW3_TAIL })
   assert.deepEqual(
-    w.days.map((d) => [d.index, d.date]),
+    w.days.filter((d) => d.index !== null).map((d) => [d.index, d.date]),
     [
       [1, '2026-09-04'],
       [2, '2026-09-06'],
@@ -124,4 +124,39 @@ test('there is no middle day when the build-up sits the day before the deadline'
   })
   assert.deepEqual(roleOf(w, '2026-09-06'), ['buildUp'])
   assert.equal(w.days.some((d) => d.roles.includes('middle')), false)
+})
+
+// ── off days ──────────────────────────────────────────────────────────────────
+// A day in the window with no other role used to post nothing, so the page went silent for days
+// between rounds. Every such day is now an `off` day with its own slate.
+
+test('every empty day inside the window becomes an off day, numbered through the gap', () => {
+  const w = contentWindow({ gameweek: 4, fixtures: GW4, previousFixtures: GW3_TAIL })
+  const off = w.days.filter((d) => d.roles.includes('off'))
+  assert.deepEqual(off.map((d) => [d.date, d.offOrdinal]), [['2026-09-05', 1]])
+})
+
+test('a long gap between rounds is off days all the way to the middle day', () => {
+  const w = contentWindow({
+    gameweek: 4,
+    fixtures: GW4,
+    previousFixtures: [fx('2026-08-28T17:00:00.000Z', { gw: 3 })],
+  })
+  const off = w.days.filter((d) => d.roles.includes('off'))
+  assert.deepEqual(off.map((d) => d.date), ['2026-08-30', '2026-08-31', '2026-09-01', '2026-09-02', '2026-09-03', '2026-09-04', '2026-09-05'])
+  assert.deepEqual(off.map((d) => d.offOrdinal), [1, 2, 3, 4, 5, 6, 7])
+})
+
+test('an empty day between two match days is an off day too', () => {
+  const w = contentWindow({ gameweek: 4, fixtures: [fx('2026-09-07T17:00:00.000Z'), fx('2026-09-09T17:00:00.000Z')] })
+  assert.deepEqual(roleOf(w, '2026-09-08'), ['off'])
+})
+
+// The index names every post id, and the posts already on Facebook were named before off days
+// existed. Numbering an off day would shift every later day and mint a duplicate of each post.
+test('off days take no index, so no existing post id moves', () => {
+  const w = contentWindow({ gameweek: 4, fixtures: GW4, previousFixtures: GW3_TAIL })
+  const off = w.days.find((d) => d.date === '2026-09-05')
+  assert.equal(off.index, null)
+  assert.equal(w.days.find((d) => d.date === '2026-09-06').index, 2)
 })

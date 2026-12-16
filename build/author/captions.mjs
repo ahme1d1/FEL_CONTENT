@@ -48,6 +48,14 @@ const ENGAGEMENT_KINDS = new Set([
   'playerOfRound',
   'teamOfWeek',
   'topPlayers',
+  // The off-day slate's engagement posts (2026-12-16): each one asks for a reply or a reaction.
+  'differentials',
+  'mostSelected',
+  'difficulty',
+  'quiz',
+  'quizAnswer',
+  'poll',
+  'compare',
 ])
 
 /** Whether this kind of post may close on a question. */

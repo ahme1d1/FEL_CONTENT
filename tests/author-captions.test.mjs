@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lintCaption } from '../build/lint-copy.mjs'
+import { CALENDAR } from '../build/author/plan.mjs'
 import { TEMPLATES, asksQuestion, captionBrief, captionFor, needsHumanCaption } from '../build/author/captions.mjs'
 
 const RULES = JSON.parse(
@@ -69,10 +70,30 @@ test('only engagement kinds close on a question', () => {
   }
 })
 
-test('every kind carries a variant for all three platforms', () => {
-  for (const [kind, byPlatform] of Object.entries(TEMPLATES.kinds)) {
-    for (const platform of ['facebook', 'instagram', 'tiktok']) {
-      assert.ok(byPlatform[platform]?.length, `${kind} has no ${platform} caption`)
+// Instagram is retired (2026-12-15) and the off-day slate is Facebook only, so the rule is not
+// "three platforms for every kind" but "a caption wherever the calendar sends a kind".
+test('every kind the calendar schedules has a caption on each platform it goes to', () => {
+  const FINAL = { matchday: 'matchdayFinal', results: 'resultsFinal' }
+  for (const entries of Object.values(CALENDAR.days)) {
+    for (const entry of entries) {
+      const kinds = entry.kinds ? entry.kinds.map((k) => k.kind) : [entry.kind]
+      for (const kind of kinds.flatMap((k) => (FINAL[k] ? [k, FINAL[k]] : [k]))) {
+        for (const platform of entry.platforms) {
+          assert.ok(TEMPLATES.kinds[kind]?.[platform]?.length, `${kind} has no ${platform} caption`)
+        }
+      }
+    }
+  }
+})
+
+test('every off-day caption passes the linter in every variant', () => {
+  for (const entry of CALENDAR.days.offDay) {
+    for (const { kind } of entry.kinds) {
+      TEMPLATES.kinds[kind].facebook.forEach((_, i) => {
+        assert.doesNotThrow(() =>
+          captionFor({ kind, platform: 'facebook', gameweek: 12, dayIndex: i, vars: { gw: 'الجولة 12', rounds: '11 جولة', deadline: 'التلات 4 العصر' } }),
+        )
+      })
     }
   }
 })

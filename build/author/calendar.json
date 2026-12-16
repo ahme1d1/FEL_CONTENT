@@ -143,10 +143,160 @@
           "facebook"
         ]
       }
+    ],
+    "offDay": [
+      {
+        "slot": "12:00",
+        "kinds": [
+          {
+            "kind": "priceDay",
+            "card": "priceDayV2"
+          },
+          {
+            "kind": "injuries",
+            "card": "injuriesV2"
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "13:00",
+        "kinds": [
+          {
+            "kind": "roundNumbers",
+            "card": "roundNumbersV2",
+            "once": true
+          },
+          {
+            "kind": "assistLeaders",
+            "card": "assistLeadersV2",
+            "once": true
+          },
+          {
+            "kind": "goalLeaders",
+            "card": "goalLeadersV2",
+            "once": true
+          },
+          {
+            "kind": "cleanSheetLeaders",
+            "card": "cleanSheetLeadersV2",
+            "once": true
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "14:00",
+        "kinds": [
+          {
+            "kind": "differentials",
+            "card": "differentialsV2"
+          },
+          {
+            "kind": "mostSelected",
+            "card": "mostSelectedV2"
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "16:00",
+        "kinds": [
+          {
+            "kind": "bestPicks",
+            "card": "bestPicksV2"
+          },
+          {
+            "kind": "difficulty",
+            "card": "difficultyV2"
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "18:00",
+        "kinds": [
+          {
+            "kind": "quiz",
+            "card": "quizV2"
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "20:00",
+        "kinds": [
+          {
+            "kind": "poll",
+            "card": "pollV2"
+          },
+          {
+            "kind": "compare",
+            "card": "compareV2"
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "21:00",
+        "kinds": [
+          {
+            "kind": "joinApp",
+            "card": "joinAppV2"
+          },
+          {
+            "kind": "leagueTable",
+            "card": "leagueTable",
+            "once": true
+          },
+          {
+            "kind": "leaderboard",
+            "card": "leaderboardV2",
+            "once": true
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24
+      },
+      {
+        "slot": "22:30",
+        "kinds": [
+          {
+            "kind": "quizAnswer",
+            "card": "quizAnswerV2"
+          }
+        ],
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 28.5,
+        "_note": "28.5h = 24h + the 4.5h after the 18:00 quiz, so the question and its answer open in the SAME authoring pass and are drawn from one snapshot."
+      }
     ]
   },
   "_tiktok": "TikTok takes a 1080x1920 story card for every kind that has one — see STORY_BUILDERS in plan.mjs. Matchday and results joined on 2026-09-02 once build-cards.py grew short row variants of their story cards; before that the only layouts held eight and four rows.",
   "_settleDay": "The prize post leads the day. Owner call, 2026-09-02: the round's winner is what the audience is waiting for once a gameweek settles, so it goes out first rather than third. Settlement itself runs around 01:00 Cairo and the day starts at noon, so 12:00 is as immediate as the grid allows.",
   "_freshness": "freshWithinHours holds back a card whose data keeps moving until its slot is close. A card is a snapshot and mergePosts keeps it, so one authored four days early publishes what was true when it rendered. Prices are a rolling 168h window, hence 24h; the table needs the previous round finished, hence 48h plus its own completeness check in plan.mjs.",
-  "_buildUp": "Owner call, 2026-09-04: the build-up moved to the DEADLINE DAY. It used to have its own day — the morning after the previous round's last match — which put «الجولة الرابعة قربت» in front of people three days before the deadline it was announcing. The day itself is deliberately KEPT and left empty: `day.index` is part of every post id and `mergePosts` keys on that id, so dropping the day would renumber every later day and mint a duplicate of every post in the week."
+  "_buildUp": "Owner call, 2026-09-04: the build-up moved to the DEADLINE DAY. It used to have its own day — the morning after the previous round's last match — which put «الجولة الرابعة قربت» in front of people three days before the deadline it was announcing. The day itself is deliberately KEPT and left empty: `day.index` is part of every post id and `mergePosts` keys on that id, so dropping the day would renumber every later day and mint a duplicate of every post in the week.",
+  "_offDay": "Owner call, 2026-12-16: the page posts every day, including the days between rounds, 8 posts a day. Each slot rotates through its kinds by the day's place in the gap (offOrdinal) and falls through to the next kind when one cannot be drawn. A kind marked `once` holds data that does not move between rounds, so it runs only in the first pass through its list: a long gap goes quiet on that slot rather than repeat the same card. The quiz (18:00) and its answer (22:30) are drawn from the same snapshot by quizPick, so they always name the same player. No fan-league card: the API has no club fan leagues with join codes (2026-12-16). Memes stay manual. Every off-day slot is authored within 24h of its slot: a card drawn days ahead would carry numbers from before the previous round settled."
 }

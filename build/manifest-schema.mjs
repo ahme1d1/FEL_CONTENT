@@ -22,7 +22,8 @@ const RULES = JSON.parse(
  * were retired: nothing goes out before 12:00 Cairo. `publish.yml`'s crons fire on exactly these
  * times, so the two lists must be changed together or a slot has no routine to send it.
  */
-export const SLOTS_CAIRO = ['12:00', '13:00', '14:00', '16:00', '20:00', '22:30']
+// 18:00 and 21:00 joined on 2026-12-16 for the off-day slate (8 posts on a day with no match).
+export const SLOTS_CAIRO = ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00', '22:30']
 
 /**
  * Instagram accepts 4:5 (0.8) through 1.91:1 for feed images and rejects the

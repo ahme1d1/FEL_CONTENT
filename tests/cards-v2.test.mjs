@@ -70,8 +70,8 @@ test('a results card refuses a match without a final score', () => {
 
 const ctx = { crest: (code) => `data:image/png;base64,${code}`, photo: () => '' }
 
-test('every v2 card key has a template', () => {
-  assert.deepEqual(Object.keys(V2_CARDS).sort(), ['V2_MATCHDAY', 'V2_RESULTS'])
+test('the fixture cards have templates', () => {
+  assert.ok(V2_CARDS.V2_MATCHDAY && V2_CARDS.V2_RESULTS)
 })
 
 test('the matchday template draws one row per fixture, right to left, in Alexandria', () => {

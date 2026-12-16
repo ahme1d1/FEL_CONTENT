@@ -89,3 +89,14 @@ export function cairoDate(iso) {
 
 /** The Cairo hour of an instant, for `clockPeriod`. */
 export const cairoHour = (iso) => cairoHourMinute(iso).hour
+
+/**
+ * «جولة» · «جولتين» · «3 جولات» · «11 جولة», for «ترتيب الدوري بعد جولتين».
+ *
+ * Arabic takes the plural from 3 to 10 and the singular from 11 up; «11 جولات» is wrong.
+ */
+export function roundCount(n) {
+  if (n === 1) return 'جولة'
+  if (n === 2) return 'جولتين'
+  return n <= 10 ? `${n} جولات` : `${n} جولة`
+}

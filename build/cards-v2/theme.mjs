@@ -20,6 +20,10 @@ export const T = {
   up: '#6BE39D',
   down: '#E26A6A',
   cyan: '#4ABCD9',
+  orange: '#F08A3C',
+  amber: '#F2C14E',
+  lime: '#B2E34A',
+  deep: '#3A4A63',
 }
 
 export const FEED = { w: 1080, h: 1350 }

@@ -39,3 +39,10 @@ test('a deadline off the hour keeps its minutes', () => {
 test('the clock phrase follows Cairo across the October change, not UTC', () => {
   assert.equal(deadlinePhrase('2026-11-23T14:00:00Z'), 'الاتنين 4 العصر') // UTC+2 by then
 })
+
+// Arabic counts 3 to 10 with the plural and 11 upward with the singular: «بعد 11 جولة», never
+// «بعد 11 جولات», which every caption and card carried from round 12 on.
+test('a round count takes the singular from eleven upward', async () => {
+  const { roundCount } = await import('../build/author/labels.mjs')
+  assert.deepEqual([1, 2, 3, 10, 11, 19].map(roundCount), ['جولة', 'جولتين', '3 جولات', '10 جولات', '11 جولة', '19 جولة'])
+})

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { validateManifest } from '../build/manifest-schema.mjs'
 import { contentWindow } from '../build/author/window.mjs'
-import { buildManifest, mergePosts, planPosts, primaryRole } from '../build/author/plan.mjs'
+import { CALENDAR, buildManifest, mergePosts, planPosts, primaryRole } from '../build/author/plan.mjs'
 import { applyHumanCaptions, missingCaptions } from '../build/author/captions.mjs'
 
 const CLUBS = { AHL: 'الأهلي', ZAM: 'الزمالك', PYR: 'بيراميدز', ENP: 'إنبي' }
@@ -96,6 +96,7 @@ test('a day wears one calendar role even when it holds two', () => {
   assert.equal(primaryRole({ roles: ['settle'] }), 'settleDay')
   assert.equal(primaryRole({ roles: ['buildUp'] }), 'buildUp')
   assert.equal(primaryRole({ roles: ['middle'] }), 'middle')
+  assert.equal(primaryRole({ roles: ['off'] }), 'offDay')
 })
 
 test('the whole plan is a manifest the validator accepts once media is stamped', () => {
@@ -137,7 +138,7 @@ test('moving the build-up did not renumber the days', () => {
 test('a post id names its gameweek, day, slot and destination', () => {
   const { posts } = plan()
   assert.ok(posts.some((p) => p.id === 'gw04-d3-1200-fb-feed'))
-  assert.ok(posts.every((p) => /^gw04-d\d+-\d{4}-(fb-feed|tiktok)$/.test(p.id)))
+  assert.ok(posts.every((p) => /^gw04-(d\d+|o\d{4})-\d{4}-(fb-feed|tiktok)$/.test(p.id)))
 })
 
 test('every post id is unique, which the validator would otherwise reject', () => {
@@ -401,4 +402,133 @@ test('matchday and results feed posts render with the v2 engine', () => {
   }
   const tiktok = posts.filter((p) => p.platform === 'tiktok' && p.kind.startsWith('matchday'))
   for (const p of tiktok) assert.notEqual(p.source.engine, 'v2', p.id)
+})
+
+// ── off days ──────────────────────────────────────────────────────────────────
+// A day between rounds carries its own slate. Each slot rotates through a list of kinds by the
+// day's place in the gap, so four quiet days in a row do not repeat one card four times, and
+// falls through to the next kind when the first cannot be drawn today.
+
+const LONG_GAP = contentWindow({
+  gameweek: 4,
+  fixtures: GW4,
+  previousFixtures: [fx('AHL', 'ZAM', '2026-08-28T17:00:00.000Z')],
+})
+const offPlan = (offDay, data = DATA) =>
+  planPosts({ window: LONG_GAP, data, authoredAt: '2026-08-20T09:00:00Z', calendar: { link: 'https://fantasyeg.com/', days: { offDay } } })
+const offKinds = (posts, slot) => posts.filter((p) => p.id.endsWith(`-${slot}-fb-feed`)).map((p) => [p.id.split('-')[1], p.kind])
+
+test('an off-day post is named by its date, never by a day index', () => {
+  const { posts } = offPlan([{ slot: '20:00', kinds: [{ kind: 'question', card: 'question' }], platforms: ['facebook'] }])
+  assert.equal(posts[0].id, 'gw04-o0830-2000-fb-feed')
+})
+
+test('an off-day slot rotates through its kinds by the day’s place in the gap', () => {
+  const { posts } = offPlan([
+    {
+      slot: '20:00',
+      kinds: [
+        { kind: 'question', card: 'question' },
+        { kind: 'leagueTable', card: 'leagueTable' },
+      ],
+      platforms: ['facebook'],
+    },
+  ])
+  assert.deepEqual(offKinds(posts, '2000').slice(0, 3), [
+    ['o0830', 'question'],
+    ['o0831', 'leagueTable'],
+    ['o0901', 'question'],
+  ])
+})
+
+test('a kind that cannot be drawn today falls through to the next one', () => {
+  const { posts } = offPlan([
+    {
+      slot: '12:00',
+      kinds: [
+        { kind: 'priceChanges', card: 'priceChanges' },
+        { kind: 'leagueTable', card: 'leagueTable' },
+      ],
+      platforms: ['facebook'],
+    },
+  ])
+  assert.deepEqual(offKinds(posts, '1200').slice(0, 2), [
+    ['o0830', 'leagueTable'],
+    ['o0831', 'leagueTable'],
+  ])
+})
+
+test('when no kind can be drawn the slot is skipped with every reason', () => {
+  const { posts, skipped } = offPlan([{ slot: '12:00', kinds: [{ kind: 'priceChanges', card: 'priceChanges' }], platforms: ['facebook'] }])
+  assert.equal(posts.length, 0)
+  assert.match(skipped.find((s) => s.id === 'gw04-o0830-1200').reason, /priceChanges/)
+})
+
+test('a once-per-gap slot runs on the first off day only', () => {
+  const { posts } = offPlan([
+    { slot: '22:30', kinds: [{ kind: 'leagueTable', card: 'leagueTable' }], oncePerGap: true, platforms: ['facebook'] },
+  ])
+  assert.deepEqual(posts.map((p) => p.id), ['gw04-o0830-2230-fb-feed'])
+})
+
+test('the shipped off-day slate holds eight Facebook slots', () => {
+  const slots = CALENDAR.days.offDay.map((e) => e.slot)
+  assert.deepEqual(slots, ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00', '22:30'])
+  assert.ok(CALENDAR.days.offDay.every((e) => e.platforms.join() === 'facebook'))
+})
+
+test('a once kind runs in the first pass through its list and never comes round again', () => {
+  const { posts } = offPlan([
+    {
+      slot: '21:00',
+      kinds: [
+        { kind: 'question', card: 'question' },
+        { kind: 'leagueTable', card: 'leagueTable', once: true },
+      ],
+      platforms: ['facebook'],
+    },
+  ])
+  assert.deepEqual(offKinds(posts, '2100').slice(0, 4), [
+    ['o0830', 'question'],
+    ['o0831', 'leagueTable'],
+    ['o0901', 'question'],
+    ['o0902', 'question'],
+  ])
+})
+
+test('the shipped slate authors eight captioned posts on a gap day', () => {
+  const window = contentWindow({
+    gameweek: 12,
+    fixtures: [fx('AHL', 'ZAM', '2026-12-22T15:00:00.000Z')],
+    previousFixtures: [fx('AHL', 'ZAM', '2026-12-15T15:00:00.000Z', { status: 'FINISHED', homeScore: 1, awayScore: 0 })],
+  })
+  const P = (id, over = {}) => ({ id, name: `لاعب ${id}`, club: 'AHL', clubShort: 'الأهلي', pos: ['GK', 'DEF', 'MID', 'FWD'][id % 4], price: 6, form: 3 + (id % 5), total: 40 + id, sel: id % 12, newsStatus: id === 3 ? 'INJURED' : 'AVAILABLE', photoUrl: null, ...over })
+  const players = Array.from({ length: 40 }, (_, i) => P(i + 1, i % 2 ? { club: 'ZAM', clubShort: 'الزمالك' } : {}))
+  const data = {
+    ...DATA,
+    fixtures: window.days.flatMap((d) => d.fixtures).map((f) => ({ ...f, difficultyHome: 3, difficultyAway: 2 })),
+    previousFixtures: [fx('AHL', 'ZAM', '2026-12-15T15:00:00.000Z', { status: 'FINISHED', homeScore: 1, awayScore: 0 })],
+    players,
+    seasonStats: players.map((p) => ({ playerId: p.id, name: p.name, club: p.club, pos: p.pos, points: p.total, goals: p.id % 4, assists: p.id % 3, cleanSheets: p.id % 2 })),
+    standings: [
+      { club: 'AHL', clubShort: 'الأهلي', gf: 20, ga: 6, pts: 24, p: 11 },
+      { club: 'ZAM', clubShort: 'الزمالك', gf: 18, ga: 5, pts: 25, p: 11 },
+    ],
+    priceChangesToday: [{ ...players[0], change: 0.1 }],
+    leaderboard: [{ rank: 1, name: 'مدير', teamName: 'فريق', totalPts: 600, movement: 0 }],
+    previousRound: { topPlayer: { name: 'لاعب', club: 'AHL', points: 16 }, topManager: { gwPts: 92 } },
+  }
+  const { posts, skipped } = planPosts({ window, data, authoredAt: '2026-12-17T08:00:00Z' })
+  const day = posts.filter((p) => p.id.startsWith('gw12-o1217-'))
+  assert.deepEqual(day.map((p) => p.slotCairo.slice(11, 16)), ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00', '22:30'], JSON.stringify(skipped))
+  assert.ok(day.every((p) => typeof p.caption === 'string' && p.platform === 'facebook'))
+  const manifest = buildManifest({ gameweek: 12, authoredAt: '2026-12-17T08:00:00Z', posts })
+  const findings = validateManifest(manifest).filter((f) => f.ruleId !== 'missing-media')
+  assert.deepEqual(findings, [])
+})
+
+test('the quiz and its answer open in the same authoring pass', () => {
+  const quiz = CALENDAR.days.offDay.find((e) => e.slot === '18:00')
+  const answer = CALENDAR.days.offDay.find((e) => e.slot === '22:30')
+  assert.equal(answer.freshWithinHours - quiz.freshWithinHours, 4.5)
 })
