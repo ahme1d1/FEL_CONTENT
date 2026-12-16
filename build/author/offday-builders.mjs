@@ -34,11 +34,13 @@ const turn = (day) => Math.floor(((day.offOrdinal ?? 1) - 1) / 2)
 const roundsPlayed = (window) => roundCount(Math.max(1, window.gameweek - 1))
 
 /**
- * Cards about the round just played are true only before the next one starts. On a gap day inside
- * a round they would describe a board that is already moving.
+ * Cards about the round just played, and cards that advise for the coming one («قبل الجولة 12»,
+ * the next opponent, fixture difficulty), are true only before that round starts. On a gap day
+ * inside a round they would describe a board that is moving and a «next match» already played.
+ * Returns undefined so a builder can read `beforeDeadline(ctx) ?? build()`.
  */
 function beforeDeadline({ window, day }) {
-  if (day.date >= cairoDateOf(window.deadline)) throw new Error(`${window.gameweek} is under way`)
+  if (day.date >= cairoDateOf(window.deadline)) throw new Error(`gameweek ${window.gameweek} is under way`)
 }
 
 const leaders = (stat) => ({ window, data }) =>
@@ -52,13 +54,17 @@ const quizInput = ({ window, day, data }) => ({
 })
 
 export const OFFDAY_BUILDERS = {
-  priceDayV2: ({ day, data }) => priceDayV2Card({ date: day.date, changes: data.priceChangesToday }),
-  injuriesV2: ({ window, data }) => injuriesV2Card({ gameweek: window.gameweek, players: data.players }),
+  // Dated by when the moves were READ, not by the slot: the card is a snapshot of the 24h before
+  // that read, and dating it by the slot would put yesterday's moves under today's date.
+  priceDayV2: ({ data }) =>
+    priceDayV2Card({ date: cairoDateOf(data.fetchedAt ?? new Date().toISOString()), changes: data.priceChangesToday }),
+  injuriesV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? injuriesV2Card({ gameweek: window.gameweek, players: data.players }),
   differentialsV2: ({ window, day, data }) =>
+    beforeDeadline({ window, day }) ??
     differentialsV2Card({ gameweek: window.gameweek, players: data.players, page: turn(day) }),
-  mostSelectedV2: ({ window, data }) => mostSelectedV2Card({ gameweek: window.gameweek, players: data.players }),
-  bestPicksV2: ({ window, day, data }) => bestPicksV2Card({ gameweek: window.gameweek, players: data.players, rank: turn(day) }),
-  difficultyV2: ({ window, data }) => difficultyV2Card({ gameweek: window.gameweek, fixtures: data.fixtures }),
+  mostSelectedV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? mostSelectedV2Card({ gameweek: window.gameweek, players: data.players }),
+  bestPicksV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? bestPicksV2Card({ gameweek: window.gameweek, players: data.players, rank: turn(day) }),
+  difficultyV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? difficultyV2Card({ gameweek: window.gameweek, fixtures: data.fixtures }),
 
   assistLeadersV2: leaders('assists'),
   goalLeadersV2: leaders('goals'),
@@ -70,6 +76,7 @@ export const OFFDAY_BUILDERS = {
   pollV2: ({ window, day, data }) =>
     pollV2Card({ standings: data.standings, ordinal: day.offOrdinal ?? 1, roundsPlayed: roundsPlayed(window) }),
   compareV2: ({ window, day, data }) =>
+    beforeDeadline({ window, day }) ??
     compareV2Card({ gameweek: window.gameweek, players: data.players, fixtures: data.fixtures, pair: turn(day) }),
 
   leaderboardV2: (ctx) => {

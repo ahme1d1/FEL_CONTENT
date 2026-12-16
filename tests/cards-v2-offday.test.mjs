@@ -248,3 +248,17 @@ test('a keeper’s third quiz clue is his clean sheets, not two zeros', () => {
   const pick = quizV2Card({ players: [keeper], seasonStats: [{ playerId: 900, points: 51, goals: 0, assists: 0, cleanSheets: 6 }], gameweek: 12, ordinal: 1 })
   assert.equal(pick.data.clues[2].text, 'شباكه النضيفة: 6')
 })
+
+test('a price card is dated by when its moves were read, not by its slot', () => {
+  const data = { fetchedAt: '2026-12-17T10:00:00Z', priceChangesToday: [{ ...MARKET[0], change: 0.1 }] }
+  const src = OFFDAY_BUILDERS.priceDayV2({ window: WINDOW, day: { date: '2026-12-18', offOrdinal: 1 }, data })
+  assert.equal(src.data.label, 'الخميس 17 ديسمبر')
+})
+
+test('advice for the coming round is refused on a gap day inside the round', () => {
+  const data = { players: MARKET, fixtures: [fx('MOD', 'PTJ', 2, 2)] }
+  const inRound = { window: WINDOW, day: { date: '2026-12-23', offOrdinal: 1 }, data }
+  for (const name of ['injuriesV2', 'differentialsV2', 'mostSelectedV2', 'bestPicksV2', 'difficultyV2', 'compareV2']) {
+    assert.throws(() => OFFDAY_BUILDERS[name](inRound), /under way/, name)
+  }
+})

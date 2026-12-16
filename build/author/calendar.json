@@ -160,7 +160,8 @@
         "platforms": [
           "facebook"
         ],
-        "freshWithinHours": 24
+        "freshWithinHours": 4,
+        "_note": "4h, not 24h: the price card is the last 24h of moves at the moment it is READ. Authored a day early it would publish yesterday's moves."
       },
       {
         "slot": "13:00",
