@@ -15,7 +15,7 @@
  * a post that already exists keeps its stamped media and its written caption.
  */
 
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { validateManifest } from './manifest-schema.mjs'
 import { applyHumanCaptions, missingCaptions } from './author/captions.mjs'
@@ -23,6 +23,7 @@ import { buildManifest, mergePosts, planPosts } from './author/plan.mjs'
 import { DEFAULT_API_BASE, apiReader, fetchGameweekData } from './author/sources.mjs'
 import { reviewUserContent } from './author/review.mjs'
 import { contentWindow } from './author/window.mjs'
+import { usedQuizPlayers } from './author/quiz-history.mjs'
 
 function parseArgs(argv) {
   const args = {
@@ -91,7 +92,13 @@ async function main() {
   const authoredAt = existing?.authoredAt ?? args.now ?? new Date().toISOString()
   const planningAt = args.now ?? new Date().toISOString()
 
-  const { posts: fresh, skipped } = planPosts({ window, data, authoredAt: planningAt })
+  // The quiz never reuses a player in a season: hand the planner every id earlier rounds asked about.
+  const manifests = readdirSync('manifests')
+    .filter((f) => /^gw\d+\.json$/.test(f))
+    .map((f) => readJson(`manifests/${f}`))
+  const planData = { ...data, usedQuizPlayers: usedQuizPlayers(manifests, args.gameweek) }
+
+  const { posts: fresh, skipped } = planPosts({ window, data: planData, authoredAt: planningAt })
   const merged = mergePosts({ existing: existing?.posts ?? [], fresh, refresh: args.refresh })
 
   let posts = merged.posts

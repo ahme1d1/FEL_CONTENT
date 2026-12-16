@@ -60,6 +60,7 @@ const quizInput = ({ window, day, data }) => ({
   seasonStats: data.seasonStats,
   gameweek: window.gameweek,
   ordinal: day.offOrdinal ?? 1,
+  used: data.usedQuizPlayers ?? [],
 })
 
 export const OFFDAY_BUILDERS = {

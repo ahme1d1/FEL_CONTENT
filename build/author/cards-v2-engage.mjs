@@ -31,10 +31,13 @@ const QUIZ_MIN_POINTS = 30
  * must pick the same man. The pool is ordered by id, not by anything that moves, and the choice
  * is a fixed step through it by gameweek and day: no randomness, so a re-run authors the same quiz.
  */
-export function quizPick({ players, seasonStats, gameweek, ordinal }) {
+export function quizPick({ players, seasonStats, gameweek, ordinal, used = [] }) {
   const stats = new Map(need(seasonStats, 'season stats').map((s) => [s.playerId, s]))
+  // Never a player an earlier round already asked about (quiz-history.mjs). Earlier rounds are
+  // fixed while this one is authored, so the pool, and with it the pick, stays stable across passes.
+  const asked = new Set(used)
   const pool = need(players, 'players')
-    .filter((p) => p.total >= QUIZ_MIN_POINTS && stats.has(p.id))
+    .filter((p) => p.total >= QUIZ_MIN_POINTS && stats.has(p.id) && !asked.has(p.id))
     .sort((a, b) => a.id - b.id)
   need(pool, `players with ${QUIZ_MIN_POINTS}+ points`)
   // Stride 1 through the id-ordered pool: every day of a break gets a different player until the
@@ -54,12 +57,14 @@ const clues = ({ player, stats }) => [
 
 export function quizV2Card(input) {
   const pick = quizPick(input)
-  return card('V2_QUIZ', 'quiz', { clues: clues(pick).map((text, i) => ({ n: i + 1, text })) })
+  // `playerId` is not drawn; it is what quiz-history.mjs reads back to keep the season free of repeats.
+  return card('V2_QUIZ', 'quiz', { playerId: pick.player.id, clues: clues(pick).map((text, i) => ({ n: i + 1, text })) })
 }
 
 export function quizAnswerV2Card(input) {
   const pick = quizPick(input)
   return card('V2_QUIZ_ANSWER', 'quiz-answer', {
+    playerId: pick.player.id,
     ...playerView(pick.player, { maxChars: 16 }),
     clues: clues(pick).map((text, i) => ({ n: i + 1, text })),
   })

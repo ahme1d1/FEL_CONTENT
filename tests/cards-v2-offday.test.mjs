@@ -292,3 +292,22 @@ test('the golden match vote offers the three fixtures between the highest clubs,
   assert.deepEqual(src.data.rows.map((r) => r.home), ['SMC', 'ZAM', 'CRA'])
   assert.doesNotMatch(render(src), /دبل/)
 })
+
+test('the quiz never asks about a player an earlier round already used', async () => {
+  const { usedQuizPlayers } = await import('../build/author/quiz-history.mjs')
+  const input = { players: MARKET, seasonStats: STATS, gameweek: 13, ordinal: 1 }
+  const first = quizPick(input).player.id
+  const manifests = [
+    { gameweek: 12, posts: [{ kind: 'quiz', source: { data: { playerId: first } } }, { kind: 'poll', source: { data: { playerId: 999 } } }] },
+    { gameweek: 13, posts: [{ kind: 'quiz', source: { data: { playerId: 555 } } }] },
+  ]
+  const used = usedQuizPlayers(manifests, 13)
+  assert.deepEqual(used, [first], 'only quiz posts of EARLIER rounds count')
+  assert.notEqual(quizPick({ ...input, used }).player.id, first)
+  assert.equal(quizV2Card({ ...input, used }).data.playerId, quizAnswerV2Card({ ...input, used }).data.playerId)
+})
+
+test('a season that has used every eligible player has no quiz rather than a repeat', () => {
+  const ids = MARKET.filter((p) => p.total >= 30).map((p) => p.id)
+  assert.throws(() => quizPick({ players: MARKET, seasonStats: STATS, gameweek: 12, ordinal: 1, used: ids }), /players with 30\+ points/)
+})
