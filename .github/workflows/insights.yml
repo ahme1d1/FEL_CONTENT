@@ -1,0 +1,55 @@
+# What our Facebook posts did, once a day.
+#
+# Read-only against Meta (two GETs with the Page token) and append-only here: each run adds one
+# snapshot per post and per page-day to publish/insights.jsonl. `node publish/insights.mjs --report`
+# turns that into "which formats work". Late or dropped runs cost nothing but a day's resolution,
+# so this can live on GitHub's unreliable scheduler.
+#
+# It shares the `content` group because it commits to main like author.yml and publish.yml do,
+# and three writers racing a push is how a ledger line gets lost.
+name: Insights
+
+on:
+  schedule:
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: content
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Collect today's numbers
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$FB_PAGE_TOKEN" | node publish/insights.mjs
+          node publish/insights.mjs --report
+
+      - name: Commit the snapshot
+        run: |
+          set -eu
+          git config user.name  'fel-insights'
+          git config user.email 'noreply@fantasyeg.com'
+          git add publish/insights.jsonl
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "chore(insights): snapshot $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && exit 0
+            sleep 5
+          done
+          echo "::error::Could not push the insights snapshot."
+          exit 1
