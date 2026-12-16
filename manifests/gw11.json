@@ -1136,6 +1136,110 @@
       "caption": "آخر يوم في الجولة 11 ⚽\nعندك مين من الماتشات دي؟ 👀",
       "link": null,
       "dependsOn": null
+    },
+    {
+      "id": "gw11-d5-results-fb-feed",
+      "publishAt": "2026-12-16T23:10:14Z",
+      "slotCairo": "2026-12-17 01:10 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "resultsFinal",
+      "media": {
+        "file": "0110-results-7a723601.jpg",
+        "sha256": "7a723601bff2d34b4477123bf4154b433cbfe154a5cd97ab4eb8b7af75ab957d",
+        "bytes": 87511,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_RESULTS",
+        "engine": "v2",
+        "slug": "results",
+        "data": {
+          "gameweek": "الجولة 11",
+          "day": "الأربع",
+          "date": "16 ديسمبر",
+          "fixtures": [
+            {
+              "home": "MOK",
+              "homeName": "مقاولون",
+              "away": "MOD",
+              "awayName": "مودرن",
+              "homeScore": 1,
+              "awayScore": 3
+            },
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "away": "GHZ",
+              "awayName": "المحلة",
+              "homeScore": 2,
+              "awayScore": 2
+            },
+            {
+              "home": "ENP",
+              "homeName": "إنبي",
+              "away": "TLG",
+              "awayName": "الطلائع",
+              "homeScore": 1,
+              "awayScore": 0
+            }
+          ]
+        }
+      },
+      "caption": "آخر يوم في الجولة خلص ✅\nالنقاط الإضافية بعد شوية ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw11-d5-results-tiktok",
+      "publishAt": "2026-12-16T23:10:14Z",
+      "slotCairo": "2026-12-17 01:10 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "resultsFinal",
+      "media": {
+        "file": "0110-results-story-1bd102d3.jpg",
+        "sha256": "1bd102d3ae95f2b95535b13b44a5215af1b46e236551b544a663595c782e01f0",
+        "bytes": 97181,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920_3_rows",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "نتايج النهاردة",
+          "2": "مقاولون",
+          "3": "1",
+          "5": "3",
+          "6": "مودرن",
+          "7": "المصري",
+          "8": "2",
+          "10": "2",
+          "11": "المحلة",
+          "12": "إنبي",
+          "13": "1",
+          "15": "0",
+          "16": "الطلائع"
+        },
+        "assets": {
+          "0": "MOK",
+          "1": "MOD",
+          "2": "MAS",
+          "3": "GHZ",
+          "4": "ENP",
+          "5": "TLG"
+        }
+      },
+      "caption": "آخر يوم في الجولة خلص ✅",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
     }
   ]
 }

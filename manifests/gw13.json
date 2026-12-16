@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "gameweek": 13,
+  "authoredAt": "2026-12-16T22:50:35.525Z",
+  "mediaBase": "https://media.fantasyeg.com/gw13",
+  "posts": [
+    {
+      "id": "gw13-d2-2000-fb-feed",
+      "publishAt": "2026-12-26T18:00:00Z",
+      "slotCairo": "2026-12-26 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "question",
+      "media": {
+        "file": "2000-question-221d2848.jpg",
+        "sha256": "221d284875456fb48ab0a311010f53c83d5e10195299e146e1354a26822347c1",
+        "bytes": 107705,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_CAPTAIN",
+        "engine": "v2",
+        "slug": "question",
+        "data": {
+          "label": "الجولة 13",
+          "rows": [
+            {
+              "name": "مصطفى زيكو",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "وسط",
+              "price": "10.6",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a",
+              "form": "6.6",
+              "against": "ضد الزمالك"
+            },
+            {
+              "name": "صلاح محسن",
+              "club": "MAS",
+              "clubName": "المصري",
+              "pos": "هجوم",
+              "price": "9.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9",
+              "form": "6.4",
+              "against": "ضد مودرن"
+            },
+            {
+              "name": "أحمد ياسر ريان",
+              "club": "NBE",
+              "clubName": "البنك",
+              "pos": "هجوم",
+              "price": "11.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d",
+              "form": "6.0",
+              "against": "ضد إنبي"
+            }
+          ]
+        }
+      },
+      "caption": "كابتنك مين الجولة دي؟ 🤔",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d2-2000-tiktok",
+      "publishAt": "2026-12-26T18:00:00Z",
+      "slotCairo": "2026-12-26 20:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "question",
+      "media": {
+        "file": "2000-question-story-23b92548.jpg",
+        "sha256": "23b925481b3a51c931d7c4d3c822cccaa09a34b6a0c88684a1f17106ba6082dd",
+        "bytes": 75335,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "J_QUESTION_1080_1920",
+        "slug": "question-story",
+        "keepNames": true,
+        "texts": {
+          "0": "الجولة 13",
+          "1": "كابتنك مين؟",
+          "2": "زيكو",
+          "3": "محسن",
+          "4": "ريان",
+          "5": "الدباغ"
+        },
+        "assets": {
+          "0": "PYR",
+          "1": "MAS",
+          "2": "NBE",
+          "3": "ZAM"
+        }
+      },
+      "caption": "كابتنك مين الجولة دي؟ 🤔",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d3-1200-fb-feed",
+      "publishAt": "2026-12-27T10:00:00Z",
+      "slotCairo": "2026-12-27 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-5191bd28.jpg",
+        "sha256": "5191bd2827a66449d21f76b42a2406741cc9a31d093c1f4305579da0056526e3",
+        "bytes": 87649,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MATCHDAY",
+        "engine": "v2",
+        "slug": "matchday",
+        "data": {
+          "gameweek": "الجولة 13",
+          "day": "الحد",
+          "date": "27 ديسمبر",
+          "fixtures": [
+            {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "GHZ",
+              "awayName": "المحلة",
+              "time": "5:00",
+              "period": "العصر"
+            },
+            {
+              "home": "ENP",
+              "homeName": "إنبي",
+              "away": "NBE",
+              "awayName": "البنك",
+              "time": "8:00",
+              "period": "بالليل"
+            },
+            {
+              "home": "MOD",
+              "homeName": "مودرن",
+              "away": "MAS",
+              "awayName": "المصري",
+              "time": "8:00",
+              "period": "بالليل"
+            }
+          ]
+        }
+      },
+      "caption": "3 ماتشات النهاردة ⚽\nمين عندك هيلعب ؟",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d3-1200-tiktok",
+      "publishAt": "2026-12-27T10:00:00Z",
+      "slotCairo": "2026-12-27 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-story-df6fc4fd.jpg",
+        "sha256": "df6fc4fd5e830ebbbe1956d1467d367e59dd90db74963c950dc2fd33d2febd2b",
+        "bytes": 82234,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "A_MATCHDAY_1080_1920_3_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "مباريات النهاردة",
+          "2": "الجونة",
+          "3": "5:00",
+          "4": "المحلة",
+          "5": "إنبي",
+          "6": "8:00",
+          "7": "البنك",
+          "8": "مودرن",
+          "9": "8:00",
+          "10": "المصري"
+        },
+        "assets": {
+          "0": "GON",
+          "1": "GHZ",
+          "2": "ENP",
+          "3": "NBE",
+          "4": "MOD",
+          "5": "MAS"
+        }
+      },
+      "caption": "3 ماتشات النهاردة ⚽\nمين عندك هيلعب ؟",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d3-1300-fb-feed",
+      "publishAt": "2026-12-27T11:00:00Z",
+      "slotCairo": "2026-12-27 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "buildUp",
+      "media": {
+        "file": "1300-buildup-9f19e1f5.jpg",
+        "sha256": "9f19e1f50bb7aae53a3e164c8b2ed8c646a5d9c4726f4f333b8ba892f560948d",
+        "bytes": 150061,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_BUILD_UP",
+        "engine": "v2",
+        "slug": "buildup",
+        "data": {
+          "gameweek": "الجولة 13",
+          "deadlineDay": "الحد 27 ديسمبر",
+          "deadlineTime": "4:00",
+          "deadlinePeriod": "العصر",
+          "fixtures": [
+            {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "GHZ",
+              "awayName": "المحلة"
+            },
+            {
+              "home": "ENP",
+              "homeName": "إنبي",
+              "away": "NBE",
+              "awayName": "البنك"
+            },
+            {
+              "home": "MOD",
+              "homeName": "مودرن",
+              "away": "MAS",
+              "awayName": "المصري"
+            },
+            {
+              "home": "ZED",
+              "homeName": "زد",
+              "away": "SMC",
+              "awayName": "سموحة"
+            },
+            {
+              "home": "MOK",
+              "homeName": "مقاولون",
+              "away": "ABQ",
+              "awayName": "أبو قير"
+            },
+            {
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "away": "ZAM",
+              "awayName": "الزمالك"
+            },
+            {
+              "home": "WDY",
+              "homeName": "دجلة",
+              "away": "ASY",
+              "awayName": "أسيوط"
+            },
+            {
+              "home": "QAN",
+              "homeName": "القناة",
+              "away": "PTJ",
+              "awayName": "بتروجيت"
+            },
+            {
+              "home": "AHL",
+              "homeName": "الأهلي",
+              "away": "ITT",
+              "awayName": "الاتحاد"
+            },
+            {
+              "home": "TLG",
+              "homeName": "الطلائع",
+              "away": "CRA",
+              "awayName": "سيراميكا"
+            }
+          ]
+        }
+      },
+      "caption": "جهّز فريقك لـالجولة 13 ⚽\nالديدلاين الحد 4 العصر ⏰\nfantasyeg.com",
+      "link": "https://fantasyeg.com/",
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d3-1300-tiktok",
+      "publishAt": "2026-12-27T11:00:00Z",
+      "slotCairo": "2026-12-27 13:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "buildUp",
+      "media": {
+        "file": "1300-buildup-story-8df2121e.jpg",
+        "sha256": "8df2121e1d108a9a3dc7bc76a02240243b478a92152f5babeeff0f28ab4862d5",
+        "bytes": 41060,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "D_STAT_1080_1920",
+        "slug": "buildup-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "الحد 4 العصر",
+          "2": "الديدلاين"
+        },
+        "assets": {}
+      },
+      "caption": "جهّز فريقك لـالجولة 13 ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d3-1400-fb-feed",
+      "publishAt": "2026-12-27T12:00:00Z",
+      "slotCairo": "2026-12-27 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "deadline",
+      "media": {
+        "file": "1400-deadline-0cd2df13.jpg",
+        "sha256": "0cd2df13e3075c81c1750727bc0402b2012ffd7d64d684541d8587e0e8034a4d",
+        "bytes": 65607,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_DEADLINE",
+        "engine": "v2",
+        "slug": "deadline",
+        "data": {
+          "label": "الجولة 13",
+          "title": "فاضل ساعتين",
+          "share": 0.08333333333333333,
+          "time": "4:00",
+          "period": "العصر",
+          "day": "الحد 27 ديسمبر"
+        }
+      },
+      "caption": "اتأكد من فريقك، الديدلاين الحد 4 العصر ⏰",
+      "link": null,
+      "dependsOn": null,
+      "maxLatenessMinutes": 60
+    },
+    {
+      "id": "gw13-d3-1400-tiktok",
+      "publishAt": "2026-12-27T12:00:00Z",
+      "slotCairo": "2026-12-27 14:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "deadline",
+      "media": {
+        "file": "1400-deadline-story-b92b5320.jpg",
+        "sha256": "b92b5320964e17c63af6637a3511ddb8eacc6073f6c89319948157b78ffe906a",
+        "bytes": 56962,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "H_DEADLINE_1080_1920",
+        "slug": "deadline-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "الحد 4 العصر",
+          "2": "آخر ميعاد لتغيير فريقك"
+        },
+        "assets": {}
+      },
+      "caption": "الديدلاين الحد 4 العصر ⏰",
+      "link": null,
+      "dependsOn": null,
+      "maxLatenessMinutes": 60
+    },
+    {
+      "id": "gw13-d4-1200-fb-feed",
+      "publishAt": "2026-12-28T10:00:00Z",
+      "slotCairo": "2026-12-28 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-81c3c80d.jpg",
+        "sha256": "81c3c80d507878f2b2e33233b3ade258c3fa1f08ee537ebba30e4d19095a58d5",
+        "bytes": 93909,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MATCHDAY",
+        "engine": "v2",
+        "slug": "matchday",
+        "data": {
+          "gameweek": "الجولة 13",
+          "day": "الاتنين",
+          "date": "28 ديسمبر",
+          "fixtures": [
+            {
+              "home": "ZED",
+              "homeName": "زد",
+              "away": "SMC",
+              "awayName": "سموحة",
+              "time": "5:00",
+              "period": "العصر"
+            },
+            {
+              "home": "MOK",
+              "homeName": "مقاولون",
+              "away": "ABQ",
+              "awayName": "أبو قير",
+              "time": "5:00",
+              "period": "العصر"
+            },
+            {
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "away": "ZAM",
+              "awayName": "الزمالك",
+              "time": "8:00",
+              "period": "بالليل"
+            }
+          ]
+        }
+      },
+      "caption": "مستني ايه من ماتشات النهاردة؟ ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d4-1200-tiktok",
+      "publishAt": "2026-12-28T10:00:00Z",
+      "slotCairo": "2026-12-28 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-story-c57a0b0d.jpg",
+        "sha256": "c57a0b0d825cd8a7a116beb0878b24a55a61bff69e29ccd5997710c84d6f6ea5",
+        "bytes": 84127,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "A_MATCHDAY_1080_1920_3_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "مباريات النهاردة",
+          "2": "زد",
+          "3": "5:00",
+          "4": "سموحة",
+          "5": "مقاولون",
+          "6": "5:00",
+          "7": "أبو قير",
+          "8": "بيراميدز",
+          "9": "8:00",
+          "10": "الزمالك"
+        },
+        "assets": {
+          "0": "ZED",
+          "1": "SMC",
+          "2": "MOK",
+          "3": "ABQ",
+          "4": "PYR",
+          "5": "ZAM"
+        }
+      },
+      "caption": "مستني ايه من ماتشات النهاردة؟ ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d5-1200-fb-feed",
+      "publishAt": "2026-12-29T10:00:00Z",
+      "slotCairo": "2026-12-29 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "matchdayFinal",
+      "media": {
+        "file": "1200-matchday-790a8642.jpg",
+        "sha256": "790a8642cf3429cd5a75241a04fff1a43345b5f479ed89eee47f6b931b78f8ba",
+        "bytes": 108875,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MATCHDAY",
+        "engine": "v2",
+        "slug": "matchday",
+        "data": {
+          "gameweek": "الجولة 13",
+          "day": "التلات",
+          "date": "29 ديسمبر",
+          "fixtures": [
+            {
+              "home": "WDY",
+              "homeName": "دجلة",
+              "away": "ASY",
+              "awayName": "أسيوط",
+              "time": "5:00",
+              "period": "العصر"
+            },
+            {
+              "home": "QAN",
+              "homeName": "القناة",
+              "away": "PTJ",
+              "awayName": "بتروجيت",
+              "time": "5:00",
+              "period": "العصر"
+            },
+            {
+              "home": "AHL",
+              "homeName": "الأهلي",
+              "away": "ITT",
+              "awayName": "الاتحاد",
+              "time": "8:00",
+              "period": "بالليل"
+            },
+            {
+              "home": "TLG",
+              "homeName": "الطلائع",
+              "away": "CRA",
+              "awayName": "سيراميكا",
+              "time": "8:00",
+              "period": "بالليل"
+            }
+          ]
+        }
+      },
+      "caption": "آخر يوم في الجولة 13 ⚽\nعندك مين من الماتشات دي؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d5-1200-tiktok",
+      "publishAt": "2026-12-29T10:00:00Z",
+      "slotCairo": "2026-12-29 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "matchdayFinal",
+      "media": {
+        "file": "1200-matchday-story-32d38c1f.jpg",
+        "sha256": "32d38c1f251385838828bd50ebd841afbe3c508fc0a5b342887b31662b8a76b3",
+        "bytes": 98584,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "A_MATCHDAY_1080_1920_4_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "مباريات النهاردة",
+          "2": "دجلة",
+          "3": "5:00",
+          "4": "أسيوط",
+          "5": "القناة",
+          "6": "5:00",
+          "7": "بتروجيت",
+          "8": "الأهلي",
+          "9": "8:00",
+          "10": "الاتحاد",
+          "11": "الطلائع",
+          "12": "8:00",
+          "13": "سيراميكا"
+        },
+        "assets": {
+          "0": "WDY",
+          "1": "ASY",
+          "2": "QAN",
+          "3": "PTJ",
+          "4": "AHL",
+          "5": "ITT",
+          "6": "TLG",
+          "7": "CRA"
+        }
+      },
+      "caption": "آخر يوم في الجولة 13 ⚽\nعندك مين من الماتشات دي؟ 👀",
+      "link": null,
+      "dependsOn": null
+    }
+  ]
+}
