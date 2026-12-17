@@ -231,6 +231,106 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-o1218-2000-fb-feed",
+      "publishAt": "2026-12-18T18:00:00Z",
+      "slotCairo": "2026-12-18 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "compare",
+      "media": {
+        "file": "2000-compare-b9a42077.jpg",
+        "sha256": "b9a42077577e0a60a10d43ef48d6b49b4f82e5e83d928840db5d73ad2b3fc898",
+        "bytes": 116648,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_COMPARE",
+        "engine": "v2",
+        "slug": "compare",
+        "data": {
+          "label": "قبل الجولة 12",
+          "a": {
+            "name": "مصطفى زيكو",
+            "club": "PYR",
+            "clubName": "بيراميدز",
+            "pos": "وسط",
+            "price": "10.6",
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a"
+          },
+          "b": {
+            "name": "حسام غانم",
+            "club": "ENP",
+            "clubName": "إنبي",
+            "pos": "هجوم",
+            "price": "4.0",
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5"
+          },
+          "rows": [
+            {
+              "label": "السعر",
+              "a": "10.6",
+              "b": "4.0",
+              "win": ""
+            },
+            {
+              "label": "متوسط النقط",
+              "a": "7.4",
+              "b": "7.0",
+              "win": "a"
+            },
+            {
+              "label": "نقاط الموسم",
+              "a": "46",
+              "b": "40",
+              "win": "a"
+            },
+            {
+              "label": "في فرق المدربين",
+              "a": "24.0%",
+              "b": "2.0%",
+              "win": ""
+            },
+            {
+              "label": "الماتش الجاي",
+              "a": "سموحة",
+              "b": "أسيوط",
+              "win": ""
+            }
+          ]
+        }
+      },
+      "caption": "الجولة 12 قربت ⏰\nمين فيهم هتحطه في فريقك؟ 🤔",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-o1218-2100-fb-feed",
+      "publishAt": "2026-12-18T19:00:00Z",
+      "slotCairo": "2026-12-18 21:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "joinApp",
+      "media": {
+        "file": "2100-join-app-ffc20a54.jpg",
+        "sha256": "ffc20a5465bfd215fd78b8694553dd08deb864b7d101d42527e3b46b05dd9b12",
+        "bytes": 131772,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_JOIN_APP",
+        "engine": "v2",
+        "slug": "join-app",
+        "data": {}
+      },
+      "caption": "جهّز فريقك لـالجولة 12 ⚽\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-o1218-2230-fb-feed",
       "publishAt": "2026-12-18T20:30:00Z",
       "slotCairo": "2026-12-18 22:30 Africa/Cairo",
