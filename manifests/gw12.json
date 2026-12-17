@@ -12,9 +12,9 @@
       "strategy": "fb-scheduled",
       "kind": "question",
       "media": {
-        "file": "2000-question-f0d62034.jpg",
-        "sha256": "f0d62034dbaec69db068a06ff66fd718049e8ad9e4c7153fefab42fae41c9b41",
-        "bytes": 108234,
+        "file": "2000-question-c1c03eb7.jpg",
+        "sha256": "c1c03eb78a1fc35e3621697dae16711b5423a192c628f1adb95b16ea5212ddfa",
+        "bytes": 114391,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -147,9 +147,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-fa7b3e90.jpg",
-        "sha256": "fa7b3e905fd13347bc6d1e10227733f29a70f4b2d292b6c81191e80aef080118",
-        "bytes": 105204,
+        "file": "1200-matchday-6f7f36dc.jpg",
+        "sha256": "6f7f36dc831aa357bc6468959bece3eb8c15bea833bb94d43e0d80b4f497aab2",
+        "bytes": 108743,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -168,32 +168,28 @@
               "homeName": "أبو قير",
               "away": "WDY",
               "awayName": "دجلة",
-              "time": "5:00",
-              "period": "العصر"
+              "time": "5:00 PM"
             },
             {
               "home": "ASY",
               "homeName": "أسيوط",
               "away": "ENP",
               "awayName": "إنبي",
-              "time": "5:00",
-              "period": "العصر"
+              "time": "5:00 PM"
             },
             {
               "home": "GHZ",
               "homeName": "المحلة",
               "away": "MOK",
               "awayName": "مقاولون",
-              "time": "8:00",
-              "period": "بالليل"
+              "time": "8:00 PM"
             },
             {
               "home": "NBE",
               "homeName": "البنك",
               "away": "QAN",
               "awayName": "القناة",
-              "time": "8:00",
-              "period": "بالليل"
+              "time": "8:00 PM"
             }
           ]
         }
@@ -259,9 +255,9 @@
       "strategy": "tiktok-draft",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-story-b929e508.jpg",
-        "sha256": "b929e50851da898cbd5d59944580a4506930bd96ae2dd6be80694d166211b139",
-        "bytes": 96234,
+        "file": "1200-matchday-story-69231613.jpg",
+        "sha256": "69231613da19c9ffa4546978991f073bb0098099a11c12d285358b017b621c25",
+        "bytes": 102987,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -273,16 +269,16 @@
           "0": "الجولة 12",
           "1": "مباريات النهاردة",
           "2": "أبو قير",
-          "3": "5:00",
+          "3": "5:00 PM",
           "4": "دجلة",
           "5": "أسيوط",
-          "6": "5:00",
+          "6": "5:00 PM",
           "7": "إنبي",
           "8": "المحلة",
-          "9": "8:00",
+          "9": "8:00 PM",
           "10": "مقاولون",
           "11": "البنك",
-          "12": "8:00",
+          "12": "8:00 PM",
           "13": "القناة"
         },
         "assets": {
@@ -308,9 +304,9 @@
       "strategy": "fb-scheduled",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-e77b3356.jpg",
-        "sha256": "e77b3356c36d14cfdf19746899e887d0f8c3c0c8a03a550c9bd8ccb402f05848",
-        "bytes": 149777,
+        "file": "1300-buildup-f631cbf1.jpg",
+        "sha256": "f631cbf1fcb89c60ad4dabbea1c930389beb232c5dcba45a9cfe702314a5ec2e",
+        "bytes": 152182,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -322,8 +318,7 @@
         "data": {
           "gameweek": "الجولة 12",
           "deadlineDay": "التلات 22 ديسمبر",
-          "deadlineTime": "4:00",
-          "deadlinePeriod": "العصر",
+          "deadlineTime": "4:00 PM",
           "fixtures": [
             {
               "home": "ABQ",
@@ -388,8 +383,8 @@
           ]
         }
       },
-      "caption": "الجولة 12 قربت ⏰\nجهّز فريقك على fantasyeg.com ⚽",
-      "link": "https://fantasyeg.com/",
+      "caption": "الجولة 12 قربت ⏰\nجهّز فريقك على التطبيق ⚽\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
+      "link": "https://play.google.com/store/apps/details?id=com.fantasyeg.app",
       "dependsOn": null
     },
     {
@@ -429,9 +424,9 @@
       "strategy": "tiktok-draft",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-story-71f213d5.jpg",
-        "sha256": "71f213d5bb9aa56213824e14d09239d41ba643551c7844f98ba93a9d857b2062",
-        "bytes": 43997,
+        "file": "1300-buildup-story-1037f125.jpg",
+        "sha256": "1037f1259fa8222a3a74b2541e33aaaddd054d425e56c567d5fdaccc73937692",
+        "bytes": 46771,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -441,7 +436,7 @@
         "slug": "buildup-story",
         "texts": {
           "0": "الجولة 12",
-          "1": "التلات 4 العصر",
+          "1": "التلات 4:00 PM",
           "2": "الديدلاين"
         },
         "assets": {}
@@ -458,9 +453,9 @@
       "strategy": "fb-scheduled",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-de916009.jpg",
-        "sha256": "de91600922c23ee852821f11466a0b0bb3e6f540dc823106c22aa019f603a087",
-        "bytes": 66123,
+        "file": "1400-deadline-9c0d280a.jpg",
+        "sha256": "9c0d280a5d9162bc7da3f0a9e606f33dfd8badf61967cfabc4b3cb5bb7381a0c",
+        "bytes": 69731,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -473,8 +468,7 @@
           "label": "الجولة 12",
           "title": "فاضل ساعتين",
           "share": 0.08333333333333333,
-          "time": "4:00",
-          "period": "العصر",
+          "time": "4:00 PM",
           "day": "التلات 22 ديسمبر"
         }
       },
@@ -521,9 +515,9 @@
       "strategy": "tiktok-draft",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-story-a201d84e.jpg",
-        "sha256": "a201d84ec6cc5244a3bb93da3899ebf96588b86941b93073e6dde1d54e2104ca",
-        "bytes": 59007,
+        "file": "1400-deadline-story-c5ca56b5.jpg",
+        "sha256": "c5ca56b516cfa0f2396fe498300e04044a4415cfa04248ddd0b22721c1109b79",
+        "bytes": 61015,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -533,7 +527,7 @@
         "slug": "deadline-story",
         "texts": {
           "0": "الجولة 12",
-          "1": "التلات 4 العصر",
+          "1": "التلات 4:00 PM",
           "2": "آخر ميعاد لتغيير فريقك"
         },
         "assets": {}
@@ -551,9 +545,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-0d8600c0.jpg",
-        "sha256": "0d8600c0da3468448e0478f8426fe006244097bf9dbd84df84ebeac7cbe906b9",
-        "bytes": 96070,
+        "file": "1200-matchday-68c9fcf9.jpg",
+        "sha256": "68c9fcf92afb0b26bb79f5b93458de196c27d27b476157c766cfe7488f6391c5",
+        "bytes": 100034,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -572,24 +566,21 @@
               "homeName": "المصري",
               "away": "GON",
               "awayName": "الجونة",
-              "time": "5:00",
-              "period": "العصر"
+              "time": "5:00 PM"
             },
             {
               "home": "SMC",
               "homeName": "سموحة",
               "away": "PYR",
               "awayName": "بيراميدز",
-              "time": "8:00",
-              "period": "بالليل"
+              "time": "8:00 PM"
             },
             {
               "home": "ZAM",
               "homeName": "الزمالك",
               "away": "TLG",
               "awayName": "الطلائع",
-              "time": "8:00",
-              "period": "بالليل"
+              "time": "8:00 PM"
             }
           ]
         }
@@ -650,9 +641,9 @@
       "strategy": "tiktok-draft",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-story-1ada3dbb.jpg",
-        "sha256": "1ada3dbb1a10112374bd35c711a32024f1f7244c3f500c8c486b6b9eb9a713ae",
-        "bytes": 86071,
+        "file": "1200-matchday-story-bd09de01.jpg",
+        "sha256": "bd09de013c827fec33954b1054605667a58997db222c1043623c6170167db1db",
+        "bytes": 91017,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -664,13 +655,13 @@
           "0": "الجولة 12",
           "1": "مباريات النهاردة",
           "2": "المصري",
-          "3": "5:00",
+          "3": "5:00 PM",
           "4": "الجونة",
           "5": "سموحة",
-          "6": "8:00",
+          "6": "8:00 PM",
           "7": "بيراميدز",
           "8": "الزمالك",
-          "9": "8:00",
+          "9": "8:00 PM",
           "10": "الطلائع"
         },
         "assets": {
@@ -694,9 +685,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-23b1165f.jpg",
-        "sha256": "23b1165f10abf6a1166c8cb74e0014c185fbb3dba7df9266935b910ff01f38d5",
-        "bytes": 93456,
+        "file": "1200-matchday-f2ff84a7.jpg",
+        "sha256": "f2ff84a79cbdf79da92d3335c29269cb58851d8ba6ff72fb32a47060c35ed613",
+        "bytes": 97464,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -715,24 +706,21 @@
               "homeName": "الاتحاد",
               "away": "ZED",
               "awayName": "زد",
-              "time": "5:00",
-              "period": "العصر"
+              "time": "5:00 PM"
             },
             {
               "home": "CRA",
               "homeName": "سيراميكا",
               "away": "AHL",
               "awayName": "الأهلي",
-              "time": "8:00",
-              "period": "بالليل"
+              "time": "8:00 PM"
             },
             {
               "home": "PTJ",
               "homeName": "بتروجيت",
               "away": "MOD",
               "awayName": "مودرن",
-              "time": "8:00",
-              "period": "بالليل"
+              "time": "8:00 PM"
             }
           ]
         }
@@ -793,9 +781,9 @@
       "strategy": "tiktok-draft",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-story-6f87bd49.jpg",
-        "sha256": "6f87bd49abd8ed06f6762fee383455db71dad5af31296db66585c7b36544a7f7",
-        "bytes": 82446,
+        "file": "1200-matchday-story-cdddc1f9.jpg",
+        "sha256": "cdddc1f9ec2c41965541d72493a14d177b82626442b298c9f89dcc592606ff9c",
+        "bytes": 87377,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -807,13 +795,13 @@
           "0": "الجولة 12",
           "1": "مباريات النهاردة",
           "2": "الاتحاد",
-          "3": "5:00",
+          "3": "5:00 PM",
           "4": "زد",
           "5": "سيراميكا",
-          "6": "8:00",
+          "6": "8:00 PM",
           "7": "الأهلي",
           "8": "بتروجيت",
-          "9": "8:00",
+          "9": "8:00 PM",
           "10": "مودرن"
         },
         "assets": {
