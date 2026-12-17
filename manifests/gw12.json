@@ -5,6 +5,283 @@
   "mediaBase": "https://media.fantasyeg.com/gw12",
   "posts": [
     {
+      "id": "gw12-o1218-1300-fb-feed",
+      "publishAt": "2026-12-18T11:00:00Z",
+      "slotCairo": "2026-12-18 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "roundNumbers",
+      "media": {
+        "file": "1300-round-numbers-444716c1.jpg",
+        "sha256": "444716c1e09792769ecd9627ce35d90e7bdb39474bb07ad2fa1d840a88465945",
+        "bytes": 89303,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_ROUND_NUMBERS",
+        "engine": "v2",
+        "slug": "round-numbers",
+        "data": {
+          "label": "الجولة 11",
+          "tiles": [
+            {
+              "label": "ماتش",
+              "value": 10,
+              "tone": ""
+            },
+            {
+              "label": "هدف",
+              "value": 30,
+              "tone": "gold"
+            },
+            {
+              "label": "شباك نضيفة",
+              "value": 4,
+              "tone": ""
+            },
+            {
+              "label": "أعلى سكور مدرب",
+              "value": 82,
+              "tone": "cyan"
+            }
+          ],
+          "topPlayer": {
+            "name": "احمد عاطف",
+            "club": "ZED",
+            "points": 15
+          }
+        }
+      },
+      "caption": "أرقام الجولة اللي فاتت 📊",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-o1218-1400-fb-feed",
+      "publishAt": "2026-12-18T12:00:00Z",
+      "slotCairo": "2026-12-18 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "differentials",
+      "media": {
+        "file": "1400-differentials-3f8a1cab.jpg",
+        "sha256": "3f8a1caba6a6786070b9a235ab775f0d43c21d9505b91791c2e74ba0f8225892",
+        "bytes": 132093,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_DIFFERENTIALS",
+        "engine": "v2",
+        "slug": "differentials",
+        "data": {
+          "label": "الجولة 12",
+          "ceiling": "7%",
+          "rows": [
+            {
+              "name": "حسام غانم",
+              "club": "ENP",
+              "clubName": "إنبي",
+              "pos": "هجوم",
+              "price": "4.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "sel": "2.0%",
+              "form": "7.0"
+            },
+            {
+              "name": "ريان",
+              "club": "NBE",
+              "clubName": "البنك",
+              "pos": "هجوم",
+              "price": "11.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d",
+              "sel": "6.6%",
+              "form": "5.8"
+            },
+            {
+              "name": "عمر عدلي",
+              "club": "WDY",
+              "clubName": "دجلة",
+              "pos": "دفاع",
+              "price": "5.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/625.jpg?v=0e00e500",
+              "sel": "0.1%",
+              "form": "5.6"
+            }
+          ]
+        }
+      },
+      "caption": "متوسط نقط عالي ونسبة اختيار قليلة 💎\nمين فيهم هتجيبه؟ 🤔",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-o1218-1600-fb-feed",
+      "publishAt": "2026-12-18T14:00:00Z",
+      "slotCairo": "2026-12-18 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "bestPicks",
+      "media": {
+        "file": "1600-best-picks-d65f1c9e.jpg",
+        "sha256": "d65f1c9ee48ffb37b21e2796fd00df435f9fce65ab99fe4b7f8831006cb1c052",
+        "bytes": 132699,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_BEST_PICKS",
+        "engine": "v2",
+        "slug": "best-picks",
+        "data": {
+          "label": "الجولة 12",
+          "gameweek": "الجولة 12",
+          "picks": [
+            {
+              "name": "أحمد الشناوي",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "حارس",
+              "price": "5.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/19.jpg?v=df97135b",
+              "form": "5.6"
+            },
+            {
+              "name": "كريم حافظ",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "دفاع",
+              "price": "6.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/22.jpg?v=f90ebcaf",
+              "form": "6.4"
+            },
+            {
+              "name": "مصطفى زيكو",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "وسط",
+              "price": "10.6",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a",
+              "form": "7.4"
+            },
+            {
+              "name": "حسام غانم",
+              "club": "ENP",
+              "clubName": "إنبي",
+              "pos": "هجوم",
+              "price": "4.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "form": "7.0"
+            }
+          ]
+        }
+      },
+      "caption": "أحسن لاعب في كل مركز على حسب متوسط النقط 🔥",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-o1218-1800-fb-feed",
+      "publishAt": "2026-12-18T16:00:00Z",
+      "slotCairo": "2026-12-18 18:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "quiz",
+      "media": {
+        "file": "1800-quiz-0028e490.jpg",
+        "sha256": "0028e490830d634c8fdfe9c4ab4d3490e9f931c993009588ae3153110dfaf828",
+        "bytes": 88743,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_QUIZ",
+        "engine": "v2",
+        "slug": "quiz",
+        "data": {
+          "playerId": 423,
+          "answerAt": "‎10:30 PM‎",
+          "clues": [
+            {
+              "n": 1,
+              "text": "وسط وسعره 4.0"
+            },
+            {
+              "n": 2,
+              "text": "نقطه في الفانتازي الموسم ده: 35"
+            },
+            {
+              "n": 3,
+              "text": "أهدافه: 1 · أسيستاته: 0"
+            },
+            {
+              "n": 4,
+              "text": "بيلعب في الاتحاد"
+            }
+          ]
+        }
+      },
+      "caption": "4 معلومات عن لاعب واحد 🧩\nعرفته؟ اكتب اسمه في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-o1218-2230-fb-feed",
+      "publishAt": "2026-12-18T20:30:00Z",
+      "slotCairo": "2026-12-18 22:30 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "quizAnswer",
+      "media": {
+        "file": "2230-quiz-answer-65818eed.jpg",
+        "sha256": "65818eed6e7eea95d56dae02d6140e7579759860f26f26b5375343dfa5281bde",
+        "bytes": 99459,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_QUIZ_ANSWER",
+        "engine": "v2",
+        "slug": "quiz-answer",
+        "data": {
+          "playerId": 423,
+          "name": "إسحاق سافيور",
+          "club": "ITT",
+          "clubName": "الاتحاد",
+          "pos": "وسط",
+          "price": "4.0",
+          "photo": "https://api.fantasyeg.com/api/v1/assets/players/423.jpg?v=c7d55b96",
+          "clues": [
+            {
+              "n": 1,
+              "text": "وسط وسعره 4.0"
+            },
+            {
+              "n": 2,
+              "text": "نقطه في الفانتازي الموسم ده: 35"
+            },
+            {
+              "n": 3,
+              "text": "أهدافه: 1 · أسيستاته: 0"
+            },
+            {
+              "n": 4,
+              "text": "بيلعب في الاتحاد"
+            }
+          ]
+        }
+      },
+      "caption": "ده كان اللاعب ✅\nكام واحد عرفه؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-d2-2000-fb-feed",
       "publishAt": "2026-12-21T18:00:00Z",
       "slotCairo": "2026-12-21 20:00 Africa/Cairo",
