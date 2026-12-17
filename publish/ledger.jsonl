@@ -607,3 +607,13 @@
 {"ts":"2026-12-16T10:00:27.422Z","id":"gw11-d5-1200-ig-feed","state":"published","remoteId":"18124910039517054"}
 {"ts":"2026-12-16T22:51:45.493Z","id":"gw11-d5-results-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"7a723601bff2d34b4477123bf4154b433cbfe154a5cd97ab4eb8b7af75ab957d"}
 {"ts":"2026-12-16T22:51:48.060Z","id":"gw11-d5-results-fb-feed","state":"scheduled","remoteId":"122133427419405259","scheduledFor":"2026-12-16T23:10:14Z"}
+{"ts":"2026-12-17T03:06:31.666Z","id":"gw11-d6-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"2e403d81893dcf042c650f7920d514aff7fa5b962f8d8ef92ed7e3a0f90ccf35"}
+{"ts":"2026-12-17T03:06:34.085Z","id":"gw11-d6-1200-fb-feed","state":"scheduled","remoteId":"122133439563405259","scheduledFor":"2026-12-17T10:00:00Z"}
+{"ts":"2026-12-17T03:06:34.085Z","id":"gw11-d6-1300-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"8006f24dd45fd6d0f2bd7d3352b367abd59fd49024b2fe65805fb005075146dc"}
+{"ts":"2026-12-17T03:06:35.760Z","id":"gw11-d6-1300-fb-feed","state":"scheduled","remoteId":"122133439611405259","scheduledFor":"2026-12-17T11:00:00Z"}
+{"ts":"2026-12-17T03:06:35.761Z","id":"gw11-d6-1400-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"2fca1216e5ebfed10cc81c31ea9583bb0a300b53f79f6f0688026c24bafecdf8"}
+{"ts":"2026-12-17T03:06:37.433Z","id":"gw11-d6-1400-fb-feed","state":"scheduled","remoteId":"122133439659405259","scheduledFor":"2026-12-17T12:00:00Z"}
+{"ts":"2026-12-17T03:06:37.433Z","id":"gw11-d6-1600-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"660b897b5a60248aad9eeb77a433e92ed074943237a64b3cb99b879b458ba51c"}
+{"ts":"2026-12-17T03:06:39.058Z","id":"gw11-d6-1600-fb-feed","state":"scheduled","remoteId":"122133439707405259","scheduledFor":"2026-12-17T14:00:00Z"}
+{"ts":"2026-12-17T03:06:39.059Z","id":"gw11-d6-2000-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"761e25e2bb13eb582309c75897b9531b7f02f62e9c7793faf102543f82c16091"}
+{"ts":"2026-12-17T03:06:40.507Z","id":"gw11-d6-2000-fb-feed","state":"scheduled","remoteId":"122133439755405259","scheduledFor":"2026-12-17T18:00:00Z"}
