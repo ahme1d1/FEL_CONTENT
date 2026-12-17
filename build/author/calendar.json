@@ -24,7 +24,8 @@
         "kinds": [
           {
             "kind": "differentials",
-            "card": "differentialsV2"
+            "card": "differentialsV2",
+            "once": true
           }
         ],
         "platforms": [
@@ -46,11 +47,8 @@
         "kinds": [
           {
             "kind": "bestPicks",
-            "card": "bestPicksV2"
-          },
-          {
-            "kind": "compare",
-            "card": "compareV2"
+            "card": "bestPicksV2",
+            "once": true
           }
         ],
         "platforms": [
@@ -254,7 +252,8 @@
         "kinds": [
           {
             "kind": "differentials",
-            "card": "differentialsV2"
+            "card": "differentialsV2",
+            "once": true
           },
           {
             "kind": "mostSelected",
@@ -272,7 +271,8 @@
         "kinds": [
           {
             "kind": "bestPicks",
-            "card": "bestPicksV2"
+            "card": "bestPicksV2",
+            "once": true
           },
           {
             "kind": "difficulty",
@@ -304,7 +304,8 @@
         "kinds": [
           {
             "kind": "compare",
-            "card": "compareV2"
+            "card": "compareV2",
+            "once": true
           }
         ],
         "platforms": [
@@ -360,5 +361,5 @@
     "android": "https://play.google.com/store/apps/details?id=com.fantasyeg.app",
     "_source": "FEL_WEBSITE app/lib/seo.ts STORES. Owner call 2026-12-17: every call to action points to the app, not the website."
   },
-  "_quiz": "Owner call, 2026-12-17: the quiz runs ONCE per break (first off day, 18:00, answer 22:30). A new player every day still read as the same post every day. Not on the deadline eve. The poll (like vs heart) is dropped."
+  "_quiz": "Owner call, 2026-12-17: the quiz runs ONCE per break (first off day, 18:00, answer 22:30). A new player every day still read as the same post every day. Not on the deadline eve. The poll (like vs heart) is dropped. Owner call, 2026-12-17 (later): differentials, best picks and the comparison also run once per break — the first day of the break, or the eve when the eve is the whole break. Same format on two days counts as a repeat."
 }
