@@ -12,9 +12,9 @@
       "strategy": "fb-scheduled",
       "kind": "question",
       "media": {
-        "file": "2000-question-221d2848.jpg",
-        "sha256": "221d284875456fb48ab0a311010f53c83d5e10195299e146e1354a26822347c1",
-        "bytes": 107705,
+        "file": "2000-question-f2b7585d.jpg",
+        "sha256": "f2b7585dc8ac0ef17da8a7db1d0f9ccbeab92ff886663be78535602c1a8f50d3",
+        "bytes": 113908,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -109,9 +109,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-5191bd28.jpg",
-        "sha256": "5191bd2827a66449d21f76b42a2406741cc9a31d093c1f4305579da0056526e3",
-        "bytes": 87649,
+        "file": "1200-matchday-02f265ac.jpg",
+        "sha256": "02f265ac900758589adbc5b44b1363e2a6cd6b02dd7306372805500398c49802",
+        "bytes": 90096,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -208,9 +208,9 @@
       "strategy": "fb-scheduled",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-9f19e1f5.jpg",
-        "sha256": "9f19e1f50bb7aae53a3e164c8b2ed8c646a5d9c4726f4f333b8ba892f560948d",
-        "bytes": 150061,
+        "file": "1300-buildup-205ba794.jpg",
+        "sha256": "205ba7944a3f4c05f1deb10f814b0069b372f6be391237bcce30a8a7ed0c9198",
+        "bytes": 151269,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -329,9 +329,9 @@
       "strategy": "fb-scheduled",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-0cd2df13.jpg",
-        "sha256": "0cd2df13e3075c81c1750727bc0402b2012ffd7d64d684541d8587e0e8034a4d",
-        "bytes": 65607,
+        "file": "1400-deadline-15790ee6.jpg",
+        "sha256": "15790ee6710888f366d87457c3edadec0c788b129bd398cf8ca7ecf2bedb7ada",
+        "bytes": 67213,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -392,9 +392,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-81c3c80d.jpg",
-        "sha256": "81c3c80d507878f2b2e33233b3ade258c3fa1f08ee537ebba30e4d19095a58d5",
-        "bytes": 93909,
+        "file": "1200-matchday-c9a84b70.jpg",
+        "sha256": "c9a84b705a80875b7d0466565a954f3fcaf2bd415ed780e35257363194e565e0",
+        "bytes": 96315,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -491,9 +491,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-790a8642.jpg",
-        "sha256": "790a8642cf3429cd5a75241a04fff1a43345b5f479ed89eee47f6b931b78f8ba",
-        "bytes": 108875,
+        "file": "1200-matchday-eb3e8d1f.jpg",
+        "sha256": "eb3e8d1f964e4e1a4ccf9d1577c0bc9869e70e11f81d8474833b1d1af155bed6",
+        "bytes": 110336,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350

@@ -1145,9 +1145,9 @@
       "strategy": "fb-scheduled",
       "kind": "resultsFinal",
       "media": {
-        "file": "0110-results-7a723601.jpg",
-        "sha256": "7a723601bff2d34b4477123bf4154b433cbfe154a5cd97ab4eb8b7af75ab957d",
-        "bytes": 87511,
+        "file": "0110-results-12ec3273.jpg",
+        "sha256": "12ec3273672ac5b575a9c9fcdfe96b3e196d60a2ce1340201658f6749a0e9dce",
+        "bytes": 91864,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -1240,6 +1240,529 @@
       "link": null,
       "dependsOn": null,
       "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw11-d6-1200-fb-feed",
+      "publishAt": "2026-12-17T10:00:00Z",
+      "slotCairo": "2026-12-17 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "winner",
+      "media": {
+        "file": "1200-winner-2e403d81.jpg",
+        "sha256": "2e403d81893dcf042c650f7920d514aff7fa5b962f8d8ef92ed7e3a0f90ccf35",
+        "bytes": 128406,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_WINNER",
+        "engine": "v2",
+        "slug": "winner",
+        "data": {
+          "label": "الجولة 11",
+          "name": "Mohamed Fathy",
+          "team": "Mo Fathy",
+          "points": 82,
+          "lines": [
+            [
+              {
+                "name": "احمد عاطف",
+                "club": "ZED",
+                "points": 15,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "أشرف بنشرقي",
+                "club": "AHL",
+                "points": 18,
+                "captain": true,
+                "top": false
+              },
+              {
+                "name": "شيكو بانزا",
+                "club": "ZAM",
+                "points": 2,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "مصطفى زيكو",
+                "club": "PYR",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "اسلام محارب",
+                "club": "TLG",
+                "points": 2,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "كريم حافظ",
+                "club": "PYR",
+                "points": 6,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد هاني",
+                "club": "AHL",
+                "points": 8,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "طارق علاء",
+                "club": "ZED",
+                "points": 7,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "إبراهيم",
+                "club": "AHL",
+                "points": 2,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "الشيبي",
+                "club": "PYR",
+                "points": 6,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "علي لطفي",
+                "club": "ZED",
+                "points": 2,
+                "captain": false,
+                "top": false
+              }
+            ]
+          ]
+        }
+      },
+      "caption": "اكسب الجولة وخد تيشيرت ناديك 👕\nمبروك يا Mohamed Fathy 🏆",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw11-d6-1200-tiktok",
+      "publishAt": "2026-12-17T10:00:00Z",
+      "slotCairo": "2026-12-17 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "winner",
+      "media": {
+        "file": "1200-winner-story-425d887a.jpg",
+        "sha256": "425d887a294262ff94ba2988365a9ec3495970c0d408abbe5d455f81552fe6b9",
+        "bytes": 57769,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "D_STAT_1080_1920",
+        "slug": "winner-story",
+        "texts": {
+          "0": "الجولة 11",
+          "1": "Mohamed Fathy",
+          "2": "82 نقطة · وياخد تيشيرت ناديه"
+        },
+        "assets": {}
+      },
+      "caption": "بطل الجولة Mohamed Fathy 🏆",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw11-d6-1300-fb-feed",
+      "publishAt": "2026-12-17T11:00:00Z",
+      "slotCairo": "2026-12-17 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "podium",
+      "media": {
+        "file": "1300-podium-8006f24d.jpg",
+        "sha256": "8006f24dd45fd6d0f2bd7d3352b367abd59fd49024b2fe65805fb005075146dc",
+        "bytes": 109498,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PODIUM",
+        "engine": "v2",
+        "slug": "podium",
+        "data": {
+          "label": "الجولة 11",
+          "spots": [
+            {
+              "place": 2,
+              "team": "Zizoo",
+              "manager": "zizoo ahmed",
+              "points": 74,
+              "club": "AHL"
+            },
+            {
+              "place": 1,
+              "team": "Mo Fathy",
+              "manager": "Mohamed Fathy",
+              "points": 82,
+              "club": "AHL"
+            },
+            {
+              "place": 3,
+              "team": "الأهلي",
+              "manager": "Zeze Zima",
+              "points": 72,
+              "club": "AHL"
+            }
+          ]
+        }
+      },
+      "caption": "التلاتة اللي كسبوا الجولة 11 🏅",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw11-d6-1400-fb-feed",
+      "publishAt": "2026-12-17T12:00:00Z",
+      "slotCairo": "2026-12-17 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "playerOfRound",
+      "media": {
+        "file": "1400-player-2fca1216.jpg",
+        "sha256": "2fca1216e5ebfed10cc81c31ea9583bb0a300b53f79f6f0688026c24bafecdf8",
+        "bytes": 99405,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PLAYER_OF_ROUND",
+        "engine": "v2",
+        "slug": "player",
+        "data": {
+          "label": "الجولة 11",
+          "name": "احمد عاطف",
+          "pos": "مهاجم",
+          "club": "ZED",
+          "clubName": "زد",
+          "points": 15,
+          "photo": "https://api.fantasyeg.com/api/v1/assets/players/151.jpg?v=6f88715d"
+        }
+      },
+      "caption": "ده لاعب الجولة ⚡\nعندك ولا فاتك؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw11-d6-1600-fb-feed",
+      "publishAt": "2026-12-17T14:00:00Z",
+      "slotCairo": "2026-12-17 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "teamOfWeek",
+      "media": {
+        "file": "1600-team-of-week-660b897b.jpg",
+        "sha256": "660b897b5a60248aad9eeb77a433e92ed074943237a64b3cb99b879b458ba51c",
+        "bytes": 122200,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TEAM_OF_WEEK",
+        "engine": "v2",
+        "slug": "team-of-week",
+        "data": {
+          "label": "الجولة 11 · ⁦3-5-2⁩",
+          "total": 125,
+          "lines": [
+            [
+              {
+                "name": "احمد عاطف",
+                "club": "ZED",
+                "points": 15,
+                "captain": false,
+                "top": true
+              },
+              {
+                "name": "أرنولد إيبا",
+                "club": "MOD",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "البانوبي",
+                "club": "ZED",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "احمد شوشة",
+                "club": "GHZ",
+                "points": 12,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "مصطفى زيكو",
+                "club": "PYR",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "نور السيد",
+                "club": "GON",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "علي محمود",
+                "club": "AHL",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "محمد الدسوقي",
+                "club": "SMC",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد مغربي",
+                "club": "CRA",
+                "points": 10,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد حامد",
+                "club": "MOK",
+                "points": 9,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "صبحى سليمان",
+                "club": "ITT",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ]
+          ]
+        }
+      },
+      "caption": "أحسن 11 في الجولة 🔥\nعندك كام؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw11-d6-1600-tiktok",
+      "publishAt": "2026-12-17T14:00:00Z",
+      "slotCairo": "2026-12-17 16:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "teamOfWeek",
+      "media": {
+        "file": "1600-team-of-week-660b897b.jpg",
+        "sha256": "660b897b5a60248aad9eeb77a433e92ed074943237a64b3cb99b879b458ba51c",
+        "bytes": 122200,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TEAM_OF_WEEK",
+        "engine": "v2",
+        "slug": "team-of-week",
+        "data": {
+          "label": "الجولة 11 · ⁦3-5-2⁩",
+          "total": 125,
+          "lines": [
+            [
+              {
+                "name": "احمد عاطف",
+                "club": "ZED",
+                "points": 15,
+                "captain": false,
+                "top": true
+              },
+              {
+                "name": "أرنولد إيبا",
+                "club": "MOD",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "البانوبي",
+                "club": "ZED",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "احمد شوشة",
+                "club": "GHZ",
+                "points": 12,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "مصطفى زيكو",
+                "club": "PYR",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "نور السيد",
+                "club": "GON",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "علي محمود",
+                "club": "AHL",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "محمد الدسوقي",
+                "club": "SMC",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد مغربي",
+                "club": "CRA",
+                "points": 10,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد حامد",
+                "club": "MOK",
+                "points": 9,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "صبحى سليمان",
+                "club": "ITT",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ]
+          ]
+        }
+      },
+      "caption": "أحسن 11 في الجولة 🔥\nعندك كام؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw11-d6-2000-fb-feed",
+      "publishAt": "2026-12-17T18:00:00Z",
+      "slotCairo": "2026-12-17 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "topPlayers",
+      "media": {
+        "file": "2000-top-players-761e25e2.jpg",
+        "sha256": "761e25e2bb13eb582309c75897b9531b7f02f62e9c7793faf102543f82c16091",
+        "bytes": 117650,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TOP_PLAYERS",
+        "engine": "v2",
+        "slug": "top-players",
+        "data": {
+          "label": "الجولة 11",
+          "rows": [
+            {
+              "rank": 1,
+              "name": "احمد عاطف",
+              "club": "ZED",
+              "meta": "مهاجم · زد",
+              "points": 15
+            },
+            {
+              "rank": 2,
+              "name": "البانوبي",
+              "club": "ZED",
+              "meta": "لاعب وسط · زد",
+              "points": 13
+            },
+            {
+              "rank": 3,
+              "name": "احمد شوشة",
+              "club": "GHZ",
+              "meta": "لاعب وسط · المحلة",
+              "points": 12
+            },
+            {
+              "rank": 4,
+              "name": "صبحى سليمان",
+              "club": "ITT",
+              "meta": "حارس · الاتحاد",
+              "points": 11
+            },
+            {
+              "rank": 5,
+              "name": "محمد الدسوقي",
+              "club": "SMC",
+              "meta": "مدافع · سموحة",
+              "points": 11
+            }
+          ]
+        }
+      },
+      "caption": "دول أعلى نقط في الجولة 🔥\nعندك حد فيهم؟ 👀",
+      "link": null,
+      "dependsOn": null
     }
   ]
 }
