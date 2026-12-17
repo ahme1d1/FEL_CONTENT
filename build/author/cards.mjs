@@ -15,7 +15,7 @@
  * prose. `tests/author-cards.test.mjs` reads it and fails if any index here has moved.
  */
 
-import { COPY, gameweekLabel, kickoffTime, deadlinePhrase } from './labels.mjs'
+import { COPY, gameweekLabel, kickoffTime, deadlineCardPhrase } from './labels.mjs'
 import { cardName, shortName } from './names.mjs'
 
 const { cards: TEXT } = COPY
@@ -107,7 +107,7 @@ export function deadlineCard({ gameweek, deadline }) {
     slug: 'deadline',
     texts: {
       0: gameweekLabel(gameweek),
-      1: deadlinePhrase(deadline),
+      1: deadlineCardPhrase(deadline),
       2: TEXT.deadlineSubtitle,
     },
     assets: {},
@@ -135,7 +135,7 @@ export function statCard({ gameweek, hero, support }) {
  */
 export function buildUpCard({ gameweek, deadline }) {
   return {
-    ...statCard({ gameweek, hero: deadlinePhrase(deadline), support: TEXT.deadlineWord }),
+    ...statCard({ gameweek, hero: deadlineCardPhrase(deadline), support: TEXT.deadlineWord }),
     slug: 'buildup',
   }
 }
@@ -556,7 +556,7 @@ export function deadlineCardStory({ gameweek, deadline }) {
   return {
     card: 'H_DEADLINE_1080_1920',
     slug: 'deadline-story',
-    texts: { 0: gameweekLabel(gameweek), 1: deadlinePhrase(deadline), 2: TEXT.deadlineSubtitle },
+    texts: { 0: gameweekLabel(gameweek), 1: deadlineCardPhrase(deadline), 2: TEXT.deadlineSubtitle },
     assets: {},
   }
 }
@@ -574,7 +574,7 @@ export function statCardStory({ gameweek, hero, support }) {
 
 /** The build-up post, story shape. Same fact as the feed card: the deadline, large. */
 export function buildUpCardStory({ gameweek, deadline }) {
-  return { ...statCardStory({ gameweek, hero: deadlinePhrase(deadline), support: TEXT.deadlineWord }), slug: 'buildup-story' }
+  return { ...statCardStory({ gameweek, hero: deadlineCardPhrase(deadline), support: TEXT.deadlineWord }), slug: 'buildup-story' }
 }
 
 /** The prize post, story shape. Same rule: the manager is named either way. */

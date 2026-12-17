@@ -107,6 +107,8 @@ function captionVars({ window: w, day, data, publishAt }) {
     // `gwStandings[0]` while the card named someone else, so a caption congratulating one manager
     // could sit under a card showing another — they agreed only as long as both were rank 1.
     winner: data.shirtWinner?.name,
+    // Owner call 2026-12-17: calls to action point to the app, with both store links.
+    app: appLinksText(CALENDAR.appLinks),
   }
 }
 
@@ -320,6 +322,9 @@ const VERTICAL_PLATFORMS = new Set(['tiktok'])
  * @param {{window: object, data: object, authoredAt: string, calendar?: object}} input
  * @returns {{posts: object[], skipped: Array<{id: string, reason: string}>}}
  */
+/** Both store links, two lines, for captions that ask people to play (Facebook allows 4 lines). */
+export const appLinksText = (links) => `أندرويد: ${links.android}\nآيفون: ${links.ios}`
+
 export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
   const posts = []
   const skipped = []

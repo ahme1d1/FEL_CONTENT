@@ -11,7 +11,7 @@
  * showing a blank score is worse than no card.
  */
 
-import { cairoDate, cairoDay, cairoHour, clockPeriod, gameweekLabel, kickoffTime } from './labels.mjs'
+import { cairoDate, cairoDay, gameweekLabel, kickoffTime } from './labels.mjs'
 
 const MAX_ROWS = 10
 
@@ -38,7 +38,6 @@ export function matchdayV2Card({ gameweek, fixtures }) {
       fixtures: fixtures.map((f) => ({
         ...side(f),
         time: kickoffTime(f.kickoffAt),
-        period: clockPeriod(cairoHour(f.kickoffAt)),
       })),
     },
   }

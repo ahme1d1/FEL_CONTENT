@@ -81,14 +81,14 @@ export function differentials(data, ctx) {
       <div style="font-size:38px;font-weight:800">${esc(p.name)}</div>
       <div style="display:flex;align-items:center;gap:10px;font-size:24px;color:${T.dim}">${crest(ctx, p.club, 34)}${esc(p.clubName)} · ${esc(p.pos)} · ${esc(p.price)}</div>
       <div dir="ltr" style="margin-top:auto;font-size:80px;font-weight:800;color:${T.goldLight};${NUM};line-height:1">${esc(p.sel)}</div>
-      <div style="font-size:24px;color:${T.dim}">فورمة ${esc(p.form)}</div>
+      <div style="font-size:24px;color:${T.dim}">متوسط نقطه ${esc(p.form)}</div>
     </div>`,
   )
   return feedShell({
     tag: 'ديفرنشال',
     tone: 'tip',
     label: data.label,
-    body: `${heading('محدش واخد\nباله منهم', `فورمة عالية وأقل من ${data.ceiling} من المدربين معاهم`)}
+    body: `${heading('محدش واخد\nباله منهم', `متوسط نقط عالي وأقل من ${data.ceiling} من المدربين معاهم`)}
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;flex:1">${tiles.join('')}</div>`,
   })
 }
@@ -126,14 +126,14 @@ export function bestPicks(data, ctx) {
       ${avatar(ctx, p, 110)}
       <span style="font-size:42px;font-weight:800">${esc(p.name)}</span>
       <span style="font-size:26px;color:${T.dim}">${esc(p.clubName)} · ${esc(p.price)}</span>
-      <div style="margin-top:auto;display:flex;align-items:baseline;gap:10px"><span style="font-size:64px;font-weight:800;color:${T.goldLight};${NUM};line-height:1">${esc(p.form)}</span><span style="font-size:24px;color:${T.dim}">فورمة</span></div>
+      <div style="margin-top:auto;display:flex;align-items:baseline;gap:10px"><span style="font-size:64px;font-weight:800;color:${T.goldLight};${NUM};line-height:1">${esc(p.form)}</span><span style="font-size:24px;color:${T.dim}">متوسط نقطه</span></div>
     </div>`,
   )
   return feedShell({
     tag: 'أحسن اختيارات',
     tone: 'tip',
     label: data.label,
-    body: `${heading('الأقوى في كل مركز', `على حسب الفورمة قبل ${data.gameweek}`, { size: 88 })}
+    body: `${heading('الأقوى في كل مركز', `على حسب متوسط النقط قبل ${data.gameweek}`, { size: 88 })}
       <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">${tiles.join('')}</div>`,
   })
 }

@@ -4,6 +4,7 @@
  */
 
 import { T, esc, feedShell, rowHeight } from '../theme.mjs'
+import { clockTime } from './parts.mjs'
 
 /**
  * What the body has below the heading block: 1350 − 120 padding − 72 top bar − 90 footer − 64 gaps
@@ -48,7 +49,7 @@ export function matchday(data, ctx) {
       f,
       ctx,
       h,
-      middle: `<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span dir="ltr" style="font-size:${time}px;font-weight:800;font-variant-numeric:tabular-nums">${esc(f.time)}</span><span style="font-size:${Math.round(time / 2)}px;color:${T.dim}">${esc(f.period)}</span></div>`,
+      middle: `<div style="display:flex;align-items:center;justify-content:center">${clockTime(f.time, time)}</div>`,
     }),
   )
   const count = data.fixtures.length === 1 ? 'ماتش واحد' : data.fixtures.length === 2 ? 'ماتشين' : `${data.fixtures.length} ماتشات`

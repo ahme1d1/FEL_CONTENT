@@ -31,3 +31,12 @@ export function avatar(ctx, { photo, club }, size, ring = '') {
 
 export const panel = (inner, style = '') =>
   `<div style="background:${T.surface};border-radius:24px;${style}">${inner}</div>`
+
+/**
+ * A clock time on a card: «5:00» at full size with «PM» smaller beside it, held left-to-right so an
+ * Arabic card never shows «PM 5:00». `time` is the builder's "5:00 PM".
+ */
+export function clockTime(time, size, style = '') {
+  const [digits, ampm = ''] = String(time).split(' ')
+  return `<span dir="ltr" style="display:inline-flex;align-items:baseline;gap:${Math.round(size * 0.14)}px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;${style}"><span style="font-size:${size}px">${esc(digits)}</span><span style="font-size:${Math.round(size * 0.42)}px">${esc(ampm)}</span></span>`
+}

@@ -33,7 +33,7 @@ export function quiz(data) {
     tone: 'engage',
     body: `<div style="display:flex;align-items:center;gap:40px">${SILHOUETTE}<div style="font-size:100px;font-weight:800;line-height:1.05">مين<br>اللاعب ده؟</div></div>
       <div style="display:flex;flex-direction:column;gap:16px">${clueList(data.clues)}</div>
-      <div style="font-size:30px;color:${T.dim};margin-top:auto">الإجابة النهارده الساعة 10:30 بالليل</div>`,
+      <div style="font-size:30px;color:${T.dim};margin-top:auto">الإجابة النهارده الساعة ${esc(data.answerAt)}</div>`,
   })
 }
 
@@ -159,26 +159,40 @@ export function roundNumbers(data, ctx) {
 
 /* ── join the app ── */
 
-const PITCH = ['اختار 15 لاعب من الدوري', 'نقطك من ماتشات الدوري الحقيقية', 'أول كل جولة ياخد تيشيرت ناديه']
 
-export function joinApp() {
-  const bullets = PITCH.map(
-    (t) => `<div style="display:flex;align-items:center;gap:16px"><span style="width:14px;height:14px;border-radius:50%;background:${T.gold};flex-shrink:0"></span>${esc(t)}</div>`,
-  ).join('')
-  const badge = (t) => `<span style="padding:16px 28px;border-radius:14px;background:${T.text};color:${T.bg};font-size:28px;font-weight:700">${t}</span>`
-  // The canvas left a slot here for an app screenshot. Until one is supplied, the phone shows the
-  // mark: a drawn phone with an empty screen would read as a missing image.
-  const phone = `<div style="width:340px;aspect-ratio:9/19.5;border-radius:40px;border:10px solid ${T.surface2};background:${T.surface};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;flex-shrink:0">${logo(160)}<div dir="ltr" style="font-size:30px;font-weight:800;color:${T.gold}">Fantasy <span style="color:${T.decor};font-weight:400">|</span> EG</div></div>`
+const APPLE = '<path d="M17.05 12.04c-.03-3.05 2.49-4.51 2.6-4.58-1.42-2.07-3.62-2.36-4.4-2.39-1.86-.19-3.65 1.1-4.6 1.1-.96 0-2.42-1.08-4-1.05-2.04.03-3.95 1.19-5 3.02-2.13 3.69-.55 9.13 1.53 12.12 1.02 1.46 2.21 3.1 3.79 3.04 1.53-.06 2.1-.99 3.94-.99 1.84 0 2.36.99 3.97.96 1.65-.03 2.69-1.48 3.69-2.94 1.16-1.69 1.64-3.32 1.66-3.41-.04-.02-3.18-1.22-3.21-4.85zM14.04 3.4C14.86 2.4 15.42 1 15.27 0c-.86.04-1.94.58-2.79 1.59-.77.88-1.45 2.32-1.27 3.27.97.07 1.96-.49 2.83-1.46z"/>'
+const ANDROID = '<path d="M17.6 9.48l1.84-3.18a.39.39 0 00-.14-.54.39.39 0 00-.54.14l-1.86 3.22A11.93 11.93 0 0012 8a11.93 11.93 0 00-4.9 1.12L5.24 5.9a.39.39 0 00-.54-.14.39.39 0 00-.14.54L6.4 9.48A11.4 11.4 0 001 18h22a11.4 11.4 0 00-5.4-8.52zM7 15.25a.95.95 0 110-1.9.95.95 0 010 1.9zm10 0a.95.95 0 110-1.9.95.95 0 010 1.9z"/>'
+
+/** A store button the way the website draws it (FEL_WEBSITE marketing/DownloadBadge.vue). */
+const storeButton = ({ icon, fill, top, main }) =>
+  `<div style="display:flex;align-items:center;justify-content:center;gap:20px;height:120px;padding:0 28px;border-radius:24px;background:${T.surface};border:2px solid rgba(231,178,73,0.35)">
+    <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true" style="fill:${fill};flex-shrink:0">${icon}</svg>
+    <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:22px;color:${T.dim}">${top}</span><span style="font-size:38px;font-weight:800;line-height:1.1">${main}</span></div>
+  </div>`
+
+export function joinApp(data, ctx) {
+  // The real app, big enough to read on a phone feed: the squad screen from the Play listing,
+  // zoomed onto the pitch. Its header (a dated deadline) stays outside the frame, so the card never
+  // carries a stale time. The phone rises from behind the store buttons.
+  const phone = `<div style="position:relative;flex:1;min-height:0;display:flex;justify-content:center;overflow:hidden">
+    <div style="position:absolute;top:0;width:560px;height:calc(100% + 60px);border-radius:64px 64px 0 0;border:16px solid #22324A;border-bottom:0;background:#0B1420;overflow:hidden;box-shadow:0 0 160px rgba(231,178,73,0.22)">
+      <img src="${ctx.appShot('squad.jpg')}" alt="" style="display:block;width:118%;margin-inline-start:-9%;margin-top:-50%">
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(to bottom,rgba(11,20,32,0),${T.bg})"></div>
+  </div>`
   return feedShell({
     tag: 'العب معانا',
     tone: 'tip',
-    body: `<div style="flex:1;display:flex;gap:40px;align-items:center">
-      <div style="flex:1;display:flex;flex-direction:column;gap:32px">
-        <div style="font-size:84px;font-weight:800;line-height:1.1">اعمل فريقك في الدوري المصري</div>
-        <div style="display:flex;flex-direction:column;gap:18px;font-size:32px">${bullets}</div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap">${badge('App Store')}${badge('Google Play')}</div>
+    body: `<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:28px">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:80px;font-weight:800;line-height:1.3">اعمل فريقك في الدوري المصري</div>
+        <div style="font-size:32px;color:${T.dim}">اختار 15 لاعب · نقطك من الماتشات الحقيقية</div>
       </div>
       ${phone}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        ${storeButton({ icon: ANDROID, fill: '#A4C639', top: 'نزّلها من', main: 'جوجل بلاي' })}
+        ${storeButton({ icon: APPLE, fill: T.text, top: 'حمّلها من', main: 'آب ستور' })}
+      </div>
     </div>`,
   })
 }

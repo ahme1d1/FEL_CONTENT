@@ -55,9 +55,15 @@ function crest(code) {
   return crestCache.get(code)
 }
 
+/** An app screenshot from assets/app, inlined. Names are fixed by the templates, never by data. */
+const appShot = (name) => {
+  if (!/^[a-z-]+\.jpg$/.test(name)) throw new Error(`not an app screenshot name: ${name}`)
+  return `data:image/jpeg;base64,${b64(join(HERE, 'assets/app', name))}`
+}
+
 /** A job's whole page: fonts, a reset, and the card. 800 is the heaviest weight a card uses. */
 export function pageHtml(job, faces = fontFaces()) {
-  const card = renderCardHtml(job.card, job.data, { crest, photo: (url) => url })
+  const card = renderCardHtml(job.card, job.data, { crest, photo: (url) => url, appShot })
   return `<!doctype html><html><head><meta charset="utf-8"><style>${faces}*{margin:0;padding:0;box-sizing:border-box}body{background:#0B1420}</style></head><body>${card}</body></html>`
 }
 

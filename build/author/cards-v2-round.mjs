@@ -9,7 +9,7 @@
  * where they were, in plan.mjs's adapters, so a v2 card waits for exactly what its v1 card did.
  */
 
-import { cairoDate, cairoDay, cairoHour, clockPeriod, gameweekLabel, kickoffTime } from './labels.mjs'
+import { cairoDate, cairoDay, gameweekLabel, kickoffTime } from './labels.mjs'
 import { cardName, shortName } from './names.mjs'
 import { POSITION, playerView } from './cards-v2-tips.mjs'
 
@@ -54,7 +54,6 @@ export function buildUpV2Card({ gameweek, deadline, fixtures }) {
     gameweek: gameweekLabel(gameweek),
     deadlineDay: `${cairoDay(deadline)} ${cairoDate(deadline)}`,
     deadlineTime: kickoffTime(deadline),
-    deadlinePeriod: clockPeriod(cairoHour(deadline)),
     fixtures: [...rows]
       .sort((a, b) => a.kickoffAt.localeCompare(b.kickoffAt))
       .map((f) => ({ home: f.home, homeName: f.homeClub?.short ?? f.home, away: f.away, awayName: f.awayClub?.short ?? f.away })),
@@ -76,7 +75,6 @@ export function deadlineV2Card({ gameweek, deadline, publishAt, untilDeadline })
     title: `فاضل ${untilDeadline}`,
     share: Math.min(1, Math.floor(hours) / RING_HOURS),
     time: kickoffTime(deadline),
-    period: clockPeriod(cairoHour(deadline)),
     day: `${cairoDay(deadline)} ${cairoDate(deadline)}`,
   })
 }

@@ -71,7 +71,7 @@ export function feedShell({ tag, tone = 'neutral', label = '', body, sponsor = f
   <div style="display:flex;justify-content:space-between;align-items:center;height:90px;border-top:2px solid ${T.line};padding-top:22px;box-sizing:border-box">
     <div dir="ltr" style="font-size:30px;font-weight:800;color:${T.gold};letter-spacing:0.02em">Fantasy <span style="color:${T.decor};font-weight:400">|</span> EG</div>
     ${sponsor ? `<div style="border:2px dashed ${T.decor};border-radius:12px;padding:10px 24px;font-size:22px;color:${T.dim}">مساحة الراعي الرسمي</div>` : ''}
-    <div dir="ltr" style="font-size:26px;color:${T.dim}">fantasyeg.com</div>
+    <div style="display:flex;align-items:center;gap:12px;font-size:24px;color:${T.dim}"><span style="font-weight:700;color:${T.text}">حمّل التطبيق</span><span dir="ltr">App Store · Google Play</span></div>
   </div>
 </div>`
 }

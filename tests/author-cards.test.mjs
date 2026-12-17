@@ -48,8 +48,8 @@ test('the matchday card lays a fixture out as home, kickoff, away from t2', () =
   const s = matchdayCard({ gameweek: 4, fixtures: TWO })
   assert.equal(s.card, 'A_MATCHDAY_2_rows')
   assert.equal(s.texts[0], 'الجولة الرابعة')
-  assert.deepEqual([s.texts[2], s.texts[3], s.texts[4]], ['الأهلي', '5:00', 'الزمالك'])
-  assert.deepEqual([s.texts[5], s.texts[6], s.texts[7]], ['بيراميدز', '8:00', 'إنبي'])
+  assert.deepEqual([s.texts[2], s.texts[3], s.texts[4]], ['الأهلي', '5:00 PM', 'الزمالك'])
+  assert.deepEqual([s.texts[5], s.texts[6], s.texts[7]], ['بيراميدز', '8:00 PM', 'إنبي'])
   assert.deepEqual(s.assets, { 0: 'AHL', 1: 'ZAM', 2: 'PYR', 3: 'ENP' })
 })
 
@@ -88,7 +88,7 @@ test('the deadline card says the deadline out loud', () => {
   const s = deadlineCard({ gameweek: 4, deadline: '2026-09-07T13:00:00Z' })
   assert.deepEqual(s.texts, {
     0: 'الجولة الرابعة',
-    1: 'الاتنين 4 العصر',
+    1: 'الاتنين 4:00 PM',
     2: 'آخر ميعاد لتغيير فريقك',
   })
 })

@@ -5,7 +5,7 @@
  */
 
 import { T, esc, feedShell, logo } from '../theme.mjs'
-import { avatar, crest, heading, panel } from './parts.mjs'
+import { avatar, clockTime, crest, heading, panel } from './parts.mjs'
 import { pitch } from './pitch.mjs'
 
 const NUM = 'font-variant-numeric:tabular-nums'
@@ -17,7 +17,7 @@ export function captain(data, ctx) {
   const sub = (p, size) =>
     `<div style="display:flex;align-items:center;gap:12px;font-size:${size}px;color:${T.dim}">${crest(ctx, p.club, size + 12)}${esc(p.clubName)}${p.against ? ` · ${esc(p.against)}` : ''}</div>`
   const form = (p, size, ink) =>
-    `<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:${size}px;font-weight:800;color:${ink};${NUM};line-height:1">${esc(p.form)}</span><span style="font-size:22px;color:${T.dim}">الفورمة</span></div>`
+    `<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:${size}px;font-weight:800;color:${ink};${NUM};line-height:1">${esc(p.form)}</span><span style="font-size:22px;color:${T.dim}">متوسط نقطه</span></div>`
   const top = `<div style="display:flex;align-items:center;gap:32px;background:${T.surface};border-radius:24px;padding:28px 32px">
     <div style="position:relative">${avatar(ctx, hero, 170, T.gold)}<span style="position:absolute;bottom:-4px;left:-4px;width:60px;height:60px;border-radius:50%;background:${T.gold};color:${T.goldInk};font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center">C</span></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="font-size:52px;font-weight:800">${esc(hero.name)}</div>${sub(hero, 28)}</div>
@@ -53,10 +53,10 @@ export function buildUp(data, ctx) {
     body: `<div style="font-size:96px;font-weight:800;line-height:1.2">${esc(data.gameweek)}<br>قربت</div>
       <div style="display:flex;align-items:center;justify-content:space-between;background:${T.surface};border-radius:24px;padding:28px 36px;border-top:8px solid ${T.live}">
         <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:28px;color:${T.liveText};font-weight:700">الديدلاين</span><span style="font-size:40px;font-weight:800">${esc(data.deadlineDay)}</span></div>
-        <div style="display:flex;align-items:baseline;gap:12px"><span dir="ltr" style="font-size:88px;font-weight:800;line-height:1;${NUM}">${esc(data.deadlineTime)}</span><span style="font-size:32px;color:${T.dim}">${esc(data.deadlinePeriod)}</span></div>
+        ${clockTime(data.deadlineTime, 88)}
       </div>
       <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-content:start">${rows.join('')}</div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:14px;height:88px;border-radius:20px;background:linear-gradient(150deg,${T.goldLight},${T.gold});color:${T.goldInk};font-size:36px;font-weight:800">جهّز فريقك على <span dir="ltr">fantasyeg.com</span></div>`,
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;height:88px;border-radius:20px;background:linear-gradient(150deg,${T.goldLight},${T.gold});color:${T.goldInk};font-size:36px;font-weight:800">جهّز فريقك على التطبيق</div>`,
   })
 }
 
@@ -78,8 +78,7 @@ export function deadline(data) {
           <circle cx="280" cy="280" r="260" fill="none" stroke="${T.live}" stroke-width="20" stroke-linecap="round" stroke-dasharray="${arc} ${Math.round(RING)}" transform="rotate(-90 280 280)"></circle>
         </svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
-          <div dir="ltr" style="font-size:170px;font-weight:800;line-height:1;${NUM}">${esc(data.time)}</div>
-          <div style="font-size:44px;font-weight:700;color:${T.dim}">${esc(data.period)}</div>
+          ${clockTime(data.time, 150)}
         </div>
       </div>
       <div style="font-size:36px;font-weight:600;color:${T.dim}">${esc(data.day)} · قبل أول ماتش بساعة</div>
