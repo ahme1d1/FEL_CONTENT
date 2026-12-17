@@ -43,31 +43,40 @@ export function gameweekLabel(gw) {
   return COPY.gameweekLabel.replace('{ordinal}', ordinal)
 }
 
-/** A kickoff as the matchday card writes it: 12-hour, no period. 17:00 Cairo is "5:00". */
-export function kickoffTime(iso) {
-  const { hour, minute } = cairoHourMinute(iso)
-  return `${hour % 12 === 0 ? 12 : hour % 12}:${String(minute).padStart(2, '0')}`
-}
-
-/** The part of the day a Cairo hour falls in, in Egyptian: الصبح · الضهر · العصر · بالليل. */
-export function clockPeriod(hour) {
-  const band = COPY.clockPeriods.find((p) => hour >= p.from && hour <= p.to)
-  if (!band) throw new Error(`No clock period covers hour ${hour}.`)
-  return band.word
-}
+/** Left-to-right mark: keeps «5:00 PM» from reading «PM 5:00» inside an Arabic line. */
+const LRM = '\u200E'
 
 /**
- * A deadline read the way it is said out loud: "الاتنين 4 العصر".
- *
- * Minutes are spoken only when there are any, because every deadline this season falls on the
- * hour and "4:00 العصر" reads like a train timetable.
+ * A Cairo clock time as people read it: 12-hour with English AM/PM. 17:00 Cairo is "5:00 PM".
+ * Owner call 2026-12-17: never 24-hour, never a period word (العصر, بالليل…).
  */
-export function deadlinePhrase(iso) {
+export function kickoffTime(iso) {
   const { hour, minute } = cairoHourMinute(iso)
-  const day = COPY.cairoDays[WEEKDAY_INDEX[CAIRO_WEEKDAY.format(new Date(iso))]]
+  return clock12(hour, minute)
+}
+
+/** "22:30" → "10:30 PM", for slot times written in 24-hour config. */
+export const slotClock = (hm) => {
+  const [hour, minute] = hm.split(':').map(Number)
+  return clock12(hour, minute)
+}
+
+function clock12(hour, minute) {
   const twelve = hour % 12 === 0 ? 12 : hour % 12
-  const clock = minute === 0 ? `${twelve}` : `${twelve}:${String(minute).padStart(2, '0')}`
-  return `${day} ${clock} ${clockPeriod(hour)}`
+  return `${twelve}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`
+}
+
+/** A clock time to sit inside Arabic text (captions, sentences on a card), held left-to-right. */
+export const inlineClock = (time) => `${LRM}${time}${LRM}`
+
+/** A deadline as a caption says it: «الاتنين 4:00 PM», the time held left-to-right. */
+export function deadlinePhrase(iso) {
+  return `${cairoDay(iso)} ${inlineClock(kickoffTime(iso))}`
+}
+
+/** The same deadline for a v1 card slot, which lays the text out itself: no direction marks. */
+export function deadlineCardPhrase(iso) {
+  return `${cairoDay(iso)} ${kickoffTime(iso)}`
 }
 
 const CAIRO_DMY = new Intl.DateTimeFormat('en-GB', {
@@ -86,9 +95,6 @@ export function cairoDate(iso) {
   const [day, month] = CAIRO_DMY.format(new Date(iso)).split('/').map(Number)
   return `${day} ${COPY.cairoMonths[month - 1]}`
 }
-
-/** The Cairo hour of an instant, for `clockPeriod`. */
-export const cairoHour = (iso) => cairoHourMinute(iso).hour
 
 /**
  * «جولة» · «جولتين» · «3 جولات» · «11 جولة», for «ترتيب الدوري بعد جولتين».

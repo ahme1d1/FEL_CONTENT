@@ -44,7 +44,7 @@ test('the captain card takes three candidates, armband on the first, each agains
 test('the build-up card carries the deadline and the round’s fixtures in kickoff order', () => {
   const src = buildUpV2Card({ gameweek: 12, deadline: '2026-12-22T14:00:00Z', fixtures: ROUND })
   assert.equal(src.data.deadlineDay, 'التلات 22 ديسمبر')
-  assert.equal(src.data.deadlineTime, '4:00')
+  assert.equal(src.data.deadlineTime, '4:00 PM')
   assert.equal(src.data.fixtures[0].home, 'ABQ')
   clean(render(src))
 })

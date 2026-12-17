@@ -7,7 +7,7 @@
  * refusal rather than a card with a hole in it.
  */
 
-import { cairoDate, cairoDay, cairoHour, clockPeriod, gameweekLabel, kickoffTime } from './labels.mjs'
+import { cairoDate, cairoDay, gameweekLabel, inlineClock, kickoffTime, slotClock } from './labels.mjs'
 import { cardName } from './names.mjs'
 import { POSITION, playerView } from './cards-v2-tips.mjs'
 
@@ -55,10 +55,17 @@ const clues = ({ player, stats }) => [
   `بيلعب في ${player.clubShort ?? player.club}`,
 ]
 
+/** The off-day slot the answer goes out in (calendar.json `days.offDay`), printed on the quiz card. */
+export const QUIZ_ANSWER_SLOT = '22:30'
+
 export function quizV2Card(input) {
   const pick = quizPick(input)
   // `playerId` is not drawn; it is what quiz-history.mjs reads back to keep the season free of repeats.
-  return card('V2_QUIZ', 'quiz', { playerId: pick.player.id, clues: clues(pick).map((text, i) => ({ n: i + 1, text })) })
+  return card('V2_QUIZ', 'quiz', {
+    playerId: pick.player.id,
+    answerAt: inlineClock(slotClock(QUIZ_ANSWER_SLOT)),
+    clues: clues(pick).map((text, i) => ({ n: i + 1, text })),
+  })
 }
 
 export function quizAnswerV2Card(input) {
@@ -125,7 +132,7 @@ export function compareV2Card({ gameweek, players, fixtures, pair = 0 }) {
     b: playerView(b, { maxChars: 14 }),
     rows: [
       { label: 'السعر', a: one(a.price), b: one(b.price), win: '' },
-      { label: 'الفورمة', a: one(a.form), b: one(b.form), win: better(a.form, b.form) },
+      { label: 'متوسط النقط', a: one(a.form), b: one(b.form), win: better(a.form, b.form) },
       { label: 'نقاط الموسم', a: String(a.total), b: String(b.total), win: better(a.total, b.total) },
       { label: 'في فرق المدربين', a: `${one(a.sel)}%`, b: `${one(b.sel)}%`, win: '' },
       { label: 'الماتش الجاي', a: opponent(a.club, fixtures), b: opponent(b.club, fixtures), win: '' },
@@ -181,8 +188,8 @@ export function joinAppV2Card() {
 
 /* ─────────────────────────── predict & golden match ─────────────────────────── */
 
-/** «الخميس 24 ديسمبر · 8:00 بالليل». */
-const kickoffLine = (iso) => `${cairoDay(iso)} ${cairoDate(iso)} · ${kickoffTime(iso)} ${clockPeriod(cairoHour(iso))}`
+/** «الخميس 24 ديسمبر · 8:00 PM». */
+const kickoffLine = (iso) => `${cairoDay(iso)} ${cairoDate(iso)} · ${inlineClock(kickoffTime(iso))}`
 
 const upcoming = (fixtures) =>
   need(fixtures, 'fixtures')
@@ -229,7 +236,7 @@ export function goldenMatchV2Card({ gameweek, fixtures, standings }) {
         homeName: f.homeClub?.short ?? f.home,
         away: f.away,
         awayName: f.awayClub?.short ?? f.away,
-        when: `${cairoDay(f.kickoffAt)} ${kickoffTime(f.kickoffAt)} ${clockPeriod(cairoHour(f.kickoffAt))}`,
+        when: `${cairoDay(f.kickoffAt)} ${inlineClock(kickoffTime(f.kickoffAt))}`,
       })),
   })
 }

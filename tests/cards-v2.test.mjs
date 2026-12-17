@@ -32,8 +32,8 @@ test('a v2 matchday source carries data, not numbered slots', () => {
     day: 'التلات',
     date: '22 ديسمبر',
     fixtures: [
-      { home: 'ABQ', homeName: 'أبو قير', away: 'WDY', awayName: 'دجلة', time: '5:00', period: 'العصر' },
-      { home: 'AHL', homeName: 'الأهلي', away: 'ASY', awayName: 'أسيوط', time: '8:00', period: 'بالليل' },
+      { home: 'ABQ', homeName: 'أبو قير', away: 'WDY', awayName: 'دجلة', time: '5:00 PM' },
+      { home: 'AHL', homeName: 'الأهلي', away: 'ASY', awayName: 'أسيوط', time: '8:00 PM' },
     ],
   })
 })

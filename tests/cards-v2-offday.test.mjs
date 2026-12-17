@@ -26,7 +26,7 @@ import {
 import { OFFDAY_BUILDERS } from '../build/author/offday-builders.mjs'
 import { renderCardHtml, V2_CARDS } from '../build/cards-v2/templates/index.mjs'
 
-const ctx = { crest: (code) => `crest:${code}`, photo: (url) => `photo:${url}` }
+const ctx = { crest: (code) => `crest:${code}`, photo: (url) => `photo:${url}`, appShot: (name) => `app:${name}` }
 const render = (src) => renderCardHtml(src.card, src.data, ctx)
 
 // The API's /players shape, as sources-offday.mjs hands it on.
@@ -278,7 +278,7 @@ test('each predict card asks about the next fixture in kickoff order, and never 
   const second = predictV2Card({ gameweek: 12, fixtures: ROUND, page: 1 })
   assert.equal(first.data.home.club, 'ABQ')
   assert.notEqual(JSON.stringify(first.data), JSON.stringify(second.data))
-  assert.equal(first.data.when, 'التلات 22 ديسمبر · 5:00 العصر')
+  assert.equal(first.data.when, 'التلات 22 ديسمبر · \u200E5:00 PM\u200E')
   assert.doesNotMatch(render(first), /اكسب/)
   assert.throws(() => predictV2Card({ gameweek: 12, fixtures: ROUND, page: 4 }), /no fixture left/)
 })

@@ -570,11 +570,14 @@ test('a two-week break never posts the same card twice', () => {
   const drawn = off.map((p) => JSON.stringify(p.source))
   const twice = drawn.filter((d, i) => drawn.indexOf(d) !== i)
   assert.deepEqual(twice, [], 'a card was drawn twice')
-  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders', 'question']
+  // Owner call 2026-12-17: the quiz and its answer run once per break, and there is no poll.
+  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders', 'question', 'quiz', 'quizAnswer']
+  assert.equal(off.filter((p) => p.kind === 'quiz').length, 1, 'the quiz runs once in the break')
+  assert.equal(off.filter((p) => p.kind === 'poll').length, 0, 'the poll is dropped')
   for (const kind of once) assert.ok(off.filter((p) => p.kind === kind).length <= 1, `${kind} ran twice`)
 })
 
-test('the deadline eve carries eight posts, continuing the break’s count', () => {
+test('the deadline eve carries six posts, continuing the break’s count', () => {
   const window = contentWindow({
     gameweek: 12,
     fixtures: [fx('AHL', 'ZAM', '2026-12-22T15:00:00.000Z')],
@@ -584,5 +587,6 @@ test('the deadline eve carries eight posts, continuing the break’s count', () 
   const lastOff = window.days.filter((d) => d.roles.includes('off')).at(-1)
   assert.equal(eve.offOrdinal, lastOff.offOrdinal + 1)
   const slots = CALENDAR.days.middle.map((e) => e.slot)
-  assert.deepEqual(slots, ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00', '22:30'])
+  // The quiz runs once per break, on its first day, never on the eve (owner call 2026-12-17).
+  assert.deepEqual(slots, ['12:00', '13:00', '14:00', '16:00', '20:00', '21:00'])
 })

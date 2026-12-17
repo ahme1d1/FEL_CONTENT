@@ -224,11 +224,6 @@
       "message": "SHOW_SIMULATED_COMPETITION is false."
     },
     {
-      "id": "device-requirements",
-      "pattern": "آيفون|أندرويد|iPhone|Android",
-      "message": "App-store requirements for an app that does not exist."
-    },
-    {
       "id": "league-cap",
       "pattern": "دوري\\s+خاص[^\\n]{0,20}(?<![0-9])[0-9]{1,2}\\s*(فريق|مدير|عضو)",
       "message": "Site says 2-20, API allows 50. Say دوري خاص بكود دعوة with no number."

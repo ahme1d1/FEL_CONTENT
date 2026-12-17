@@ -21,9 +21,10 @@ const VARS = {
   played: 'ماتشين',
   remaining: '4 ماتشات',
   rounds: 'جولتين',
-  deadline: 'الاتنين 4 العصر',
+  deadline: 'الاتنين \u200E4:00 PM\u200E',
   untilDeadline: 'ساعتين',
   gw: 'الجولة الرابعة',
+  app: 'أندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446',
 }
 const fill = (t) => t.replace(/\{(\w+)\}/g, (whole, key) => (key in VARS ? VARS[key] : whole))
 
@@ -64,7 +65,9 @@ test('only engagement kinds close on a question', () => {
     if (asksQuestion(kind)) continue
     for (const [platform, variants] of Object.entries(byPlatform)) {
       for (const raw of variants) {
-        assert.ok(!/[?؟]/.test(fill(raw)), `${kind}/${platform} is informational but asks: ${raw}`)
+        // A store link's «?id=» is a URL, not a question.
+        const words = fill(raw).replace(/https?:\/\/\S+/g, '')
+        assert.ok(!/[?؟]/.test(words), `${kind}/${platform} is informational but asks: ${raw}`)
       }
     }
   }
@@ -91,7 +94,7 @@ test('every off-day caption passes the linter in every variant', () => {
     for (const { kind } of entry.kinds) {
       TEMPLATES.kinds[kind].facebook.forEach((_, i) => {
         assert.doesNotThrow(() =>
-          captionFor({ kind, platform: 'facebook', gameweek: 12, dayIndex: i, vars: { gw: 'الجولة 12', rounds: '11 جولة', deadline: 'التلات 4 العصر' } }),
+          captionFor({ kind, platform: 'facebook', gameweek: 12, dayIndex: i, vars: { gw: 'الجولة 12', rounds: '11 جولة', deadline: 'التلات \u200E4:00 PM\u200E', app: 'أندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446' } }),
         )
       })
     }
