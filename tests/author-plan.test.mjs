@@ -566,12 +566,14 @@ test('a two-week break never posts the same card twice', () => {
   const eve = window.days.find((d) => d.roles.includes('middle'))
   // Facebook only: the same post going to TikTok as well is one post, not a repeat on the page.
   const off = posts.filter((p) => p.platform === 'facebook' && (/-o\d{4}-/.test(p.id) || p.id.startsWith(`gw12-d${eve.index}-`)))
-  assert.ok(new Set(off.map((p) => p.id.slice(5, 10))).size >= 12, 'the break is covered day after day')
+  // Owner call 2026-12-17: no format twice in a break, so a long break thins out rather than repeats.
+  // With no price moves and one fixture to predict, this break's once-only formats fill its first four days.
+  assert.ok(new Set(off.map((p) => p.id.slice(5, 10))).size >= 4, 'the break opens with a full slate')
   const drawn = off.map((p) => JSON.stringify(p.source))
   const twice = drawn.filter((d, i) => drawn.indexOf(d) !== i)
   assert.deepEqual(twice, [], 'a card was drawn twice')
   // Owner call 2026-12-17: the quiz and its answer run once per break, and there is no poll.
-  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders', 'question', 'quiz', 'quizAnswer']
+  const once = ['injuries', 'mostSelected', 'difficulty', 'joinApp', 'leagueTable', 'leaderboard', 'roundNumbers', 'assistLeaders', 'goalLeaders', 'cleanSheetLeaders', 'question', 'quiz', 'quizAnswer', 'differentials', 'bestPicks', 'compare']
   assert.equal(off.filter((p) => p.kind === 'quiz').length, 1, 'the quiz runs once in the break')
   assert.equal(off.filter((p) => p.kind === 'poll').length, 0, 'the poll is dropped')
   for (const kind of once) assert.ok(off.filter((p) => p.kind === kind).length <= 1, `${kind} ran twice`)
