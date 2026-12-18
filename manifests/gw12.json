@@ -589,6 +589,115 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-o1219-1600-fb-feed",
+      "publishAt": "2026-12-19T14:00:00Z",
+      "slotCairo": "2026-12-19 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "difficulty",
+      "media": {
+        "file": "1600-difficulty-37a16b26.jpg",
+        "sha256": "37a16b2697536b3decae433534bdee02748f429dc9dfc823ff0fae5526eb5b63",
+        "bytes": 159109,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_DIFFICULTY",
+        "engine": "v2",
+        "slug": "difficulty",
+        "data": {
+          "label": "الجولة 12",
+          "rows": [
+            {
+              "home": "ABQ",
+              "homeName": "أبو قير",
+              "homeDifficulty": 2,
+              "away": "WDY",
+              "awayName": "دجلة",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "ASY",
+              "homeName": "أسيوط",
+              "homeDifficulty": 2,
+              "away": "ENP",
+              "awayName": "إنبي",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "GHZ",
+              "homeName": "المحلة",
+              "homeDifficulty": 2,
+              "away": "MOK",
+              "awayName": "مقاولون",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "NBE",
+              "homeName": "البنك",
+              "homeDifficulty": 2,
+              "away": "QAN",
+              "awayName": "القناة",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "homeDifficulty": 2,
+              "away": "GON",
+              "awayName": "الجونة",
+              "awayDifficulty": 4
+            },
+            {
+              "home": "SMC",
+              "homeName": "سموحة",
+              "homeDifficulty": 5,
+              "away": "PYR",
+              "awayName": "بيراميدز",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "ZAM",
+              "homeName": "الزمالك",
+              "homeDifficulty": 2,
+              "away": "TLG",
+              "awayName": "الطلائع",
+              "awayDifficulty": 5
+            },
+            {
+              "home": "ITT",
+              "homeName": "الاتحاد",
+              "homeDifficulty": 2,
+              "away": "ZED",
+              "awayName": "زد",
+              "awayDifficulty": 4
+            },
+            {
+              "home": "CRA",
+              "homeName": "سيراميكا",
+              "homeDifficulty": 5,
+              "away": "AHL",
+              "awayName": "الأهلي",
+              "awayDifficulty": 4
+            },
+            {
+              "home": "PTJ",
+              "homeName": "بتروجيت",
+              "homeDifficulty": 2,
+              "away": "MOD",
+              "awayName": "مودرن",
+              "awayDifficulty": 2
+            }
+          ]
+        }
+      },
+      "caption": "مين ماتشه سهل في الجولة 12؟ 🗓️",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-d2-2000-fb-feed",
       "publishAt": "2026-12-21T18:00:00Z",
       "slotCairo": "2026-12-21 20:00 Africa/Cairo",
