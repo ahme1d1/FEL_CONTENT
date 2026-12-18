@@ -5,6 +5,42 @@
   "mediaBase": "https://media.fantasyeg.com/gw12",
   "posts": [
     {
+      "id": "gw12-o1218-1200-fb-feed",
+      "publishAt": "2026-12-18T10:00:00Z",
+      "slotCairo": "2026-12-18 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "predict",
+      "media": {
+        "file": "1200-predict-0d8d568f.jpg",
+        "sha256": "0d8d568f74b0067ce78004422518216047629d7d6be126aa1702523d20964d29",
+        "bytes": 98670,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PREDICT",
+        "engine": "v2",
+        "slug": "predict",
+        "data": {
+          "label": "الجولة 12",
+          "home": {
+            "club": "ABQ",
+            "name": "أبو قير"
+          },
+          "away": {
+            "club": "WDY",
+            "name": "دجلة"
+          },
+          "when": "التلات 22 ديسمبر · ‎5:00 PM‎"
+        }
+      },
+      "caption": "هتخلص كام؟ ⚽\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-o1218-1300-fb-feed",
       "publishAt": "2026-12-18T11:00:00Z",
       "slotCairo": "2026-12-18 13:00 Africa/Cairo",
