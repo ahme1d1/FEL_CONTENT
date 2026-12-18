@@ -698,6 +698,70 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-o1219-2100-fb-feed",
+      "publishAt": "2026-12-19T19:00:00Z",
+      "slotCairo": "2026-12-19 21:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leaderboard",
+      "media": {
+        "file": "2100-leaderboard-52ea112b.jpg",
+        "sha256": "52ea112b1665aa26586596d9442f2326b82375af771a82c26515a2a6c6b733ad",
+        "bytes": 116854,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_LEADERBOARD",
+        "engine": "v2",
+        "slug": "leaderboard",
+        "data": {
+          "label": "لحد 11 جولة",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Smsm",
+              "manager": "Mohamed Samy",
+              "points": 598,
+              "movement": 0
+            },
+            {
+              "rank": 2,
+              "team": "Ahmed TohaFc",
+              "manager": "Ahmed Abdelfattah Elsayed",
+              "points": 568,
+              "movement": 0
+            },
+            {
+              "rank": 3,
+              "team": "Fantasy Egyptian league",
+              "manager": "احمد محمود احمد عثمان",
+              "points": 558,
+              "movement": 3
+            },
+            {
+              "rank": 4,
+              "team": "Mor FC",
+              "manager": "Mourad Elgabri",
+              "points": 550,
+              "movement": 0
+            },
+            {
+              "rank": 5,
+              "team": "الجنرال",
+              "manager": "Maher",
+              "points": 549,
+              "movement": 0
+            }
+          ]
+        }
+      },
+      "caption": "أعلى 5 في الترتيب العام بعد 11 جولة 🏆",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-d2-2000-fb-feed",
       "publishAt": "2026-12-21T18:00:00Z",
       "slotCairo": "2026-12-21 20:00 Africa/Cairo",
