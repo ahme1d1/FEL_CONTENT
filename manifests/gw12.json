@@ -418,6 +418,177 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-o1219-1300-fb-feed",
+      "publishAt": "2026-12-19T11:00:00Z",
+      "slotCairo": "2026-12-19 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "assistLeaders",
+      "media": {
+        "file": "1300-leaders-assists-14e087e0.jpg",
+        "sha256": "14e087e0787b03dc8e58da00cd9cc531e35ff157f0607f9b83198a16769e8123",
+        "bytes": 144791,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_LEADERS",
+        "engine": "v2",
+        "slug": "leaders-assists",
+        "data": {
+          "title": "ملوك الأسيست",
+          "tag": "الأسيست",
+          "unit": "أسيست",
+          "tone": "cyan",
+          "label": "بعد 11 جولة",
+          "photos": [
+            {
+              "name": "أحمد كهربا",
+              "club": "MOK",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/1105.jpg?v=f6b80e23"
+            },
+            {
+              "name": "محمد الشيبي",
+              "club": "PYR",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/966.jpg?v=9f509c99"
+            },
+            {
+              "name": "مهند لاشين",
+              "club": "PYR",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/25.jpg?v=a7d1a595"
+            }
+          ],
+          "rows": [
+            {
+              "name": "أحمد كهربا",
+              "club": "MOK",
+              "pos": "دفاع",
+              "value": 4,
+              "points": 44
+            },
+            {
+              "name": "محمد الشيبي",
+              "club": "PYR",
+              "pos": "دفاع",
+              "value": 3,
+              "points": 65
+            },
+            {
+              "name": "مهند لاشين",
+              "club": "PYR",
+              "pos": "وسط",
+              "value": 3,
+              "points": 62
+            },
+            {
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "pos": "وسط",
+              "value": 3,
+              "points": 61
+            },
+            {
+              "name": "احمد بلحاج",
+              "club": "CRA",
+              "pos": "وسط",
+              "value": 3,
+              "points": 48
+            },
+            {
+              "name": "محمود بنتايك",
+              "club": "ZAM",
+              "pos": "دفاع",
+              "value": 3,
+              "points": 48
+            }
+          ]
+        }
+      },
+      "caption": "ملوك الأسيست بعد 11 جولة 🎯",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-o1219-1400-fb-feed",
+      "publishAt": "2026-12-19T12:00:00Z",
+      "slotCairo": "2026-12-19 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "mostSelected",
+      "media": {
+        "file": "1400-most-selected-7ed2bb77.jpg",
+        "sha256": "7ed2bb77f6d5a312520e97a5099813e4ee231ace9bc2a4afc3252f2f90d8cb23",
+        "bytes": 124336,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MOST_SELECTED",
+        "engine": "v2",
+        "slug": "most-selected",
+        "data": {
+          "label": "الجولة 12",
+          "rows": [
+            {
+              "name": "محمد الشيبي",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "دفاع",
+              "price": "7.2",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/966.jpg?v=9f509c99",
+              "sel": "76.3",
+              "share": 76.3
+            },
+            {
+              "name": "محمود ممدوح",
+              "club": "MOD",
+              "clubName": "مودرن",
+              "pos": "هجوم",
+              "price": "6.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72",
+              "sel": "59.5",
+              "share": 59.5
+            },
+            {
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "clubName": "الأهلي",
+              "pos": "وسط",
+              "price": "9.3",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2",
+              "sel": "56.1",
+              "share": 56.1
+            },
+            {
+              "name": "احمد بلحاج",
+              "club": "CRA",
+              "clubName": "سيراميكا",
+              "pos": "وسط",
+              "price": "8.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/43.jpg?v=81ed96f0",
+              "sel": "53.9",
+              "share": 53.9
+            },
+            {
+              "name": "أشرف بنشرقي",
+              "club": "AHL",
+              "clubName": "الأهلي",
+              "pos": "هجوم",
+              "price": "10.1",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c",
+              "sel": "51.2",
+              "share": 51.2
+            }
+          ]
+        }
+      },
+      "caption": "أكتر لاعيبة المدربين اختاروهم قبل الجولة 12 📈\nعندك كام واحد منهم؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-d2-2000-fb-feed",
       "publishAt": "2026-12-21T18:00:00Z",
       "slotCairo": "2026-12-21 20:00 Africa/Cairo",
