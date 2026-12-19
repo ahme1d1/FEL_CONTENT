@@ -418,6 +418,54 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-o1219-1200-fb-feed",
+      "publishAt": "2026-12-19T10:00:00Z",
+      "slotCairo": "2026-12-19 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "injuries",
+      "media": {
+        "file": "1200-injuries-d83ebde0.jpg",
+        "sha256": "d83ebde06bb87e8f8c07dfdf7a900774cd679f712fc5579deee6bd207e5109ef",
+        "bytes": 103296,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_INJURIES",
+        "engine": "v2",
+        "slug": "injuries",
+        "data": {
+          "label": "قبل الجولة 12",
+          "forRound": "للجولة 12",
+          "rows": [
+            {
+              "name": "أحمد علاء",
+              "club": "TLG",
+              "clubName": "الطلائع",
+              "pos": "دفاع",
+              "price": "6.1",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/1149.jpg?v=1498e5c0",
+              "status": "INJURED"
+            },
+            {
+              "name": "إسلام عيسى",
+              "club": "CRA",
+              "clubName": "سيراميكا",
+              "pos": "وسط",
+              "price": "9.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/42.jpg?v=fe2503aa",
+              "status": "INJURED"
+            }
+          ]
+        }
+      },
+      "caption": "غيابات قبل الجولة 12 🚑\nراجع فريقك قبل التلات ‎4:00 PM‎ ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-o1219-1300-fb-feed",
       "publishAt": "2026-12-19T11:00:00Z",
       "slotCairo": "2026-12-19 13:00 Africa/Cairo",
