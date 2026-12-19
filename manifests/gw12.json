@@ -810,6 +810,193 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-o1220-1300-fb-feed",
+      "publishAt": "2026-12-20T11:00:00Z",
+      "slotCairo": "2026-12-20 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "goalLeaders",
+      "media": {
+        "file": "1300-leaders-goals-5003f673.jpg",
+        "sha256": "5003f6734eb26f90739105ec8129d61cf7958eddd9d807713efb43738e709dd9",
+        "bytes": 148360,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_LEADERS",
+        "engine": "v2",
+        "slug": "leaders-goals",
+        "data": {
+          "title": "ملوك الأهداف",
+          "tag": "الأهداف",
+          "unit": "هدف",
+          "tone": "gold",
+          "label": "بعد 11 جولة",
+          "photos": [
+            {
+              "name": "محمود ممدوح",
+              "club": "MOD",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72"
+            },
+            {
+              "name": "صلاح محسن",
+              "club": "MAS",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9"
+            },
+            {
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2"
+            }
+          ],
+          "rows": [
+            {
+              "name": "محمود ممدوح",
+              "club": "MOD",
+              "pos": "هجوم",
+              "value": 9,
+              "points": 78
+            },
+            {
+              "name": "صلاح محسن",
+              "club": "MAS",
+              "pos": "هجوم",
+              "value": 5,
+              "points": 47
+            },
+            {
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "pos": "وسط",
+              "value": 4,
+              "points": 61
+            },
+            {
+              "name": "أحمد ياسر ريان",
+              "club": "NBE",
+              "pos": "هجوم",
+              "value": 4,
+              "points": 47
+            },
+            {
+              "name": "مصطفى زيكو",
+              "club": "PYR",
+              "pos": "وسط",
+              "value": 4,
+              "points": 46
+            },
+            {
+              "name": "حسام حسن",
+              "club": "ITT",
+              "pos": "هجوم",
+              "value": 4,
+              "points": 41
+            }
+          ]
+        }
+      },
+      "caption": "أكتر لاعيبة جابوا أهداف الموسم ده ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d2-1400-fb-feed",
+      "publishAt": "2026-12-21T12:00:00Z",
+      "slotCairo": "2026-12-21 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leagueTable",
+      "media": {
+        "file": "1400-table-3bbe7df0.jpg",
+        "sha256": "3bbe7df027c05013b05be5bfe326d29cf0ba981276c325925f9b3691290fb68e",
+        "bytes": 116801,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TABLE",
+        "engine": "v2",
+        "slug": "table",
+        "data": {
+          "label": "بعد الجولة 11",
+          "title": "بيراميدز على القمة",
+          "sub": "33 نقطة بعد 11 ماتش",
+          "rows": [
+            {
+              "rank": 1,
+              "club": "PYR",
+              "name": "بيراميدز",
+              "played": 11,
+              "gd": "+21",
+              "pts": 33
+            },
+            {
+              "rank": 2,
+              "club": "AHL",
+              "name": "الأهلي",
+              "played": 11,
+              "gd": "+11",
+              "pts": 26
+            },
+            {
+              "rank": 3,
+              "club": "ZAM",
+              "name": "الزمالك",
+              "played": 11,
+              "gd": "+7",
+              "pts": 23
+            },
+            {
+              "rank": 4,
+              "club": "CRA",
+              "name": "سيراميكا",
+              "played": 11,
+              "gd": "+6",
+              "pts": 20
+            },
+            {
+              "rank": 5,
+              "club": "ITT",
+              "name": "الاتحاد",
+              "played": 11,
+              "gd": "+5",
+              "pts": 19
+            },
+            {
+              "rank": 6,
+              "club": "ZED",
+              "name": "زد",
+              "played": 11,
+              "gd": "+4",
+              "pts": 18
+            },
+            {
+              "rank": 7,
+              "club": "MOD",
+              "name": "مودرن",
+              "played": 11,
+              "gd": "+4",
+              "pts": 18
+            },
+            {
+              "rank": 8,
+              "club": "MOK",
+              "name": "مقاولون",
+              "played": 11,
+              "gd": "+2",
+              "pts": 15
+            }
+          ]
+        }
+      },
+      "caption": "ترتيب الدوري بعد 11 جولة 🏆",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw12-d2-2000-fb-feed",
       "publishAt": "2026-12-21T18:00:00Z",
       "slotCairo": "2026-12-21 20:00 Africa/Cairo",
