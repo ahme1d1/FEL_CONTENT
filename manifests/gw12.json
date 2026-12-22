@@ -1566,6 +1566,124 @@
       "maxLatenessMinutes": 60
     },
     {
+      "id": "gw12-d3-results-fb-feed",
+      "publishAt": "2026-12-22T20:36:38Z",
+      "slotCairo": "2026-12-22 22:36 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "2236-results-48198c4a.jpg",
+        "sha256": "48198c4addccde6edaaacb8c37d684c72b1547aad977adb761058342018bbb63",
+        "bytes": 102981,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_RESULTS",
+        "engine": "v2",
+        "slug": "results",
+        "data": {
+          "gameweek": "الجولة 12",
+          "day": "التلات",
+          "date": "22 ديسمبر",
+          "fixtures": [
+            {
+              "home": "ABQ",
+              "homeName": "أبو قير",
+              "away": "WDY",
+              "awayName": "دجلة",
+              "homeScore": 0,
+              "awayScore": 0
+            },
+            {
+              "home": "ASY",
+              "homeName": "أسيوط",
+              "away": "ENP",
+              "awayName": "إنبي",
+              "homeScore": 1,
+              "awayScore": 2
+            },
+            {
+              "home": "NBE",
+              "homeName": "البنك",
+              "away": "QAN",
+              "awayName": "القناة",
+              "homeScore": 2,
+              "awayScore": 2
+            },
+            {
+              "home": "GHZ",
+              "homeName": "المحلة",
+              "away": "MOK",
+              "awayName": "مقاولون",
+              "homeScore": 1,
+              "awayScore": 1
+            }
+          ]
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw12-d3-results-tiktok",
+      "publishAt": "2026-12-22T20:36:38Z",
+      "slotCairo": "2026-12-22 22:36 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "2236-results-story-b681993e.jpg",
+        "sha256": "b681993ef9132d45129cbb5e1d16fb7636e56f69b1bb91632c79dd88a8753402",
+        "bytes": 109762,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 12",
+          "1": "نتايج النهاردة",
+          "2": "أبو قير",
+          "3": "0",
+          "5": "0",
+          "6": "دجلة",
+          "7": "أسيوط",
+          "8": "1",
+          "10": "2",
+          "11": "إنبي",
+          "12": "البنك",
+          "13": "2",
+          "15": "2",
+          "16": "القناة",
+          "17": "المحلة",
+          "18": "1",
+          "20": "1",
+          "21": "مقاولون"
+        },
+        "assets": {
+          "0": "ABQ",
+          "1": "WDY",
+          "2": "ASY",
+          "3": "ENP",
+          "4": "NBE",
+          "5": "QAN",
+          "6": "GHZ",
+          "7": "MOK"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw12-d4-1200-fb-feed",
       "publishAt": "2026-12-23T10:00:00Z",
       "slotCairo": "2026-12-23 12:00 Africa/Cairo",
