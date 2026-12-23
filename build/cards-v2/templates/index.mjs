@@ -7,6 +7,7 @@
  */
 
 import { matchday, results } from './fixtures.mjs'
+import { fullTime, goal } from './live.mjs'
 import { bestPicks, differentials, difficulty, injuries, leaders, mostSelected, priceDay } from './tips.mjs'
 import { buildUp, captain, deadline, playerOfRound, podium, table, teamOfWeek, topPlayers, winner } from './round.mjs'
 import { compare, goldenMatch, joinApp, leaderboard, poll, predict, quiz, quizAnswer, roundNumbers } from './engage.mjs'
@@ -41,6 +42,9 @@ export const V2_CARDS = {
   V2_PLAYER_OF_ROUND: playerOfRound,
   V2_TOP_PLAYERS: topPlayers,
   V2_TEAM_OF_WEEK: teamOfWeek,
+  // A match in progress (2026-12-23), posted by live/watch.mjs.
+  V2_GOAL: goal,
+  V2_FULL_TIME: fullTime,
 }
 
 export function renderCardHtml(card, data, ctx) {

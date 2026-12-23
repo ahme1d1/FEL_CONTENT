@@ -15,6 +15,10 @@ const RULES = JSON.parse(
 // Must stay in step with captionVars() in plan.mjs — a template using a var this map lacks is
 // what the placeholder test below is for, so the two together catch a name drifting apart.
 const VARS = {
+  scorer: 'عدي الدباغ',
+  minute: '90+1',
+  forClub: 'للزمالك',
+  score: 'الزمالك 1 - 0 طلائع الجيش',
   matches: '3 ماتشات',
   these: 'الماتشات دي',
   winner: 'مراد',

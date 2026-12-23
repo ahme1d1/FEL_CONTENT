@@ -56,13 +56,18 @@ const TAGS = {
 
 /**
  * The frame every 4:5 feed card shares: tag + label on the right, the mark on the left, the body,
- * then the lockup and the domain. `sponsor` adds the empty partner slot used on live cards.
+ * then the lockup and the domain. `sponsor` adds the empty partner slot used on live cards; `dot` puts
+ * the live dot in the tag and `glow` a colour wash behind the card, both for a match in progress.
  */
-export function feedShell({ tag, tone = 'neutral', label = '', body, sponsor = false }) {
-  return `<div dir="rtl" style="width:${FEED.w}px;height:${FEED.h}px;box-sizing:border-box;position:relative;overflow:hidden;background:${T.bg};color:${T.text};font-family:Alexandria,sans-serif;display:flex;flex-direction:column;gap:32px;padding:64px 72px 56px">
+export function feedShell({ tag, tone = 'neutral', label = '', body, sponsor = false, dot = false, glow = '' }) {
+  const wash = glow
+    ? `<div aria-hidden="true" style="position:absolute;z-index:-1;width:1300px;height:1300px;border-radius:50%;background:${glow};left:-110px;top:300px"></div>`
+    : ''
+  const live = dot ? `<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${T.liveText};margin-left:10px"></span>` : ''
+  return `<div dir="rtl" style="width:${FEED.w}px;height:${FEED.h}px;box-sizing:border-box;position:relative;${glow ? 'isolation:isolate;' : ''}overflow:hidden;background:${T.bg};color:${T.text};font-family:Alexandria,sans-serif;display:flex;flex-direction:column;gap:32px;padding:64px 72px 56px">${wash}
   <div style="display:flex;justify-content:space-between;align-items:center;height:72px">
     <div style="display:flex;gap:16px;align-items:center">
-      <span style="padding:10px 22px;border-radius:999px;font-size:28px;font-weight:700;${TAGS[tone]}">${esc(tag)}</span>
+      <span style="padding:10px 22px;border-radius:999px;font-size:28px;font-weight:700;${TAGS[tone]}">${live}${esc(tag)}</span>
       <span style="font-size:28px;font-weight:600;color:${T.dim}">${esc(label)}</span>
     </div>
     ${logo(72)}
