@@ -4,6 +4,7 @@ import {
   parsePosts,
   parsePageInsights,
   attachKinds,
+  liveKinds,
   latestPerPost,
   summarizeByKind,
 } from '../publish/insights-plan.mjs'
@@ -98,4 +99,15 @@ test('kinds are ranked by average views, with engagement alongside', () => {
     { kind: 'question', posts: 2, avgViews: 135, avgReactions: 2.5, avgComments: 0.5, shares: 0 },
     { kind: 'results', posts: 1, avgViews: 60, avgReactions: 1, avgComments: 0, shares: 0 },
   ])
+})
+
+// Live posts are never in a manifest, so their kind comes from the live ledger itself.
+test('goal and full-time posts are counted under their own kinds', () => {
+  const ledger = [
+    { id: 'gw12-live-CRA-AHL-h1-fb-feed', state: 'claimed' },
+    { id: 'gw12-live-CRA-AHL-h1-fb-feed', state: 'published', kind: 'liveGoal', remoteId: '900' },
+    { id: 'gw12-live-CRA-AHL-ft-fb-feed', state: 'published', kind: 'fullTime', remoteId: '901' },
+  ]
+  const rows = attachKinds([{ remoteId: '900' }, { remoteId: '901' }, { remoteId: '902' }], { ledger, kinds: liveKinds(ledger) })
+  assert.deepEqual(rows.map((r) => r.kind), ['liveGoal', 'fullTime', 'manual'])
 })

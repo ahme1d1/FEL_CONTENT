@@ -19,6 +19,7 @@ import { FEED } from './theme.mjs'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const WEBSITE = process.env.FEL_WEBSITE_DIR ?? resolve(HERE, '../../../FEL_WEBSITE')
 const SCALE = 2
+const JPEG_QUALITY = 92
 const WEIGHTS = { 400: 'Regular', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' }
 
 const b64 = (path) => readFileSync(path).toString('base64')
@@ -67,27 +68,43 @@ export function pageHtml(job, faces = fontFaces()) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${faces}*{margin:0;padding:0;box-sizing:border-box}body{background:#0B1420}</style></head><body>${card}</body></html>`
 }
 
-async function main() {
-  const [jobsPath, outDir] = process.argv.slice(2)
-  if (!jobsPath || !outDir) throw new Error('usage: render.mjs <jobs.json> <outDir>')
-  const jobs = JSON.parse(readFileSync(jobsPath, 'utf8'))
-
+/**
+ * A browser that stays open. A manifest render draws a list and leaves; the live watcher draws a card
+ * whenever a goal goes in, and cannot spend its first seconds starting Chromium each time.
+ *
+ * @returns {Promise<{draw: (job: {card: string, data: object}, type?: 'png'|'jpeg') => Promise<Buffer>, close: () => Promise<void>}>}
+ */
+export async function createRenderer() {
   const { chromium } = await import(join(WEBSITE, 'node_modules/@playwright/test/index.mjs'))
   const browser = await chromium.launch()
   const faces = fontFaces()
-  try {
-    const page = await browser.newPage({ viewport: { width: FEED.w, height: FEED.h }, deviceScaleFactor: SCALE })
-    for (const job of jobs) {
+  const page = await browser.newPage({ viewport: { width: FEED.w, height: FEED.h }, deviceScaleFactor: SCALE })
+  return {
+    draw: async (job, type = 'png') => {
       await page.setContent(pageHtml(job, faces), { waitUntil: 'load' })
       await page.evaluate(() => document.fonts.ready)
       const ok = await page.evaluate(() => document.fonts.check('800 40px Alexandria'))
       if (!ok) throw new Error(`Alexandria did not load for ${job.card}; refusing to ship a fallback font.`)
       const card = page.locator('body > div').first()
-      writeFileSync(join(outDir, job.file), await card.screenshot({ type: 'png' }))
+      return card.screenshot({ type, ...(type === 'jpeg' ? { quality: JPEG_QUALITY } : {}) })
+    },
+    close: () => browser.close(),
+  }
+}
+
+async function main() {
+  const [jobsPath, outDir] = process.argv.slice(2)
+  if (!jobsPath || !outDir) throw new Error('usage: render.mjs <jobs.json> <outDir>')
+  const jobs = JSON.parse(readFileSync(jobsPath, 'utf8'))
+
+  const renderer = await createRenderer()
+  try {
+    for (const job of jobs) {
+      writeFileSync(join(outDir, job.file), await renderer.draw(job))
       console.log(`  v2 ${job.card} -> ${job.file}`)
     }
   } finally {
-    await browser.close()
+    await renderer.close()
   }
 }
 

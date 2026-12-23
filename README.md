@@ -28,6 +28,7 @@ publishing routine; TikTok tokens never leave the author's machine.
 | `.github/workflows/author.yml` | **the routine that writes the week** — author, render, push, schedule |
 | `.github/workflows/publish.yml` | the routine that publishes what is due, on a clock it does not own |
 | `.github/workflows/watchdog.yml` | **the alarm** — half-hourly, opens an issue when something owed has not gone out |
+| `live/watch.mjs` | **posts goals and final scores** while matches are played |
 | `build/author-cli.mjs` | **writes the manifest** from the live API and the calendar |
 | `build/current-gw-cli.mjs` | which gameweeks to author, worked out from public `/fixtures` |
 | `build/author/calendar.json` | which card goes out at which slot on which day |
@@ -211,6 +212,32 @@ A dense cadence is safe because both workflows share `concurrency: {group: conte
 cancel-in-progress: false}`: ticks queue behind a run in flight rather than racing it, surplus
 pending runs collapse to the newest, and a tick with nothing due writes nothing and commits
 nothing.
+
+## Live goals and full-time results
+
+`live/watch.mjs` posts a card for every goal and one for every final score while matches are played.
+
+```bash
+npm run live:dry     # watch tonight's matches for real, draw the cards into live-cards/, post nothing
+```
+
+- **Switch:** the repository variable `LIVE_POSTS`. `on` posts, `dry` posts nothing, anything else is off.
+  `gh variable set LIVE_POSTS --body on`
+- **Clock:** `publish.yml`'s five-minute tick starts `live.yml` when a match is within 15 minutes or in
+  play and no watcher is running. That also replaces a watcher that crashed.
+- **Source:** FilGoal's public match pages (`live/filgoal.mjs`), read about once a minute per match. Our
+  own API learns a match about two hours after kickoff, too late for this. FilGoal lists no assists,
+  so the cards show none. It is a website and can change without notice: an unreadable page raises a
+  Telegram alert after five minutes and never becomes a wrong post.
+- **A goal is posted** when two reads agree on the scorer and the goals add up to the score. It is
+  named by its place in the score («the home side's second»), so a re-entered goal is not a second post.
+- **A goal cancelled or re-credited after posting** gets its caption changed and a Telegram message.
+  Facebook cannot replace the picture.
+- **Ledger:** the `live-ledger` branch, saved as `claimed` before every post. main gets a copy
+  (`publish/live-ledger.jsonl`) once per finished match, because each push to main rebuilds Pages.
+- **The evening results post** leaves Facebook when every match that day has its own card, and goes out
+  as usual when one is missing.
+- **A new club in the league** needs its FilGoal team id in `live/teams.json`.
 
 ## Nothing here is watched by a person
 

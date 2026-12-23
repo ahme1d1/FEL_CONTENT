@@ -6,3 +6,6 @@ publish/.tiktok-token.json.tmp
 # The TikTok client key and secret, if you keep them in a file rather than the shell.
 .env
 .env.*
+
+# npm run live:dry
+live-cards/

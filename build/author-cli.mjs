@@ -24,6 +24,9 @@ import { DEFAULT_API_BASE, apiReader, fetchGameweekData } from './author/sources
 import { reviewUserContent } from './author/review.mjs'
 import { contentWindow } from './author/window.mjs'
 import { usedQuizPlayers } from './author/quiz-history.mjs'
+import { readLedger } from '../publish/ledger.mjs'
+import { MAIN_COPY } from '../live/ledger-store.mjs'
+import { publishedFullTimes } from '../live/schedule.mjs'
 
 function parseArgs(argv) {
   const args = {
@@ -96,7 +99,12 @@ async function main() {
   const manifests = readdirSync('manifests')
     .filter((f) => /^gw\d+\.json$/.test(f))
     .map((f) => readJson(`manifests/${f}`))
-  const planData = { ...data, usedQuizPlayers: usedQuizPlayers(manifests, args.gameweek) }
+  const planData = {
+    ...data,
+    usedQuizPlayers: usedQuizPlayers(manifests, args.gameweek),
+    // Matches whose result card the live watcher already put on the page.
+    postedResults: publishedFullTimes({ fixtures: data.fixtures, ledger: readLedger(MAIN_COPY) }).map((f) => `${f.home}-${f.away}`),
+  }
 
   const { posts: fresh, skipped } = planPosts({ window, data: planData, authoredAt: planningAt })
   const merged = mergePosts({ existing: existing?.posts ?? [], fresh, refresh: args.refresh })

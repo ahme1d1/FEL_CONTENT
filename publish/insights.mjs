@@ -15,12 +15,15 @@ import { appendLedger, readLedger } from './ledger.mjs'
 import {
   attachKinds,
   latestPerPost,
+  liveKinds,
   parsePageInsights,
   parsePosts,
   summarizeByKind,
 } from './insights-plan.mjs'
 
 const GRAPH = 'https://graph.facebook.com/v21.0'
+/** main's copy of what live/watch.mjs posted. */
+const LIVE_LEDGER = 'publish/live-ledger.jsonl'
 const OUT = 'publish/insights.jsonl'
 const LOOKBACK_DAYS = 30
 const POST_FIELDS = [
@@ -70,7 +73,11 @@ async function collect({ dryRun }) {
   const posts = await graphGet(`/${pageId}/posts`, { fields: POST_FIELDS, since: String(since), limit: '100' }, token)
   const page = await graphGet(`/${pageId}/insights`, { metric: PAGE_METRICS, period: 'day', since: String(since - 86400 * 7) }, token)
 
-  const rows = attachKinds(parsePosts(posts, { fetchedAt }), { ledger: readLedger('publish/ledger.jsonl'), kinds: manifestKinds() })
+  const live = readLedger(LIVE_LEDGER)
+  const rows = attachKinds(parsePosts(posts, { fetchedAt }), {
+    ledger: [...readLedger('publish/ledger.jsonl'), ...live],
+    kinds: { ...manifestKinds(), ...liveKinds(live) },
+  })
   const days = parsePageInsights(page)
   const records = [
     ...rows.map((r) => ({ type: 'post', ...r })),

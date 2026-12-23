@@ -175,12 +175,12 @@ test('a results card for a day that has not been played is skipped, with the rea
 // The results post is ANCHORED, not slotted: it is timed by the football finishing, so its instant
 // is `authoredAt + leadMinutes` and lands wherever that lands. 19:17Z + 20m is 22:37 Cairo, which
 // is deliberately NOT one of the six calendar slots — that is the whole point of the change.
-const playedDay3 = (authoredAt) => {
+const playedDay3 = (authoredAt, data = DATA) => {
   const played = GW4.map((f) =>
     f.kickoffAt.startsWith('2026-09-07') ? { ...f, status: 'FINISHED', homeScore: 2, awayScore: 1 } : f,
   )
   const window = contentWindow({ gameweek: 4, fixtures: played, previousFixtures: GW3_TAIL })
-  return planPosts({ window, data: DATA, authoredAt })
+  return planPosts({ window, data, authoredAt })
 }
 
 test('once the scores are in, the same run authors the results card', () => {
@@ -189,6 +189,20 @@ test('once the scores are in, the same run authors the results card', () => {
   assert.ok(results, 'the results post should exist once every fixture that day reads FINISHED')
   assert.equal(results.publishAt, '2026-09-07T19:37:00Z')
   assert.equal(results.anchor, 'fixturesFinished')
+})
+
+// Each match gets its own result card at the whistle (live/watch.mjs). A second post with the same
+// scores is a repeat; a missing card is exactly what the evening post is there to cover.
+test('the evening results post stands down on Facebook when every match has its own card', () => {
+  const { posts, skipped } = playedDay3('2026-09-07T19:17:00Z', { ...DATA, postedResults: ['AHL-ZAM', 'PYR-ENP'] })
+  assert.equal(posts.some((p) => p.id === 'gw04-d3-results-fb-feed'), false)
+  assert.ok(posts.some((p) => p.id === 'gw04-d3-results-tiktok'), 'TikTok gets no live cards, so it keeps this one')
+  assert.match(skipped.find((x) => x.id === 'gw04-d3-results-fb-feed').reason, /own card/)
+})
+
+test('one match without its card keeps the evening results post', () => {
+  const { posts } = playedDay3('2026-09-07T19:17:00Z', { ...DATA, postedResults: ['AHL-ZAM'] })
+  assert.ok(posts.some((p) => p.id === 'gw04-d3-results-fb-feed'))
 })
 
 test('an anchored post is off-slot and still validates', () => {
