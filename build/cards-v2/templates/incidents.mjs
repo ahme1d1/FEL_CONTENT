@@ -4,7 +4,7 @@
  */
 
 import { FEED, T, esc, feedShell } from '../theme.mjs'
-import { avatar, crest, panel } from './parts.mjs'
+import { avatar, crest, panel, shirt } from './parts.mjs'
 import { pitch } from './pitch.mjs'
 import { score } from './live.mjs'
 
@@ -79,8 +79,8 @@ export function halfTime(data, ctx) {
 
 const PITCH_WIDTH = 920
 
-const starter = (color) => (ctx, p, inLine) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:${Math.floor(PITCH_WIDTH / Math.max(inLine, 3))}px">
-    <div style="width:68px;height:68px;border-radius:50%;box-sizing:border-box;background:${p.isKeeper ? T.amber : esc(color)};border:4px solid ${T.text};box-shadow:0 0 0 2px rgba(11,20,32,0.5)"></div>
+const starter = (club) => (ctx, p, inLine) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:${Math.floor(PITCH_WIDTH / Math.max(inLine, 3))}px">
+    ${shirt(ctx, club, 92)}
     <span data-name style="font-size:25px;font-weight:700;background:rgba(11,20,32,0.78);padding:4px 12px;border-radius:8px;white-space:nowrap">${esc(p.name)}</span>
   </div>`
 
@@ -96,6 +96,6 @@ export function lineup(data, ctx) {
       </div>
       <span dir="ltr" style="font-size:44px;font-weight:800;color:${T.goldLight};${NUM}">${esc(data.formation)}</span>
     </div>
-    ${pitch(ctx, data.lines, starter(data.color))}`,
+    ${pitch(ctx, data.lines, starter(data.club))}`,
   })
 }

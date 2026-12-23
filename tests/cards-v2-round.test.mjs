@@ -16,7 +16,7 @@ import {
 import { ROUND_V2_BUILDERS } from '../build/author/round-builders.mjs'
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 
-const ctx = { crest: (code) => `crest:${code}`, photo: (url) => `photo:${url}` }
+const ctx = { crest: (code) => `crest:${code}`, shirt: (code) => `shirt:${code}`, photo: (url) => `photo:${url}` }
 const render = (src) => renderCardHtml(src.card, src.data, ctx)
 const clean = (html) => assert.doesNotMatch(html, /undefined|NaN|\[object/)
 
@@ -76,6 +76,22 @@ test('a pitch lays out any shape, forwards first and the keeper last', () => {
     assert.equal(formationOfXi(xi(shape)), shape)
   }
   assert.throws(() => pitchLines(xi('3-5-2').slice(0, 10)), /eleven/)
+})
+
+// Owner, 2026-12-23: a pitch shows the club's shirt, not its badge.
+test('every card with a pitch dresses its players in the club shirt', () => {
+  const winner = winnerV2Card({ gameweek: 9, winner: { name: 'مدير', teamName: 'فريق', gwPts: 69, xi: xi('4-4-2') } })
+  const team = teamOfWeekV2Card({ gameweek: 10, team: { formation: '3-5-2', totalPoints: 114, players: xi('3-5-2') } })
+  for (const src of [winner, team]) {
+    assert.equal(render(src).match(/src="shirt:/g)?.length, 11)
+    assert.doesNotMatch(render(src), /src="crest:/)
+  }
+})
+
+test('a club with no shirt picture shows its badge instead of a hole', () => {
+  const team = teamOfWeekV2Card({ gameweek: 10, team: { formation: '3-5-2', totalPoints: 114, players: xi('3-5-2') } })
+  const html = renderCardHtml(team.card, team.data, { ...ctx, shirt: () => null })
+  assert.equal(html.match(/src="crest:/g)?.length, 11)
 })
 
 test('the winner card names the chip-free winner, his team and the captain on the pitch', () => {

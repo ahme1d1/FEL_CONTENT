@@ -41,20 +41,26 @@ const NO_CREST = `data:image/svg+xml;base64,${Buffer.from(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#263751"/></svg>',
 ).toString('base64')}`
 
-const crestCache = new Map()
-function crest(code) {
-  if (!crestCache.has(code)) {
-    const safe = /^[A-Z0-9]{2,5}$/.test(String(code)) ? join(HERE, `assets/crests/${code}.png`) : null
-    try {
-      if (!safe) throw new Error('not a club code')
-      crestCache.set(code, `data:image/png;base64,${b64(safe)}`)
-    } catch {
-      console.warn(`  ! no crest for club "${code}" in build/cards-v2/assets/crests; drawing a plain disc`)
-      crestCache.set(code, NO_CREST)
+/** A club's picture from one of the asset folders, inlined once; `missing` is what a club without one gets. */
+function clubPicture(folder, missing, instead) {
+  const cache = new Map()
+  return (code) => {
+    if (!cache.has(code)) {
+      try {
+        if (!/^[A-Z0-9]{2,5}$/.test(String(code))) throw new Error('not a club code')
+        cache.set(code, `data:image/png;base64,${b64(join(HERE, `assets/${folder}/${code}.png`))}`)
+      } catch {
+        console.warn(`  ! no picture for club "${code}" in build/cards-v2/assets/${folder}; ${instead}`)
+        cache.set(code, missing)
+      }
     }
+    return cache.get(code)
   }
-  return crestCache.get(code)
 }
+
+const crest = clubPicture('crests', NO_CREST, 'drawing a plain disc')
+/** The kits the app shows, from FEL_API/public/assets/shirts. */
+const shirt = clubPicture('shirts', null, 'its badge is drawn instead')
 
 /** An app screenshot from assets/app, inlined. Names are fixed by the templates, never by data. */
 const appShot = (name) => {
@@ -64,7 +70,7 @@ const appShot = (name) => {
 
 /** A job's whole page: fonts, a reset, and the card. 800 is the heaviest weight a card uses. */
 export function pageHtml(job, faces = fontFaces()) {
-  const card = renderCardHtml(job.card, job.data, { crest, photo: (url) => url, appShot })
+  const card = renderCardHtml(job.card, job.data, { crest, shirt, photo: (url) => url, appShot })
   return `<!doctype html><html><head><meta charset="utf-8"><style>${faces}*{margin:0;padding:0;box-sizing:border-box}body{background:#0B1420}</style></head><body>${card}</body></html>`
 }
 

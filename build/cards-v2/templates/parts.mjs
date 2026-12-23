@@ -17,6 +17,20 @@ export function heading(title, sub = '', { size = 96 } = {}) {
 export const crest = (ctx, code, size) =>
   `<img src="${esc(ctx.crest(code))}" alt="" style="width:${size}px;height:${size}px;object-fit:contain">`
 
+/** Every kit picture keeps the shirt itself at this place and size, in pixels, inside clear margins and a soft shadow. */
+const KIT = { x: 15, y: 15, w: 59, h: 73 }
+
+/**
+ * A club's shirt, `height` pixels from collar to hem, or its badge when we have no picture of the kit.
+ * Sized by the shirt and not by the picture, whose margins would make it small and off centre.
+ */
+export function shirt(ctx, code, height) {
+  const src = ctx.shirt(code)
+  if (!src) return crest(ctx, code, height)
+  const scale = height / KIT.h
+  return `<div style="position:relative;width:${Math.round(KIT.w * scale)}px;height:${height}px"><img src="${esc(src)}" alt="" style="position:absolute;left:${-KIT.x * scale}px;top:${-KIT.y * scale}px;transform-origin:0 0;transform:scale(${scale})"></div>`
+}
+
 /**
  * A player's round photo, or his club crest on the same disc when the API has no photo for him,
  * so a missing photo costs the face and not the card.

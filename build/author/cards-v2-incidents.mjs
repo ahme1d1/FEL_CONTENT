@@ -62,19 +62,15 @@ export const halfTimeCard = ({ fixture, homeScore, awayScore }) =>
 
 export function lineupCard({ fixture, side, lineup, players }) {
   const club = fixture[side]
-  const man = ({ name }, isKeeper, inLine) => ({
-    name: cardName(findPlayer(players, { club, name })?.name ?? name, { maxChars: PITCH_NAME[inLine] }),
-    isKeeper,
-  })
+  const man = ({ name }, inLine) => ({ name: cardName(findPlayer(players, { club, name })?.name ?? name, { maxChars: PITCH_NAME[inLine] }) })
   return card('V2_LINEUP', 'lineup', fixture, {
     match: versus(fixture),
     club,
     clubName: clubName(fixture, club),
-    color: fixture[`${side}Club`].color,
     formation: lineup.formation,
     time: kickoffTime(fixture.kickoffAt),
     // The source lists the keeper first; the pitch is drawn with the striker on top.
-    lines: lineup.lines.map((line, i) => line.map((p) => man(p, i === 0, line.length))).reverse(),
+    lines: lineup.lines.map((line) => line.map((p) => man(p, line.length))).reverse(),
   })
 }
 

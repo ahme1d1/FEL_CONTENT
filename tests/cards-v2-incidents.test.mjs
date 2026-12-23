@@ -8,10 +8,10 @@ import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 import { lintCaption } from '../build/lint-copy.mjs'
 
 const RULES = JSON.parse(readFileSync(new URL('../build/copy-rules.json', import.meta.url), 'utf8'))
-const ctx = { crest: (c) => `crest:${c}`, photo: (u) => u, appShot: (n) => n }
+const ctx = { crest: (c) => `crest:${c}`, shirt: (c) => `shirt:${c}`, photo: (u) => u, appShot: (n) => n }
 const fixture = {
   gw: 12, home: 'ZAM', away: 'TLG', kickoffAt: '2026-12-23T18:00:00Z',
-  homeClub: { short: 'الزمالك', color: '#FFFFFF' }, awayClub: { short: 'طلائع الجيش', color: '#C62828' },
+  homeClub: { short: 'الزمالك' }, awayClub: { short: 'طلائع الجيش' },
 }
 const html = (c) => renderCardHtml(c.card, c.data, ctx)
 const text = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/[\u200E\u200F]/g, '').replace(/\s+/g, ' ')
@@ -63,7 +63,8 @@ const lineup = { formation: '4-2-3-1', lines: [men('مهدي سليمان'), men
 test('a line-up card puts the striker on top and the keeper at the bottom', () => {
   const c = lineupCard({ fixture, side: 'home', lineup, players: [player] })
   assert.deepEqual(c.data.lines.map((l) => l.length), [1, 3, 2, 4, 1])
-  assert.equal(c.data.lines.at(-1)[0].isKeeper, true)
+  assert.equal(c.data.lines.at(-1)[0].name, 'مهدي سليمان')
+  assert.equal(html(c).match(/src="shirt:ZAM"/g)?.length, 11)
   has(c, ['التشكيل الرسمي', 'تشكيل الزمالك', 'الزمالك × طلائع الجيش', '8:00 PM', '4-2-3-1', 'عدي الدباغ'])
 })
 

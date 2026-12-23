@@ -35,7 +35,7 @@ function asOf(id, t) {
 }
 
 test('six real matches make every post they should, each once and on time', async () => {
-  const fixtures = [...finals].map(([id, m]) => ({ gw: 12, home: m.home, away: m.away, homeClub: { short: m.home, color: '#123456' }, awayClub: { short: m.away, color: '#654321' }, kickoffAt: KICKOFFS[id], status: 'SCHEDULED' }))
+  const fixtures = [...finals].map(([id, m]) => ({ gw: 12, home: m.home, away: m.away, homeClub: { short: m.home }, awayClub: { short: m.away }, kickoffAt: KICKOFFS[id], status: 'SCHEDULED' }))
   const book = []
   const posts = []
   const alerts = []

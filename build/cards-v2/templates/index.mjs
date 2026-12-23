@@ -2,7 +2,7 @@
  * Every v2 card, by key. A key here is what a source's `card` names and what render-plan passes on.
  *
  * `ctx` is how a template reaches anything that is not data: `ctx.crest(code)` returns an image
- * URL for a club code, and `ctx.photo(url)` one for a player photo. The renderer provides inlined
+ * URL for a club code, `ctx.shirt(code)` one for its kit or null when we have none, and `ctx.photo(url)` one for a player photo. The renderer provides inlined
  * data URLs; tests provide stubs. Templates never touch the disk or the network.
  */
 

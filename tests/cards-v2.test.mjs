@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
 import { matchdayV2Card, resultsV2Card } from '../build/author/cards-v2.mjs'
 import { renderCardHtml, V2_CARDS } from '../build/cards-v2/templates/index.mjs'
 import { planRenders } from '../build/render-plan.mjs'
@@ -131,4 +132,9 @@ test('every fixture count from one to ten fits the list space', async () => {
     const h = rowHeight(n, { available: 772, gap })
     assert.ok(n * h + (n - 1) * gap <= 772, `${n} rows: ${n * h + (n - 1) * gap}px`)
   }
+})
+
+test('every club with a badge has a shirt for the pitch cards', () => {
+  const codes = (dir) => readdirSync(new URL(`../build/cards-v2/assets/${dir}/`, import.meta.url)).filter((f) => f.endsWith('.png')).sort()
+  assert.deepEqual(codes('shirts'), codes('crests'))
 })
