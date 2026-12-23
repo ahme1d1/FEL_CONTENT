@@ -184,7 +184,7 @@ test('an incident typed in twice is one post', () => {
 
 test('a red card whose name is being retyped is not taken back', () => {
   const up = [{ id: RED, state: 'published', postId: '1_1', side: 'home', at: at(30) }]
-  for (const blank of [{ name: null }, { playerId: null, name: null }]) {
+  for (const blank of [{ name: null }, { playerId: null }, { playerId: null, name: null }]) {
     const s = snap({ reds: [red(30, blank)] })
     assert.deepEqual(run(s, s, { min: 33, ledger: up }).actions, [], JSON.stringify(blank))
   }

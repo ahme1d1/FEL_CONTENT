@@ -73,7 +73,7 @@ function incidentActions({ type, listed, posts, isSame, isStillThere, seenBefore
 function redActions({ prefix, previous, current, ledger, ...rest }) {
   const idOf = (red) => `${prefix}-red-${red.playerId}-fb-feed`
   const isSame = (red, post) => post.id === idOf(red)
-  const isBeingRetyped = (red, post) => !red.name && red.side === post.side && Math.abs(Date.parse(red.at) - Date.parse(post.at)) <= SAME_RED_MS
+  const isBeingRetyped = (red, post) => (red.playerId === null || !red.name) && red.side === post.side && Math.abs(Date.parse(red.at) - Date.parse(post.at)) <= SAME_RED_MS
   return incidentActions({
     ...rest, current, isSame, type: 'red',
     posts: postsUnder(ledger, `${prefix}-red-`),
