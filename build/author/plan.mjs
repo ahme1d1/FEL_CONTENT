@@ -319,6 +319,18 @@ function firstBuildable(candidates, ctx) {
 const VERTICAL_PLATFORMS = new Set(['tiktok'])
 
 /**
+ * Where an entry still needs to go. The evening's results post leaves Facebook once every match of
+ * the day has its own full-time card there (live/watch.mjs, `data.postedResults`); if even one is
+ * missing it goes out whole, because it is the only backup those scores have.
+ */
+function platformsFor(entry, day, data) {
+  if (entry.kind !== 'results') return entry.platforms
+  const posted = new Set(data.postedResults ?? [])
+  const allPosted = day.fixtures.length > 0 && day.fixtures.every((f) => posted.has(`${f.home}-${f.away}`))
+  return allPosted ? entry.platforms.filter((p) => p !== 'facebook') : entry.platforms
+}
+
+/**
  * @param {{window: object, data: object, authoredAt: string, calendar?: object}} input
  * @returns {{posts: object[], skipped: Array<{id: string, reason: string}>}}
  */
@@ -401,6 +413,12 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
         continue
       }
 
+      const platforms = platformsFor(entry, day, data)
+      if (platforms.length < entry.platforms.length) {
+        skipped.push({ id: `${idPrefix}-fb-feed`, reason: 'every match that day already has its own card' })
+      }
+      if (!platforms.length) continue
+
       const candidates = candidatesFor(entry, day)
       if (!candidates.length) continue
       const chosen = firstBuildable(candidates, { window, day, data, publishAt })
@@ -413,7 +431,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
       const kind = day.date === finalDate ? (FINAL_KIND[chosen.kind] ?? chosen.kind) : chosen.kind
       const vars = captionVars({ window, day, data, publishAt })
 
-      for (const platform of entry.platforms) {
+      for (const platform of platforms) {
         const { strategy, suffix } = PLATFORMS[platform]
 
         // A vertical platform takes the story card where one exists. Its own `source` means

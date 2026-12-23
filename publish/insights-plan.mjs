@@ -51,6 +51,9 @@ export function attachKinds(rows, { ledger, kinds }) {
   })
 }
 
+/** post id → kind for posts made during a match, which no manifest lists; their ledger says what they are. */
+export const liveKinds = (ledger) => Object.fromEntries(ledger.filter((r) => r.kind).map((r) => [r.id, r.kind]))
+
 /** Snapshots accumulate daily; a post's numbers only grow, so the newest one is the truth. */
 export function latestPerPost(snapshots) {
   const latest = new Map()

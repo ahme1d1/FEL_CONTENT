@@ -15,6 +15,7 @@
     "schedule:fb": "node publish/schedule-facebook.mjs",
     "tiktok:auth": "node publish/tiktok-auth-cli.mjs",
     "tiktok:draft": "node publish/tiktok-draft.mjs",
-    "publish:dry": "node publish/publish.mjs --dry-run"
+    "publish:dry": "node publish/publish.mjs --dry-run",
+    "live:dry": "node live/watch.mjs --dry-run --out live-cards"
   }
 }

@@ -46,6 +46,8 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  # To start and stop live.yml.
+  actions: write
 
 jobs:
   publish:
@@ -105,6 +107,19 @@ jobs:
           done
           echo "::error::Could not push the ledger. A later run may re-post; reconcile by hand."
           exit 1
+
+      # The five-minute tick is the only clock here that fires on time, so it also runs the match
+      # watcher: starts it when a match is on, starts it again if it died, stops it when switched off.
+      # LIVE_POSTS is the switch, a repository variable: `on` posts, `dry` draws and posts nothing,
+      # anything else is off.
+      #
+      # `!cancelled()`, because a post that failed above is no reason to miss a match.
+      - name: Start or stop the match watcher
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIVE_POSTS: ${{ vars.LIVE_POSTS }}
+        run: node live/tick.mjs
 
       # A RED RUN IS INVISIBLE. On 2026-09-04 this workflow failed five consecutive scheduled runs
       # — 08:35, 13:14, 17:25, 18:41, 20:26, all `fetch failed` reaching the live API — and nothing

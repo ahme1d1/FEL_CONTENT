@@ -1,0 +1,101 @@
+# Posts goals and full-time results while matches are played (live/watch.mjs).
+#
+# STARTED BY publish.yml's five-minute tick, never by a cron of its own: GitHub drops most scheduled
+# runs, and a watcher that starts forty minutes late has missed the first half. The tick also brings
+# back a watcher that crashed, and starts a fresh one when this one leaves near the job limit.
+#
+# ITS OWN CONCURRENCY GROUP. This runs for hours; in `content` it would hold up every other post.
+name: Live
+# live/tick-plan.mjs reads the mode back from this name.
+run-name: Live ${{ inputs.dry_run && 'dry' || 'on' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Watch and draw the cards, but post nothing'
+        type: boolean
+        default: true
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Two minutes of browser install are wasted when there is nothing on.
+      - name: Is a match on?
+        id: on
+        run: |
+          set -euo pipefail
+          MATCHES=$(node live/should-watch.mjs)
+          echo "${MATCHES:-No match is on or about to start.}"
+          if [ -n "$MATCHES" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+
+      # Only for its pinned Playwright version, the same way author.yml does it.
+      - name: Check out FEL_WEBSITE
+        if: steps.on.outputs.yes == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ahme1d1/FEL_WEBSITE
+          ssh-key: ${{ secrets.FEL_WEBSITE_SSH_KEY }}
+          path: FEL_WEBSITE
+
+      - name: Install Playwright into the FEL_WEBSITE checkout
+        if: steps.on.outputs.yes == 'true'
+        working-directory: FEL_WEBSITE
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').devDependencies['@playwright/test']")
+          npm install --no-save --no-audit --no-fund "@playwright/test@${VERSION}"
+          npx playwright install --with-deps chromium
+
+      - name: Watch, and post nothing
+        if: steps.on.outputs.yes == 'true' && inputs.dry_run
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+        run: node live/watch.mjs --dry-run --out "$RUNNER_TEMP/live-cards"
+
+      - name: Watch and post
+        if: steps.on.outputs.yes == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          # The token goes in on stdin so it never lands in a command line or a log.
+          printf '%s' "$FB_PAGE_TOKEN" | node live/watch.mjs --state-dir "$RUNNER_TEMP/live-state"
+
+      - name: Keep the cards a dry run drew
+        if: always() && steps.on.outputs.yes == 'true' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-cards
+          path: ${{ runner.temp }}/live-cards
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Last, so it sees every step above. The next tick restarts the watcher by itself.
+      - name: Say so if this run failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n%s\n' "FEL live: the match watcher stopped with an error. It restarts within five minutes while a match is on." "$RUN_URL" | node publish/notify.mjs
