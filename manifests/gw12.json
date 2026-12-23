@@ -1824,6 +1824,110 @@
       "dependsOn": null
     },
     {
+      "id": "gw12-d4-results-fb-feed",
+      "publishAt": "2026-12-23T22:12:18Z",
+      "slotCairo": "2026-12-24 00:12 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "0012-results-b0517396.jpg",
+        "sha256": "b0517396f173efcb6b3b9e82bce84ca95d0add420dbe625a46ed03fcc9c65ed1",
+        "bytes": 94801,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_RESULTS",
+        "engine": "v2",
+        "slug": "results",
+        "data": {
+          "gameweek": "الجولة 12",
+          "day": "الأربع",
+          "date": "23 ديسمبر",
+          "fixtures": [
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "away": "GON",
+              "awayName": "الجونة",
+              "homeScore": 5,
+              "awayScore": 2
+            },
+            {
+              "home": "ZAM",
+              "homeName": "الزمالك",
+              "away": "TLG",
+              "awayName": "الطلائع",
+              "homeScore": 1,
+              "awayScore": 0
+            },
+            {
+              "home": "SMC",
+              "homeName": "سموحة",
+              "away": "PYR",
+              "awayName": "بيراميدز",
+              "homeScore": 0,
+              "awayScore": 0
+            }
+          ]
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 3 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw12-d4-results-tiktok",
+      "publishAt": "2026-12-23T22:12:18Z",
+      "slotCairo": "2026-12-24 00:12 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "0012-results-story-d3cb7ddd.jpg",
+        "sha256": "d3cb7dddb9ad041f096962d047257aefe7f2bfc2200d11176b9732e65dfc1266",
+        "bytes": 99797,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920_3_rows",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 12",
+          "1": "نتايج النهاردة",
+          "2": "المصري",
+          "3": "5",
+          "5": "2",
+          "6": "الجونة",
+          "7": "الزمالك",
+          "8": "1",
+          "10": "0",
+          "11": "الطلائع",
+          "12": "سموحة",
+          "13": "0",
+          "15": "0",
+          "16": "بيراميدز"
+        },
+        "assets": {
+          "0": "MAS",
+          "1": "GON",
+          "2": "ZAM",
+          "3": "TLG",
+          "4": "SMC",
+          "5": "PYR"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 3 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw12-d5-1200-fb-feed",
       "publishAt": "2026-12-24T10:00:00Z",
       "slotCairo": "2026-12-24 12:00 Africa/Cairo",

@@ -386,6 +386,36 @@
       "maxLatenessMinutes": 60
     },
     {
+      "id": "gw13-d3-1400-fb-story",
+      "publishAt": "2026-12-27T12:00:00Z",
+      "slotCairo": "2026-12-27 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-story",
+      "kind": "deadlineStory",
+      "media": {
+        "file": "1400-deadline-story-890b4b4b.jpg",
+        "sha256": "890b4b4b1d658e975c3cb5ebfd8b180d0473e26749d2ff2581d7715218436613",
+        "bytes": 89800,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "V2_DEADLINE_STORY",
+        "engine": "v2",
+        "slug": "deadline-story",
+        "data": {
+          "label": "ديدلاين الجولة 13",
+          "left": "ساعتين",
+          "time": "4:00 PM"
+        }
+      },
+      "caption": "الديدلاين كمان ساعتين ⏰",
+      "link": null,
+      "dependsOn": null,
+      "maxLatenessMinutes": 20
+    },
+    {
       "id": "gw13-d3-1400-tiktok",
       "publishAt": "2026-12-27T12:00:00Z",
       "slotCairo": "2026-12-27 14:00 Africa/Cairo",
