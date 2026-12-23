@@ -46,7 +46,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
-  # To start live.yml when a match is on.
+  # To start and stop live.yml.
   actions: write
 
 jobs:
@@ -108,25 +108,18 @@ jobs:
           echo "::error::Could not push the ledger. A later run may re-post; reconcile by hand."
           exit 1
 
-      # The five-minute tick is the only clock here that fires on time, so it also starts the match
-      # watcher, and starts it again if it died. LIVE_POSTS is the switch, a repository variable:
-      # `on` posts, `dry` watches and draws but posts nothing, anything else is off.
-      - name: Start the match watcher when a match is on
-        if: inputs.dry_run != true && (vars.LIVE_POSTS == 'on' || vars.LIVE_POSTS == 'dry')
+      # The five-minute tick is the only clock here that fires on time, so it also runs the match
+      # watcher: starts it when a match is on, starts it again if it died, stops it when switched off.
+      # LIVE_POSTS is the switch, a repository variable: `on` posts, `dry` draws and posts nothing,
+      # anything else is off.
+      #
+      # `!cancelled()`, because a post that failed above is no reason to miss a match.
+      - name: Start or stop the match watcher
+        if: ${{ !cancelled() && inputs.dry_run != true }}
         env:
           GH_TOKEN: ${{ github.token }}
           LIVE_POSTS: ${{ vars.LIVE_POSTS }}
-        run: |
-          set -euo pipefail
-          MATCHES=$(node live/should-watch.mjs)
-          if [ -z "$MATCHES" ]; then echo "No match is on or about to start."; exit 0; fi
-          echo "$MATCHES"
-          BUSY=$(gh run list --workflow live.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
-          if [ "$BUSY" != "0" ]; then echo "A watcher is already running."; exit 0; fi
-          DRY=true
-          if [ "$LIVE_POSTS" = "on" ]; then DRY=false; fi
-          gh workflow run live.yml --ref main -f dry_run="$DRY"
-          echo "Started the watcher (dry_run=$DRY)."
+        run: node live/tick.mjs
 
       # A RED RUN IS INVISIBLE. On 2026-09-04 this workflow failed five consecutive scheduled runs
       # — 08:35, 13:14, 17:25, 18:41, 20:26, all `fetch failed` reaching the live API — and nothing

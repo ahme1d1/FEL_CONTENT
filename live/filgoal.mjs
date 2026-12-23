@@ -19,7 +19,7 @@ import { withRetry } from '../publish/retry.mjs'
 
 export const FILGOAL = 'https://www.filgoal.com'
 
-const { clubs: CLUBS } = JSON.parse(readFileSync(fileURLToPath(new URL('./teams.json', import.meta.url)), 'utf8'))
+const { filgoal: CLUBS } = JSON.parse(readFileSync(fileURLToPath(new URL('./teams.json', import.meta.url)), 'utf8'))
 
 const TIMEOUT_MS = 20_000
 

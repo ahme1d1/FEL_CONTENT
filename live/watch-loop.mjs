@@ -1,35 +1,37 @@
 /**
  * The watcher: read each match, ask detect.mjs what that means, and do it.
  *
- * Everything outside this file comes in through `deps` (the page reader, the browser, Facebook, the
+ * Everything outside this file comes in through `deps` (the page readers, the browser, Facebook, the
  * ledger, Telegram, the clock), so a whole evening runs in a test in milliseconds and a dry run is
- * this same code with a publisher that posts nothing.
+ * this same code with a publisher that posts nothing. What each action does is in actions.mjs.
  *
  * Matches are read together and acted on one at a time, so two goals in the same minute never race
- * for the ledger.
+ * for the ledger, and trouble with one match never costs another its goals.
  */
 
-import { cancelledCaption, correctedCaption, fullTimeCaption, fullTimeCard, goalCaption, goalCard } from '../build/author/cards-v2-live.mjs'
 import { cairoDateOf } from '../build/author/slots.mjs'
-import { record } from '../publish/ledger.mjs'
+import { closeOrphanClaims, nameOf, perform } from './actions.mjs'
 import { decide, fullTimeId } from './detect.mjs'
-import { findPlayer } from './players.mjs'
 import { matchesToWatch } from './schedule.mjs'
+import { assistFor } from './yallakora.mjs'
 
 const READ_EVERY_MS = 45_000
 /** Something moved and needs a second read to confirm it. */
 const CONFIRM_AFTER_MS = 10_000
 const OUTAGE_ALERT_MS = 5 * 60_000
 const UNLISTED_ALERT_MS = 10 * 60_000
-/** A goal must stay gone this long before its post is changed. */
-const CANCEL_AFTER_MS = 60_000
+/** How long the listed goals may disagree with the score before a person is told. */
+const INCOMPLETE_ALERT_MS = 4 * 60_000
+/** A change to a post that is already up must stand this long first; editors fix their own slips. */
+const EDIT_AFTER_MS = 60_000
+/** How long a goal waits for its assist. */
+const ASSIST_WAIT_MS = 2 * 60_000
 /** GitHub ends a job at six hours; leaving before that lets the next tick start a fresh one. */
 const DEFAULT_MAX_MS = 5.5 * 60 * 60_000
 
-const LEDGER_KIND = { goal: 'liveGoal', penalty: 'livePenalty', own: 'liveOwnGoal' }
+const EDITS = new Set(['cancel', 'correct', 'restore', 'correctResult'])
 
 const keyOf = ({ home, away }) => `${home}-${away}`
-const nameOf = (fixture) => `${fixture.homeClub.short} - ${fixture.awayClub.short}`
 
 /** Finds each fixture's FilGoal page, reading any page it has not met only once. */
 function matchFinder(reader, log) {
@@ -66,96 +68,6 @@ function alerter(notify) {
   }
 }
 
-/** Draw, claim, save the claim, post, record. The order is the duplicate protection. */
-async function putUp({ id, source, caption, details, fixture, deps, alert }) {
-  const { ledger, render, publish, log } = deps
-  let image
-  try {
-    image = await render(source)
-  } catch (err) {
-    log(`  ${id}: the card did not draw: ${err.message}`)
-    await alert.once(`draw:${id}`, `FEL live: a card for ${nameOf(fixture)} did not draw (${err.message}). Trying again until the goal is too old to post.`)
-    return
-  }
-
-  ledger.append(record(id, 'claimed'))
-  try {
-    await ledger.save()
-  } catch (err) {
-    ledger.append(record(id, 'failed', { reason: `claim not saved: ${err.message}` }))
-    await alert.once(`save:${id}`, `FEL live: not posted, because the record could not be saved first (${err.message}). Match: ${nameOf(fixture)}. Post by hand if you want it:\n${caption}`)
-    return
-  }
-
-  try {
-    const { postId, remoteId } = await publish({ id, caption, image })
-    ledger.append(record(id, 'published', { postId, remoteId, ...details }))
-    log(`  POSTED ${id} (${postId})`)
-  } catch (err) {
-    log(`  ${id}: ${err.message}`)
-    if (err.refused) {
-      ledger.append(record(id, 'failed', { reason: err.message }))
-      await alert.once(`post:${id}`, `FEL live: Facebook refused a post for ${nameOf(fixture)}: ${err.message}. Nothing went up.`)
-    } else {
-      await alert.once(`post:${id}`, `FEL live: a post for ${nameOf(fixture)} may or may not be on the page (${err.message}). Please check the page; it will not be sent again.`)
-    }
-  }
-}
-
-async function amendPost({ action, fixture, caption, state, extra, told, deps, alert }) {
-  const { ledger, amend, log } = deps
-  let outcome = 'The caption on that post now says so.'
-  try {
-    await amend({ postId: action.postId, caption })
-  } catch (err) {
-    outcome = `The caption could NOT be changed (${err.message}), so please edit it by hand.`
-  }
-  // Recorded either way: retrying every read would not fix a refusal, and the alert asks a person.
-  ledger.append(record(action.id, state, extra))
-  log(`  ${state.toUpperCase()} ${action.id}: ${outcome}`)
-  await alert.once(`${state}:${action.id}:${JSON.stringify(extra)}`, `FEL live: ${told} ${outcome} The picture cannot be changed; delete the post if you prefer.\nhttps://www.facebook.com/${action.postId}`)
-}
-
-async function perform({ action, fixture, current, deps, alert }) {
-  const { ledger, players, log } = deps
-  if (action.type === 'skip') {
-    ledger.append(record(action.id, 'skipped', { reason: action.reason }))
-    log(`  SKIPPED ${action.id}: ${action.reason}`)
-    return
-  }
-  if (action.type === 'fullTime') {
-    if (!action.withScorers) await alert.once(`scorers:${action.id}`, `FEL live: ${nameOf(fixture)} ended and FilGoal's scorers do not add up to the score, so the result card goes out without them.`)
-    const input = { fixture, match: current, withScorers: action.withScorers, players }
-    return putUp({ id: action.id, source: fullTimeCard(input), caption: fullTimeCaption(input), details: { kind: 'fullTime' }, fixture, deps, alert })
-  }
-  if (action.type === 'cancel') {
-    return amendPost({
-      action, fixture, caption: cancelledCaption({ fixture, homeScore: action.homeScore, awayScore: action.awayScore }),
-      state: 'cancelled', extra: {}, told: `a goal in ${nameOf(fixture)} was cancelled after we posted it.`, deps, alert,
-    })
-  }
-
-  const input = { ...action, fixture, player: findPlayer(players, action.goal) }
-  const scorer = { playerId: action.goal.playerId, kind: action.goal.kind }
-  if (action.type === 'correct') {
-    return amendPost({
-      action, fixture, caption: correctedCaption(input),
-      state: 'corrected', extra: { scorer }, told: `FilGoal changed the scorer of a goal in ${nameOf(fixture)} to ${action.goal.name}.`, deps, alert,
-    })
-  }
-  return putUp({
-    id: action.id, source: goalCard(input), caption: goalCaption(input),
-    details: { kind: LEDGER_KIND[action.goal.kind], scorer }, fixture, deps, alert,
-  })
-}
-
-/** Cancellations that have stood long enough, and when each one still waiting was first seen. */
-function ripeCancellations(actions, missingSince, now) {
-  const cancels = actions.filter((a) => a.type === 'cancel')
-  const since = new Map(cancels.map((a) => [a.id, missingSince.get(a.id) ?? now]))
-  return { since, isRipe: (a) => now - since.get(a.id) >= CANCEL_AFTER_MS }
-}
-
 async function readOnce({ fixture, find, reader }) {
   try {
     const id = await find(fixture)
@@ -165,40 +77,103 @@ async function readOnce({ fixture, find, reader }) {
   }
 }
 
-const fresh = { previous: null, failingSince: null, missingSince: new Map() }
+/** The second site is only ever an extra: whatever goes wrong with it, the answer is "none listed". */
+async function listedAssists({ fixture, deps }) {
+  if (!deps.assists) return []
+  try {
+    return await deps.assists(fixture)
+  } catch (err) {
+    deps.log(`  no assists for ${keyOf(fixture)} this time: ${err.message}`)
+    return []
+  }
+}
 
-/** One reading of one match, acted on. Returns the match's next state and how long it can wait. */
-async function step({ fixture, reading, state, deps, alert }) {
-  const { ledger, clock, log } = deps
-  const now = clock.now()
-  const outage = `outage:${keyOf(fixture)}`
+/** Puts each open-play goal's assist on it, by the goal's place on its side. */
+function withAssists(goals, listed) {
+  const count = { home: 0, away: 0 }
+  return goals.map((goal) => {
+    count[goal.side] += 1
+    return goal.kind === 'goal' ? { ...goal, assist: assistFor({ goal, number: count[goal.side], listed }).assist } : goal
+  })
+}
 
+/** Goals and result cards name assists; nothing else needs the second site read. */
+async function addAssists({ actions, current, fixture, deps }) {
+  const wantsThem = actions.some((a) => (a.type === 'goal' && a.goal.kind === 'goal') || a.type === 'restore' || a.type === 'fullTime')
+  if (!wantsThem) return { actions, current }
+  const goals = withAssists(current.goals, await listedAssists({ fixture, deps }))
+  const place = new Map(current.goals.map((g, i) => [g, goals[i]]))
+  return { actions: actions.map((a) => (a.goal ? { ...a, goal: place.get(a.goal) } : a)), current: { ...current, goals } }
+}
+
+const actionKey = (a) => [a.type, a.id, a.goal?.playerId, a.homeScore, a.awayScore].join(':')
+
+function waitFor(action, hasAssistSource) {
+  if (EDITS.has(action.type)) return EDIT_AFTER_MS
+  const mayGetAssist = action.type === 'goal' && action.goal.kind === 'goal' && !action.goal.assist
+  return mayGetAssist && hasAssistSource ? ASSIST_WAIT_MS : 0
+}
+
+/** Splits what to do now from what must stand a while first, remembering since when each has stood. */
+function ripen({ actions, since, now, hasAssistSource }) {
+  const standing = new Map(actions.map((a) => [actionKey(a), since.get(actionKey(a)) ?? now]))
+  const due = actions.filter((a) => now - standing.get(actionKey(a)) >= waitFor(a, hasAssistSource))
+  return { due, standing, isWaiting: due.length < actions.length }
+}
+
+const NEW_MATCH = { previous: null, failingSince: null, incompleteSince: null, standing: new Map() }
+
+async function onUnreadable({ fixture, reading, state, deps, alert, now }) {
   if (reading.unlisted) {
     if (now - Date.parse(fixture.kickoffAt) >= UNLISTED_ALERT_MS) {
       await alert.once(`unlisted:${keyOf(fixture)}`, `FEL live: FilGoal does not list ${nameOf(fixture)}, so its goals are not being posted. Still looking.`)
     }
     return { state, wait: READ_EVERY_MS }
   }
-  if (reading.error) {
-    const failingSince = state.failingSince ?? now
-    log(`  ${keyOf(fixture)}: ${reading.error.message}`)
-    if (now - failingSince >= OUTAGE_ALERT_MS) {
-      await alert.once(outage, `FEL live: FilGoal could not be read for five minutes (${reading.error.message}). Goals in ${nameOf(fixture)} are not being posted.`)
-    }
-    return { state: { ...state, failingSince }, wait: READ_EVERY_MS }
+  const failingSince = state.failingSince ?? now
+  deps.log(`  ${keyOf(fixture)}: ${reading.error.message}`)
+  if (now - failingSince >= OUTAGE_ALERT_MS) {
+    await alert.once(`outage:${keyOf(fixture)}`, `FEL live: FilGoal could not be read for five minutes (${reading.error.message}). Goals in ${nameOf(fixture)} are not being posted.`)
   }
-  await alert.clear(outage, `FEL live: FilGoal can be read again. ${nameOf(fixture)} is being followed.`)
+  return { state: { ...state, failingSince }, wait: READ_EVERY_MS }
+}
 
-  const { current } = reading
-  const { actions, pending } = decide({ gameweek: fixture.gw, previous: state.previous, current, ledger: ledger.read(), now })
-  const { since, isRipe } = ripeCancellations(actions, state.missingSince, now)
-  const due = actions.filter((a) => a.type !== 'cancel' || isRipe(a))
-  for (const action of due) await perform({ action, fixture, current, deps, alert })
+/** Goals held back because FilGoal's list is unfinished must not be missed in silence. */
+async function watchForGaps({ fixture, current, complete, state, alert, now }) {
+  if (complete || current.status !== 'live') return null
+  const since = state.incompleteSince ?? now
+  if (now - since >= INCOMPLETE_ALERT_MS) {
+    const score = `${current.homeScore} - ${current.awayScore}`
+    await alert.once(`gap:${keyOf(fixture)}:${score}`, `FEL live: ${nameOf(fixture)} is ${score}, but FilGoal has not listed every scorer for four minutes. A goal may be missed; post it by hand if you want it now.`)
+  }
+  return since
+}
+
+/** One reading of one match, acted on. Returns the match's next state and how long it can wait. */
+async function step({ fixture, reading, state, deps, alert }) {
+  const { ledger, clock, log } = deps
+  const now = clock.now()
+  if (reading.unlisted || reading.error) return onUnreadable({ fixture, reading, state, deps, alert, now })
+  await alert.clear(`outage:${keyOf(fixture)}`, `FEL live: FilGoal can be read again. ${nameOf(fixture)} is being followed.`)
+
+  const decision = decide({ gameweek: fixture.gw, previous: state.previous, current: reading.current, ledger: ledger.read(), now })
+  const incompleteSince = await watchForGaps({ fixture, current: reading.current, complete: decision.complete, state, alert, now })
+  const { actions, current } = await addAssists({ actions: decision.actions, current: reading.current, fixture, deps })
+  const { due, standing, isWaiting } = ripen({ actions, since: state.standing, now, hasAssistSource: Boolean(deps.assists) })
+
+  for (const action of due) {
+    try {
+      await perform({ action, fixture, current, deps, alert })
+    } catch (err) {
+      log(`  ${action.id}: ${err.stack ?? err.message}`)
+      await alert.once(`broken:${action.id}`, `FEL live: could not handle ${action.type} for ${nameOf(fixture)} (${err.message}). Please check the page.`)
+    }
+  }
   if (due.length) await saveOutcome({ ledger, log, alert, fixture, matchOver: due.some((a) => a.id === fullTimeId(fixture.gw, fixture)) })
 
   return {
-    state: { previous: current, failingSince: null, missingSince: since },
-    wait: pending || since.size ? CONFIRM_AFTER_MS : READ_EVERY_MS,
+    state: { previous: reading.current, failingSince: null, incompleteSince, standing },
+    wait: decision.pending || isWaiting ? CONFIRM_AFTER_MS : READ_EVERY_MS,
   }
 }
 
@@ -222,20 +197,21 @@ export async function watchMatches(deps) {
   const find = matchFinder(reader, log)
   const alert = alerter(notify)
   const states = new Map()
+  await closeOrphanClaims({ ledger, notify, clock, log })
 
   while (clock.now() - startedAt < maxMs) {
-    const active = matchesToWatch({ fixtures, ledger: ledger.read(), now: clock.now() })
+    const active = matchesToWatch({ fixtures, ledger: ledger.read(), now: clock.now(), followUp: true })
     if (!active.length) {
       log('No match is on or about to start.')
       return
     }
-    const readings = []
     // One match is looked up at a time, so an unknown day page is fetched once and not once per match.
+    const readings = []
     for (const fixture of active) readings.push(await readOnce({ fixture, find, reader }))
 
     const waits = []
     for (const [i, fixture] of active.entries()) {
-      const { state, wait } = await step({ fixture, reading: readings[i], state: states.get(keyOf(fixture)) ?? fresh, deps, alert })
+      const { state, wait } = await step({ fixture, reading: readings[i], state: states.get(keyOf(fixture)) ?? NEW_MATCH, deps, alert })
       states.set(keyOf(fixture), state)
       waits.push(wait)
     }

@@ -40,3 +40,11 @@ test('only a published full-time card counts as a result already posted', () => 
   ]
   assert.deepEqual(publishedFullTimes({ fixtures: evening, ledger }).map((f) => f.home), ['ITT'])
 })
+
+test('a match is followed for ten minutes after its result card, when asked', () => {
+  const ledger = [{ id: 'gw12-live-ITT-ZED-ft-fb-feed', state: 'published', ts: '2026-12-24T17:00:00Z' }]
+  const homes = (iso, over) => matchesToWatch({ fixtures: evening, ledger, now: Date.parse(iso), ...over }).map((f) => f.home)
+  assert.deepEqual(homes('2026-12-24T17:09:00Z', { followUp: true }), ['ITT'])
+  assert.deepEqual(homes('2026-12-24T17:11:00Z', { followUp: true }), [])
+  assert.deepEqual(homes('2026-12-24T17:09:00Z'), [])
+})

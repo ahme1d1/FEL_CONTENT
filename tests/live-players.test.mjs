@@ -31,3 +31,10 @@ test('two possible players is no match', () => {
 test('one shared word is not enough', () => {
   assert.equal(findPlayer(players, { club: 'ZAM', name: 'محمود بنتايك' }), null)
 })
+
+// Yallakora writes «عبد الله الزياني» and «حامد عبدالله» for our «عبد الله زياني» and «حامد عبد الله».
+test('«ال» on a family name and a joined «عبدالله» do not hide a match', () => {
+  const squad = [{ id: 7, name: 'عبد الله زياني', club: 'MAS', pos: 'MID' }, { id: 8, name: 'حامد عبد الله', club: 'ENP', pos: 'FWD' }]
+  assert.equal(findPlayer(squad, { club: 'MAS', name: 'عبد الله الزياني' }).id, 7)
+  assert.equal(findPlayer(squad, { club: 'ENP', name: 'حامد عبدالله' }).id, 8)
+})

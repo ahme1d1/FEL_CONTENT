@@ -4,117 +4,149 @@
  * Pure over (previous, current, ledger, clock), like due.mjs and schedule-plan.mjs, so every awkward
  * night can be tested without a match being played.
  *
- * A GOAL IS NAMED BY ITS PLACE IN THE SCORE, not by FilGoal's event id: «the home side's second».
- * Their editors delete and re-enter an event to fix it, which changes the id; keyed on that, one goal
- * would be posted twice. Keyed on its place, a re-entered goal is the same goal, a different scorer
- * is a correction to the same post, and a goal that is gone is a cancellation.
+ * A GOAL IS RECOGNISED BY WHO AND WHEN, never by FilGoal's event id or its place in the list. Their
+ * editors delete and re-enter events, fix a minute, and take goals away for a VAR check and give them
+ * back. Each posted goal's scorer and instant are in the ledger; a listed goal that fits one IS that
+ * goal, and only one that fits none is new. Counting places instead would rename every later post
+ * when an early goal is disallowed.
  */
 
-const STALE_GOAL_MS = 10 * 60_000
-const STALE_FULL_TIME_MS = 60 * 60_000
+const MINUTE_MS = 60_000
+const STALE_GOAL_MS = 10 * MINUTE_MS
+const STALE_FULL_TIME_MS = 60 * MINUTE_MS
 /** How long the full-time card waits for FilGoal's scorers to add up to the final score. */
-const SCORERS_GRACE_MS = 3 * 60_000
+const SCORERS_GRACE_MS = 3 * MINUTE_MS
 
-const SIDE_LETTER = { home: 'h', away: 'a' }
+/** How far a goal's minute may be edited and still be the same goal. */
+const SAME_SCORER_MS = 2 * MINUTE_MS
+/** Tighter where a mistake is likelier: another man's goal, or a goal already ruled out. */
+const DOUBTFUL_MS = MINUTE_MS
+
+const SIDES = { home: 'h', away: 'a' }
+const UP = new Set(['published', 'corrected', 'restored'])
 
 const matchPrefix = (gameweek, { home, away }) => `gw${String(gameweek).padStart(2, '0')}-live-${home}-${away}`
 
 export const fullTimeId = (gameweek, match) => `${matchPrefix(gameweek, match)}-ft-fb-feed`
 
-const goalId = (gameweek, match, side, n, revision) =>
-  `${matchPrefix(gameweek, match)}-${SIDE_LETTER[side]}${n}${revision > 1 ? `r${revision}` : ''}-fb-feed`
-
-const recordsFor = (ledger, id) => ledger.filter((r) => r.id === id)
-const stateOf = (ledger, id) => recordsFor(ledger, id).at(-1)?.state ?? null
-const isUp = (state) => state === 'published' || state === 'corrected'
-
-/** The id the side's nth goal uses now: a cancelled goal's number starts a new revision. */
-function currentGoalId(gameweek, match, side, n, ledger) {
-  let revision = 1
-  while (stateOf(ledger, goalId(gameweek, match, side, n, revision)) === 'cancelled') revision += 1
-  return goalId(gameweek, match, side, n, revision)
+/** Everything the ledger says about one post: its last state, and the newest value of each detail. */
+function foldRecords(records) {
+  return records.reduce((post, r) => ({ ...post, ...r }), {})
 }
+
+function postsUnder(ledger, prefix) {
+  const byId = Map.groupBy(ledger.filter((r) => r.id.startsWith(prefix)), (r) => r.id)
+  return [...byId.values()].map(foldRecords)
+}
+
+const postedGoals = (ledger, gameweek, match, side) =>
+  postsUnder(ledger, `${matchPrefix(gameweek, match)}-${SIDES[side]}`).map((p) => ({ ...p, number: Number(p.id.match(/-[ha](\d+)-fb-feed$/)?.[1]) }))
 
 const goalsOf = (snapshot, side) => snapshot.goals.filter((g) => g.side === side)
 
 /** The goals listed are the goals scored. While they disagree, somebody is still typing. */
 const addsUp = (s) => goalsOf(s, 'home').length === s.homeScore && goalsOf(s, 'away').length === s.awayScore
 
-const sameScorer = (a, b) => a.playerId === b.playerId && a.kind === b.kind
+const isComplete = (s) => addsUp(s) && s.goals.every((g) => g.name)
 
-const signature = (s) => JSON.stringify([s.status, s.homeScore, s.awayScore, s.goals.map((g) => [g.side, g.playerId, g.kind])])
+const sameScorer = (a, b) => a?.playerId === b?.playerId && a?.kind === b?.kind
+const apart = (a, b) => Math.abs(Date.parse(a.at) - Date.parse(b.at))
 
-function goalActions({ gameweek, previous, current, ledger, now }) {
-  const actions = []
+/** How far apart a listed goal and a posted one are if they can be the same goal, else null. */
+const RULES = [
+  (goal, post) => (sameScorer(goal, post.scorer) && apart(goal, post) <= (post.state === 'cancelled' ? DOUBTFUL_MS : SAME_SCORER_MS) ? apart(goal, post) : null),
+  (goal, post) => (post.state !== 'cancelled' && apart(goal, post) <= DOUBTFUL_MS ? apart(goal, post) : null),
+]
+
+/** Pairs listed goals with posted ones, surest first and closest first. */
+function pairUp(goals, posts) {
+  const pairs = new Map()
+  const taken = new Set()
+  for (const rule of RULES) {
+    const fits = goals
+      .flatMap((goal) => posts.map((post) => ({ goal, post, distance: rule(goal, post) })))
+      .filter((f) => f.distance !== null)
+      .sort((a, b) => a.distance - b.distance)
+    for (const { goal, post } of fits) {
+      if (pairs.has(goal) || taken.has(post)) continue
+      pairs.set(goal, post)
+      taken.add(post)
+    }
+  }
+  return { pairs, orphans: posts.filter((p) => !taken.has(p)) }
+}
+
+const wasSeen = (previous, goal) => goalsOf(previous, goal.side).some((g) => sameScorer(g, goal) && apart(g, goal) <= SAME_SCORER_MS)
+
+function goalActions({ gameweek, previous, current, ledger, now, resultIsOut }) {
+  const books = Object.fromEntries(
+    Object.keys(SIDES).map((side) => {
+      const posts = postedGoals(ledger, gameweek, current, side)
+      return [side, { ...pairUp(goalsOf(current, side), posts), last: Math.max(0, ...posts.map((p) => p.number)) }]
+    }),
+  )
   const count = { home: 0, away: 0 }
+  const fresh = { home: 0, away: 0 }
+  const actions = []
+
   for (const goal of current.goals) {
     count[goal.side] += 1
-    const n = count[goal.side]
-    const before = goalsOf(previous, goal.side)[n - 1]
-    if (!goal.name || !before || !sameScorer(before, goal)) continue
+    if (!goal.name) continue
+    const details = { goal, number: count[goal.side], homeScore: count.home, awayScore: count.away }
+    const post = books[goal.side].pairs.get(goal)
 
-    const id = currentGoalId(gameweek, current, goal.side, n, ledger)
-    const state = stateOf(ledger, id)
-    const details = { id, goal, number: n, homeScore: count.home, awayScore: count.away }
-    if (state === null) {
-      const isStale = now - Date.parse(goal.at) > STALE_GOAL_MS
-      actions.push(isStale ? { type: 'skip', id, reason: `the ${goal.minute} goal is too old to post` } : { type: 'goal', ...details })
+    if (post) {
+      const known = { ...details, id: post.id, postId: post.postId }
+      if (post.state === 'cancelled') actions.push({ type: 'restore', ...known })
+      else if (UP.has(post.state) && !sameScorer(goal, post.scorer)) actions.push({ type: 'correct', ...known })
       continue
     }
-    if (!isUp(state)) continue
-    const posted = recordsFor(ledger, id).findLast((r) => r.scorer)
-    if (posted && !sameScorer(posted.scorer, goal)) actions.push({ type: 'correct', ...details, postId: postIdOf(ledger, id) })
+    if (resultIsOut || !wasSeen(previous, goal)) continue
+    fresh[goal.side] += 1
+    const id = `${matchPrefix(gameweek, current)}-${SIDES[goal.side]}${books[goal.side].last + fresh[goal.side]}-fb-feed`
+    const isStale = now - Date.parse(goal.at) > STALE_GOAL_MS
+    actions.push(isStale ? { type: 'skip', ...details, id, reason: `the ${goal.minute} goal is too old to post` } : { type: 'goal', ...details, id })
   }
-  return actions
+
+  const score = { homeScore: current.homeScore, awayScore: current.awayScore }
+  const cancelled = Object.values(books)
+    .flatMap((b) => b.orphans)
+    .filter((p) => UP.has(p.state))
+    .map((p) => ({ type: 'cancel', id: p.id, postId: p.postId, ...score }))
+  return [...cancelled, ...actions]
 }
 
-const postIdOf = (ledger, id) => recordsFor(ledger, id).findLast((r) => r.postId)?.postId ?? null
-
-function cancelActions({ gameweek, previous, current, ledger }) {
-  if (!addsUp(previous)) return []
-  const actions = []
-  for (const side of ['home', 'away']) {
-    const standing = Math.max(goalsOf(previous, side).length, goalsOf(current, side).length)
-    for (let n = standing + 1; ; n += 1) {
-      const id = currentGoalId(gameweek, current, side, n, ledger)
-      const state = stateOf(ledger, id)
-      if (state === null) break
-      if (isUp(state)) {
-        actions.push({ type: 'cancel', id, postId: postIdOf(ledger, id), homeScore: current.homeScore, awayScore: current.awayScore })
-      }
-    }
-  }
-  return actions
-}
-
-function fullTimeActions({ gameweek, previous, current, ledger, now }) {
+function fullTimeActions({ gameweek, previous, current, now, result }) {
   if (previous.status !== 'finished' || current.status !== 'finished') return []
   if (previous.homeScore !== current.homeScore || previous.awayScore !== current.awayScore) return []
   const id = fullTimeId(gameweek, current)
-  if (stateOf(ledger, id) !== null) return []
+  const score = { homeScore: current.homeScore, awayScore: current.awayScore }
 
+  if (result) {
+    const isWrong = result.homeScore !== score.homeScore || result.awayScore !== score.awayScore
+    return UP.has(result.state) && isWrong ? [{ type: 'correctResult', id, postId: result.postId, ...score }] : []
+  }
   const age = now - Date.parse(current.endedAt)
   if (age > STALE_FULL_TIME_MS) return [{ type: 'skip', id, reason: 'the match ended over an hour ago' }]
-  const withScorers = addsUp(current)
+  const withScorers = isComplete(current)
   if (!withScorers && age < SCORERS_GRACE_MS) return []
-  return [{ type: 'fullTime', id, withScorers }]
+  return [{ type: 'fullTime', id, withScorers, ...score }]
 }
+
+const signature = (s) => JSON.stringify([s.status, s.homeScore, s.awayScore, s.goals.map((g) => [g.side, g.playerId, g.kind])])
 
 /**
  * @param {{gameweek: number, previous: object|null, current: object, ledger: object[], now: number}} input
- * @returns {{actions: object[], pending: boolean}} `pending` asks for the next read sooner: something
- *   moved and is waiting to be confirmed.
+ * @returns {{actions: object[], pending: boolean, complete: boolean}} `pending` asks for the next read
+ *   sooner, because something moved and is waiting to be confirmed; `complete` is false while the goals
+ *   listed are not the goals scored, or one has no name.
  */
 export function decide({ gameweek, previous, current, ledger, now }) {
-  if (!previous) return { actions: [], pending: current.goals.length > 0 || current.status === 'finished' }
+  const complete = isComplete(current)
+  if (!previous) return { actions: [], pending: current.goals.length > 0 || current.status === 'finished', complete }
 
-  const input = { gameweek, previous, current, ledger, now }
-  const settled = addsUp(current)
-  const actions = [
-    ...(settled ? cancelActions(input) : []),
-    ...(settled ? goalActions(input) : []),
-    ...fullTimeActions(input),
-  ]
-  const pending = !settled || signature(previous) !== signature(current)
-  return { actions, pending }
+  const result = postsUnder(ledger, fullTimeId(gameweek, current))[0] ?? null
+  const input = { gameweek, previous, current, ledger, now, result, resultIsOut: result !== null }
+  const actions = [...(addsUp(current) ? goalActions(input) : []), ...fullTimeActions(input)]
+  return { actions, pending: !addsUp(current) || signature(previous) !== signature(current), complete }
 }

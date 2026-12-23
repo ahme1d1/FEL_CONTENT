@@ -2,8 +2,9 @@
  * The two cards a match in progress produces: a goal, and full time. Approved designs "Live goal
  * card" and "Full time card" on the 2026-12-16 canvas.
  *
- * Both leave out what nobody knows yet. The live source lists no assists, and a match has no fantasy
- * totals until our own sync has run, so those two parts of the designs are absent rather than guessed.
+ * Both leave out what nobody knows yet. A match has no fantasy totals until our own sync has run, so
+ * the full-time design's top three are absent rather than guessed, and an assist appears only when
+ * the assist source named one.
  */
 
 import { captionFor } from './captions.mjs'
@@ -12,9 +13,10 @@ import { COPY, gameweekLabel } from './labels.mjs'
 import { cardName } from './names.mjs'
 import { findPlayer } from '../../live/players.mjs'
 
-/** FEL_CORE src/rules/constants.ts: GOAL_POINTS and OWN_GOAL_POINTS. */
+/** FEL_CORE src/rules/constants.ts: GOAL_POINTS, OWN_GOAL_POINTS, ASSIST_POINTS. */
 const GOAL_POINTS = { GK: 6, DEF: 6, MID: 5, FWD: 4 }
 const OWN_GOAL_POINTS = -2
+const ASSIST_POINTS = 3
 
 /** Room for a name on a full-time row, beside its minute. Measured by rendering the card. */
 const ROW_NAME = { maxChars: 18 }
@@ -53,8 +55,24 @@ function goalPoints(goal, player) {
   return `+${GOAL_POINTS[player.pos]}`
 }
 
-/** @param {{player: object|null}} input the scorer in our own data, or null when no one player fits */
-export function goalCard({ fixture, goal, number, homeScore, awayScore, player }) {
+const assistName = ({ assist, assister }) => assister?.name ?? assist
+
+const assistBox = (input) =>
+  input.assist
+    ? {
+        name: assistName(input),
+        photo: input.assister?.photoUrl ?? null,
+        club: input.goal.club,
+        points: input.assister ? `+${ASSIST_POINTS}` : null,
+      }
+    : null
+
+/**
+ * @param {{player: object|null, assist?: string|null, assister?: object|null}} input `player` and
+ *   `assister` are the two men in our own data, or null when no one player fits; `assist` is the
+ *   maker's name as the source gives it, or null when there was none
+ */
+export function goalCard({ fixture, goal, number, homeScore, awayScore, player, assist = null, assister = null }) {
   const position = player ? [POSITION_NOUN[player.pos]] : []
   return {
     card: 'V2_GOAL',
@@ -76,6 +94,7 @@ export function goalCard({ fixture, goal, number, homeScore, awayScore, player }
         club: goal.club,
       },
       points: goalPoints(goal, player),
+      assist: assistBox({ goal, assist, assister }),
     },
   }
 }
@@ -85,6 +104,7 @@ export function fullTimeCard({ fixture, match, withScorers, players }) {
     name: cardName(findPlayer(players, g)?.name ?? g.name, ROW_NAME),
     minute: g.minute,
     note: ROW_NOTE[g.kind],
+    assist: g.assist ? cardName(findPlayer(players, { club: g.club, name: g.assist })?.name ?? g.assist, ROW_NAME) : null,
   })
   const side = (s) => (withScorers ? match.goals.filter((g) => g.side === s).map(row) : [])
   return {
@@ -121,8 +141,11 @@ const goalVars = ({ fixture, goal, player, homeScore, awayScore }) => ({
   score: scoreLine(fixture, { homeScore, awayScore }),
 })
 
-export const goalCaption = (input) =>
-  caption(CAPTION_KIND[input.goal.kind], input.fixture, input.homeScore + input.awayScore, goalVars(input))
+export const goalCaption = (input) => {
+  const kind = input.assist ? 'liveGoalAssist' : CAPTION_KIND[input.goal.kind]
+  const vars = input.assist ? { ...goalVars(input), assist: assistName(input) } : goalVars(input)
+  return caption(kind, input.fixture, input.homeScore + input.awayScore, vars)
+}
 
 export const correctedCaption = (input) => caption('goalCorrected', input.fixture, 0, goalVars(input))
 

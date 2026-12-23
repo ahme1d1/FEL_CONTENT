@@ -16,7 +16,7 @@ const snap = (goals, over = {}) => ({
 })
 const run = (previous, current, { ledger = [], min = 0 } = {}) =>
   decide({ gameweek: 12, previous, current, ledger, now: T0 + min * 60_000 })
-const published = (id, g, extra = {}) => ({ id, state: 'published', postId: `1_${id}`, scorer: { playerId: g.playerId, kind: g.kind }, ...extra })
+const published = (id, g, extra = {}) => ({ id, state: 'published', postId: `1_${id}`, scorer: { playerId: g.playerId, kind: g.kind }, at: g.at, ...extra })
 const H1 = 'gw12-live-CRA-AHL-h1-fb-feed'
 const FT = 'gw12-live-CRA-AHL-ft-fb-feed'
 
@@ -67,7 +67,7 @@ test('a goal more than ten minutes old is skipped, and said so', () => {
 // `claimed` means we do not know whether Facebook took it. A miss beats a duplicate.
 test('a claimed goal is never sent again', () => {
   const s = snap([goal(10, 'زيزو')])
-  assert.deepEqual(run(s, s, { min: 11, ledger: [{ id: H1, state: 'claimed' }] }).actions, [])
+  assert.deepEqual(run(s, s, { min: 11, ledger: [{ ...published(H1, s.goals[0]), state: 'claimed', postId: undefined }] }).actions, [])
 })
 
 test('a goal that disappears after posting is cancelled once', () => {
@@ -78,15 +78,10 @@ test('a goal that disappears after posting is cancelled once', () => {
   assert.deepEqual(run(snap([]), snap([]), { min: 14, ledger: after }).actions, [])
 })
 
-test('one read without the goal is not a cancellation', () => {
-  const g = goal(10, 'زيزو')
-  assert.deepEqual(run(snap([g]), snap([]), { min: 13, ledger: [published(H1, g)] }).actions, [])
-})
-
 test('the next goal after a cancelled one gets its own post', () => {
   const ledger = [published(H1, goal(10, 'زيزو')), { id: H1, state: 'cancelled' }]
   const s = snap([goal(30, 'عاشور')])
-  assert.deepEqual(run(s, s, { min: 31, ledger }).actions.map((a) => [a.type, a.id]), [['goal', 'gw12-live-CRA-AHL-h1r2-fb-feed']])
+  assert.deepEqual(run(s, s, { min: 31, ledger }).actions.map((a) => [a.type, a.id]), [['goal', 'gw12-live-CRA-AHL-h2-fb-feed']])
 })
 
 test('a scorer corrected after posting changes that post, not a second one', () => {
@@ -94,7 +89,7 @@ test('a scorer corrected after posting changes that post, not a second one', () 
   const ledger = [published(H1, goal(10, 'زيزو'))]
   const { actions } = run(s, s, { min: 13, ledger })
   assert.deepEqual(actions.map((a) => [a.type, a.id, a.goal.name]), [['correct', H1, 'عاشور']])
-  const after = [...ledger, { id: H1, state: 'corrected', scorer: { playerId: s.goals[0].playerId, kind: 'goal' } }]
+  const after = [...ledger, { id: H1, state: 'corrected', scorer: { playerId: s.goals[0].playerId, kind: 'goal' }, at: s.goals[0].at }]
   assert.deepEqual(run(s, s, { min: 14, ledger: after }).actions, [])
 })
 
@@ -105,7 +100,7 @@ test('full time is posted once both reads say finished', () => {
   assert.deepEqual(run(snap([g]), done, { min: 111, ledger }).actions, [])
   const { actions } = run(done, done, { min: 111, ledger })
   assert.deepEqual(actions.map((a) => [a.type, a.id, a.withScorers]), [['fullTime', FT, true]])
-  assert.deepEqual(run(done, done, { min: 111, ledger: [...ledger, { id: FT, state: 'published' }] }).actions, [])
+  assert.deepEqual(run(done, done, { min: 111, ledger: [...ledger, { id: FT, state: 'published', homeScore: 1, awayScore: 0 }] }).actions, [])
 })
 
 test('a last-minute goal goes out before the full-time card', () => {
@@ -126,4 +121,70 @@ test('full time more than an hour late is skipped', () => {
 
 test('nothing happens on the first read of a match', () => {
   assert.deepEqual(run(null, snap([goal(10, 'زيزو')]), { min: 11 }).actions, [])
+})
+
+/* ── what FilGoal's editors and the VAR do to a list of goals (review, 2026-12-23) ── */
+
+test('a goal given back after a VAR check restores its own post, never a second one', () => {
+  const g = goal(10, 'زيزو')
+  const s = snap([g])
+  const ledger = [published(H1, g), { id: H1, state: 'cancelled' }]
+  assert.deepEqual(run(s, s, { min: 14, ledger }).actions.map((a) => [a.type, a.id, a.postId]), [['restore', H1, `1_${H1}`]])
+  assert.deepEqual(run(s, s, { min: 15, ledger: [...ledger, { id: H1, state: 'restored', scorer: { playerId: g.playerId, kind: 'goal' }, at: g.at }] }).actions, [])
+})
+
+test('the earlier of two goals disallowed cancels that post and leaves the other alone', () => {
+  const [a, b] = [goal(10, 'زيزو'), goal(20, 'عاشور')]
+  const ledger = [published(H1, a), published('gw12-live-CRA-AHL-h2-fb-feed', b)]
+  const s = snap([b])
+  assert.deepEqual(run(s, s, { min: 23, ledger }).actions.map((x) => [x.type, x.id]), [['cancel', H1]])
+})
+
+test('goals listed in another order, or a minute edited, change nothing', () => {
+  const [a, b] = [goal(20, 'زيزو'), goal(21, 'عاشور')]
+  const ledger = [published(H1, a), published('gw12-live-CRA-AHL-h2-fb-feed', b)]
+  const swapped = snap([goal(20, 'عاشور'), goal(21, 'زيزو')])
+  assert.deepEqual(run(swapped, swapped, { min: 23, ledger }).actions, [])
+})
+
+test('a man who scores again soon after gets a second post', () => {
+  const [a, b] = [goal(20, 'زيزو'), goal(22, 'زيزو')]
+  const s = snap([a, b])
+  assert.deepEqual(run(s, s, { min: 23, ledger: [published(H1, a)] }).actions.map((x) => [x.type, x.id, x.number]), [['goal', 'gw12-live-CRA-AHL-h2-fb-feed', 2]])
+})
+
+test('the same man scoring three minutes after a disallowed goal is a new goal', () => {
+  const s = snap([goal(13, 'زيزو')])
+  const ledger = [published(H1, goal(10, 'زيزو')), { id: H1, state: 'cancelled' }]
+  assert.deepEqual(run(s, s, { min: 14, ledger }).actions.map((x) => [x.type, x.id]), [['goal', 'gw12-live-CRA-AHL-h2-fb-feed']])
+})
+
+test('a posted goal whose name is briefly blank is left alone', () => {
+  const s = snap([goal(10, '', 'home', { name: null, playerId: null })])
+  assert.deepEqual(run(s, s, { min: 12, ledger: [published(H1, goal(10, 'زيزو'))] }).actions, [])
+})
+
+test('full time with an unnamed goal goes out without scorers', () => {
+  const done = snap([goal(90, '', 'home', { name: null, playerId: null })], { status: 'finished', endedAt: at(95) })
+  assert.deepEqual(run(done, done, { min: 97 }).actions, [])
+  assert.deepEqual(run(done, done, { min: 99 }).actions.map((a) => [a.type, a.withScorers]), [['fullTime', false]])
+})
+
+test('it says when the goals listed are not the goals scored', () => {
+  const good = snap([goal(10, 'زيزو')])
+  assert.equal(run(good, good, { min: 11 }).complete, true)
+  assert.equal(run(good, snap([goal(10, 'زيزو')], { homeScore: 2 }), { min: 11 }).complete, false)
+  assert.equal(run(good, snap([goal(10, '', 'home', { name: null, playerId: null })]), { min: 11 }).complete, false)
+})
+
+test('a final score changed after the result card asks for that card to be corrected', () => {
+  const done = snap([goal(10, 'زيزو')], { status: 'finished', endedAt: at(95) })
+  const ledger = [published(H1, goal(10, 'زيزو')), { id: FT, state: 'published', postId: '1_ft', homeScore: 2, awayScore: 0 }]
+  assert.deepEqual(run(done, done, { min: 98, ledger }).actions.map((a) => [a.type, a.id, a.postId, a.homeScore]), [['correctResult', FT, '1_ft', 1]])
+})
+
+test('a goal first listed after the result card is not posted behind it', () => {
+  const done = snap([goal(94, 'زيزو')], { status: 'finished', endedAt: at(95) })
+  const ledger = [{ id: FT, state: 'published', postId: '1_ft', homeScore: 1, awayScore: 0 }]
+  assert.deepEqual(run(done, done, { min: 98, ledger }).actions, [])
 })

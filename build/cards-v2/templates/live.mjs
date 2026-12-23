@@ -1,7 +1,7 @@
 /**
  * A match in progress: the goal card and the full-time card. Approved designs "Live goal card" and
- * "Full time card" on the 2026-12-16 canvas, without the parts no source can fill during a match
- * (assists, fantasy totals).
+ * "Full time card" on the 2026-12-16 canvas, without the fantasy totals, which do not exist yet when
+ * these go out.
  */
 
 import { T, esc, feedShell } from '../theme.mjs'
@@ -22,6 +22,17 @@ function pointsChip(points) {
   const look = points.startsWith('-') ? `background:rgba(226,106,106,0.16);color:${T.down}` : `background:${GOLD};color:${T.goldInk}`
   return `<div style="align-self:flex-start;display:flex;align-items:baseline;gap:10px;padding:12px 32px;border-radius:18px;${look}">
     <span dir="ltr" style="font-size:76px;font-weight:800;line-height:1;${NUM}">${esc(points)}</span><span style="font-size:30px;font-weight:700">نقاط</span>
+  </div>`
+}
+
+/** Small on purpose: on this card the goal dominates and the assist sits under it (owner, 2026-12-16). */
+function assistRow(assist, ctx) {
+  if (!assist) return ''
+  return `<div style="align-self:flex-start;display:flex;align-items:center;gap:20px;background:${T.surface};border:2px solid rgba(74,188,217,0.35);border-radius:20px;padding:14px 30px 14px 18px;direction:rtl">
+    ${avatar(ctx, assist, 84, T.cyan)}
+    <span style="font-size:30px;font-weight:700;color:${T.cyan}">أسيست</span>
+    <span style="font-size:38px;font-weight:700">${esc(assist.name)}</span>
+    ${assist.points ? `<span dir="ltr" style="font-size:40px;font-weight:800;color:${T.cyan};${NUM}">${esc(assist.points)}</span>` : ''}
   </div>`
 }
 
@@ -54,6 +65,7 @@ export function goal(data, ctx) {
         </div>`,
         `display:flex;align-items:center;gap:40px;padding:36px;border-top:8px solid ${accent}`,
       )}
+      ${assistRow(data.assist, ctx)}
     </div>`,
   })
 }
@@ -67,9 +79,10 @@ const rowSize = (n) => (n > 6 ? 28 : n > 4 ? 32 : 36)
 
 function scorers(goals, size) {
   const rows = goals.map(
-    (g) => `<div data-row="scorer" style="display:flex;align-items:center;gap:14px">${BALL}
+    (g) => `<div data-row="scorer" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:14px">${BALL}
       <span style="flex:1;min-width:0;font-size:${size}px;font-weight:700">${esc(g.name)}${g.note ? ` <span style="font-size:${size - 10}px;font-weight:600;color:${T.dim}">(${esc(g.note)})</span>` : ''}</span>
-      <span dir="ltr" style="font-size:${size - 6}px;font-weight:600;color:${T.dim};${NUM}">${esc(g.minute)}</span>
+      <span dir="ltr" style="font-size:${size - 6}px;font-weight:600;color:${T.dim};${NUM}">${esc(g.minute)}</span></div>
+      ${g.assist ? `<div style="padding-right:44px;font-size:${size - 10}px;color:${T.cyan}">أسيست · ${esc(g.assist)}</div>` : ''}
     </div>`,
   )
   return panel(rows.join(''), 'padding:30px 32px;display:flex;flex-direction:column;gap:22px')

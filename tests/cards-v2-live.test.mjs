@@ -121,3 +121,35 @@ test('the caption spells the scorer the way the card does', () => {
 test('a player name reaches the card as text, never as markup', () => {
   assert.ok(!html(card({ goal: goal({ name: '<b>x</b>' }), player: null })).includes('<b>x</b>'))
 })
+
+/* ── assists (owner, 2026-12-23) ── */
+
+const maker = { id: 10, name: 'أحمد زيزو', club: 'ZAM', pos: 'MID', photoUrl: 'https://api.example/10.jpg' }
+
+test('a goal card names who made the goal and his three points', () => {
+  const c = card({ assist: 'أحمد زيزو', assister: maker })
+  const t = text(html(c))
+  for (const part of ['أسيست', 'أحمد زيزو', '+3']) assert.ok(t.includes(part), part)
+  assert.match(html(c), /src="https:\/\/api\.example\/10\.jpg"/)
+  assert.ok(!text(html(card())).includes('أسيست'))
+})
+
+test('an assister we cannot match is named without points', () => {
+  const t = text(html(card({ assist: 'لاعب جديد', assister: null })))
+  assert.ok(t.includes('لاعب جديد') && !t.includes('+3'))
+})
+
+test('the caption names the assist and still fits the house rules', () => {
+  for (const number of [1, 2]) {
+    const c = goalCaption({ fixture, goal: goal(), number, homeScore: number, awayScore: 0, player, assist: 'أحمد زيزو', assister: maker })
+    assert.ok(c.includes('أسيست أحمد زيزو'), c)
+    assert.deepEqual(lintCaption({ text: c, platform: 'facebook', rules: RULES }).findings, [], c)
+  }
+})
+
+test('the full-time card puts each assist under its goal', () => {
+  const withAssist = [{ ...goals[0], assist: 'أحمد زيزو' }, goals[1], goals[2]]
+  const c = fullTimeCard({ fixture, match: { homeScore: 2, awayScore: 1, goals: withAssist }, withScorers: true, players: [player, maker] })
+  assert.deepEqual(c.data.homeGoals.map((g) => g.assist), ['أحمد زيزو', null])
+  assert.ok(text(html(c)).includes('أسيست · أحمد زيزو'))
+})

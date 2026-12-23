@@ -10,17 +10,22 @@ import { fullTimeId } from './detect.mjs'
 const LEAD_MS = 15 * 60_000
 /** Kickoff to give-up. A match with long stoppages ends well inside it; a page stuck on «live» must not hold a runner. */
 const GIVE_UP_MS = 3.5 * 60 * 60_000
+/** A last-minute goal can still be taken away, or a score corrected, just after the result is up. */
+const FOLLOW_UP_MS = 10 * 60_000
 
-const lastState = (ledger, id) => ledger.findLast((r) => r.id === id)?.state ?? null
-const fullTimeState = (fixture, ledger) => lastState(ledger, fullTimeId(fixture.gw, fixture))
+const fullTimeRecord = (fixture, ledger) => ledger.findLast((r) => r.id === fullTimeId(fixture.gw, fixture)) ?? null
 
-export function matchesToWatch({ fixtures, ledger, now }) {
+/** @param {{followUp?: boolean}} input `followUp` keeps a match ten minutes past its result card */
+export function matchesToWatch({ fixtures, ledger, now, followUp = false }) {
   return fixtures.filter((f) => {
     if (f.status === 'POSTPONED') return false
     const sinceKickoff = now - Date.parse(f.kickoffAt)
-    return sinceKickoff >= -LEAD_MS && sinceKickoff <= GIVE_UP_MS && fullTimeState(f, ledger) === null
+    if (sinceKickoff < -LEAD_MS || sinceKickoff > GIVE_UP_MS) return false
+    const result = fullTimeRecord(f, ledger)
+    return result === null || (followUp && now - Date.parse(result.ts) <= FOLLOW_UP_MS)
   })
 }
 
-/** Matches whose own result card is really on the page. A claim or a skip is not one. */
-export const publishedFullTimes = ({ fixtures, ledger }) => fixtures.filter((f) => fullTimeState(f, ledger) === 'published')
+/** Result cards that are really on the page: a claim, a skip or a refusal is not one. */
+const IS_UP = new Set(['published', 'corrected'])
+export const publishedFullTimes = ({ fixtures, ledger }) => fixtures.filter((f) => IS_UP.has(fullTimeRecord(f, ledger)?.state))

@@ -6,6 +6,8 @@
 #
 # ITS OWN CONCURRENCY GROUP. This runs for hours; in `content` it would hold up every other post.
 name: Live
+# live/tick-plan.mjs reads the mode back from this name.
+run-name: Live ${{ inputs.dry_run && 'dry' || 'on' }}
 
 on:
   workflow_dispatch:
@@ -67,7 +69,7 @@ jobs:
         run: node live/watch.mjs --dry-run --out "$RUNNER_TEMP/live-cards"
 
       - name: Watch and post
-        if: steps.on.outputs.yes == 'true' && !inputs.dry_run
+        if: steps.on.outputs.yes == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
         env:
           FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

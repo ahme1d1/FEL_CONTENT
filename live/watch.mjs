@@ -16,9 +16,11 @@ import { notify } from '../publish/notify.mjs'
 import { amendCaption, publishPhotoNow } from '../publish/platforms/fb-now.mjs'
 import { filgoalReader } from './filgoal.mjs'
 import { openLedgerStore } from './ledger-store.mjs'
+import { reopening } from './renderer.mjs'
 import { matchesToWatch } from './schedule.mjs'
 import { fetchFixtures, fetchPlayers } from './sources.mjs'
 import { watchMatches } from './watch-loop.mjs'
+import { assistReader } from './yallakora.mjs'
 
 const MINUTE_MS = 60_000
 
@@ -42,7 +44,7 @@ function dryRunOutputs(out) {
   const book = []
   if (out) mkdirSync(out, { recursive: true })
   return {
-    ledger: { read: () => book, append: (r) => { book.push(r) }, save: async () => {} },
+    ledger: { read: () => book, append: (r) => { book.push(r) }, save: async () => {}, syncMain: async () => {} },
     publish: async ({ id, caption, image }) => {
       if (out) writeFileSync(join(out, `${id}.jpg`), image)
       log(`WOULD POST ${id}\n${caption}`)
@@ -69,10 +71,13 @@ function realOutputs(stateDir) {
 async function main() {
   const args = parseArgs(process.argv.slice(2))
   const outputs = args.dryRun ? dryRunOutputs(args.out) : realOutputs(args.stateDir)
+  // A watcher that died between saving a result and copying it to main leaves main out of date, and
+  // the evening results post would then repeat that match.
+  await outputs.ledger.syncMain().catch((err) => log(`main's copy of the record is not up to date: ${err.message}`))
   const read = apiReader()
   const fixtures = await fetchFixtures(read)
 
-  const active = matchesToWatch({ fixtures, ledger: outputs.ledger.read(), now: Date.now() })
+  const active = matchesToWatch({ fixtures, ledger: outputs.ledger.read(), now: Date.now(), followUp: true })
   if (!active.length) {
     log('No match is on or about to start.')
     return
@@ -80,13 +85,14 @@ async function main() {
   log(`${args.dryRun ? 'DRY RUN' : 'LIVE'}: watching ${active.map((f) => `${f.home}-${f.away}`).join(', ')}`)
 
   const players = await fetchPlayers(read)
-  const renderer = await createRenderer()
+  const renderer = reopening(createRenderer)
   try {
     await watchMatches({
       ...outputs,
       fixtures,
       players,
       reader: filgoalReader(),
+      assists: assistReader(),
       render: (source) => renderer.draw(source, 'jpeg'),
       clock: { now: Date.now, sleep: (ms) => new Promise((r) => setTimeout(r, ms)) },
       log,

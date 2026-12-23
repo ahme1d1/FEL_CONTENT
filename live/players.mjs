@@ -17,7 +17,10 @@ const words = (name) =>
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
     .trim()
+    // «عبد الله» and «عبدالله» are one name, and «زياني» and «الزياني» one family.
+    .replace(/(^|\s)(عبد|ابو)\s+/g, '$1$2')
     .split(/\s+/)
+    .map((w) => w.replace(/^ال(?=.{3})/, ''))
     .filter(Boolean)
 
 const isSubset = (small, big) => small.every((w) => big.includes(w))

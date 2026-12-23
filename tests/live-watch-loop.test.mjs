@@ -7,7 +7,7 @@ const MIN = 60_000
 const fixture = { gw: 12, home: 'CRA', away: 'AHL', homeClub: { short: 'سيراميكا' }, awayClub: { short: 'الأهلي' }, kickoffAt: new Date(KICKOFF).toISOString(), status: 'SCHEDULED' }
 const H1 = 'gw12-live-CRA-AHL-h1-fb-feed'
 const FT = 'gw12-live-CRA-AHL-ft-fb-feed'
-const goal = (min, name = 'زيزو', side = 'home') => ({ kind: 'goal', side, club: side === 'home' ? 'CRA' : 'AHL', playerId: name.length, name, minute: `${min}'`, at: new Date(KICKOFF + min * MIN).toISOString() })
+const goal = (min, name = 'زيزو', side = 'home') => ({ kind: 'goal', side, club: side === 'home' ? 'CRA' : 'AHL', playerId: name?.length ?? null, name, minute: `${min}'`, at: new Date(KICKOFF + min * MIN).toISOString() })
 
 /**
  * A match that plays itself on a fake clock: `script` maps a minute to what the page shows from then
@@ -42,6 +42,7 @@ function stage({ script, start = -5, ledger = [], over = {} }) {
   }
   return { deps, seen, book, minute: () => (now - KICKOFF) / MIN }
 }
+const at = (min) => new Date(KICKOFF + min * MIN).toISOString()
 const state = (book, id) => book.filter((r) => r.id === id).map((r) => r.state)
 
 test('a whole match: one goal post, one full-time post, then the watcher stops', async () => {
@@ -54,7 +55,8 @@ test('a whole match: one goal post, one full-time post, then the watcher stops',
   assert.deepEqual(state(s.book, H1), ['claimed', 'published'])
   assert.deepEqual(state(s.book, FT), ['claimed', 'published'])
   assert.deepEqual(s.seen.alerts, [])
-  assert.ok(s.minute() < 113, `still watching at minute ${s.minute()}`)
+  // Ten more minutes, in case the last goal is taken away or the score is corrected.
+  assert.ok(s.minute() > 120 && s.minute() < 123, `stopped at minute ${s.minute()}`)
 })
 
 // The claim must be off this machine before Facebook is called: a runner that dies in between is
@@ -84,12 +86,12 @@ test('a refused post is closed as failed and raises one alert', async () => {
   assert.equal(s.seen.alerts.length, 1)
 })
 
-test('a post that may have gone out stays claimed and asks a person to look', async () => {
+test('a post that may have gone out is never resent and asks a person to look', async () => {
   let tries = 0
   const s = stage({ script: { 0: { status: 'live', goals: [goal(1)] } }, start: 1, over: { maxMs: 5 * MIN, publish: async () => { tries += 1; throw new TypeError('fetch failed') } } })
   await watchMatches(s.deps)
   assert.equal(tries, 1)
-  assert.deepEqual(state(s.book, H1), ['claimed'])
+  assert.deepEqual(state(s.book, H1), ['claimed', 'unconfirmed'])
   assert.match(s.seen.alerts.join(), /page/)
 })
 
@@ -153,7 +155,7 @@ test('a match FilGoal does not list is reported, and the watcher keeps looking',
 
 test('a restarted watcher does not replay what is already up', async () => {
   const g = goal(20)
-  const ledger = [{ id: H1, state: 'claimed' }, { id: H1, state: 'published', postId: '77_1', scorer: { playerId: g.playerId, kind: 'goal' } }]
+  const ledger = [{ id: H1, state: 'claimed' }, { id: H1, state: 'published', postId: '77_1', scorer: { playerId: g.playerId, kind: 'goal' }, at: g.at }]
   const s = stage({ script: { 0: { status: 'live', goals: [g] } }, start: 22, ledger, over: { maxMs: 10 * MIN } })
   await watchMatches(s.deps)
   assert.deepEqual(s.seen.posts, [])
@@ -163,4 +165,107 @@ test('with nothing to watch it leaves at once', async () => {
   const s = stage({ script: {}, start: -120 })
   await watchMatches(s.deps)
   assert.equal(s.seen.reads, 0)
+})
+
+/* ── review, 2026-12-23 ── */
+
+test('a goal taken away for two minutes and given back stays one post', async () => {
+  const g = goal(20)
+  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [g] }, 23: { status: 'live' }, 25: { status: 'live', goals: [g] } }, start: 19, over: { maxMs: 15 * MIN } })
+  await watchMatches(s.deps)
+  assert.equal(s.seen.posts.length, 1)
+  assert.deepEqual(state(s.book, H1), ['claimed', 'published', 'cancelled', 'restored'])
+  assert.match(s.seen.amends[1].caption, /زيزو/)
+})
+
+test('a scorer renamed for half a minute does not touch the caption', async () => {
+  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] }, 23: { status: 'live', goals: [goal(20, 'إمام عاشور')] }, 23.5: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 10 * MIN } })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.amends, [])
+})
+
+test('goals that never add up to the score raise one alert', async () => {
+  const s = stage({ script: { 0: { status: 'live' }, 10: { status: 'live', goals: [goal(10, null)] } }, start: 5, over: { maxMs: 25 * MIN } })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts, [])
+  assert.equal(s.seen.alerts.length, 1)
+  assert.match(s.seen.alerts[0], /سيراميكا - الأهلي/)
+})
+
+test('a scorer named within a couple of minutes raises no alert', async () => {
+  const s = stage({ script: { 0: { status: 'live' }, 10: { status: 'live', goals: [goal(10, null)] }, 12: { status: 'live', goals: [goal(10)] } }, start: 5, over: { maxMs: 15 * MIN } })
+  await watchMatches(s.deps)
+  assert.equal(s.seen.posts.length, 1)
+  assert.deepEqual(s.seen.alerts, [])
+})
+
+test('an action that throws is reported, and the other match is still followed', async () => {
+  const other = { ...fixture, home: 'PTJ', away: 'MOD', homeClub: { short: 'بتروجت' }, awayClub: { short: 'مودرن' } }
+  const g = goal(1)
+  const s = stage({ script: { 0: { status: 'live', goals: [g] } }, start: 1, over: { maxMs: 4 * MIN } })
+  s.deps.fixtures = [{ ...fixture, homeClub: null }, other]
+  const page = s.deps.reader.match
+  s.deps.reader.day = async () => [1, 2]
+  s.deps.reader.match = async (id) => (id === 1 ? page() : { ...(await page()), home: 'PTJ', away: 'MOD', goals: [{ ...g, club: 'PTJ' }] })
+  await watchMatches(s.deps)
+  assert.equal(s.seen.posts.length, 1)
+  assert.match(s.seen.posts[0].caption, /بتروجت/)
+  assert.equal(s.seen.alerts.length, 1)
+})
+
+test('a claim left by a watcher that died is reported once, then closed', async () => {
+  const g = goal(20)
+  const ledger = [{ id: H1, state: 'claimed', scorer: { playerId: g.playerId, kind: 'goal' }, at: g.at }]
+  const s = stage({ script: { 0: { status: 'live', goals: [g] } }, start: 22, ledger, over: { maxMs: 10 * MIN } })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts, [])
+  assert.deepEqual(state(s.book, H1), ['claimed', 'unconfirmed'])
+  assert.equal(s.seen.alerts.length, 1)
+  await watchMatches({ ...s.deps, maxMs: MIN })
+  assert.equal(s.seen.alerts.length, 1)
+})
+
+test('a result changed after full time corrects the caption of the result card', async () => {
+  const g = goal(20)
+  const end = { status: 'finished', endedAt: at(95) }
+  const s = stage({ script: { 0: { status: 'live', goals: [g] }, 95: { ...end, goals: [g] }, 98: { ...end, goals: [] } }, start: 90 })
+  await watchMatches(s.deps)
+  const last = s.seen.amends.find((a) => a.postId === '77_1')
+  assert.match(last.caption, /سيراميكا 0 - 0 الأهلي/)
+})
+
+/* ── assists ── */
+
+const assistedAt = (minute, name) => (s) => async () => (s.minute() >= minute ? [{ side: 'home', scorer: 'زيزو', assist: name, minute: 20 }] : [])
+
+test('a goal waits a little for its assist, and goes out with it', async () => {
+  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN } })
+  s.deps.assists = assistedAt(21, 'إمام عاشور')(s)
+  await watchMatches(s.deps)
+  assert.equal(s.seen.posts.length, 1)
+  assert.match(s.seen.posts[0].caption, /أسيست إمام عاشور/)
+  assert.ok(s.seen.posts[0].at < 21.5, `went out at ${s.seen.posts[0].at}`)
+})
+
+test('a goal listed without an assist goes out after the short wait', async () => {
+  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN } })
+  s.deps.assists = assistedAt(20, null)(s)
+  await watchMatches(s.deps)
+  assert.ok(s.seen.posts[0].at < 23.5)
+  assert.doesNotMatch(s.seen.posts[0].caption, /أسيست/)
+})
+
+test('a goal is never held back for long by a missing or broken assist source', async () => {
+  for (const assists of [async () => [], async () => { throw new Error('HTTP 500') }]) {
+    const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN, assists } })
+    await watchMatches(s.deps)
+    assert.equal(s.seen.posts.length, 1)
+    assert.ok(s.seen.posts[0].at < 23.5, `went out at ${s.seen.posts[0].at}`)
+  }
+})
+
+test('a penalty does not wait for an assist', async () => {
+  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [{ ...goal(20), kind: 'penalty' }] } }, start: 19, over: { maxMs: 8 * MIN, assists: async () => [] } })
+  await watchMatches(s.deps)
+  assert.ok(s.seen.posts[0].at < 21.5, `went out at ${s.seen.posts[0].at}`)
 })

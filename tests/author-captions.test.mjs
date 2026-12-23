@@ -16,6 +16,7 @@ const RULES = JSON.parse(
 // what the placeholder test below is for, so the two together catch a name drifting apart.
 const VARS = {
   scorer: 'عدي الدباغ',
+  assist: 'أحمد زيزو',
   minute: '90+1',
   forClub: 'للزمالك',
   club: 'الزمالك',

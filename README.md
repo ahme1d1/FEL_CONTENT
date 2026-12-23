@@ -222,22 +222,26 @@ npm run live:dry     # watch tonight's matches for real, draw the cards into liv
 ```
 
 - **Switch:** the repository variable `LIVE_POSTS`. `on` posts, `dry` posts nothing, anything else is off.
-  `gh variable set LIVE_POSTS --body on`
-- **Clock:** `publish.yml`'s five-minute tick starts `live.yml` when a match is within 15 minutes or in
-  play and no watcher is running. That also replaces a watcher that crashed.
-- **Source:** FilGoal's public match pages (`live/filgoal.mjs`), read about once a minute per match. Our
-  own API learns a match about two hours after kickoff, too late for this. FilGoal lists no assists,
-  so the cards show none. It is a website and can change without notice: an unreadable page raises a
-  Telegram alert after five minutes and never becomes a wrong post.
+  `gh variable set LIVE_POSTS --body on`. A change takes effect within five minutes, and stops a
+  watcher that is already running in the other mode.
+- **Clock:** `publish.yml`'s five-minute tick (`live/tick.mjs`) starts `live.yml` when a match is within
+  15 minutes or in play and no watcher is running. That also replaces a watcher that crashed.
+- **Goals:** FilGoal's public match pages (`live/filgoal.mjs`), read about once a minute per match. Our
+  own API learns a match about two hours after kickoff, too late for this. It is a website and can
+  change without notice: an unreadable page raises a Telegram alert after five minutes, a score with
+  scorers missing after four, and neither becomes a wrong post.
+- **Assists:** Yallakora's match pages (`live/yallakora.mjs`), because FilGoal lists none. A goal waits up
+  to two minutes for its assist, then goes out without it. Yallakora never decides whether a goal is posted.
 - **A goal is posted** when two reads agree on the scorer and the goals add up to the score. It is
-  named by its place in the score («the home side's second»), so a re-entered goal is not a second post.
-- **A goal cancelled or re-credited after posting** gets its caption changed and a Telegram message.
-  Facebook cannot replace the picture.
+  recognised by who scored and when, so an event that is re-entered, reordered or given back after a VAR
+  check is not a second post.
+- **A goal cancelled or re-credited after posting** gets its caption changed, once the change has stood
+  a minute, and a Telegram message. Facebook cannot replace the picture.
 - **Ledger:** the `live-ledger` branch, saved as `claimed` before every post. main gets a copy
   (`publish/live-ledger.jsonl`) once per finished match, because each push to main rebuilds Pages.
 - **The evening results post** leaves Facebook when every match that day has its own card, and goes out
   as usual when one is missing.
-- **A new club in the league** needs its FilGoal team id in `live/teams.json`.
+- **A new club in the league** needs its FilGoal and Yallakora team ids in `live/teams.json`.
 
 ## Nothing here is watched by a person
 
