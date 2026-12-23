@@ -18,6 +18,7 @@ const VARS = {
   scorer: 'عدي الدباغ',
   minute: '90+1',
   forClub: 'للزمالك',
+  club: 'الزمالك',
   score: 'الزمالك 1 - 0 طلائع الجيش',
   matches: '3 ماتشات',
   these: 'الماتشات دي',

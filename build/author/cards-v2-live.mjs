@@ -117,6 +117,7 @@ const goalVars = ({ fixture, goal, player, homeScore, awayScore }) => ({
   scorer: scorerName({ goal, player }),
   minute: bareMinute(goal.minute),
   forClub: forClub(scoringClub(fixture, goal.side)),
+  club: scoringClub(fixture, goal.side),
   score: scoreLine(fixture, { homeScore, awayScore }),
 })
 

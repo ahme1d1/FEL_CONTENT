@@ -106,6 +106,12 @@ test('added time is held left to right on the card', () => {
   assert.ok(text(html(card({ goal: goal({ minute: "90+1'" }) }))).includes('د \u200E90+1\u200E'))
 })
 
+// «هدف عكسي لأسيوط» can be read as Asyut putting it in their own net.
+test('an own-goal caption says whose favour it went in', () => {
+  const c = goalCaption({ fixture, goal: goal({ kind: 'own', club: 'TLG' }), number: 1, homeScore: 1, awayScore: 0, player: null })
+  assert.ok(c.startsWith('هدف عكسي لصالح الزمالك'), c)
+})
+
 test('the caption spells the scorer the way the card does', () => {
   const input = { fixture, goal: goal({ name: 'عُدي الدباغ' }), number: 1, homeScore: 1, awayScore: 0, player }
   assert.equal(goalCard(input).data.scorer.name, 'عدي الدباغ')
