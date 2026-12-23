@@ -23,6 +23,7 @@ import { buildManifest, mergePosts, planPosts } from './author/plan.mjs'
 import { DEFAULT_API_BASE, apiReader, fetchGameweekData } from './author/sources.mjs'
 import { reviewUserContent } from './author/review.mjs'
 import { contentWindow } from './author/window.mjs'
+import { predictedFixtures } from './author/predict-history.mjs'
 import { usedQuizPlayers } from './author/quiz-history.mjs'
 import { readLedger } from '../publish/ledger.mjs'
 import { MAIN_COPY } from '../live/ledger-store.mjs'
@@ -102,6 +103,7 @@ async function main() {
   const planData = {
     ...data,
     usedQuizPlayers: usedQuizPlayers(manifests, args.gameweek),
+    predictedFixtures: predictedFixtures(manifests, args.gameweek),
     // Matches whose result card the live watcher already put on the page.
     postedResults: publishedFullTimes({ fixtures: data.fixtures, ledger: readLedger(MAIN_COPY) }).map((f) => `${f.home}-${f.away}`),
   }

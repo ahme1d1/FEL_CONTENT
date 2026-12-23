@@ -27,6 +27,7 @@ export const T = {
 }
 
 export const FEED = { w: 1080, h: 1350 }
+export const STORY = { w: 1080, h: 1920 }
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 
@@ -45,13 +46,14 @@ export const logo = (size = 72) =>
     ([rule, d]) => `<path fill="${T.gold}" fill-rule="${rule}" d="${d}"></path>`,
   ).join('')}</svg>`
 
-/** A pill in the top bar: neutral, live, done, tip or engage. */
+/** A pill in the top bar: neutral, live, done, tip, engage or pause (half time). */
 const TAGS = {
   neutral: `background:rgba(243,241,231,0.09);color:${T.text}`,
   done: `background:rgba(107,227,157,0.13);color:${T.up}`,
   live: `background:rgba(201,17,43,0.16);color:${T.liveText}`,
   tip: `border:2px solid ${T.gold};color:${T.goldLight}`,
   engage: `background:rgba(74,188,217,0.16);color:${T.cyan}`,
+  pause: `background:rgba(242,193,78,0.16);color:${T.amber}`,
 }
 
 /**

@@ -58,6 +58,9 @@ const ENGAGEMENT_KINDS = new Set([
   'compare',
   'predict',
   'goldenMatch',
+  // During a match (2026-12-24): half time asks who has been best so far.
+  'halfTime',
+  'preview',
 ])
 
 /** Whether this kind of post may close on a question. */

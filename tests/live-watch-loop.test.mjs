@@ -9,6 +9,9 @@ const H1 = 'gw12-live-CRA-AHL-h1-fb-feed'
 const FT = 'gw12-live-CRA-AHL-ft-fb-feed'
 const goal = (min, name = 'زيزو', side = 'home') => ({ kind: 'goal', side, club: side === 'home' ? 'CRA' : 'AHL', playerId: name?.length ?? null, name, minute: `${min}'`, at: new Date(KICKOFF + min * MIN).toISOString() })
 
+/** Everything a page says when nothing but goals is happening. */
+const QUIET = { reds: [], isHalfTime: false, halfTimeAt: null, halves: { first: fixture.kickoffAt, second: null }, lineups: { home: null, away: null } }
+
 /**
  * A match that plays itself on a fake clock: `script` maps a minute to what the page shows from then
  * on. Everything the loop talks to is recorded; nothing here is asserted for its own sake.
@@ -29,7 +32,7 @@ function stage({ script, start = -5, ledger = [], over = {} }) {
         const p = pageAt(now)
         if (p instanceof Error) throw p
         const goals = p?.goals ?? []
-        return { filgoalId: 375978, home: 'CRA', away: 'AHL', status: p?.status ?? 'other', endedAt: p?.endedAt ?? null, homeScore: goals.filter((g) => g.side === 'home').length, awayScore: goals.filter((g) => g.side === 'away').length, goals }
+        return { filgoalId: 375978, home: 'CRA', away: 'AHL', status: p?.status ?? 'other', endedAt: p?.endedAt ?? null, homeScore: goals.filter((g) => g.side === 'home').length, awayScore: goals.filter((g) => g.side === 'away').length, goals, ...QUIET, ...p?.more }
       },
     },
     render: async (source) => Buffer.from(source.card),
@@ -236,11 +239,11 @@ test('a result changed after full time corrects the caption of the result card',
 
 /* ── assists ── */
 
-const assistedAt = (minute, name) => (s) => async () => (s.minute() >= minute ? [{ side: 'home', scorer: 'زيزو', assist: name, minute: 20 }] : [])
+const assistedAt = (minute, name) => (s) => async () => ({ misses: [], goals: s.minute() >= minute ? [{ side: 'home', scorer: 'زيزو', assist: name, minute: 20 }] : [] })
 
 test('a goal waits a little for its assist, and goes out with it', async () => {
   const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN } })
-  s.deps.assists = assistedAt(21, 'إمام عاشور')(s)
+  s.deps.secondSite = assistedAt(21, 'إمام عاشور')(s)
   await watchMatches(s.deps)
   assert.equal(s.seen.posts.length, 1)
   assert.match(s.seen.posts[0].caption, /أسيست إمام عاشور/)
@@ -249,15 +252,15 @@ test('a goal waits a little for its assist, and goes out with it', async () => {
 
 test('a goal listed without an assist goes out after the short wait', async () => {
   const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN } })
-  s.deps.assists = assistedAt(20, null)(s)
+  s.deps.secondSite = assistedAt(20, null)(s)
   await watchMatches(s.deps)
   assert.ok(s.seen.posts[0].at < 23.5)
   assert.doesNotMatch(s.seen.posts[0].caption, /أسيست/)
 })
 
 test('a goal is never held back for long by a missing or broken assist source', async () => {
-  for (const assists of [async () => [], async () => { throw new Error('HTTP 500') }]) {
-    const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN, assists } })
+  for (const secondSite of [async () => null, async () => ({ goals: [], misses: [] }), async () => { throw new Error('HTTP 500') }]) {
+    const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [goal(20)] } }, start: 19, over: { maxMs: 8 * MIN, secondSite } })
     await watchMatches(s.deps)
     assert.equal(s.seen.posts.length, 1)
     assert.ok(s.seen.posts[0].at < 23.5, `went out at ${s.seen.posts[0].at}`)
@@ -265,7 +268,92 @@ test('a goal is never held back for long by a missing or broken assist source', 
 })
 
 test('a penalty does not wait for an assist', async () => {
-  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [{ ...goal(20), kind: 'penalty' }] } }, start: 19, over: { maxMs: 8 * MIN, assists: async () => [] } })
+  const s = stage({ script: { 0: { status: 'live' }, 20: { status: 'live', goals: [{ ...goal(20), kind: 'penalty' }] } }, start: 19, over: { maxMs: 8 * MIN, secondSite: async () => null } })
   await watchMatches(s.deps)
   assert.ok(s.seen.posts[0].at < 21.5, `went out at ${s.seen.posts[0].at}`)
+})
+
+/* ── red cards, missed penalties, half time and line-ups ── */
+
+const RED = 'gw12-live-CRA-AHL-red-501-fb-feed'
+const redAt = (min) => ({ kind: 'red', side: 'home', club: 'CRA', playerId: 501, name: 'أحمد رمضان', minute: `${min}'`, at: at(min) })
+const live = (more = {}) => ({ status: 'live', more })
+
+test('a red card goes out within a minute of being listed', async () => {
+  const s = stage({ script: { 0: live(), 30: live({ reds: [redAt(30)] }) }, start: 28, over: { maxMs: 6 * MIN } })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts.map((p) => p.card), ['V2_RED_CARD'])
+  assert.ok(s.seen.posts[0].at < 31.5, `went out at ${s.seen.posts[0].at}`)
+  assert.match(s.seen.posts[0].caption, /أحمد رمضان/)
+  assert.deepEqual(state(s.book, RED), ['claimed', 'published'])
+  assert.equal(s.book.at(-1).kind, 'liveRed')
+})
+
+test('a red card taken back is corrected once, after a minute without it', async () => {
+  const s = stage({ script: { 0: live(), 30: live({ reds: [redAt(30)] }), 33: live() }, start: 28, over: { maxMs: 12 * MIN } })
+  await watchMatches(s.deps)
+  assert.equal(s.seen.amends.length, 1)
+  assert.match(s.seen.amends[0].caption, /تصحيح/)
+  assert.deepEqual(state(s.book, RED), ['claimed', 'published', 'cancelled'])
+  assert.equal(s.seen.alerts.length, 1)
+})
+
+const missedFrom = (minute, misses) => (s) => async () => ({ goals: [], misses: s.minute() >= minute ? misses : [] })
+
+test('a missed penalty from the second site goes out once', async () => {
+  const s = stage({ script: { 0: live() }, start: 28, over: { maxMs: 8 * MIN } })
+  s.deps.secondSite = missedFrom(30, [{ minute: 30, side: 'away', name: 'اشرف بنشرقي' }])(s)
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts.map((p) => p.card), ['V2_PENALTY_MISS'])
+  assert.deepEqual([s.book.at(-1).side, s.book.at(-1).minute], ['away', 30])
+})
+
+test('a second site that goes down does not take a missed penalty back', async () => {
+  const s = stage({ script: { 0: live() }, start: 28, over: { maxMs: 15 * MIN } })
+  const listed = missedFrom(30, [{ minute: 30, side: 'away', name: 'اشرف بنشرقي' }])(s)
+  s.deps.secondSite = async () => { if (s.minute() > 34) throw new Error('HTTP 500'); return listed() }
+  await watchMatches(s.deps)
+  assert.equal(s.seen.posts.length, 1)
+  assert.deepEqual(s.seen.amends, [])
+})
+
+test('half time goes out as the break begins, and only once', async () => {
+  const s = stage({ script: { 0: live(), 47: live({ isHalfTime: true, halfTimeAt: at(47) }), 62: live() }, start: 45, over: { maxMs: 25 * MIN } })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts.map((p) => p.card), ['V2_HALF_TIME'])
+  assert.ok(s.seen.posts[0].at < 48.5, `went out at ${s.seen.posts[0].at}`)
+})
+
+const eleven = { formation: '4-3-3', lines: [['محمد الشناوي'], ['محمد هاني', 'ياسر إبراهيم', 'ياسين مرعي', 'أحمد كوكا'], ['مروان عطية', 'إمام عاشور', 'أحمد زيزو'], ['علي محمود', 'أشرف بنشرقي', 'جراديشار']].map((l, i) => l.map((name, j) => ({ playerId: i * 10 + j, name }))) }
+
+test('a line-up goes out when it is listed, and the log says how early that was', async () => {
+  const logged = []
+  const s = stage({ script: { '-90': { status: 'other' }, '-58': { status: 'other', more: { lineups: { home: null, away: eleven } } } }, start: -90, over: { maxMs: 60 * MIN, log: (l) => logged.push(l) } })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts.map((p) => p.card), ['V2_LINEUP'])
+  assert.ok(s.seen.posts[0].at < -56, `went out at ${s.seen.posts[0].at}`)
+  assert.ok(logged.some((l) => /line-up.*AHL.*5[78] min before kickoff/i.test(l)), logged.join('\n'))
+})
+
+/* ── handing over ── */
+
+const FIVE = { ...fixture, home: 'GON', away: 'GHZ', homeClub: { short: 'الجونة' }, awayClub: { short: 'المحلة' }, kickoffAt: new Date(KICKOFF - 180 * MIN).toISOString() }
+
+// 5:00 PM and 8:00 PM matches joined by an early line-up are one six-hour watch, past GitHub's limit.
+test('a long watch hands over between matches, never during one', async () => {
+  const over = { status: 'finished', endedAt: at(-65) }
+  const s = stage({ script: { '-180': live(), '-65': over }, start: -190 })
+  s.deps.fixtures = [FIVE, fixture]
+  const page = s.deps.reader.match
+  s.deps.reader.day = async () => [1, 2]
+  s.deps.reader.match = async (id) => (id === 1 ? { ...(await page()), home: 'GON', away: 'GHZ' } : { ...(await page()), status: 'other', endedAt: null })
+  await watchMatches(s.deps)
+  assert.deepEqual(s.seen.posts.map((p) => p.card), ['V2_FULL_TIME'])
+  assert.ok(s.minute() > -56 && s.minute() < -50, `left at minute ${s.minute()}`)
+})
+
+test('a watch that has only just begun does not hand over', async () => {
+  const s = stage({ script: { '-90': { status: 'other' } }, start: -90, over: { maxMs: 60 * MIN } })
+  await watchMatches(s.deps)
+  assert.ok(s.minute() >= -30, `left at minute ${s.minute()}`)
 })

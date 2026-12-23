@@ -9,6 +9,7 @@
 
 import { hoursUntil } from './labels.mjs'
 import { winnerCard } from './cards.mjs'
+import { deadlineStoryV2Card, previewV2Card } from './cards-v2-match.mjs'
 import { priceDayV2Card } from './cards-v2-tips.mjs'
 import {
   buildUpV2Card,
@@ -54,6 +55,18 @@ export const ROUND_V2_BUILDERS = {
       deadline: window.deadline,
       publishAt,
       untilDeadline: hoursUntil(publishAt, window.deadline),
+    }),
+
+  deadlineStoryV2: ({ window, publishAt }) => deadlineStoryV2Card({ gameweek: window.gameweek, deadline: window.deadline, publishAt }),
+
+  previewV2: ({ window, day, data, publishAt }) =>
+    previewV2Card({
+      gameweek: window.gameweek,
+      fixtures: day.fixtures,
+      standings: data.standings,
+      seasonFixtures: data.seasonFixtures,
+      predicted: data.predictedFixtures,
+      publishAt,
     }),
 
   // The middle day's weekly price card: the same design as the off day's, over the 168h window.

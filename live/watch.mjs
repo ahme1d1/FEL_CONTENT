@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post goals and results while matches are played.
+ * Post goals, red cards, missed penalties, half time, line-ups and results while matches are played.
  *
  *   node live/watch.mjs --dry-run --out /tmp/live      draw every card, post nothing, save nothing
  *   printf '%s' "$FB_PAGE_TOKEN" | node live/watch.mjs  the real thing (live.yml)
@@ -20,7 +20,7 @@ import { reopening } from './renderer.mjs'
 import { matchesToWatch } from './schedule.mjs'
 import { fetchFixtures, fetchPlayers } from './sources.mjs'
 import { watchMatches } from './watch-loop.mjs'
-import { assistReader } from './yallakora.mjs'
+import { pageReader } from './yallakora.mjs'
 
 const MINUTE_MS = 60_000
 
@@ -92,7 +92,7 @@ async function main() {
       fixtures,
       players,
       reader: filgoalReader(),
-      assists: assistReader(),
+      secondSite: pageReader(),
       render: (source) => renderer.draw(source, 'jpeg'),
       clock: { now: Date.now, sleep: (ms) => new Promise((r) => setTimeout(r, ms)) },
       log,

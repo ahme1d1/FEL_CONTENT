@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { sourceKey } from '../render-plan.mjs'
 import { anchoredInstant, slotInstant } from './slots.mjs'
 import { captionBrief, captionFor } from './captions.mjs'
-import { deadlinePhrase, gameweekLabel, hoursUntil, roundCount } from './labels.mjs'
+import { deadlinePhrase, gameweekLabel, hoursUntil, inlineClock, roundCount } from './labels.mjs'
 import {
   buildUpCard,
   deadlineCard,
@@ -47,6 +47,8 @@ export const CALENDAR = JSON.parse(
 /** How each platform's post is made, and what its id ends with. */
 const PLATFORMS = {
   facebook: { strategy: 'fb-scheduled', suffix: 'fb-feed' },
+  // Facebook too, but Meta cannot schedule a story: publish.yml sends it when its time comes.
+  facebookStory: { strategy: 'fb-story', suffix: 'fb-story', platform: 'facebook' },
   tiktok: { strategy: 'tiktok-draft', suffix: 'tiktok' },
 }
 
@@ -83,7 +85,7 @@ export { roundCount } from './labels.mjs'
  * «يوم كامل كورة قدامك» would have been equally true of any day of any round, which is exactly
  * why it read as written by nobody.
  */
-function captionVars({ window: w, day, data, publishAt }) {
+function captionVars({ window: w, day, data, publishAt, source }) {
   const roundFixtures = data.fixtures ?? []
   const finishedInRound = roundFixtures.filter((f) => f.status === 'FINISHED').length
   const left = Math.max(0, roundFixtures.length - finishedInRound)
@@ -107,6 +109,10 @@ function captionVars({ window: w, day, data, publishAt }) {
     // `gwStandings[0]` while the card named someone else, so a caption congratulating one manager
     // could sit under a card showing another — they agreed only as long as both were rank 1.
     winner: data.shirtWinner?.name,
+    // The two clubs of a card about one match, and its kickoff.
+    home: source.data?.home?.name,
+    away: source.data?.away?.name,
+    time: source.data?.time ? inlineClock(source.data.time) : undefined,
     // Owner call 2026-12-17: calls to action point to the app, with both store links.
     app: appLinksText(CALENDAR.appLinks),
   }
@@ -429,10 +435,10 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
       const { source } = chosen
 
       const kind = day.date === finalDate ? (FINAL_KIND[chosen.kind] ?? chosen.kind) : chosen.kind
-      const vars = captionVars({ window, day, data, publishAt })
+      const vars = captionVars({ window, day, data, publishAt, source })
 
       for (const platform of platforms) {
-        const { strategy, suffix } = PLATFORMS[platform]
+        const { strategy, suffix, platform: home = platform } = PLATFORMS[platform]
 
         // A vertical platform takes the story card where one exists. Its own `source` means
         // render-plan groups it separately, so the feed and story images both get rendered.
@@ -440,7 +446,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
         const platformSource = (build && build({ window, day, data })) || source
         const caption = captionFor({
           kind,
-          platform,
+          platform: home,
           gameweek: window.gameweek,
           dayIndex: day.index ?? day.offOrdinal,
           vars,
@@ -450,7 +456,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
           id: `${idPrefix}-${suffix}`,
           publishAt,
           slotCairo,
-          platform,
+          platform: home,
           strategy,
           // Travels in the manifest because the caption rules are per kind, not per platform:
           // validateManifest has to know whether this post is one of the ones allowed to ask a

@@ -1,15 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { assistFor, assistReader, parseGoals } from '../live/yallakora.mjs'
+import { assistFor, pageReader, parsePage } from '../live/yallakora.mjs'
 
 const page = (name) => readFileSync(new URL(`./fixtures/yallakora/${name}.html`, import.meta.url), 'utf8')
-const listed = (id) => parseGoals(page(`match-${id}`)).goals
+const listed = (id) => parsePage(page(`match-${id}`)).goals
 
 /* Checked against our own API's final assists for GW12. */
 
 test('goals come with who made them, first goal first, on the side they count for', () => {
-  const m = parseGoals(page('match-112164'))
+  const m = parsePage(page('match-112164'))
   assert.deepEqual([m.home, m.away], ['MAS', 'GON'])
   assert.deepEqual(m.goals.map((g) => [g.minute, g.side, g.scorer, g.assist]), [
     [26, 'home', 'عمرو السعداوي', 'خير الدين طوال'],
@@ -29,7 +29,7 @@ test('an own goal is listed for the side it counted for, with no assist', () => 
 })
 
 test('a page with no teams on it is an error, not a match without assists', () => {
-  assert.throws(() => parseGoals('<html></html>'), /layout/)
+  assert.throws(() => parsePage('<html></html>'), /layout/)
 })
 
 /* The two sites are typed by different people: minutes and spellings differ. */
@@ -55,11 +55,23 @@ test('the reader finds the match by its clubs and reads its page once per call',
     const id = url.match(/match\/(\d+)/)?.[1]
     return { ok: true, status: 200, text: async () => page(id ? `match-${id}` : 'day-2026-12-22') }
   }
-  const read = assistReader({ fetchFn })
+  const read = pageReader({ fetchFn })
   const fixture = { home: 'NBE', away: 'QAN', kickoffAt: '2026-12-22T18:00:00Z' }
-  assert.equal((await read(fixture)).length, 4)
+  assert.equal((await read(fixture)).goals.length, 4)
   const first = asked.length
   assert.equal(asked[0], '/matches-center?date=12/22/2026')
   await read(fixture)
   assert.equal(asked.length, first + 1)
+})
+
+/* ── missed penalties: FilGoal lists none, so this page is where they come from ── */
+
+test('a missed penalty is read with its taker, side and minute', () => {
+  assert.deepEqual(parsePage(page('match-112127')).misses, [{ minute: 67, side: 'away', name: 'احمد امين قفة' }])
+  assert.deepEqual(parsePage(page('match-112129')).misses, [{ minute: 7, side: 'home', name: 'اشرف بنشرقي' }])
+})
+
+test('a missed penalty is not a goal, and a scored one is not a miss', () => {
+  assert.equal(parsePage(page('match-112127')).goals.length, 2)
+  assert.deepEqual(parsePage(page('match-112164')).misses, [])
 })

@@ -1,10 +1,13 @@
 /**
- * Who made each goal.
+ * Who made each goal, and who missed a penalty.
  *
  * FilGoal gives the goal, the minute and the whistle, but no assists. Yallakora's match page lists
  * them («علي سليمان (ياسين الملاح)»): every one of GW12's first ten matched our own final data. It is
  * the second opinion only. Its minutes run up to three off, and nothing here decides whether a goal
  * is posted: if this page is late, wrong or down, the goal goes out without its assist.
+ *
+ * Missed penalties are only here. FilGoal listed neither of GW11's two (Bencharki, Ahmed Amin Kofa) and
+ * this page listed both. It never names the keeper, so nothing says whether one was saved.
  *
  * An assist for winning a penalty is a fantasy rule, not something a match page lists, so it is not here.
  */
@@ -16,7 +19,8 @@ import { cairoDateOf } from '../build/author/slots.mjs'
 const YALLAKORA = 'https://www.yallakora.com'
 const { yallakora: CLUBS } = JSON.parse(readFileSync(fileURLToPath(new URL('./teams.json', import.meta.url)), 'utf8'))
 
-const TIMEOUT_MS = 15_000
+/** Short, because the goals wait for this read too. */
+const TIMEOUT_MS = 8_000
 /** The two sites' minutes for one goal; the widest seen is three. */
 const MINUTES_APART = 5
 
@@ -48,11 +52,22 @@ function toGoal([, side, , body]) {
   }
 }
 
-/** @returns {{home: string, away: string, goals: Array<{minute: number, side: string, scorer: string, assist: string|null}>}} */
-export function parseGoals(html) {
+const inOrder = (events) => events.filter((e) => Number.isFinite(e.minute)).sort((a, b) => a.minute - b.minute)
+
+/**
+ * @returns {{home: string, away: string,
+ *   goals: Array<{minute: number, side: string, scorer: string, assist: string|null}>,
+ *   misses: Array<{minute: number, side: string, name: string}>}} `misses` are penalties not scored
+ */
+export function parsePage(html) {
   const [home, away] = [clubOf(html, 'teamA'), clubOf(html, 'teamB')]
-  const goals = [...html.matchAll(/<li class="(left|right) (goal|penIn)\b[^"]*">([\s\S]*?)<\/li>/g)].map(toGoal)
-  return { home, away, goals: goals.filter((g) => Number.isFinite(g.minute)).sort((a, b) => a.minute - b.minute) }
+  const listed = [...html.matchAll(/<li class="(left|right) (goal|penIn|penOut)\b[^"]*">([\s\S]*?)<\/li>/g)]
+  const goals = listed.filter((m) => m[2] !== 'penOut').map(toGoal)
+  const misses = listed.filter((m) => m[2] === 'penOut').map((m) => {
+    const { minute, side, scorer } = toGoal(m)
+    return { minute, side, name: scorer }
+  })
+  return { home, away, goals: inOrder(goals), misses: inOrder(misses).filter((m) => m.name) }
 }
 
 /**
@@ -71,8 +86,8 @@ const slashed = (cairoDate) => {
   return `${month}/${day}/${year}`
 }
 
-/** @returns {(fixture: object) => Promise<object[]>} the goals listed for a fixture; [] if the site does not carry it */
-export function assistReader({ fetchFn = fetch } = {}) {
+/** @returns {(fixture: object) => Promise<object|null>} what `parsePage` reads for a fixture; null if the site does not carry it */
+export function pageReader({ fetchFn = fetch } = {}) {
   const get = async (path) => {
     const res = await fetchFn(`${YALLAKORA}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
     if (!res.ok) throw new Error(`GET ${path} from Yallakora failed: HTTP ${res.status}`)
@@ -86,17 +101,17 @@ export function assistReader({ fetchFn = fetch } = {}) {
     const links = new Set([...day.matchAll(/href="(\/egyptian-league\/\d+\/match\/\d+\/)/g)].map((m) => m[1]))
     for (const link of links) {
       if (known.has(link)) continue
-      const { home, away, goals } = parseGoals(await get(`${link}x`))
+      const page = parsePage(await get(`${link}x`))
       known.add(link)
-      paths.set(`${home}-${away}`, link)
-      if (`${home}-${away}` === wanted) return goals
+      paths.set(`${page.home}-${page.away}`, link)
+      if (`${page.home}-${page.away}` === wanted) return page
     }
-    return []
+    return null
   }
 
   return async (fixture) => {
     const key = `${fixture.home}-${fixture.away}`
     const path = paths.get(key)
-    return path ? parseGoals(await get(`${path}x`)).goals : learn(cairoDateOf(fixture.kickoffAt), key)
+    return path ? parsePage(await get(`${path}x`)) : learn(cairoDateOf(fixture.kickoffAt), key)
   }
 }

@@ -28,7 +28,8 @@ publishing routine; TikTok tokens never leave the author's machine.
 | `.github/workflows/author.yml` | **the routine that writes the week** — author, render, push, schedule |
 | `.github/workflows/publish.yml` | the routine that publishes what is due, on a clock it does not own |
 | `.github/workflows/watchdog.yml` | **the alarm** — half-hourly, opens an issue when something owed has not gone out |
-| `live/watch.mjs` | **posts goals and final scores** while matches are played |
+| `live/watch.mjs` | **posts goals, red cards, missed penalties, half time, line-ups and final scores** while matches are played |
+| `publish/author-tick.mjs` | starts `author.yml` when GitHub has skipped its hourly run |
 | `build/author-cli.mjs` | **writes the manifest** from the live API and the calendar |
 | `build/current-gw-cli.mjs` | which gameweeks to author, worked out from public `/fixtures` |
 | `build/author/calendar.json` | which card goes out at which slot on which day |
@@ -55,7 +56,7 @@ publishing routine; TikTok tokens never leave the author's machine.
 ## Commands
 
 ```bash
-npm test                                    # 386 unit tests, no network, no accounts
+npm test                                    # about 700 unit tests, no network, no accounts
 node build/current-gw-cli.mjs               # which gameweeks are worth authoring right now
 node build/author-cli.mjs --gameweek 4      # write manifests/gw04.json from the live API
 npm run render -- manifests/gw04.json       # render the cards, stamp media, re-validate
@@ -205,6 +206,12 @@ publishes nothing. That is the single easiest way to build a clock that looks li
 **A 204 means accepted, not published.** The proof is a `published` record in the ledger, never
 the status code.
 
+**The same tick starts the authoring pass** (since 2026-12-24). `author.yml` asks for an hourly run and gets
+about eight a day, and a card that may be drawn only within four hours of its slot is lost when the morning
+is skipped: on 20 Dec nothing ran between 7:56 AM and 1:46 PM, and the noon post was never made.
+`publish/author-tick.mjs` starts a pass when none has started in the last 55 minutes, except while a match is
+on, because the two workflows share one queue and a crashed watcher must be able to restart.
+
 **The GitHub crons stay** as a free backstop for the VPS being down. Do not remove them, and do
 not add more.
 
@@ -213,9 +220,11 @@ cancel-in-progress: false}`: ticks queue behind a run in flight rather than raci
 pending runs collapse to the newest, and a tick with nothing due writes nothing and commits
 nothing.
 
-## Live goals and full-time results
+## Live match posts
 
-`live/watch.mjs` posts a card for every goal and one for every final score while matches are played.
+`live/watch.mjs` posts while matches are played: every goal, red card and missed penalty, half time, the
+line-ups of Ahly, Zamalek and Pyramids, and every final score. `live/detect.mjs` decides goals and
+results; `live/incidents.mjs` decides the rest.
 
 ```bash
 npm run live:dry     # watch tonight's matches for real, draw the cards into live-cards/, post nothing
@@ -225,18 +234,28 @@ npm run live:dry     # watch tonight's matches for real, draw the cards into liv
   `gh variable set LIVE_POSTS --body on`. A change takes effect within five minutes, and stops a
   watcher that is already running in the other mode.
 - **Clock:** `publish.yml`'s five-minute tick (`live/tick.mjs`) starts `live.yml` when a match is within
-  15 minutes or in play and no watcher is running. That also replaces a watcher that crashed.
+  15 minutes or in play and no watcher is running. That also replaces a watcher that crashed. It is 90
+  minutes for a match whose line-up gets a card (`LINEUP_CLUBS` in `live/schedule.mjs`).
+- **Handing over:** GitHub ends a job at six hours, and an early line-up can join the 5:00 PM and 8:00 PM
+  matches into one longer watch. After two hours a watcher leaves at the first quiet moment, and the next
+  tick starts a fresh one.
 - **Goals:** FilGoal's public match pages (`live/filgoal.mjs`), read about once a minute per match. Our
   own API learns a match about two hours after kickoff, too late for this. It is a website and can
   change without notice: an unreadable page raises a Telegram alert after five minutes, a score with
   scorers missing after four, and neither becomes a wrong post.
 - **Assists:** Yallakora's match pages (`live/yallakora.mjs`), because FilGoal lists none. A goal waits up
   to two minutes for its assist, then goes out without it. Yallakora never decides whether a goal is posted.
+- **Red cards, half time and line-ups:** the same FilGoal page. A red card costs 3 points, a second yellow
+  the same 3. A line-up is posted only when all eleven are listed and they fit the formation, never after
+  kickoff. The log says how long before kickoff each line-up was first listed.
+- **Missed penalties:** Yallakora only. FilGoal listed neither of GW11's two. Neither site names the keeper,
+  so no card says a penalty was saved.
 - **A goal is posted** when two reads agree on the scorer and the goals add up to the score. It is
   recognised by who scored and when, so an event that is re-entered, reordered or given back after a VAR
   check is not a second post.
-- **A goal cancelled or re-credited after posting** gets its caption changed, once the change has stood
-  a minute, and a Telegram message. Facebook cannot replace the picture.
+- **A goal, red card or missed penalty taken back after posting** gets its caption changed, once the change
+  has stood a minute, and a Telegram message. So does a goal given to another man. Facebook cannot replace
+  the picture.
 - **Ledger:** the `live-ledger` branch, saved as `claimed` before every post. main gets a copy
   (`publish/live-ledger.jsonl`) once per finished match, because each push to main rebuilds Pages.
 - **The evening results post** leaves Facebook when every match that day has its own card, and goes out
@@ -314,8 +333,8 @@ Those crons are now a backstop rather than the clock. See «The clock is not Git
 |---|---|
 | build-up | 20:00 build-up |
 | middle | 12:00 prices · 14:00 league table · 20:00 captain poll |
-| deadline day | 12:00 matchday · 14:00 deadline · 22:30 results |
-| match day | 12:00 matchday · 22:30 results |
+| deadline day | 12:00 matchday · 14:00 deadline, and the deadline story · 16:00 match preview · results |
+| match day | 12:00 matchday · 16:00 match preview · results |
 | settle day | **12:00 winner + shirt** · 13:00 podium · 14:00 player of the round · 16:00 team of the week · 20:00 top players |
 
 The settle day leads with the prize post, because that is the one the audience waits for. Note

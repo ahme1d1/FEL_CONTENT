@@ -1,5 +1,5 @@
 /**
- * The watcher: read each match, ask detect.mjs what that means, and do it.
+ * The watcher: read each match, ask detect.mjs and incidents.mjs what that means, and do it.
  *
  * Everything outside this file comes in through `deps` (the page readers, the browser, Facebook, the
  * ledger, Telegram, the clock), so a whole evening runs in a test in milliseconds and a dry run is
@@ -12,7 +12,8 @@
 import { cairoDateOf } from '../build/author/slots.mjs'
 import { closeOrphanClaims, nameOf, perform } from './actions.mjs'
 import { decide, fullTimeId } from './detect.mjs'
-import { matchesToWatch } from './schedule.mjs'
+import { decideIncidents } from './incidents.mjs'
+import { isQuietMoment, matchesToWatch } from './schedule.mjs'
 import { assistFor } from './yallakora.mjs'
 
 const READ_EVERY_MS = 45_000
@@ -28,8 +29,14 @@ const EDIT_AFTER_MS = 60_000
 const ASSIST_WAIT_MS = 2 * 60_000
 /** GitHub ends a job at six hours; leaving before that lets the next tick start a fresh one. */
 const DEFAULT_MAX_MS = 5.5 * 60 * 60_000
+/**
+ * After this long it leaves at the first quiet moment instead of waiting for the limit. An early
+ * line-up joins the 5:00 PM and 8:00 PM matches into one six-hour watch, and the limit would then cut
+ * it off in the middle of the last one.
+ */
+const HAND_OVER_AFTER_MS = 2 * 60 * 60_000
 
-const EDITS = new Set(['cancel', 'correct', 'restore', 'correctResult'])
+const EDITS = new Set(['cancel', 'correct', 'restore', 'correctResult', 'cancelIncident', 'restoreIncident', 'correctHalfTime'])
 
 const keyOf = ({ home, away }) => `${home}-${away}`
 
@@ -77,14 +84,17 @@ async function readOnce({ fixture, find, reader }) {
   }
 }
 
-/** The second site is only ever an extra: whatever goes wrong with it, the answer is "none listed". */
-async function listedAssists({ fixture, deps }) {
-  if (!deps.assists) return []
+/**
+ * What the second site says, or null. It is only ever an extra: whatever goes wrong with it, the
+ * answer is "it said nothing", which is not the same as "it lists none".
+ */
+async function readSecondSite({ fixture, reading, deps }) {
+  if (!deps.secondSite || !reading.current || reading.current.status === 'other') return null
   try {
-    return await deps.assists(fixture)
+    return await deps.secondSite(fixture)
   } catch (err) {
-    deps.log(`  no assists for ${keyOf(fixture)} this time: ${err.message}`)
-    return []
+    deps.log(`  no assists or missed penalties for ${keyOf(fixture)} this time: ${err.message}`)
+    return null
   }
 }
 
@@ -97,13 +107,20 @@ function withAssists(goals, listed) {
   })
 }
 
-/** Goals and result cards name assists; nothing else needs the second site read. */
-async function addAssists({ actions, current, fixture, deps }) {
-  const wantsThem = actions.some((a) => (a.type === 'goal' && a.goal.kind === 'goal') || a.type === 'restore' || a.type === 'fullTime')
-  if (!wantsThem) return { actions, current }
-  const goals = withAssists(current.goals, await listedAssists({ fixture, deps }))
+/** Goals and result cards name assists. */
+function addAssists({ actions, current, page }) {
+  const goals = withAssists(current.goals, page?.goals ?? [])
   const place = new Map(current.goals.map((g, i) => [g, goals[i]]))
   return { actions: actions.map((a) => (a.goal ? { ...a, goal: place.get(a.goal) } : a)), current: { ...current, goals } }
+}
+
+/** The minute each line-up first showed, so the ninety minutes in schedule.mjs can be corrected. */
+function logNewLineups({ fixture, previous, current, now, log }) {
+  for (const side of ['home', 'away']) {
+    if (!current.lineups[side] || previous?.lineups[side]) continue
+    const early = Math.round((Date.parse(fixture.kickoffAt) - now) / 60_000)
+    log(`  line-up of ${current[side]} listed ${previous ? '' : 'already, '}${early} min before kickoff`)
+  }
 }
 
 const actionKey = (a) => [a.type, a.id, a.goal?.playerId, a.homeScore, a.awayScore].join(':')
@@ -150,16 +167,20 @@ async function watchForGaps({ fixture, current, complete, state, alert, now }) {
 }
 
 /** One reading of one match, acted on. Returns the match's next state and how long it can wait. */
-async function step({ fixture, reading, state, deps, alert }) {
+async function step({ fixture, reading, page, state, deps, alert }) {
   const { ledger, clock, log } = deps
   const now = clock.now()
   if (reading.unlisted || reading.error) return onUnreadable({ fixture, reading, state, deps, alert, now })
   await alert.clear(`outage:${keyOf(fixture)}`, `FEL live: FilGoal can be read again. ${nameOf(fixture)} is being followed.`)
 
-  const decision = decide({ gameweek: fixture.gw, previous: state.previous, current: reading.current, ledger: ledger.read(), now })
-  const incompleteSince = await watchForGaps({ fixture, current: reading.current, complete: decision.complete, state, alert, now })
-  const { actions, current } = await addAssists({ actions: decision.actions, current: reading.current, fixture, deps })
-  const { due, standing, isWaiting } = ripen({ actions, since: state.standing, now, hasAssistSource: Boolean(deps.assists) })
+  const seen = { ...reading.current, misses: page?.misses ?? null }
+  logNewLineups({ fixture, previous: state.previous, current: seen, now, log })
+  const input = { gameweek: fixture.gw, previous: state.previous, current: seen, ledger: ledger.read(), now }
+  const decision = decide(input)
+  const incidents = decideIncidents({ ...input, kickoffAt: fixture.kickoffAt })
+  const incompleteSince = await watchForGaps({ fixture, current: seen, complete: decision.complete, state, alert, now })
+  const { actions, current } = addAssists({ actions: [...decision.actions, ...incidents.actions], current: seen, page })
+  const { due, standing, isWaiting } = ripen({ actions, since: state.standing, now, hasAssistSource: Boolean(deps.secondSite) })
 
   for (const action of due) {
     try {
@@ -172,8 +193,8 @@ async function step({ fixture, reading, state, deps, alert }) {
   if (due.length) await saveOutcome({ ledger, log, alert, fixture, matchOver: due.some((a) => a.id === fullTimeId(fixture.gw, fixture)) })
 
   return {
-    state: { previous: reading.current, failingSince: null, incompleteSince, standing },
-    wait: decision.pending || isWaiting ? CONFIRM_AFTER_MS : READ_EVERY_MS,
+    state: { previous: seen, failingSince: null, incompleteSince, standing },
+    wait: decision.pending || incidents.pending || isWaiting ? CONFIRM_AFTER_MS : READ_EVERY_MS,
   }
 }
 
@@ -205,13 +226,19 @@ export async function watchMatches(deps) {
       log('No match is on or about to start.')
       return
     }
+    if (clock.now() - startedAt >= HAND_OVER_AFTER_MS && isQuietMoment({ active, now: clock.now() })) {
+      log('Leaving between matches; the next tick starts a fresh watcher.')
+      return
+    }
     // One match is looked up at a time, so an unknown day page is fetched once and not once per match.
     const readings = []
     for (const fixture of active) readings.push(await readOnce({ fixture, find, reader }))
+    // Together, so a slow second site costs the goals one wait and not one per match.
+    const pages = await Promise.all(active.map((fixture, i) => readSecondSite({ fixture, reading: readings[i], deps })))
 
     const waits = []
     for (const [i, fixture] of active.entries()) {
-      const { state, wait } = await step({ fixture, reading: readings[i], state: states.get(keyOf(fixture)) ?? NEW_MATCH, deps, alert })
+      const { state, wait } = await step({ fixture, reading: readings[i], page: pages[i], state: states.get(keyOf(fixture)) ?? NEW_MATCH, deps, alert })
       states.set(keyOf(fixture), state)
       waits.push(wait)
     }

@@ -25,28 +25,28 @@ const CAPTION_KIND = { goal: 'liveGoal', penalty: 'livePenalty', own: 'liveOwnGo
 const ROW_NOTE = { goal: '', penalty: 'جزاء', own: 'عكسي' }
 
 /** «للأهلي», «لأسيوط»: the preposition merges with «ال» and only with it. */
-const forClub = (name) => (name.startsWith('ال') ? `لل${name.slice(2)}` : `ل${name}`)
+export const forClub = (name) => (name.startsWith('ال') ? `لل${name.slice(2)}` : `ل${name}`)
 
 /**
  * «الدقيقة 37»: beside the word the ' is noise, and right-to-left text puts it on the wrong side.
  * The marks keep added time as «90+1»; after an Arabic letter it would be drawn «1+90».
  */
 const LRM = '\u200E'
-const bareMinute = (minute) => {
+export const bareMinute = (minute) => {
   const digits = minute.replace("'", '')
   return digits.includes('+') ? `${LRM}${digits}${LRM}` : digits
 }
 
 const goalOrdinal = (n) => COPY.goalOrdinals[n - 1] ?? `رقم ${n}`
 
-const teams = (fixture) => ({
+export const teams = (fixture) => ({
   home: fixture.home,
   homeName: fixture.homeClub.short,
   away: fixture.away,
   awayName: fixture.awayClub.short,
 })
 
-const clubName = (fixture, code) => (code === fixture.home ? fixture.homeClub.short : fixture.awayClub.short)
+export const clubName = (fixture, code) => (code === fixture.home ? fixture.homeClub.short : fixture.awayClub.short)
 const scoringClub = (fixture, side) => (side === 'home' ? fixture.homeClub.short : fixture.awayClub.short)
 
 function goalPoints(goal, player) {
@@ -125,10 +125,10 @@ export function fullTimeCard({ fixture, match, withScorers, players }) {
 /* ── captions ── */
 
 /** Spaces around the hyphen keep each number beside its own club once the line runs right to left. */
-const scoreLine = (fixture, { homeScore, awayScore }) =>
+export const scoreLine = (fixture, { homeScore, awayScore }) =>
   `${fixture.homeClub.short} ${homeScore} - ${awayScore} ${fixture.awayClub.short}`
 
-const caption = (kind, fixture, variant, vars) =>
+export const caption = (kind, fixture, variant, vars) =>
   captionFor({ kind, platform: 'facebook', gameweek: fixture.gw, dayIndex: variant, vars })
 
 const scorerName = ({ goal, player }) => player?.name ?? goal.name

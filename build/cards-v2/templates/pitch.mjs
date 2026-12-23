@@ -1,5 +1,6 @@
 /**
- * The green pitch the winner and team-of-the-week cards share (canvas boards Winner, TeamOfWeek).
+ * The green pitch the winner, team-of-the-week and line-up cards share (canvas boards Winner,
+ * TeamOfWeek, Lineup). A card may draw its men its own way through `drawPlayer`.
  * Lines come forwards first, keeper last; each player is a crest, a name tag and a points pill.
  * A captain wears a C badge and a gold pill; the eleven's top scorer gets the gold pill alone.
  */
@@ -21,9 +22,9 @@ function player(ctx, p) {
   </div>`
 }
 
-export function pitch(ctx, lines) {
+export function pitch(ctx, lines, drawPlayer = player) {
   const rows = lines
-    .map((line) => `<div style="position:relative;display:flex;justify-content:space-evenly">${line.map((p) => player(ctx, p)).join('')}</div>`)
+    .map((line) => `<div style="position:relative;display:flex;justify-content:space-evenly">${line.map((p) => drawPlayer(ctx, p, line.length)).join('')}</div>`)
     .join('')
   return `<div style="position:relative;flex:1;min-height:0;border-radius:24px;background:linear-gradient(180deg,#0F4D3A,#0B3F2F);overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;padding:18px 6px">
     <div aria-hidden="true" style="position:absolute;left:50%;top:-110px;width:300px;height:220px;margin-left:-150px;border:3px solid rgba(243,241,231,0.18);border-radius:50%"></div>

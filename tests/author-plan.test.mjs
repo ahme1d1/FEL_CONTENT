@@ -140,7 +140,7 @@ test('moving the build-up did not renumber the days', () => {
 test('a post id names its gameweek, day, slot and destination', () => {
   const { posts } = plan()
   assert.ok(posts.some((p) => p.id === 'gw04-d3-1200-fb-feed'))
-  assert.ok(posts.every((p) => /^gw04-(d\d+|o\d{4})-\d{4}-(fb-feed|tiktok)$/.test(p.id)))
+  assert.ok(posts.every((p) => /^gw04-(d\d+|o\d{4})-\d{4}-(fb-feed|fb-story|tiktok)$/.test(p.id)))
 })
 
 test('every post id is unique, which the validator would otherwise reject', () => {
