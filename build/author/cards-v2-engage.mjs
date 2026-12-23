@@ -189,7 +189,7 @@ export function joinAppV2Card() {
 /* ─────────────────────────── predict & golden match ─────────────────────────── */
 
 /** «الخميس 24 ديسمبر · 8:00 PM». */
-const kickoffLine = (iso) => `${cairoDay(iso)} ${cairoDate(iso)} · ${inlineClock(kickoffTime(iso))}`
+export const kickoffLine = (iso) => `${cairoDay(iso)} ${cairoDate(iso)} · ${inlineClock(kickoffTime(iso))}`
 
 const upcoming = (fixtures) =>
   need(fixtures, 'fixtures')

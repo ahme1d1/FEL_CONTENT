@@ -2,12 +2,14 @@
  * Every v2 card, by key. A key here is what a source's `card` names and what render-plan passes on.
  *
  * `ctx` is how a template reaches anything that is not data: `ctx.crest(code)` returns an image
- * URL for a club code, and `ctx.photo(url)` one for a player photo. The renderer provides inlined
+ * URL for a club code, `ctx.shirt(code)` one for its kit or null when we have none, and `ctx.photo(url)` one for a player photo. The renderer provides inlined
  * data URLs; tests provide stubs. Templates never touch the disk or the network.
  */
 
 import { matchday, results } from './fixtures.mjs'
 import { fullTime, goal } from './live.mjs'
+import { deadlineStory, preview } from './match.mjs'
+import { halfTime, lineup, penaltyMiss, redCard } from './incidents.mjs'
 import { bestPicks, differentials, difficulty, injuries, leaders, mostSelected, priceDay } from './tips.mjs'
 import { buildUp, captain, deadline, playerOfRound, podium, table, teamOfWeek, topPlayers, winner } from './round.mjs'
 import { compare, goldenMatch, joinApp, leaderboard, poll, predict, quiz, quizAnswer, roundNumbers } from './engage.mjs'
@@ -42,9 +44,16 @@ export const V2_CARDS = {
   V2_PLAYER_OF_ROUND: playerOfRound,
   V2_TOP_PLAYERS: topPlayers,
   V2_TEAM_OF_WEEK: teamOfWeek,
+  // Match day (2026-12-24).
+  V2_PREVIEW: preview,
+  V2_DEADLINE_STORY: deadlineStory,
   // A match in progress (2026-12-23), posted by live/watch.mjs.
   V2_GOAL: goal,
   V2_FULL_TIME: fullTime,
+  V2_RED_CARD: redCard,
+  V2_PENALTY_MISS: penaltyMiss,
+  V2_HALF_TIME: halfTime,
+  V2_LINEUP: lineup,
 }
 
 export function renderCardHtml(card, data, ctx) {

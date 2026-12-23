@@ -10,7 +10,7 @@
  * when the page is not what it expects: "no goals" and "could not read the goals" must never look
  * the same to the watcher.
  *
- * FilGoal lists no assists, so nothing downstream claims one.
+ * FilGoal lists no assists and no missed penalties; both come from yallakora.mjs.
  */
 
 import { readFileSync } from 'node:fs'
@@ -25,6 +25,10 @@ const TIMEOUT_MS = 20_000
 
 /** FilGoal's own numbers for what happened and where a match stands. */
 const GOAL_KINDS = { 1: 'goal', 8: 'penalty', 20: 'own' }
+const RED_KINDS = { 4: 'red', 21: 'secondYellow' }
+const STATUS_FIRST_HALF = 3
+const STATUS_HALF_TIME = 4
+const STATUS_SECOND_HALF = 5
 const STATUS_FINISHED = 9
 const INDICATOR_LIVE = 2
 
@@ -68,22 +72,56 @@ function minuteLabel(event) {
   return extra > 0 ? `${event.CalculatedTime}+${extra}'` : `${event.CalculatedTime}'`
 }
 
-function toGoal(event, model, home, away) {
-  const club = clubCode(event.TeamId, event.TeamName)
-  const kind = GOAL_KINDS[event.MatchEventTypeId]
-  const scoredFor = kind === 'own' ? (club === home ? away : home) : club
+/** What every event says: who, for which club, and the instant, counted from the start of its half. */
+function toEvent(event, model, kinds) {
   const half = (model.MatchStatusHistory ?? []).find((s) => s.Id === event.MatchStatusId)
-  if (!half) throw new Error(`FilGoal match ${model.Id}: goal ${event.Id} names a half the page layout does not carry.`)
+  if (!half) throw new Error(`FilGoal match ${model.Id}: event ${event.Id} names a half the page layout does not carry.`)
   return {
-    kind,
-    side: scoredFor === home ? 'home' : 'away',
-    club,
+    kind: kinds[event.MatchEventTypeId],
+    club: clubCode(event.TeamId, event.TeamName),
     playerId: event.PlayerAId ?? null,
     name: event.PlayerAName?.trim() || null,
     minute: minuteLabel(event),
     at: new Date(Date.parse(utcIso(half.StartAt)) + event.Time * 60_000).toISOString(),
     order: event.Id,
   }
+}
+
+/** The events of some kinds, first one first, each on the side `sideOf` gives it. */
+const eventsOf = (model, kinds, sideOf) =>
+  model.Events.filter((e) => e.MatchEventTypeId in kinds)
+    .map((e) => toEvent(e, model, kinds))
+    .sort((a, b) => a.at.localeCompare(b.at) || a.order - b.order)
+    .map(({ order, ...event }) => ({ ...event, side: sideOf(event) }))
+
+const statusStart = (model, statusId) => {
+  const entry = (model.MatchStatusHistory ?? []).find((s) => s.MatchStatusId === statusId)
+  return entry ? utcIso(entry.StartAt) : null
+}
+
+/* ── line-ups ── */
+
+const KEEPER_POSITION = 1
+const STARTERS = 11
+
+/**
+ * A side's eleven in the lines of its formation, keeper first, or null while it is not all there.
+ * FilGoal orders the men keeper to striker, so the formation's own numbers cut them into lines.
+ */
+function lineup(model, teamId, formation) {
+  const eleven = (model.MatchTeamsSquads ?? []).filter((p) => p.TeamId === teamId && !p.IsSpare).sort((a, b) => a.Order - b.Order)
+  const sizes = String(formation ?? '').split('-').map(Number)
+  const isWhole =
+    eleven.length === STARTERS &&
+    eleven.every((p) => p.PersonName?.trim()) &&
+    eleven.filter((p) => p.PlayerPositionId === KEEPER_POSITION).length === 1 &&
+    eleven[0].PlayerPositionId === KEEPER_POSITION &&
+    sizes.reduce((sum, n) => sum + n, 1) === STARTERS
+  if (!isWhole) return null
+
+  const men = eleven.map((p) => ({ playerId: p.PersonId, name: p.PersonName.trim() }))
+  const starts = [1, ...sizes].map((_, i, all) => all.slice(0, i).reduce((sum, n) => sum + n, 0))
+  return { formation, lines: [1, ...sizes].map((size, i) => men.slice(starts[i], starts[i] + size)) }
 }
 
 const statusOf = ({ MatchStatusId, MatchStatusIndicatorId }) => {
@@ -102,10 +140,8 @@ export function parseMatch(html, id) {
   const home = clubCode(model.HomeTeamId, model.HomeTeamName)
   const away = clubCode(model.AwayTeamId, model.AwayTeamName)
   const status = statusOf(model.CurrentMatchStatus)
-  const goals = model.Events.filter((e) => e.MatchEventTypeId in GOAL_KINDS)
-    .map((e) => toGoal(e, model, home, away))
-    .sort((a, b) => a.at.localeCompare(b.at) || a.order - b.order)
-    .map(({ order, ...goal }) => goal)
+  const ownSide = ({ club }) => (club === home ? 'home' : 'away')
+  const countsFor = (goal) => (goal.kind === 'own' ? (goal.club === home ? 'away' : 'home') : ownSide(goal))
 
   return {
     filgoalId: id,
@@ -115,7 +151,15 @@ export function parseMatch(html, id) {
     endedAt: status === 'finished' ? utcIso(model.CurrentMatchStatus.StartAt) : null,
     homeScore: model.HomeScore ?? 0,
     awayScore: model.AwayScore ?? 0,
-    goals,
+    goals: eventsOf(model, GOAL_KINDS, countsFor),
+    reds: eventsOf(model, RED_KINDS, ownSide),
+    isHalfTime: model.CurrentMatchStatus.MatchStatusId === STATUS_HALF_TIME,
+    halfTimeAt: statusStart(model, STATUS_HALF_TIME),
+    halves: { first: statusStart(model, STATUS_FIRST_HALF), second: statusStart(model, STATUS_SECOND_HALF) },
+    lineups: {
+      home: lineup(model, model.HomeTeamId, model.HomeTeamFormationName),
+      away: lineup(model, model.AwayTeamId, model.AwayTeamFormationName),
+    },
   }
 }
 

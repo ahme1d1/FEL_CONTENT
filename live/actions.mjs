@@ -4,6 +4,9 @@
  */
 
 import { cancelledCaption, correctedCaption, fullTimeCaption, fullTimeCard, goalCaption, goalCard } from '../build/author/cards-v2-live.mjs'
+import {
+  halfTimeCaption, halfTimeCard, incidentCancelledCaption, lineupCaption, lineupCard, penaltyMissCaption, penaltyMissCard, redCaption, redCard,
+} from '../build/author/cards-v2-incidents.mjs'
 import { record } from '../publish/ledger.mjs'
 import { findPlayer } from './players.mjs'
 
@@ -20,6 +23,12 @@ const goalDetails = ({ goal }) => ({
   scorer: { playerId: goal.playerId, kind: goal.kind },
   at: goal.at,
 })
+
+const INCIDENTS = {
+  red: { card: redCard, caption: redCaption, details: ({ side, at }) => ({ kind: 'liveRed', side, at }) },
+  // The second site gives a miss no number of its own, so these are what recognise it.
+  penaltyMiss: { card: penaltyMissCard, caption: penaltyMissCaption, details: ({ side, name, minute }) => ({ kind: 'livePenaltyMiss', side, name, minute }) },
+}
 
 /** Draw, claim, save the claim, post, record. The order is the duplicate protection. */
 async function putUp({ id, source, caption, details, fixture, deps, alert }) {
@@ -72,9 +81,14 @@ async function amendPost({ action, caption, state, extra = {}, told, deps, alert
   await alert.once(`${state}:${action.id}:${entry.ts ?? ''}`, `FEL live: ${told} ${outcome} The picture cannot be changed; delete the post if you prefer.\nhttps://www.facebook.com/${action.postId}`)
 }
 
+function putUpIncident({ action, input, ...rest }) {
+  const { card, caption, details } = INCIDENTS[action.type]
+  return putUp({ id: action.id, source: card(input), caption: caption(input), details: details(action.incident), ...rest })
+}
+
 const HANDLERS = {
   skip: ({ action, deps }) => {
-    const details = action.goal ? goalDetails(action) : {}
+    const details = action.goal ? goalDetails(action) : (INCIDENTS[action.incidentType]?.details(action.incident) ?? {})
     deps.ledger.append(stamp(deps.clock, action.id, 'skipped', { reason: action.reason, ...details }))
     deps.log(`  SKIPPED ${action.id}: ${action.reason}`)
   },
@@ -89,6 +103,31 @@ const HANDLERS = {
     const input = { fixture, match: current, withScorers: action.withScorers, players: deps.players }
     const details = { kind: 'fullTime', homeScore: action.homeScore, awayScore: action.awayScore }
     return putUp({ id: action.id, source: fullTimeCard(input), caption: fullTimeCaption(input), details, fixture, deps, alert })
+  },
+
+  red: (args) => putUpIncident(args),
+  penaltyMiss: (args) => putUpIncident(args),
+
+  halfTime: ({ action, fixture, deps, alert }) => {
+    const score = { homeScore: action.homeScore, awayScore: action.awayScore }
+    const input = { fixture, ...score }
+    return putUp({ id: action.id, source: halfTimeCard(input), caption: halfTimeCaption(input), details: { kind: 'halfTime', ...score }, fixture, deps, alert })
+  },
+
+  lineup: ({ action, fixture, deps, alert }) => {
+    const input = { fixture, side: action.side, lineup: action.lineup, players: deps.players }
+    return putUp({ id: action.id, source: lineupCard(input), caption: lineupCaption(input), details: { kind: 'lineup' }, fixture, deps, alert })
+  },
+
+  cancelIncident: ({ action, fixture, ...rest }) =>
+    amendPost({ action, caption: incidentCancelledCaption({ fixture, homeScore: action.homeScore, awayScore: action.awayScore }), state: 'cancelled', told: `a red card or missed penalty in ${nameOf(fixture)} was taken back after we posted it.`, ...rest }),
+
+  restoreIncident: ({ action, input, fixture, ...rest }) =>
+    amendPost({ action, caption: INCIDENTS[action.incidentType].caption(input), state: 'restored', told: `a red card or missed penalty in ${nameOf(fixture)} that was taken back is listed again.`, ...rest }),
+
+  correctHalfTime: ({ action, fixture, ...rest }) => {
+    const score = { homeScore: action.homeScore, awayScore: action.awayScore }
+    return amendPost({ action, caption: halfTimeCaption({ fixture, ...score }), state: 'corrected', extra: score, told: `the half-time score of ${nameOf(fixture)} changed to ${action.homeScore} - ${action.awayScore} after the card went up.`, ...rest })
   },
 
   cancel: ({ action, fixture, ...rest }) =>
@@ -106,16 +145,31 @@ const HANDLERS = {
   },
 }
 
-export async function perform({ action, fixture, current, deps, alert }) {
-  const { players } = deps
-  const { goal } = action
-  const input = goal && {
-    ...action,
-    fixture,
-    player: findPlayer(players, goal),
-    assist: goal.assist ?? null,
-    assister: goal.assist ? findPlayer(players, { club: goal.club, name: goal.assist }) : null,
+/** An action with the men it names found in our own data, which is where photos and positions are. */
+function withPlayers({ action, fixture, players }) {
+  const { goal, incident } = action
+  if (goal) {
+    return {
+      ...action,
+      fixture,
+      player: findPlayer(players, goal),
+      assist: goal.assist ?? null,
+      assister: goal.assist ? findPlayer(players, { club: goal.club, name: goal.assist }) : null,
+    }
   }
+  return incident && { ...action, fixture, player: findPlayer(players, { club: fixture[incident.side], name: incident.name }) }
+}
+
+/** What changes a post that exists. Everything else makes a new one. */
+export const CHANGES = new Set(['cancel', 'restore', 'correct', 'correctResult', 'cancelIncident', 'restoreIncident', 'correctHalfTime'])
+
+export async function perform({ action, fixture, current, deps, alert }) {
+  // Whatever was decided, one id is one post: a repeat on the page is the worst thing this can do.
+  if (!CHANGES.has(action.type) && deps.ledger.read().some((r) => r.id === action.id)) {
+    deps.log(`  ${action.id} is already in the record; not put up again`)
+    return
+  }
+  const input = withPlayers({ action, fixture, players: deps.players })
   await HANDLERS[action.type]({ action, input, fixture, current, deps, alert })
 }
 

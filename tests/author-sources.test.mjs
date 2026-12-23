@@ -22,6 +22,7 @@ function stubApi(overrides = {}) {
     '/fixtures?gw=4': ok([{ home: 'AHL' }]),
     '/fixtures?gw=3': ok([{ home: 'ZAM' }]),
     '/standings': ok([{ club: 'AHL', p: 4, pts: 12 }]),
+    '/fixtures': ok([{ home: 'ZAM', gw: 3 }, { home: 'AHL', gw: 4 }]),
     '/gameweeks/4/standings?limit=3': ok({ data: [{ name: 'مدير', gwPts: 80 }] }),
     '/gameweeks/4/top-players?limit=50': ok([{ playerId: 1, club: 'ZAM', points: 14 }]),
     // `top-players` carries no photoUrl, so the top scorer is looked up on his own for the
@@ -237,6 +238,7 @@ test('the off-day slate reads the market, season totals, the board and the round
   assert.equal(data.priceChangesToday, null, 'a quiet day of prices is no card, not an empty one')
   assert.equal(data.previousRound.topPlayer.points, 16)
   assert.equal(data.previousRound.topManager.gwPts, 92)
+  assert.deepEqual(data.seasonFixtures.map((f) => f.gw), [3, 4])
 })
 
 test('a missing off-day endpoint costs its cards, not the pass', async () => {

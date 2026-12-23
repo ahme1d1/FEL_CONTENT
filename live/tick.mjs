@@ -4,21 +4,15 @@
  * LIVE_POSTS is switched off or to the other mode.
  */
 
-import { execFileSync } from 'node:child_process'
-import { apiReader } from '../build/author/sources.mjs'
-import { readLedger } from '../publish/ledger.mjs'
-import { MAIN_COPY } from './ledger-store.mjs'
-import { matchesToWatch } from './schedule.mjs'
-import { fetchFixtures } from './sources.mjs'
+import { gh, matchesOn } from './now.mjs'
 import { planTick } from './tick-plan.mjs'
 
 const WORKFLOW = 'live.yml'
-const gh = (...args) => execFileSync('gh', args, { stdio: ['ignore', 'pipe', 'inherit'] }).toString()
 
 /** No answer from our API means "ask again in five minutes", not a failed publish; author.yml raises that alarm. */
-async function matchesOn() {
+async function matchesOrNone() {
   try {
-    return matchesToWatch({ fixtures: await fetchFixtures(apiReader()), ledger: readLedger(MAIN_COPY), now: Date.now() })
+    return await matchesOn()
   } catch (err) {
     console.log(`::warning::Could not read the fixtures, so no watcher was started this time: ${err.message}`)
     return []
@@ -27,7 +21,7 @@ async function matchesOn() {
 
 const mode = process.env.LIVE_POSTS ?? ''
 const isOff = mode !== 'on' && mode !== 'dry'
-const matches = isOff ? [] : await matchesOn()
+const matches = isOff ? [] : await matchesOrNone()
 const runs = JSON.parse(gh('run', 'list', '--workflow', WORKFLOW, '--limit', '20', '--json', 'databaseId,status,displayTitle'))
 const { cancel, start } = planTick({ mode, matches, runs })
 

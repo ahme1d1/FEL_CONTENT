@@ -46,7 +46,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
-  # To start and stop live.yml.
+  # To start and stop live.yml, and to start author.yml.
   actions: write
 
 jobs:
@@ -54,6 +54,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main as it is when this run STARTS. The default is the commit it was queued on, and a run that
+          # waited behind another would read a ledger without that run's posts and send them again.
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -120,6 +124,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LIVE_POSTS: ${{ vars.LIVE_POSTS }}
         run: node live/tick.mjs
+
+      # author.yml asks GitHub for an hourly run and gets about eight a day, and a card that must be
+      # drawn within hours of its slot is lost when the morning is skipped. After the watcher step, so
+      # a match always comes first.
+      - name: Start the authoring pass GitHub skipped
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node publish/author-tick.mjs
 
       # A RED RUN IS INVISIBLE. On 2026-09-04 this workflow failed five consecutive scheduled runs
       # — 08:35, 13:14, 17:25, 18:41, 20:26, all `fetch failed` reaching the live API — and nothing

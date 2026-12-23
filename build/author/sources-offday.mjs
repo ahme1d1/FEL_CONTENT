@@ -3,7 +3,7 @@
  * the last day's price moves, and two facts about the round just played.
  *
  * One `/players` read of the full market serves six cards (injuries, differentials, most selected,
- * best picks, comparison, quiz). The API has dedicated `/players/injuries` and `/differentials`
+ * best picks, comparison, quiz). The whole season's fixtures are read for each club's last three results. The API has dedicated `/players/injuries` and `/differentials`
  * routes, but filtering the list we already hold costs nothing and is one request instead of five
  * against an API we do not pay for.
  *
@@ -30,11 +30,12 @@ export const absolutePhoto = (href, apiBase) =>
  */
 export async function fetchOffDayData({ gameweek, take, clubs, apiBase }) {
   const previous = gameweek - 1
-  const [market, seasonStats, board, pricesToday, prevTop, prevBoard] = await Promise.all([
+  const [market, seasonStats, board, pricesToday, season, prevTop, prevBoard] = await Promise.all([
     take(`/players?per_page=${MARKET_PAGE}`, 'players'),
     take('/players/season-stats', 'seasonStats'),
     take(`/leagues/global?per_page=${BOARD_ROWS}`, 'leaderboard'),
     take('/players/price-changes?window=24h', 'priceChangesToday'),
+    take('/fixtures', 'seasonFixtures'),
     previous >= 1 ? take(`/gameweeks/${previous}/top-players?limit=1`, 'previousTopPlayer') : null,
     previous >= 1 ? take(`/gameweeks/${previous}/standings?limit=1`, 'previousBoard') : null,
   ])
@@ -53,6 +54,7 @@ export async function fetchOffDayData({ gameweek, take, clubs, apiBase }) {
     seasonStats: seasonStats ? rows(seasonStats).map((s) => ({ ...s, clubShort: clubShort(s.club) })) : null,
     leaderboard: board ? rows(board) : null,
     priceChangesToday: today.length ? today.map((c) => ({ ...c, clubShort: clubShort(c.club) })) : null,
+    seasonFixtures: season ? rows(season) : null,
     previousRound: {
       topPlayer: prevTop ? (rows(prevTop)[0] ?? null) : null,
       topManager: prevBoard ? (rows(prevBoard)[0] ?? null) : null,

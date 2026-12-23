@@ -16,6 +16,8 @@ const words = (name) =>
     .replace(/ة/g, 'ه')
     .replace(/ؤ/g, 'و')
     .replace(/ئ/g, 'ي')
+    // «ثيام» and «تيام»: a foreign th is typed either way.
+    .replace(/ث/g, 'ت')
     .trim()
     // «عبد الله» and «عبدالله» are one name, and «زياني» and «الزياني» one family.
     .replace(/(^|\s)(عبد|ابو)\s+/g, '$1$2')

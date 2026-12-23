@@ -111,6 +111,26 @@
         "maxLatenessMinutes": 60
       },
       {
+        "slot": "14:00",
+        "kind": "deadlineStory",
+        "card": "deadlineStoryV2",
+        "platforms": [
+          "facebookStory"
+        ],
+        "maxLatenessMinutes": 20,
+        "_note": "The story says how long is left, so twenty minutes late is too late. A story, not a feed post: it does not count as a second deadline reminder."
+      },
+      {
+        "slot": "16:00",
+        "kind": "preview",
+        "card": "previewV2",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 8,
+        "_note": "Owner call, 2026-12-23: one preview a match day, for the biggest match. 8h, so it is drawn in the morning, after last night's results are in the table."
+      },
+      {
         "anchor": "fixturesFinished",
         "leadMinutes": 20,
         "staleAfterHours": 24,
@@ -131,6 +151,16 @@
           "facebook",
           "tiktok"
         ]
+      },
+      {
+        "slot": "16:00",
+        "kind": "preview",
+        "card": "previewV2",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 8,
+        "_note": "Owner call, 2026-12-23: one preview a match day, for the biggest match. 8h, so it is drawn in the morning, after last night's results are in the table."
       },
       {
         "anchor": "fixturesFinished",

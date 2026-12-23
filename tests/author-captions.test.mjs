@@ -16,6 +16,11 @@ const RULES = JSON.parse(
 // what the placeholder test below is for, so the two together catch a name drifting apart.
 const VARS = {
   scorer: 'عدي الدباغ',
+  player: 'أحمد شريف',
+  opponent: 'الأهلي',
+  time: '\u200E8:00 PM\u200E',
+  home: 'الزمالك',
+  away: 'بيراميدز',
   assist: 'أحمد زيزو',
   minute: '90+1',
   forClub: 'للزمالك',
@@ -83,11 +88,13 @@ test('only engagement kinds close on a question', () => {
 // "three platforms for every kind" but "a caption wherever the calendar sends a kind".
 test('every kind the calendar schedules has a caption on each platform it goes to', () => {
   const FINAL = { matchday: 'matchdayFinal', results: 'resultsFinal' }
+  // A story is a Facebook post by another door, and its caption is a Facebook one.
+  const HOME = { facebookStory: 'facebook' }
   for (const entries of Object.values(CALENDAR.days)) {
     for (const entry of entries) {
       const kinds = entry.kinds ? entry.kinds.map((k) => k.kind) : [entry.kind]
       for (const kind of kinds.flatMap((k) => (FINAL[k] ? [k, FINAL[k]] : [k]))) {
-        for (const platform of entry.platforms) {
+        for (const platform of entry.platforms.map((p) => HOME[p] ?? p)) {
           assert.ok(TEMPLATES.kinds[kind]?.[platform]?.length, `${kind} has no ${platform} caption`)
         }
       }

@@ -38,3 +38,9 @@ test('«ال» on a family name and a joined «عبدالله» do not hide a ma
   assert.equal(findPlayer(squad, { club: 'MAS', name: 'عبد الله الزياني' }).id, 7)
   assert.equal(findPlayer(squad, { club: 'ENP', name: 'حامد عبدالله' }).id, 8)
 })
+
+// El Mokawloon's red card in GW11: FilGoal writes «تيام» and our squad «ثيام».
+test('a foreign name written with ث on one side and ت on the other is one man', () => {
+  const squad = [{ id: 1, club: 'MOK', name: 'إدريسا ثيام' }, { id: 2, club: 'MOK', name: 'إدريسا نداي' }]
+  assert.equal(findPlayer(squad, { club: 'MOK', name: 'إدريسا تيام' })?.id, 1)
+})

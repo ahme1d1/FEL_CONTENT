@@ -4,7 +4,7 @@
   "_whatChanged": "v1 was abstract («يوم كامل كورة قدامك») and v2 was closer but still stiff («باب الجولة الرابعة فتح», «شوف ناديك واقف فين», «قولنا رأيك»), all rejected. The tell is padding: facebook.minEmoji was 2, which forced a second line onto captions the page writes as one. That floor is now 1.",
   "_retired": "👇 and ownership percentages both appear in the page's AUGUST posts and in NONE from 30 Aug onward. They were dropped deliberately; the linter keeps 👇 banned and no template quotes a percentage.",
   "_registers": "ENGAGEMENT posts close on a question — matchday, matchdayFinal, question, podium, playerOfRound, teamOfWeek, topPlayers. INFORMATIONAL posts state and point forward — buildUp, deadline, priceChanges, leagueTable, results, resultsFinal. captions.mjs holds the list and lifts the linter's trailing-question ban for the first group only.",
-  "_vars": "{matches} «ماتش واحد»/«ماتشين»/«3 ماتشات» · {these} «الماتش ده»/«الماتشين دول»/«الماتشات دي» · {remaining} matches left in the round · {rounds} rounds already played, «جولتين» · {deadline} «الاتنين 4 العصر» · {gw} «الجولة الرابعة». Arabic counts one and two in the noun, so these are pluralised in plan.mjs, never with a bare numeral. {winner} is the winning manager's name, and exists only once the round has settled. {untilDeadline} is time left from THIS slot to the deadline, computed per post — «كمان ساعتين» is true at 14:00 against a 16:00 deadline and false in GW18, whose deadline is 20:30. The live kinds are filled by cards-v2-live.mjs: {scorer}, {assist}, {minute}, {forClub} «للزمالك», {club} «الزمالك», {score} «الزمالك 1 - 0 طلائع الجيش».",
+  "_vars": "{matches} «ماتش واحد»/«ماتشين»/«3 ماتشات» · {these} «الماتش ده»/«الماتشين دول»/«الماتشات دي» · {remaining} matches left in the round · {rounds} rounds already played, «جولتين» · {deadline} «الاتنين 4 العصر» · {gw} «الجولة الرابعة». Arabic counts one and two in the noun, so these are pluralised in plan.mjs, never with a bare numeral. {winner} is the winning manager's name, and exists only once the round has settled. {untilDeadline} is time left from THIS slot to the deadline, computed per post — «كمان ساعتين» is true at 14:00 against a 16:00 deadline and false in GW18, whose deadline is 20:30. The live kinds are filled by cards-v2-live.mjs: {scorer}, {assist}, {minute}, {forClub} «للزمالك», {club} «الزمالك», {score} «الزمالك 1 - 0 طلائع الجيش»; and by cards-v2-incidents.mjs: {player}, {opponent}, {time} «8:00 PM».",
   "kinds": {
     "liveGoal": {
       "facebook": [
@@ -42,6 +42,50 @@
     "goalCorrected": {
       "facebook": [
         "تصحيح: الهدف باسم {scorer} ✅\nالدقيقة {minute}\n{score}"
+      ]
+    },
+    "liveRed": {
+      "facebook": [
+        "طرد {player} لاعب {club} 🟥\nالدقيقة {minute}\n{score}",
+        "{player} اتطرد في الدقيقة {minute} 🟥\n{score}"
+      ]
+    },
+    "liveSecondYellow": {
+      "facebook": [
+        "طرد {player} لاعب {club} بالإنذار التاني 🟥\nالدقيقة {minute}\n{score}"
+      ]
+    },
+    "livePenaltyMiss": {
+      "facebook": [
+        "ضربة جزاء ضايعة {forClub} ❌\n{player} في الدقيقة {minute}\n{score}",
+        "{player} ضيّع ضربة جزاء {forClub} ❌\nالدقيقة {minute}\n{score}"
+      ]
+    },
+    "halfTime": {
+      "facebook": [
+        "نهاية الشوط الأول ⏱️\n{score}\nمين أحسن لاعب لحد دلوقتي؟ 👀",
+        "بين الشوطين ⏱️\n{score}\nمين عجبك في الشوط الأول؟ 👀"
+      ]
+    },
+    "lineup": {
+      "facebook": [
+        "تشكيل {club} الرسمي قدام {opponent} 📋\nالماتش {time} ⏰"
+      ]
+    },
+    "incidentCancelled": {
+      "facebook": [
+        "تصحيح: القرار اتغير ❌\n{score}"
+      ]
+    },
+    "preview": {
+      "facebook": [
+        "{home} ولا {away}؟ 🔥\nالماتش {time}، اكتب توقعك في الكومنتات 👀",
+        "ماتش النهارده: {home} و{away} ⚽\nهتخلص كام؟ اكتب توقعك 👀"
+      ]
+    },
+    "deadlineStory": {
+      "facebook": [
+        "الديدلاين كمان {untilDeadline} ⏰"
       ]
     },
     "buildUp": {

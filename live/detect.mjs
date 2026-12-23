@@ -23,9 +23,10 @@ const SAME_SCORER_MS = 2 * MINUTE_MS
 const DOUBTFUL_MS = MINUTE_MS
 
 const SIDES = { home: 'h', away: 'a' }
-const UP = new Set(['published', 'corrected', 'restored'])
+/** States that mean the post is on the page. */
+export const UP = new Set(['published', 'corrected', 'restored'])
 
-const matchPrefix = (gameweek, { home, away }) => `gw${String(gameweek).padStart(2, '0')}-live-${home}-${away}`
+export const matchPrefix = (gameweek, { home, away }) => `gw${String(gameweek).padStart(2, '0')}-live-${home}-${away}`
 
 export const fullTimeId = (gameweek, match) => `${matchPrefix(gameweek, match)}-ft-fb-feed`
 
@@ -34,13 +35,19 @@ function foldRecords(records) {
   return records.reduce((post, r) => ({ ...post, ...r }), {})
 }
 
-function postsUnder(ledger, prefix) {
+/** Every post whose id starts with `prefix`, each folded into its newest details. */
+export function postsUnder(ledger, prefix) {
   const byId = Map.groupBy(ledger.filter((r) => r.id.startsWith(prefix)), (r) => r.id)
   return [...byId.values()].map(foldRecords)
 }
 
+/** Only «-h1-» and «-a1-» are goals: a half-time post is «-ht-», which starts the same way. */
+const GOAL_ID = /-[ha](\d+)-fb-feed$/
+
 const postedGoals = (ledger, gameweek, match, side) =>
-  postsUnder(ledger, `${matchPrefix(gameweek, match)}-${SIDES[side]}`).map((p) => ({ ...p, number: Number(p.id.match(/-[ha](\d+)-fb-feed$/)?.[1]) }))
+  postsUnder(ledger, `${matchPrefix(gameweek, match)}-${SIDES[side]}`)
+    .filter((p) => GOAL_ID.test(p.id))
+    .map((p) => ({ ...p, number: Number(p.id.match(GOAL_ID)[1]) }))
 
 const goalsOf = (snapshot, side) => snapshot.goals.filter((g) => g.side === side)
 

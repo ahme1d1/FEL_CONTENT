@@ -11,7 +11,7 @@ const NUM = 'font-variant-numeric:tabular-nums'
 const GOLD = `linear-gradient(150deg,${T.goldLight},${T.gold})`
 
 /** The score, laid out left to right inside the RTL card so the home number sits by the home crest. */
-function score({ home, away, homeInk, awayInk, size }) {
+export function score({ home, away, homeInk, awayInk, size }) {
   return `<div dir="ltr" style="display:flex;align-items:center;gap:${Math.round(size * 0.16)}px;font-size:${size}px;font-weight:800;line-height:1;${NUM}"><span style="color:${awayInk}">${esc(away)}</span><span style="font-size:${Math.round(size * 0.53)}px;color:${T.decor}">–</span><span style="color:${homeInk}">${esc(home)}</span></div>`
 }
 
