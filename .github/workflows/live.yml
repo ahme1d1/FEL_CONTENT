@@ -53,14 +53,12 @@ jobs:
           ssh-key: ${{ secrets.FEL_WEBSITE_SSH_KEY }}
           path: FEL_WEBSITE
 
-      - name: Install Playwright into the FEL_WEBSITE checkout
+      # Bounded, because a stuck install looks like a working watcher: past this the run fails, says
+      # so, and the next tick starts another.
+      - name: Install the browser
         if: steps.on.outputs.yes == 'true'
-        working-directory: FEL_WEBSITE
-        run: |
-          set -euo pipefail
-          VERSION=$(node -p "require('./package.json').devDependencies['@playwright/test']")
-          npm install --no-save --no-audit --no-fund "@playwright/test@${VERSION}"
-          npx playwright install --with-deps chromium
+        timeout-minutes: 8
+        run: live/install-browser.sh FEL_WEBSITE
 
       - name: Watch, and post nothing
         if: steps.on.outputs.yes == 'true' && inputs.dry_run
