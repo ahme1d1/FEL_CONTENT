@@ -11,7 +11,7 @@ try {
   const runs = JSON.parse(gh('run', 'list', '--workflow', WORKFLOW, '--limit', '20', '--json', 'createdAt,status,conclusion'))
   if (shouldStartAuthor({ runs, matches, now: Date.now() })) {
     gh('workflow', 'run', WORKFLOW, '--ref', 'main')
-    console.log('No authoring pass in the last hour, so one was started.')
+    console.log('No authoring pass has worked in the last two hours, so one was started.')
   } else {
     console.log('No authoring pass is needed now.')
   }

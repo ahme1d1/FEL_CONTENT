@@ -12,10 +12,12 @@ test('an authoring pass GitHub skipped is started', () => {
   assert.equal(start([]), true)
 })
 
-test('nothing is started while the last pass is under an hour old', () => {
+// The noon post can be made from 8:00 AM and this tick begins at 10:00 AM, so a pass in the last two
+// hours has already made it. Starting more than that only fills the queue the posts wait in.
+test('nothing is started while a pass has worked in the last two hours', () => {
   assert.equal(start([run(20)]), false)
-  assert.equal(start([run(54)]), false)
-  assert.equal(start([run(56)]), true)
+  assert.equal(start([run(119)]), false)
+  assert.equal(start([run(121)]), true)
 })
 
 test('a pass that is running or waiting is enough, however old', () => {
@@ -25,12 +27,12 @@ test('a pass that is running or waiting is enough, however old', () => {
 
 // Waiting runs in the same group replace each other, so one that never ran does not count.
 test('a cancelled pass does not count', () => {
-  assert.equal(start([run(5, { conclusion: 'cancelled' }), run(120)]), true)
+  assert.equal(start([run(5, { conclusion: 'cancelled' }), run(150)]), true)
 })
 
 test('a failed pass is tried again after the hour, not every five minutes', () => {
-  assert.equal(start([run(10, { conclusion: 'failure' })]), false)
-  assert.equal(start([run(60, { conclusion: 'failure' })]), true)
+  assert.equal(start([run(10, { conclusion: 'failure' }), run(300)]), false)
+  assert.equal(start([run(60, { conclusion: 'failure' }), run(300)]), true)
 })
 
 // Both workflows share one queue: a pass started now would hold up the restart of a crashed watcher.

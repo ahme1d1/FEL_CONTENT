@@ -29,7 +29,7 @@ publishing routine; TikTok tokens never leave the author's machine.
 | `.github/workflows/publish.yml` | the routine that publishes what is due, on a clock it does not own |
 | `.github/workflows/watchdog.yml` | **the alarm** — half-hourly, opens an issue when something owed has not gone out |
 | `live/watch.mjs` | **posts goals, red cards, missed penalties, half time, line-ups and final scores** while matches are played |
-| `publish/author-tick.mjs` | starts `author.yml` when GitHub has skipped its hourly run |
+| `publish/author-tick.mjs` | starts `author.yml` when GitHub has skipped it for two hours |
 | `build/author-cli.mjs` | **writes the manifest** from the live API and the calendar |
 | `build/current-gw-cli.mjs` | which gameweeks to author, worked out from public `/fixtures` |
 | `build/author/calendar.json` | which card goes out at which slot on which day |
@@ -209,8 +209,8 @@ the status code.
 **The same tick starts the authoring pass** (since 2026-12-24). `author.yml` asks for an hourly run and gets
 about eight a day, and a card that may be drawn only within four hours of its slot is lost when the morning
 is skipped: on 20 Dec nothing ran between 7:56 AM and 1:46 PM, and the noon post was never made.
-`publish/author-tick.mjs` starts a pass when none has started in the last 55 minutes, except while a match is
-on, because the two workflows share one queue and a crashed watcher must be able to restart.
+`publish/author-tick.mjs` starts a pass when none has worked in the last two hours (a failed one is retried after
+55 minutes), except while a match is on, because the two workflows share one queue and a crashed watcher must be able to restart.
 
 **The GitHub crons stay** as a free backstop for the VPS being down. Do not remove them, and do
 not add more.
