@@ -117,8 +117,8 @@
         "platforms": [
           "facebookStory"
         ],
-        "maxLatenessMinutes": 45,
-        "_note": "The story says how long is left, so it is worth nothing an hour late. A story, not a feed post: it does not count as a second deadline reminder."
+        "maxLatenessMinutes": 20,
+        "_note": "The story says how long is left, so twenty minutes late is too late. A story, not a feed post: it does not count as a second deadline reminder."
       },
       {
         "slot": "16:00",

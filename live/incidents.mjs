@@ -17,12 +17,23 @@ const STALE_MS = 10 * MINUTE_MS
 const HALF_MINUTES = 45
 /** How far the second site may move a missed penalty's minute and still mean the same one. */
 const SAME_MISS_MINUTES = 5
+/** Further when the taker is the same man; past this he has missed a second one. */
+const SAME_TAKER_MINUTES = 15
+/** A red card whose name is being retyped is still the one posted, this close to it. */
+const SAME_RED_MS = 3 * MINUTE_MS
 
 const SIDES = { home: 'h', away: 'a' }
 
 const scoreOf = ({ homeScore, awayScore }) => ({ homeScore, awayScore })
 const sameScore = (a, b) => a.homeScore === b.homeScore && a.awayScore === b.awayScore
-const isSameMiss = (a, b) => a.side === b.side && Math.abs(a.minute - b.minute) <= SAME_MISS_MINUTES
+/**
+ * Known by its taker or by its minute, because either may be edited. A penalty retaken at once and
+ * missed again is therefore one post: one card too few is better than one too many.
+ */
+const isSameMiss = (a, b) => a.side === b.side && Math.abs(a.minute - b.minute) <= (a.name === b.name ? SAME_TAKER_MINUTES : SAME_MISS_MINUTES)
+
+/** The first of each; an editor can type the same thing in twice. */
+const withoutRepeats = (items, isSame) => items.filter((item, i) => items.findIndex((other) => isSame(other, item)) === i)
 
 /** The second site gives a minute and no instant, so it is counted from the start of its half. */
 function missedAt({ minute }, { first, second }) {
@@ -33,59 +44,64 @@ function missedAt({ minute }, { first, second }) {
 /**
  * One kind of incident, matched with its posts.
  *
- * @param {{listed: object[], posts: object[], find: Function, idOf: Function, seenBefore: Function,
- *   at: Function, type: string}} kind
+ * @param {{type: string, listed: object[], posts: object[], isSame: (incident: object, post: object) => boolean,
+ *   isStillThere: (post: object) => boolean, seenBefore: (incident: object) => boolean,
+ *   at: (incident: object) => number|null, newId: (incident: object) => string}} input `newId` is
+ *   called once for each new post, in order
  */
-function incidentActions({ listed, posts, find, idOf, seenBefore, at, type, current, now, resultIsOut }) {
+function incidentActions({ type, listed, posts, isSame, isStillThere, seenBefore, at, newId, current, now, resultIsOut }) {
   const score = scoreOf(current)
-  const matched = new Set()
   const actions = []
   for (const incident of listed) {
-    const post = find(incident)
+    const post = posts.find((p) => isSame(incident, p))
     if (post) {
-      matched.add(post.id)
       if (post.state === 'cancelled') actions.push({ type: 'restoreIncident', id: post.id, postId: post.postId, incidentType: type, incident, ...score })
       continue
     }
     const when = at(incident)
     if (resultIsOut || when === null || !seenBefore(incident)) continue
-    const id = idOf(incident)
+    const id = newId(incident)
     const isStale = now - when > STALE_MS
     actions.push(isStale ? { type: 'skip', id, reason: `the ${type} is too old to post`, incidentType: type, incident } : { type, id, incident, ...score })
   }
   const gone = posts
-    .filter((p) => UP.has(p.state) && !matched.has(p.id))
+    .filter((p) => UP.has(p.state) && !isStillThere(p))
     .map((p) => ({ type: 'cancelIncident', id: p.id, postId: p.postId, ...score }))
   return [...gone, ...actions]
 }
 
 function redActions({ prefix, previous, current, ledger, ...rest }) {
-  const posts = postsUnder(ledger, `${prefix}-red-`)
   const idOf = (red) => `${prefix}-red-${red.playerId}-fb-feed`
+  const isSame = (red, post) => post.id === idOf(red)
+  const isBeingRetyped = (red, post) => !red.name && red.side === post.side && Math.abs(Date.parse(red.at) - Date.parse(post.at)) <= SAME_RED_MS
   return incidentActions({
-    ...rest, current, posts, idOf, type: 'red',
-    listed: current.reds.filter((r) => r.playerId !== null && r.name),
-    find: (red) => posts.find((p) => p.id === idOf(red)),
-    seenBefore: (red) => previous.reds.some((r) => r.playerId === red.playerId && r.kind === red.kind),
+    ...rest, current, isSame, type: 'red',
+    posts: postsUnder(ledger, `${prefix}-red-`),
+    // A man is sent off once, whatever the page lists him for.
+    listed: withoutRepeats(current.reds.filter((r) => r.playerId !== null && r.name), (a, b) => a.playerId === b.playerId),
+    isStillThere: (post) => current.reds.some((r) => isSame(r, post) || isBeingRetyped(r, post)),
+    seenBefore: (red) => previous.reds.some((r) => r.playerId === red.playerId),
     at: (red) => Date.parse(red.at),
+    newId: idOf,
   })
 }
+
+const MISS_ID = /-pen-[ha](\d+)-fb-feed$/
 
 function missActions({ prefix, previous, current, ledger, ...rest }) {
   if (current.misses === null) return []
   const posts = postsUnder(ledger, `${prefix}-pen-`)
-  const sidePosts = (side) => posts.filter((p) => p.side === side)
-  const find = (miss) => posts.find((p) => isSameMiss(p, miss))
-  const fresh = current.misses.filter((m) => !find(m))
+  const numbers = (side) => posts.filter((p) => p.side === side).map((p) => Number(p.id.match(MISS_ID)?.[1] ?? 0))
+  // Counted up from the last number used and never from the list, or a miss typed in late takes the
+  // id of one already posted.
+  const last = { home: Math.max(0, ...numbers('home')), away: Math.max(0, ...numbers('away')) }
   return incidentActions({
-    ...rest, current, posts, find, type: 'penaltyMiss',
-    listed: current.misses,
-    idOf: (miss) => {
-      const place = fresh.filter((m) => m.side === miss.side).indexOf(miss) + 1
-      return `${prefix}-pen-${SIDES[miss.side]}${sidePosts(miss.side).length + place}-fb-feed`
-    },
+    ...rest, current, posts, isSame: isSameMiss, type: 'penaltyMiss',
+    listed: withoutRepeats(current.misses, isSameMiss),
+    isStillThere: (post) => current.misses.some((m) => isSameMiss(m, post)),
     seenBefore: (miss) => (previous.misses ?? []).some((m) => isSameMiss(m, miss) && m.name === miss.name),
     at: (miss) => missedAt(miss, current.halves),
+    newId: ({ side }) => `${prefix}-pen-${SIDES[side]}${(last[side] += 1)}-fb-feed`,
   })
 }
 

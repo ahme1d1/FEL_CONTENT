@@ -1,5 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { captionFor } from '../build/author/captions.mjs'
 import { contentWindow } from '../build/author/window.mjs'
 import { planPosts } from '../build/author/plan.mjs'
 import { predictedFixtures } from '../build/author/predict-history.mjs'
@@ -92,7 +94,7 @@ test('deadline day carries one preview at 4:00 PM and one story at 2:00 PM', () 
   assert.match(preview.caption, /بيراميدز/)
 
   const [story] = find(posts, 'deadlineStory')
-  assert.deepEqual([story.id, story.publishAt, story.strategy, story.platform, story.maxLatenessMinutes], ['gw13-d3-1400-fb-story', '2026-12-27T12:00:00Z', 'fb-story', 'facebook', 45])
+  assert.deepEqual([story.id, story.publishAt, story.strategy, story.platform, story.maxLatenessMinutes], ['gw13-d3-1400-fb-story', '2026-12-27T12:00:00Z', 'fb-story', 'facebook', 20])
   // publish.mjs holds a post with no caption, and would hold the story for ever.
   assert.ok(story.caption.trim())
 })
@@ -108,4 +110,26 @@ test('a story and a preview make a valid manifest once rendered', () => {
   const posts = plan('2026-12-27T09:00:00Z').posts.filter((p) => ['preview', 'deadlineStory'].includes(p.kind))
     .map((p) => ({ ...p, media: p.kind === 'preview' ? media(1080, 1350) : media(1080, 1920) }))
   assert.deepEqual(validateManifest({ schemaVersion: 1, gameweek: 13, authoredAt: '2026-12-27T09:00:00Z', mediaBase: 'x', posts }), [])
+})
+
+// A caption the linter refuses throws, and in the planner that would cost the whole week's pass.
+const CLUBS = ['أبو قير', 'الأهلي', 'أسيوط', 'سيراميكا', 'إنبي', 'المحلة', 'الجونة', 'الاتحاد', 'المصري', 'مودرن', 'مقاولون', 'البنك', 'بتروجيت', 'بيراميدز', 'القناة', 'سموحة', 'الطلائع', 'دجلة', 'الزمالك', 'زد']
+
+test('the preview and live captions pass for every club in the league', () => {
+  for (const [i, home] of CLUBS.entries()) {
+    const away = CLUBS[(i + 1) % CLUBS.length]
+    const vars = { home, away, club: home, opponent: away, forClub: `ل${home}`, player: 'أحمد شريف', minute: 39, time: '\u200E8:00 PM\u200E', score: `${home} 1 - 0 ${away}` }
+    for (const kind of ['preview', 'liveRed', 'liveSecondYellow', 'livePenaltyMiss', 'halfTime', 'lineup', 'incidentCancelled']) {
+      for (const variant of [0, 1]) assert.ok(captionFor({ kind, platform: 'facebook', gameweek: 0, dayIndex: variant, vars }), `${kind}: ${home}`)
+    }
+  }
+})
+
+// Both write the ledger. A run checks out the commit it was queued on unless told otherwise, and one
+// that waited behind another would read a ledger without that run's posts and send them again.
+test('the workflows that post read main as it is when they start', () => {
+  for (const name of ['publish', 'author']) {
+    const yml = readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), 'utf8')
+    assert.match(yml, /- uses: actions\/checkout@v4\n\s+with:\n\s+(?:#.*\n\s+)*ref: main\n/, name)
+  }
 })

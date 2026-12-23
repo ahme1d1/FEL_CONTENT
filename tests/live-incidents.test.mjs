@@ -159,3 +159,50 @@ test('a line-up is never posted after kickoff', () => {
 test('the first reading decides nothing', () => {
   assert.deepEqual(run(null, half({ reds: [red(30)] }), { min: 48 }), { actions: [], pending: true })
 })
+
+/* ── review, 2026-12-23: a wrong or repeated post is worse than a missed one ── */
+
+const PEN1 = `${PREFIX}-pen-h1-fb-feed`
+const PEN2 = `${PREFIX}-pen-h2-fb-feed`
+const homeMiss = (minute, name) => miss(minute, { side: 'home', name })
+const upMiss = (id, minute, name) => ({ id, state: 'published', postId: `1_${id}`, side: 'home', minute, name })
+
+// B was confirmed first and took «-h2-»; A then got the same id, overwrote B's record, and B went out again and again.
+test('a miss listed late does not take the number of one already posted', () => {
+  const a = homeMiss(34, 'أحمد')
+  const b = homeMiss(40, 'سمير')
+  const first = run(snap({ misses: [b] }), snap({ misses: [a, b] }), { min: 41 })
+  assert.deepEqual(types(first), [['penaltyMiss', PEN1]])
+  const both = snap({ misses: [a, b] })
+  assert.deepEqual(types(run(both, both, { min: 41, ledger: [upMiss(PEN1, 40, 'سمير')] })), [['penaltyMiss', PEN2]])
+})
+
+test('an incident typed in twice is one post', () => {
+  const twice = snap({ reds: [red(20, { kind: 'secondYellow' }), red(20)], misses: [homeMiss(20, 'أحمد'), homeMiss(20, 'أحمد')] })
+  assert.deepEqual(types(run(twice, twice, { min: 22 })), [['red', RED], ['penaltyMiss', PEN1]])
+})
+
+test('a red card whose name is being retyped is not taken back', () => {
+  const up = [{ id: RED, state: 'published', postId: '1_1', side: 'home', at: at(30) }]
+  for (const blank of [{ name: null }, { playerId: null, name: null }]) {
+    const s = snap({ reds: [red(30, blank)] })
+    assert.deepEqual(run(s, s, { min: 33, ledger: up }).actions, [], JSON.stringify(blank))
+  }
+})
+
+test('a red card given to another man takes the first one back', () => {
+  const s = snap({ reds: [red(30, { playerId: 777, name: 'سعد سمير' })] })
+  const ledger = [{ id: RED, state: 'published', postId: '1_1', side: 'home', at: at(30) }]
+  assert.deepEqual(types(run(s, s, { min: 33, ledger })), [['cancelIncident', RED], ['red', `${PREFIX}-red-777-fb-feed`]])
+})
+
+test('two misses close together never cancel each other', () => {
+  const s = snap({ misses: [homeMiss(20, 'أحمد'), homeMiss(22, 'سمير')] })
+  const ledger = [upMiss(PEN1, 20, 'أحمد'), upMiss(PEN2, 22, 'سمير')]
+  assert.deepEqual(run(s, s, { min: 25, ledger }).actions, [])
+})
+
+test('a miss whose minute is corrected by a lot is known by its taker', () => {
+  const s = snap({ misses: [homeMiss(33, 'أحمد')] })
+  assert.deepEqual(run(s, s, { min: 34, ledger: [upMiss(PEN1, 25, 'أحمد')] }).actions, [])
+})

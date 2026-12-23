@@ -25,9 +25,9 @@ const goalDetails = ({ goal }) => ({
 })
 
 const INCIDENTS = {
-  red: { card: redCard, caption: redCaption, details: () => ({ kind: 'liveRed' }) },
-  // The second site gives a miss no number of its own, so its side and minute are what recognise it.
-  penaltyMiss: { card: penaltyMissCard, caption: penaltyMissCaption, details: ({ side, minute }) => ({ kind: 'livePenaltyMiss', side, minute }) },
+  red: { card: redCard, caption: redCaption, details: ({ side, at }) => ({ kind: 'liveRed', side, at }) },
+  // The second site gives a miss no number of its own, so these are what recognise it.
+  penaltyMiss: { card: penaltyMissCard, caption: penaltyMissCaption, details: ({ side, name, minute }) => ({ kind: 'livePenaltyMiss', side, name, minute }) },
 }
 
 /** Draw, claim, save the claim, post, record. The order is the duplicate protection. */
@@ -160,7 +160,15 @@ function withPlayers({ action, fixture, players }) {
   return incident && { ...action, fixture, player: findPlayer(players, { club: fixture[incident.side], name: incident.name }) }
 }
 
+/** What changes a post that exists. Everything else makes a new one. */
+export const CHANGES = new Set(['cancel', 'restore', 'correct', 'correctResult', 'cancelIncident', 'restoreIncident', 'correctHalfTime'])
+
 export async function perform({ action, fixture, current, deps, alert }) {
+  // Whatever was decided, one id is one post: a repeat on the page is the worst thing this can do.
+  if (!CHANGES.has(action.type) && deps.ledger.read().some((r) => r.id === action.id)) {
+    deps.log(`  ${action.id} is already in the record; not put up again`)
+    return
+  }
   const input = withPlayers({ action, fixture, players: deps.players })
   await HANDLERS[action.type]({ action, input, fixture, current, deps, alert })
 }

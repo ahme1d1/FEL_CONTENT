@@ -10,7 +10,7 @@
  */
 
 import { cairoDateOf } from '../build/author/slots.mjs'
-import { closeOrphanClaims, nameOf, perform } from './actions.mjs'
+import { CHANGES, closeOrphanClaims, nameOf, perform } from './actions.mjs'
 import { decide, fullTimeId } from './detect.mjs'
 import { decideIncidents } from './incidents.mjs'
 import { isQuietMoment, matchesToWatch } from './schedule.mjs'
@@ -36,7 +36,6 @@ const DEFAULT_MAX_MS = 5.5 * 60 * 60_000
  */
 const HAND_OVER_AFTER_MS = 2 * 60 * 60_000
 
-const EDITS = new Set(['cancel', 'correct', 'restore', 'correctResult', 'cancelIncident', 'restoreIncident', 'correctHalfTime'])
 
 const keyOf = ({ home, away }) => `${home}-${away}`
 
@@ -126,7 +125,7 @@ function logNewLineups({ fixture, previous, current, now, log }) {
 const actionKey = (a) => [a.type, a.id, a.goal?.playerId, a.homeScore, a.awayScore].join(':')
 
 function waitFor(action, hasAssistSource) {
-  if (EDITS.has(action.type)) return EDIT_AFTER_MS
+  if (CHANGES.has(action.type)) return EDIT_AFTER_MS
   const mayGetAssist = action.type === 'goal' && action.goal.kind === 'goal' && !action.goal.assist
   return mayGetAssist && hasAssistSource ? ASSIST_WAIT_MS : 0
 }

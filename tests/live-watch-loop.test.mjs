@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { perform } from '../live/actions.mjs'
 import { watchMatches } from '../live/watch-loop.mjs'
 
 const KICKOFF = Date.parse('2026-12-24T18:00:00Z')
@@ -356,4 +357,17 @@ test('a watch that has only just begun does not hand over', async () => {
   const s = stage({ script: { '-90': { status: 'other' } }, start: -90, over: { maxMs: 60 * MIN } })
   await watchMatches(s.deps)
   assert.ok(s.minute() >= -30, `left at minute ${s.minute()}`)
+})
+
+// The last line of defence: whatever the decision says, one id is one post.
+test('an id already in the ledger is never put up again', async () => {
+  const s = stage({ script: { 0: live() }, start: 28 })
+  const incident = redAt(28)
+  const action = { type: 'red', id: RED, incident, homeScore: 0, awayScore: 0 }
+  const args = { action, fixture, current: null, deps: s.deps, alert: { once: async () => {} } }
+  await perform(args)
+  await perform(args)
+  await perform({ ...args, action: { type: 'skip', id: RED, reason: 'too old', incidentType: 'red', incident } })
+  assert.equal(s.seen.posts.length, 1)
+  assert.deepEqual(state(s.book, RED), ['claimed', 'published'])
 })

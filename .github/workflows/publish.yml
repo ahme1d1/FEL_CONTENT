@@ -54,6 +54,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main as it is when this run STARTS. The default is the commit it was queued on, and a run that
+          # waited behind another would read a ledger without that run's posts and send them again.
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

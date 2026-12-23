@@ -249,18 +249,22 @@ npm run live:dry     # watch tonight's matches for real, draw the cards into liv
   the same 3. A line-up is posted only when all eleven are listed and they fit the formation, never after
   kickoff. The log says how long before kickoff each line-up was first listed.
 - **Missed penalties:** Yallakora only. FilGoal listed neither of GW11's two. Neither site names the keeper,
-  so no card says a penalty was saved.
+  so no card says a penalty was saved. One is recognised by its taker or its minute, and a page that lists
+  no events at all says nothing, so it never takes a posted one back.
 - **A goal is posted** when two reads agree on the scorer and the goals add up to the score. It is
   recognised by who scored and when, so an event that is re-entered, reordered or given back after a VAR
   check is not a second post.
 - **A goal, red card or missed penalty taken back after posting** gets its caption changed, once the change
   has stood a minute, and a Telegram message. So does a goal given to another man. Facebook cannot replace
   the picture.
+- **One id is one post.** `live/actions.mjs` refuses to put up anything already in the ledger, whatever was
+  decided.
 - **Ledger:** the `live-ledger` branch, saved as `claimed` before every post. main gets a copy
   (`publish/live-ledger.jsonl`) once per finished match, because each push to main rebuilds Pages.
 - **The evening results post** leaves Facebook when every match that day has its own card, and goes out
   as usual when one is missing.
-- **A new club in the league** needs its FilGoal and Yallakora team ids in `live/teams.json`.
+- **A new club in the league** needs its FilGoal and Yallakora team ids in `live/teams.json`, and its badge and
+  shirt in `build/cards-v2/assets/` (copies of `FEL_API/public/assets`). Every card with a pitch shows shirts.
 
 ## Nothing here is watched by a person
 

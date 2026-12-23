@@ -19,7 +19,7 @@ import { cairoDateOf } from '../build/author/slots.mjs'
 const YALLAKORA = 'https://www.yallakora.com'
 const { yallakora: CLUBS } = JSON.parse(readFileSync(fileURLToPath(new URL('./teams.json', import.meta.url)), 'utf8'))
 
-/** Short, because the goals wait for this read too. */
+/** For everything one call reads. Short, because the goals wait for it too. */
 const TIMEOUT_MS = 8_000
 /** The two sites' minutes for one goal; the widest seen is three. */
 const MINUTES_APART = 5
@@ -57,7 +57,8 @@ const inOrder = (events) => events.filter((e) => Number.isFinite(e.minute)).sort
 /**
  * @returns {{home: string, away: string,
  *   goals: Array<{minute: number, side: string, scorer: string, assist: string|null}>,
- *   misses: Array<{minute: number, side: string, name: string}>}} `misses` are penalties not scored
+ *   misses: Array<{minute: number, side: string, name: string}>|null}} `misses` are penalties not
+ *   scored, or null when the page lists no event of any kind and so says nothing about them
  */
 export function parsePage(html) {
   const [home, away] = [clubOf(html, 'teamA'), clubOf(html, 'teamB')]
@@ -67,7 +68,8 @@ export function parsePage(html) {
     const { minute, side, scorer } = toGoal(m)
     return { minute, side, name: scorer }
   })
-  return { home, away, goals: inOrder(goals), misses: inOrder(misses).filter((m) => m.name) }
+  const hasEvents = /<li class="(?:left|right) /.test(html)
+  return { home, away, goals: inOrder(goals), misses: hasEvents ? inOrder(misses).filter((m) => m.name) : null }
 }
 
 /**
@@ -88,20 +90,20 @@ const slashed = (cairoDate) => {
 
 /** @returns {(fixture: object) => Promise<object|null>} what `parsePage` reads for a fixture; null if the site does not carry it */
 export function pageReader({ fetchFn = fetch } = {}) {
-  const get = async (path) => {
-    const res = await fetchFn(`${YALLAKORA}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+  const get = async (path, signal) => {
+    const res = await fetchFn(`${YALLAKORA}${path}`, { signal })
     if (!res.ok) throw new Error(`GET ${path} from Yallakora failed: HTTP ${res.status}`)
     return res.text()
   }
   const paths = new Map()
   const known = new Set()
 
-  const learn = async (cairoDate, wanted) => {
-    const day = await get(`/matches-center?date=${slashed(cairoDate)}`)
+  const learn = async (cairoDate, wanted, signal) => {
+    const day = await get(`/matches-center?date=${slashed(cairoDate)}`, signal)
     const links = new Set([...day.matchAll(/href="(\/egyptian-league\/\d+\/match\/\d+\/)/g)].map((m) => m[1]))
     for (const link of links) {
       if (known.has(link)) continue
-      const page = parsePage(await get(`${link}x`))
+      const page = parsePage(await get(`${link}x`, signal))
       known.add(link)
       paths.set(`${page.home}-${page.away}`, link)
       if (`${page.home}-${page.away}` === wanted) return page
@@ -112,6 +114,7 @@ export function pageReader({ fetchFn = fetch } = {}) {
   return async (fixture) => {
     const key = `${fixture.home}-${fixture.away}`
     const path = paths.get(key)
-    return path ? parsePage(await get(`${path}x`)) : learn(cairoDateOf(fixture.kickoffAt), key)
+    const signal = AbortSignal.timeout(TIMEOUT_MS)
+    return path ? parsePage(await get(`${path}x`, signal)) : learn(cairoDateOf(fixture.kickoffAt), key, signal)
   }
 }

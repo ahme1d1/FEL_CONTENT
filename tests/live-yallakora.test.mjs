@@ -75,3 +75,20 @@ test('a missed penalty is not a goal, and a scored one is not a miss', () => {
   assert.equal(parsePage(page('match-112127')).goals.length, 2)
   assert.deepEqual(parsePage(page('match-112164')).misses, [])
 })
+
+// A page that lost its events says nothing. Read as «no misses», it would take back a true post.
+test('a page listing no events at all says nothing about misses', () => {
+  const html = page('match-112127').replace(/<li[\s\S]*<\/li>/, '')
+  assert.deepEqual([parsePage(html).goals, parsePage(html).misses], [[], null])
+})
+
+test('one deadline covers everything a call reads, however many pages', async () => {
+  const signals = new Set()
+  const fetchFn = async (url, { signal }) => {
+    signals.add(signal)
+    const id = url.match(/match\/(\d+)/)?.[1]
+    return { ok: true, status: 200, text: async () => page(id ? `match-${id}` : 'day-2026-12-22') }
+  }
+  await pageReader({ fetchFn })({ home: 'NBE', away: 'QAN', kickoffAt: '2026-12-22T18:00:00Z' })
+  assert.equal(signals.size, 1)
+})
