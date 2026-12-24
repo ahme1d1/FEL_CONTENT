@@ -5,6 +5,101 @@
   "mediaBase": "https://media.fantasyeg.com/gw13",
   "posts": [
     {
+      "id": "gw13-d2-1400-fb-feed",
+      "publishAt": "2026-12-26T12:00:00Z",
+      "slotCairo": "2026-12-26 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leagueTable",
+      "media": {
+        "file": "1400-table-81b85cf3.jpg",
+        "sha256": "81b85cf3b403249e422165012a3dd76d54fe13b2cb95476861846185dd137deb",
+        "bytes": 117396,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TABLE",
+        "engine": "v2",
+        "slug": "table",
+        "data": {
+          "label": "بعد الجولة 12",
+          "title": "بيراميدز على القمة",
+          "sub": "34 نقطة بعد 12 ماتش",
+          "rows": [
+            {
+              "rank": 1,
+              "club": "PYR",
+              "name": "بيراميدز",
+              "played": 12,
+              "gd": "+21",
+              "pts": 34
+            },
+            {
+              "rank": 2,
+              "club": "AHL",
+              "name": "الأهلي",
+              "played": 12,
+              "gd": "+11",
+              "pts": 27
+            },
+            {
+              "rank": 3,
+              "club": "ZAM",
+              "name": "الزمالك",
+              "played": 12,
+              "gd": "+8",
+              "pts": 26
+            },
+            {
+              "rank": 4,
+              "club": "ITT",
+              "name": "الاتحاد",
+              "played": 12,
+              "gd": "+7",
+              "pts": 22
+            },
+            {
+              "rank": 5,
+              "club": "CRA",
+              "name": "سيراميكا",
+              "played": 12,
+              "gd": "+6",
+              "pts": 21
+            },
+            {
+              "rank": 6,
+              "club": "MOD",
+              "name": "مودرن",
+              "played": 12,
+              "gd": "+5",
+              "pts": 21
+            },
+            {
+              "rank": 7,
+              "club": "ZED",
+              "name": "زد",
+              "played": 12,
+              "gd": "+2",
+              "pts": 18
+            },
+            {
+              "rank": 8,
+              "club": "MAS",
+              "name": "المصري",
+              "played": 12,
+              "gd": "+3",
+              "pts": 17
+            }
+          ]
+        }
+      },
+      "caption": "الترتيب اتغير بعد الجولة اللي فاتت 📊",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d2-2000-fb-feed",
       "publishAt": "2026-12-26T18:00:00Z",
       "slotCairo": "2026-12-26 20:00 Africa/Cairo",

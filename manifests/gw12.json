@@ -2117,6 +2117,54 @@
       "caption": "ماتش النهارده: سيراميكا والأهلي ⚽\nهتخلص كام؟ اكتب توقعك 👀",
       "link": null,
       "dependsOn": null
+    },
+    {
+      "id": "gw12-d5-results-tiktok",
+      "publishAt": "2026-12-24T20:31:44Z",
+      "slotCairo": "2026-12-24 22:31 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "resultsFinal",
+      "media": {
+        "file": "2231-results-story-edd350f9.jpg",
+        "sha256": "edd350f950419f11500bed0b2249b0d79504d322b19ad5ee1889e74c53391883",
+        "bytes": 94833,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920_3_rows",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 12",
+          "1": "نتايج النهاردة",
+          "2": "الاتحاد",
+          "3": "2",
+          "5": "0",
+          "6": "زد",
+          "7": "سيراميكا",
+          "8": "2",
+          "10": "2",
+          "11": "الأهلي",
+          "12": "بتروجيت",
+          "13": "0",
+          "15": "1",
+          "16": "مودرن"
+        },
+        "assets": {
+          "0": "ITT",
+          "1": "ZED",
+          "2": "CRA",
+          "3": "AHL",
+          "4": "PTJ",
+          "5": "MOD"
+        }
+      },
+      "caption": "الجولة 12 خلصت ✅\nبكرة نعرف الترتيب 🏆",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
     }
   ]
 }

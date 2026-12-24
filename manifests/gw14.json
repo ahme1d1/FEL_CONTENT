@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "gameweek": 14,
+  "authoredAt": "2026-12-24T20:12:20.316Z",
+  "mediaBase": "https://media.fantasyeg.com/gw14",
+  "posts": [
+    {
+      "id": "gw14-d2-2000-fb-feed",
+      "publishAt": "2027-01-03T18:00:00Z",
+      "slotCairo": "2027-01-03 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "question",
+      "media": {
+        "file": "2000-question-e29b2cdc.jpg",
+        "sha256": "e29b2cdcdbb4c62ff12785afa04345a85f6e3f0645e226e25fa10fd4db3ad31c",
+        "bytes": 114045,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_CAPTAIN",
+        "engine": "v2",
+        "slug": "question",
+        "data": {
+          "label": "الجولة 14",
+          "rows": [
+            {
+              "name": "مصطفى زيكو",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "وسط",
+              "price": "10.6",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a",
+              "form": "7.4",
+              "against": "ضد مقاولون"
+            },
+            {
+              "name": "أحمد ياسر ريان",
+              "club": "NBE",
+              "clubName": "البنك",
+              "pos": "هجوم",
+              "price": "11.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d",
+              "form": "5.8",
+              "against": "ضد الاتحاد"
+            },
+            {
+              "name": "صلاح محسن",
+              "club": "MAS",
+              "clubName": "المصري",
+              "pos": "هجوم",
+              "price": "9.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9",
+              "form": "5.0",
+              "against": "ضد سيراميكا"
+            }
+          ]
+        }
+      },
+      "caption": "مين كابتن فريقك في الجولة 14؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d2-2000-tiktok",
+      "publishAt": "2027-01-03T18:00:00Z",
+      "slotCairo": "2027-01-03 20:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "question",
+      "media": {
+        "file": "2000-question-story-7bc94b10.jpg",
+        "sha256": "7bc94b107b65be6f3db7bf5932ee8a092449353bc38da3d60add169b5212134c",
+        "bytes": 75218,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "J_QUESTION_1080_1920",
+        "slug": "question-story",
+        "keepNames": true,
+        "texts": {
+          "0": "الجولة 14",
+          "1": "كابتنك مين؟",
+          "2": "زيكو",
+          "3": "ريان",
+          "4": "محسن",
+          "5": "الدباغ"
+        },
+        "assets": {
+          "0": "PYR",
+          "1": "NBE",
+          "2": "MAS",
+          "3": "ZAM"
+        }
+      },
+      "caption": "مين كابتن فريقك في الجولة 14؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d3-1200-fb-feed",
+      "publishAt": "2027-01-04T10:00:00Z",
+      "slotCairo": "2027-01-04 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-a510896e.jpg",
+        "sha256": "a510896e6bab5933c1053870ce2d9a3a5a390c9fb0890bfcdd341ccf3abe9e4f",
+        "bytes": 98874,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MATCHDAY",
+        "engine": "v2",
+        "slug": "matchday",
+        "data": {
+          "gameweek": "الجولة 14",
+          "day": "الاتنين",
+          "date": "4 يناير",
+          "fixtures": [
+            {
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "away": "MOK",
+              "awayName": "مقاولون",
+              "time": "5:00 PM"
+            },
+            {
+              "home": "SMC",
+              "homeName": "سموحة",
+              "away": "MOD",
+              "awayName": "مودرن",
+              "time": "8:00 PM"
+            },
+            {
+              "home": "ZAM",
+              "homeName": "الزمالك",
+              "away": "WDY",
+              "awayName": "دجلة",
+              "time": "8:00 PM"
+            }
+          ]
+        }
+      },
+      "caption": "مستني ايه من ماتشات النهاردة؟ ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d3-1200-tiktok",
+      "publishAt": "2027-01-04T10:00:00Z",
+      "slotCairo": "2027-01-04 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-story-7db389ec.jpg",
+        "sha256": "7db389ec51eb4bf82dcd4d7b6420b48be88279adf8092364b9e68e4c373d6275",
+        "bytes": 90207,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "A_MATCHDAY_1080_1920_3_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 14",
+          "1": "مباريات النهاردة",
+          "2": "بيراميدز",
+          "3": "5:00 PM",
+          "4": "مقاولون",
+          "5": "سموحة",
+          "6": "8:00 PM",
+          "7": "مودرن",
+          "8": "الزمالك",
+          "9": "8:00 PM",
+          "10": "دجلة"
+        },
+        "assets": {
+          "0": "PYR",
+          "1": "MOK",
+          "2": "SMC",
+          "3": "MOD",
+          "4": "ZAM",
+          "5": "WDY"
+        }
+      },
+      "caption": "مستني ايه من ماتشات النهاردة؟ ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d3-1300-fb-feed",
+      "publishAt": "2027-01-04T11:00:00Z",
+      "slotCairo": "2027-01-04 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "buildUp",
+      "media": {
+        "file": "1300-buildup-5dc355d3.jpg",
+        "sha256": "5dc355d3a34e319d1996136d1f14ddb02a4014ebe12d2dd8c49a6f5798039ce1",
+        "bytes": 150743,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_BUILD_UP",
+        "engine": "v2",
+        "slug": "buildup",
+        "data": {
+          "gameweek": "الجولة 14",
+          "deadlineDay": "الاتنين 4 يناير",
+          "deadlineTime": "4:00 PM",
+          "fixtures": [
+            {
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "away": "MOK",
+              "awayName": "مقاولون"
+            },
+            {
+              "home": "SMC",
+              "homeName": "سموحة",
+              "away": "MOD",
+              "awayName": "مودرن"
+            },
+            {
+              "home": "ZAM",
+              "homeName": "الزمالك",
+              "away": "WDY",
+              "awayName": "دجلة"
+            },
+            {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "AHL",
+              "awayName": "الأهلي"
+            },
+            {
+              "home": "PTJ",
+              "homeName": "بتروجيت",
+              "away": "ENP",
+              "awayName": "إنبي"
+            },
+            {
+              "home": "GHZ",
+              "homeName": "المحلة",
+              "away": "ZED",
+              "awayName": "زد"
+            },
+            {
+              "home": "ABQ",
+              "homeName": "أبو قير",
+              "away": "QAN",
+              "awayName": "القناة"
+            },
+            {
+              "home": "ASY",
+              "homeName": "أسيوط",
+              "away": "TLG",
+              "awayName": "الطلائع"
+            },
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "away": "CRA",
+              "awayName": "سيراميكا"
+            },
+            {
+              "home": "NBE",
+              "homeName": "البنك",
+              "away": "ITT",
+              "awayName": "الاتحاد"
+            }
+          ]
+        }
+      },
+      "caption": "الجولة 14 قربت ⏰\nجهّز فريقك على التطبيق ⚽\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
+      "link": "https://play.google.com/store/apps/details?id=com.fantasyeg.app",
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d3-1300-tiktok",
+      "publishAt": "2027-01-04T11:00:00Z",
+      "slotCairo": "2027-01-04 13:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "buildUp",
+      "media": {
+        "file": "1300-buildup-story-1405de8e.jpg",
+        "sha256": "1405de8e38bbc193d124155eb6e220aad38749668ae943bba23a57946a143d63",
+        "bytes": 48270,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "D_STAT_1080_1920",
+        "slug": "buildup-story",
+        "texts": {
+          "0": "الجولة 14",
+          "1": "الاتنين 4:00 PM",
+          "2": "الديدلاين"
+        },
+        "assets": {}
+      },
+      "caption": "الجولة 14 قربت ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d3-1400-fb-feed",
+      "publishAt": "2027-01-04T12:00:00Z",
+      "slotCairo": "2027-01-04 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "deadline",
+      "media": {
+        "file": "1400-deadline-3b1b3d88.jpg",
+        "sha256": "3b1b3d88ee0012b70a29a6c00b8d6f8dae63870948f8791086b009a3db04c5b2",
+        "bytes": 68829,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_DEADLINE",
+        "engine": "v2",
+        "slug": "deadline",
+        "data": {
+          "label": "الجولة 14",
+          "title": "فاضل ساعتين",
+          "share": 0.08333333333333333,
+          "time": "4:00 PM",
+          "day": "الاتنين 4 يناير"
+        }
+      },
+      "caption": "الديدلاين كمان ساعتين ⏰",
+      "link": null,
+      "dependsOn": null,
+      "maxLatenessMinutes": 60
+    },
+    {
+      "id": "gw14-d3-1400-fb-story",
+      "publishAt": "2027-01-04T12:00:00Z",
+      "slotCairo": "2027-01-04 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-story",
+      "kind": "deadlineStory",
+      "media": {
+        "file": "1400-deadline-story-66b19063.jpg",
+        "sha256": "66b1906321fb5ba050c06d3c0061c5dc729ac07f01d1d5da1b6d134fbb948b1c",
+        "bytes": 89760,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "V2_DEADLINE_STORY",
+        "engine": "v2",
+        "slug": "deadline-story",
+        "data": {
+          "label": "ديدلاين الجولة 14",
+          "left": "ساعتين",
+          "time": "4:00 PM"
+        }
+      },
+      "caption": "الديدلاين كمان ساعتين ⏰",
+      "link": null,
+      "dependsOn": null,
+      "maxLatenessMinutes": 20
+    },
+    {
+      "id": "gw14-d3-1400-tiktok",
+      "publishAt": "2027-01-04T12:00:00Z",
+      "slotCairo": "2027-01-04 14:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "deadline",
+      "media": {
+        "file": "1400-deadline-story-afeb7595.jpg",
+        "sha256": "afeb759547d6deaa9dd5871ebdc5d0c453ed5dd739250ed462082594686dc43a",
+        "bytes": 62802,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "H_DEADLINE_1080_1920",
+        "slug": "deadline-story",
+        "texts": {
+          "0": "الجولة 14",
+          "1": "الاتنين 4:00 PM",
+          "2": "آخر ميعاد لتغيير فريقك"
+        },
+        "assets": {}
+      },
+      "caption": "الديدلاين كمان ساعتين ⏰",
+      "link": null,
+      "dependsOn": null,
+      "maxLatenessMinutes": 60
+    },
+    {
+      "id": "gw14-d4-1200-fb-feed",
+      "publishAt": "2027-01-05T10:00:00Z",
+      "slotCairo": "2027-01-05 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-cbdb281c.jpg",
+        "sha256": "cbdb281c2e0c7ba59e4899a2e1a745545fe0b019c0e4e584193f91bcbdf38e05",
+        "bytes": 89628,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MATCHDAY",
+        "engine": "v2",
+        "slug": "matchday",
+        "data": {
+          "gameweek": "الجولة 14",
+          "day": "التلات",
+          "date": "5 يناير",
+          "fixtures": [
+            {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "AHL",
+              "awayName": "الأهلي",
+              "time": "5:00 PM"
+            },
+            {
+              "home": "PTJ",
+              "homeName": "بتروجيت",
+              "away": "ENP",
+              "awayName": "إنبي",
+              "time": "8:00 PM"
+            },
+            {
+              "home": "GHZ",
+              "homeName": "المحلة",
+              "away": "ZED",
+              "awayName": "زد",
+              "time": "8:00 PM"
+            }
+          ]
+        }
+      },
+      "caption": "مباريات النهاردة ⚽\nكابتنك لعب ولا لسه؟ 🔥",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d4-1200-tiktok",
+      "publishAt": "2027-01-05T10:00:00Z",
+      "slotCairo": "2027-01-05 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "matchday",
+      "media": {
+        "file": "1200-matchday-story-d012d687.jpg",
+        "sha256": "d012d687310b62e8c26cf55b2ef67a2fd93e77b3575650005b12095dfc6bc4af",
+        "bytes": 84618,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "A_MATCHDAY_1080_1920_3_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 14",
+          "1": "مباريات النهاردة",
+          "2": "الجونة",
+          "3": "5:00 PM",
+          "4": "الأهلي",
+          "5": "بتروجيت",
+          "6": "8:00 PM",
+          "7": "إنبي",
+          "8": "المحلة",
+          "9": "8:00 PM",
+          "10": "زد"
+        },
+        "assets": {
+          "0": "GON",
+          "1": "AHL",
+          "2": "PTJ",
+          "3": "ENP",
+          "4": "GHZ",
+          "5": "ZED"
+        }
+      },
+      "caption": "كابتنك لعب ولا لسه؟ 🔥",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d5-1200-fb-feed",
+      "publishAt": "2027-01-06T10:00:00Z",
+      "slotCairo": "2027-01-06 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "matchdayFinal",
+      "media": {
+        "file": "1200-matchday-5a6749dd.jpg",
+        "sha256": "5a6749dd1018923ec92fd3be98cf8c3909f9dfdbbb595afac83952448fdc9381",
+        "bytes": 114100,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_MATCHDAY",
+        "engine": "v2",
+        "slug": "matchday",
+        "data": {
+          "gameweek": "الجولة 14",
+          "day": "الأربع",
+          "date": "6 يناير",
+          "fixtures": [
+            {
+              "home": "ABQ",
+              "homeName": "أبو قير",
+              "away": "QAN",
+              "awayName": "القناة",
+              "time": "5:00 PM"
+            },
+            {
+              "home": "ASY",
+              "homeName": "أسيوط",
+              "away": "TLG",
+              "awayName": "الطلائع",
+              "time": "5:00 PM"
+            },
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "away": "CRA",
+              "awayName": "سيراميكا",
+              "time": "8:00 PM"
+            },
+            {
+              "home": "NBE",
+              "homeName": "البنك",
+              "away": "ITT",
+              "awayName": "الاتحاد",
+              "time": "8:00 PM"
+            }
+          ]
+        }
+      },
+      "caption": "آخر يوم في الجولة ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-d5-1200-tiktok",
+      "publishAt": "2027-01-06T10:00:00Z",
+      "slotCairo": "2027-01-06 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "matchdayFinal",
+      "media": {
+        "file": "1200-matchday-story-67f93284.jpg",
+        "sha256": "67f93284c431319e0535431071a656480338523e7aca44ed1a8549355f3c8e70",
+        "bytes": 106932,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "A_MATCHDAY_1080_1920_4_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 14",
+          "1": "مباريات النهاردة",
+          "2": "أبو قير",
+          "3": "5:00 PM",
+          "4": "القناة",
+          "5": "أسيوط",
+          "6": "5:00 PM",
+          "7": "الطلائع",
+          "8": "المصري",
+          "9": "8:00 PM",
+          "10": "سيراميكا",
+          "11": "البنك",
+          "12": "8:00 PM",
+          "13": "الاتحاد"
+        },
+        "assets": {
+          "0": "ABQ",
+          "1": "QAN",
+          "2": "ASY",
+          "3": "TLG",
+          "4": "MAS",
+          "5": "CRA",
+          "6": "NBE",
+          "7": "ITT"
+        }
+      },
+      "caption": "آخر يوم في الجولة ⚽",
+      "link": null,
+      "dependsOn": null
+    }
+  ]
+}
