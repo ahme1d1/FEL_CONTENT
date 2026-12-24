@@ -16,3 +16,4 @@
 {"ts":"2026-12-24T18:30:21.334Z","id":"gw12-live-CRA-AHL-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":243936,"kind":"goal"},"at":"2026-12-24T18:26:57.517Z"}
 {"ts":"2026-12-24T18:30:25.873Z","id":"gw12-live-CRA-AHL-h1-fb-feed","state":"published","postId":"1236455056218105_122134169571405259","remoteId":"122134169571405259","kind":"liveGoal","scorer":{"playerId":243936,"kind":"goal"},"at":"2026-12-24T18:26:57.517Z"}
 {"ts":"2026-12-24T18:33:10.177Z","id":"gw12-live-CRA-AHL-h2-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":243936,"kind":"goal"},"at":"2026-12-24T18:31:57.517Z"}
+{"ts":"2026-12-24T18:33:17.478Z","id":"gw12-live-CRA-AHL-h2-fb-feed","state":"published","postId":"1236455056218105_122134169871405259","remoteId":"122134169871405259","kind":"liveGoal","scorer":{"playerId":243936,"kind":"goal"},"at":"2026-12-24T18:31:57.517Z"}
