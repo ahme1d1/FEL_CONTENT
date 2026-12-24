@@ -14,3 +14,4 @@
 {"ts":"2026-12-24T17:35:08.345Z","id":"gw12-live-ITT-ZED-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":2,"awayScore":0}
 {"ts":"2026-12-24T17:35:12.443Z","id":"gw12-live-ITT-ZED-ft-fb-feed","state":"published","postId":"1236455056218105_122134165737405259","remoteId":"122134165737405259","kind":"fullTime","homeScore":2,"awayScore":0}
 {"ts":"2026-12-24T18:30:21.334Z","id":"gw12-live-CRA-AHL-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":243936,"kind":"goal"},"at":"2026-12-24T18:26:57.517Z"}
+{"ts":"2026-12-24T18:30:25.873Z","id":"gw12-live-CRA-AHL-h1-fb-feed","state":"published","postId":"1236455056218105_122134169571405259","remoteId":"122134169571405259","kind":"liveGoal","scorer":{"playerId":243936,"kind":"goal"},"at":"2026-12-24T18:26:57.517Z"}
