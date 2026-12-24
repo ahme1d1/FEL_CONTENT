@@ -28,3 +28,4 @@
 {"ts":"2026-12-24T19:35:44.222Z","id":"gw12-live-PTJ-MOD-red-28931-fb-feed","state":"claimed","kind":"liveRed","side":"away","at":"2026-12-24T19:34:05.513Z"}
 {"ts":"2026-12-24T19:35:49.736Z","id":"gw12-live-PTJ-MOD-red-28931-fb-feed","state":"published","postId":"1236455056218105_122134174983405259","remoteId":"122134174983405259","kind":"liveRed","side":"away","at":"2026-12-24T19:34:05.513Z"}
 {"ts":"2026-12-24T19:36:02.229Z","id":"gw12-live-CRA-AHL-a2-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":114594,"kind":"goal"},"at":"2026-12-24T19:32:44.073Z"}
+{"ts":"2026-12-24T19:36:06.948Z","id":"gw12-live-CRA-AHL-a2-fb-feed","state":"published","postId":"1236455056218105_122134175115405259","remoteId":"122134175115405259","kind":"liveGoal","scorer":{"playerId":114594,"kind":"goal"},"at":"2026-12-24T19:32:44.073Z"}
