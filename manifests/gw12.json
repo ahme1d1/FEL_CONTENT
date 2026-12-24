@@ -2066,6 +2066,57 @@
       "caption": "آخر يوم في الجولة ⚽",
       "link": null,
       "dependsOn": null
+    },
+    {
+      "id": "gw12-d5-1600-fb-feed",
+      "publishAt": "2026-12-24T14:00:00Z",
+      "slotCairo": "2026-12-24 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "preview",
+      "media": {
+        "file": "1600-preview-db9da22c.jpg",
+        "sha256": "db9da22c64c074065255eca5943230c8fcff4bd9d9918294fc484bcef3f18df0",
+        "bytes": 111034,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PREVIEW",
+        "engine": "v2",
+        "slug": "preview",
+        "data": {
+          "gameweek": "الجولة 12",
+          "when": "الخميس 24 ديسمبر · ‎8:00 PM‎",
+          "time": "8:00 PM",
+          "home": {
+            "club": "CRA",
+            "name": "سيراميكا",
+            "position": 4,
+            "points": 20,
+            "form": [
+              "D",
+              "D",
+              "L"
+            ]
+          },
+          "away": {
+            "club": "AHL",
+            "name": "الأهلي",
+            "position": 2,
+            "points": 26,
+            "form": [
+              "W",
+              "W",
+              "L"
+            ]
+          }
+        }
+      },
+      "caption": "ماتش النهارده: سيراميكا والأهلي ⚽\nهتخلص كام؟ اكتب توقعك 👀",
+      "link": null,
+      "dependsOn": null
     }
   ]
 }
