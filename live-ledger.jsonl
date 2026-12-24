@@ -9,3 +9,4 @@
 {"ts":"2026-12-24T17:01:03.330Z","id":"gw12-live-CRA-AHL-lineup-AHL-fb-feed","state":"published","postId":"1236455056218105_122134162431405259","remoteId":"122134162431405259","kind":"lineup"}
 {"ts":"2026-12-24T17:04:03.842Z","id":"gw12-live-ITT-ZED-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":235187,"kind":"goal"},"at":"2026-12-24T16:59:36.863Z"}
 {"ts":"2026-12-24T17:04:08.475Z","id":"gw12-live-ITT-ZED-h1-fb-feed","state":"published","postId":"1236455056218105_122134162653405259","remoteId":"122134162653405259","kind":"liveGoal","scorer":{"playerId":235187,"kind":"goal"},"at":"2026-12-24T16:59:36.863Z"}
+{"ts":"2026-12-24T17:24:07.081Z","id":"gw12-live-ITT-ZED-h2-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":115843,"kind":"goal"},"at":"2026-12-24T17:20:36.863Z"}
