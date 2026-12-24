@@ -25,3 +25,4 @@
 {"ts":"2026-12-24T18:52:52.401Z","id":"gw12-live-PTJ-MOD-ht-fb-feed","state":"published","postId":"1236455056218105_122134171629405259","remoteId":"122134171629405259","kind":"halfTime","homeScore":0,"awayScore":1}
 {"ts":"2026-12-24T19:14:48.846Z","id":"gw12-live-CRA-AHL-a1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":114594,"kind":"goal"},"at":"2026-12-24T19:13:44.073Z"}
 {"ts":"2026-12-24T19:14:53.696Z","id":"gw12-live-CRA-AHL-a1-fb-feed","state":"published","postId":"1236455056218105_122134173255405259","remoteId":"122134173255405259","kind":"liveGoal","scorer":{"playerId":114594,"kind":"goal"},"at":"2026-12-24T19:13:44.073Z"}
+{"ts":"2026-12-24T19:35:44.222Z","id":"gw12-live-PTJ-MOD-red-28931-fb-feed","state":"claimed","kind":"liveRed","side":"away","at":"2026-12-24T19:34:05.513Z"}
