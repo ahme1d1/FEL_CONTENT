@@ -3,3 +3,13 @@
 {"ts":"2026-12-23T20:01:13.583Z","id":"gw12-live-SMC-PYR-ft-fb-feed","state":"published","postId":"1236455056218105_122134079085405259","remoteId":"122134079085405259","kind":"fullTime","homeScore":0,"awayScore":0}
 {"ts":"2026-12-23T20:02:14.558Z","id":"gw12-live-ZAM-TLG-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-23T20:02:19.692Z","id":"gw12-live-ZAM-TLG-ft-fb-feed","state":"published","postId":"1236455056218105_122134079223405259","remoteId":"122134079223405259","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-24T16:29:04.550Z","id":"gw12-live-ITT-ZED-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-24T16:29:11.805Z","id":"gw12-live-ITT-ZED-ht-fb-feed","state":"published","postId":"1236455056218105_122134160517405259","remoteId":"122134160517405259","kind":"halfTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-24T17:00:57.147Z","id":"gw12-live-CRA-AHL-lineup-AHL-fb-feed","state":"claimed","kind":"lineup"}
+{"ts":"2026-12-24T17:01:03.330Z","id":"gw12-live-CRA-AHL-lineup-AHL-fb-feed","state":"published","postId":"1236455056218105_122134162431405259","remoteId":"122134162431405259","kind":"lineup"}
+{"ts":"2026-12-24T17:04:03.842Z","id":"gw12-live-ITT-ZED-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":235187,"kind":"goal"},"at":"2026-12-24T16:59:36.863Z"}
+{"ts":"2026-12-24T17:04:08.475Z","id":"gw12-live-ITT-ZED-h1-fb-feed","state":"published","postId":"1236455056218105_122134162653405259","remoteId":"122134162653405259","kind":"liveGoal","scorer":{"playerId":235187,"kind":"goal"},"at":"2026-12-24T16:59:36.863Z"}
+{"ts":"2026-12-24T17:24:07.081Z","id":"gw12-live-ITT-ZED-h2-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":115843,"kind":"goal"},"at":"2026-12-24T17:20:36.863Z"}
+{"ts":"2026-12-24T17:24:12.107Z","id":"gw12-live-ITT-ZED-h2-fb-feed","state":"published","postId":"1236455056218105_122134164765405259","remoteId":"122134164765405259","kind":"liveGoal","scorer":{"playerId":115843,"kind":"goal"},"at":"2026-12-24T17:20:36.863Z"}
+{"ts":"2026-12-24T17:35:08.345Z","id":"gw12-live-ITT-ZED-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":2,"awayScore":0}
+{"ts":"2026-12-24T17:35:12.443Z","id":"gw12-live-ITT-ZED-ft-fb-feed","state":"published","postId":"1236455056218105_122134165737405259","remoteId":"122134165737405259","kind":"fullTime","homeScore":2,"awayScore":0}
