@@ -35,3 +35,4 @@
 {"ts":"2026-12-24T20:02:49.981Z","id":"gw12-live-CRA-AHL-red-25079-fb-feed","state":"published","postId":"1236455056218105_122134177539405259","remoteId":"122134177539405259","kind":"liveRed","side":"home","at":"2026-12-24T20:00:44.073Z"}
 {"ts":"2026-12-24T20:05:21.032Z","id":"gw12-live-PTJ-MOD-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":0,"awayScore":1}
 {"ts":"2026-12-24T20:05:25.804Z","id":"gw12-live-PTJ-MOD-ft-fb-feed","state":"published","postId":"1236455056218105_122134177791405259","remoteId":"122134177791405259","kind":"fullTime","homeScore":0,"awayScore":1}
+{"ts":"2026-12-24T20:08:51.174Z","id":"gw12-live-CRA-AHL-red-25079-fb-feed","state":"cancelled"}
