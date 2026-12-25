@@ -160,6 +160,72 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d2-1600-fb-feed",
+      "publishAt": "2026-12-26T14:00:00Z",
+      "slotCairo": "2026-12-26 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "bestPicks",
+      "media": {
+        "file": "1600-best-picks-1b9e029e.jpg",
+        "sha256": "1b9e029ed4b064b8ae4cbf4e8dd09918d1ff08a2167fb46730c96d8fd2c2fec0",
+        "bytes": 130902,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_BEST_PICKS",
+        "engine": "v2",
+        "slug": "best-picks",
+        "data": {
+          "label": "الجولة 13",
+          "gameweek": "الجولة 13",
+          "picks": [
+            {
+              "name": "صبحى سليمان",
+              "club": "ITT",
+              "clubName": "الاتحاد",
+              "pos": "حارس",
+              "price": "4.6",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/73.jpg?v=94d50b8f",
+              "form": "7.0"
+            },
+            {
+              "name": "كريم حافظ",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "دفاع",
+              "price": "6.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/22.jpg?v=f90ebcaf",
+              "form": "7.4"
+            },
+            {
+              "name": "احمد شوشة",
+              "club": "GHZ",
+              "clubName": "المحلة",
+              "pos": "وسط",
+              "price": "7.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02",
+              "form": "7.4"
+            },
+            {
+              "name": "حسام غانم",
+              "club": "ENP",
+              "clubName": "إنبي",
+              "pos": "هجوم",
+              "price": "4.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "form": "8.6"
+            }
+          ]
+        }
+      },
+      "caption": "أحسن لاعب في كل مركز على حسب متوسط النقط 🔥",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d2-2000-fb-feed",
       "publishAt": "2026-12-26T18:00:00Z",
       "slotCairo": "2026-12-26 20:00 Africa/Cairo",
