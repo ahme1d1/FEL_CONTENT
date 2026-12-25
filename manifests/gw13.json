@@ -5,6 +5,66 @@
   "mediaBase": "https://media.fantasyeg.com/gw13",
   "posts": [
     {
+      "id": "gw13-d2-1300-fb-feed",
+      "publishAt": "2026-12-26T11:00:00Z",
+      "slotCairo": "2026-12-26 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "differentials",
+      "media": {
+        "file": "1300-differentials-2010526c.jpg",
+        "sha256": "2010526c54045b25536aa352fc20c8b05d236527228ef1732ceae061459b92a1",
+        "bytes": 134732,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_DIFFERENTIALS",
+        "engine": "v2",
+        "slug": "differentials",
+        "data": {
+          "label": "الجولة 13",
+          "ceiling": "6%",
+          "rows": [
+            {
+              "name": "حسام غانم",
+              "club": "ENP",
+              "clubName": "إنبي",
+              "pos": "هجوم",
+              "price": "4.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "sel": "5.5%",
+              "form": "8.6"
+            },
+            {
+              "name": "احمد شوشة",
+              "club": "GHZ",
+              "clubName": "المحلة",
+              "pos": "وسط",
+              "price": "7.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02",
+              "sel": "4.0%",
+              "form": "7.4"
+            },
+            {
+              "name": "محمد شيكا",
+              "club": "ABQ",
+              "clubName": "أبو قير",
+              "pos": "حارس",
+              "price": "4.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/687.jpg?v=013d19c5",
+              "sel": "0.1%",
+              "form": "6.2"
+            }
+          ]
+        }
+      },
+      "caption": "متوسط نقط عالي ونسبة اختيار قليلة 💎\nمين فيهم هتجيبه؟ 🤔",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d2-1400-fb-feed",
       "publishAt": "2026-12-26T12:00:00Z",
       "slotCairo": "2026-12-26 14:00 Africa/Cairo",
