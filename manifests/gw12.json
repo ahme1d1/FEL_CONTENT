@@ -2165,6 +2165,529 @@
       "link": null,
       "dependsOn": null,
       "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw12-d6-1200-fb-feed",
+      "publishAt": "2026-12-25T10:00:00Z",
+      "slotCairo": "2026-12-25 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "winner",
+      "media": {
+        "file": "1200-winner-3e7dec28.jpg",
+        "sha256": "3e7dec28a2d51f9baaafdc86a0e12f2374ec99f361ef0d39ba0e783adbafa91d",
+        "bytes": 125791,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_WINNER",
+        "engine": "v2",
+        "slug": "winner",
+        "data": {
+          "label": "الجولة 12",
+          "name": "Mariam Momen",
+          "team": "زمالك",
+          "points": 92,
+          "lines": [
+            [
+              {
+                "name": "أشرف بنشرقي",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "أحمد ياسر ريان",
+                "club": "NBE",
+                "points": 13,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "أحمد زيزو",
+                "club": "AHL",
+                "points": 1,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "مصطفى زيكو",
+                "club": "PYR",
+                "points": 0,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد شحاتة",
+                "club": "ZAM",
+                "points": 2,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "كريم حافظ",
+                "club": "PYR",
+                "points": 21,
+                "captain": true,
+                "top": false
+              },
+              {
+                "name": "بنتايك",
+                "club": "ZAM",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "الحلواني",
+                "club": "MOD",
+                "points": 14,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "اسماعيل",
+                "club": "ZAM",
+                "points": 6,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "محمد هاني",
+                "club": "AHL",
+                "points": 1,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "صبحى سليمان",
+                "club": "ITT",
+                "points": 10,
+                "captain": false,
+                "top": false
+              }
+            ]
+          ]
+        }
+      },
+      "caption": "مبروك يا Mariam Momen 🏆\nكلّمنا في الرسايل عشان التيشيرت 👕",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d6-1200-tiktok",
+      "publishAt": "2026-12-25T10:00:00Z",
+      "slotCairo": "2026-12-25 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "winner",
+      "media": {
+        "file": "1200-winner-story-8834e392.jpg",
+        "sha256": "8834e39236fd0284bf6506d49ae9d040a1151b108a2bc3f02725dd3e7057f3d7",
+        "bytes": 56779,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "D_STAT_1080_1920",
+        "slug": "winner-story",
+        "texts": {
+          "0": "الجولة 12",
+          "1": "Mariam Momen",
+          "2": "92 نقطة · وياخد تيشيرت ناديه"
+        },
+        "assets": {}
+      },
+      "caption": "مبروك يا Mariam Momen 🏆",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d6-1300-fb-feed",
+      "publishAt": "2026-12-25T11:00:00Z",
+      "slotCairo": "2026-12-25 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "podium",
+      "media": {
+        "file": "1300-podium-063cf940.jpg",
+        "sha256": "063cf9407326494740a86bfd085acf0e31fc8d954470a6a45c13a666da609b04",
+        "bytes": 112490,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PODIUM",
+        "engine": "v2",
+        "slug": "podium",
+        "data": {
+          "label": "الجولة 12",
+          "spots": [
+            {
+              "place": 2,
+              "team": "Elsofany",
+              "manager": "eslam elsofany",
+              "points": 92,
+              "club": "AHL"
+            },
+            {
+              "place": 1,
+              "team": "زمالك",
+              "manager": "Mariam Momen",
+              "points": 92,
+              "club": "ZAM"
+            },
+            {
+              "place": 3,
+              "team": "الاهلي",
+              "manager": "MARIAM NABIL",
+              "points": 89,
+              "club": "AHL"
+            }
+          ]
+        }
+      },
+      "caption": "أعلى 3 مديرين في الجولة 12 🏅",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d6-1400-fb-feed",
+      "publishAt": "2026-12-25T12:00:00Z",
+      "slotCairo": "2026-12-25 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "playerOfRound",
+      "media": {
+        "file": "1400-player-50b9a5e3.jpg",
+        "sha256": "50b9a5e3ca16c5bffa40ffe2fdb38d11633ffbd0fe36c64bbc1969ddf2ba0e46",
+        "bytes": 95059,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PLAYER_OF_ROUND",
+        "engine": "v2",
+        "slug": "player",
+        "data": {
+          "label": "الجولة 12",
+          "name": "علي فوزي",
+          "pos": "مدافع",
+          "club": "MOD",
+          "clubName": "مودرن",
+          "points": 15,
+          "photo": "https://api.fantasyeg.com/api/v1/assets/players/445.jpg?v=660a829b"
+        }
+      },
+      "caption": "أعلى نقط في الجولة 12 ⚡\nكان عندك؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d6-1600-fb-feed",
+      "publishAt": "2026-12-25T14:00:00Z",
+      "slotCairo": "2026-12-25 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "teamOfWeek",
+      "media": {
+        "file": "1600-team-of-week-b7c3b1a5.jpg",
+        "sha256": "b7c3b1a516cd97c4e622cfeced48aee7ab9e7a0079c6ba388386ff8e42d2cbe1",
+        "bytes": 113970,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TEAM_OF_WEEK",
+        "engine": "v2",
+        "slug": "team-of-week",
+        "data": {
+          "label": "الجولة 12 · ⁦5-2-3⁩",
+          "total": 138,
+          "lines": [
+            [
+              {
+                "name": "أشرف بنشرقي",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "أحمد ياسر ريان",
+                "club": "NBE",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "نيتس جراديشار",
+                "club": "CRA",
+                "points": 12,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "علي سليمان",
+                "club": "MAS",
+                "points": 15,
+                "captain": false,
+                "top": true
+              },
+              {
+                "name": "احمد شوشة",
+                "club": "GHZ",
+                "points": 12,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "علي فوزي",
+                "club": "MOD",
+                "points": 15,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "الحلواني",
+                "club": "MOD",
+                "points": 14,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "إبراهيم",
+                "club": "ENP",
+                "points": 12,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "ابراهيم",
+                "club": "ITT",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "بنتايك",
+                "club": "ZAM",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "صبحى سليمان",
+                "club": "ITT",
+                "points": 10,
+                "captain": false,
+                "top": false
+              }
+            ]
+          ]
+        }
+      },
+      "caption": "فريق الجولة 12 🔥\nعندك كام منهم؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d6-1600-tiktok",
+      "publishAt": "2026-12-25T14:00:00Z",
+      "slotCairo": "2026-12-25 16:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "teamOfWeek",
+      "media": {
+        "file": "1600-team-of-week-b7c3b1a5.jpg",
+        "sha256": "b7c3b1a516cd97c4e622cfeced48aee7ab9e7a0079c6ba388386ff8e42d2cbe1",
+        "bytes": 113970,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TEAM_OF_WEEK",
+        "engine": "v2",
+        "slug": "team-of-week",
+        "data": {
+          "label": "الجولة 12 · ⁦5-2-3⁩",
+          "total": 138,
+          "lines": [
+            [
+              {
+                "name": "أشرف بنشرقي",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "أحمد ياسر ريان",
+                "club": "NBE",
+                "points": 13,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "نيتس جراديشار",
+                "club": "CRA",
+                "points": 12,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "علي سليمان",
+                "club": "MAS",
+                "points": 15,
+                "captain": false,
+                "top": true
+              },
+              {
+                "name": "احمد شوشة",
+                "club": "GHZ",
+                "points": 12,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "علي فوزي",
+                "club": "MOD",
+                "points": 15,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "الحلواني",
+                "club": "MOD",
+                "points": 14,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "إبراهيم",
+                "club": "ENP",
+                "points": 12,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "ابراهيم",
+                "club": "ITT",
+                "points": 11,
+                "captain": false,
+                "top": false
+              },
+              {
+                "name": "بنتايك",
+                "club": "ZAM",
+                "points": 11,
+                "captain": false,
+                "top": false
+              }
+            ],
+            [
+              {
+                "name": "صبحى سليمان",
+                "club": "ITT",
+                "points": 10,
+                "captain": false,
+                "top": false
+              }
+            ]
+          ]
+        }
+      },
+      "caption": "فريق الجولة 🔥\nعندك كام منهم؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw12-d6-2000-fb-feed",
+      "publishAt": "2026-12-25T18:00:00Z",
+      "slotCairo": "2026-12-25 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "topPlayers",
+      "media": {
+        "file": "2000-top-players-ebbdea5a.jpg",
+        "sha256": "ebbdea5a57b56bf3f1771d684231d28b0450ce701caeae9b1d764d6c838eeff8",
+        "bytes": 123602,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_TOP_PLAYERS",
+        "engine": "v2",
+        "slug": "top-players",
+        "data": {
+          "label": "الجولة 12",
+          "rows": [
+            {
+              "rank": 1,
+              "name": "علي فوزي",
+              "club": "MOD",
+              "meta": "مدافع · مودرن",
+              "points": 15
+            },
+            {
+              "rank": 2,
+              "name": "علي سليمان",
+              "club": "MAS",
+              "meta": "لاعب وسط · المصري",
+              "points": 15
+            },
+            {
+              "rank": 3,
+              "name": "محمود الحلواني",
+              "club": "MOD",
+              "meta": "مدافع · مودرن",
+              "points": 14
+            },
+            {
+              "rank": 4,
+              "name": "أشرف بنشرقي",
+              "club": "AHL",
+              "meta": "مهاجم · الأهلي",
+              "points": 13
+            },
+            {
+              "rank": 5,
+              "name": "أحمد ياسر ريان",
+              "club": "NBE",
+              "meta": "مهاجم · البنك",
+              "points": 13
+            }
+          ]
+        }
+      },
+      "caption": "أعلى لاعيبة جابوا نقط في الجولة 12 🔥\nعندك حد منهم في فريقك؟ 👀",
+      "link": null,
+      "dependsOn": null
     }
   ]
 }
