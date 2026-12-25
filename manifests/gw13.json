@@ -323,6 +323,42 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d2-2100-fb-feed",
+      "publishAt": "2026-12-26T19:00:00Z",
+      "slotCairo": "2026-12-26 21:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "predict",
+      "media": {
+        "file": "2100-predict-66aa784c.jpg",
+        "sha256": "66aa784c9419f9e26951e3e4ac3c671625963de30035c8d62c9edd6c644d9f77",
+        "bytes": 103617,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PREDICT",
+        "engine": "v2",
+        "slug": "predict",
+        "data": {
+          "label": "الجولة 13",
+          "home": {
+            "club": "ENP",
+            "name": "إنبي"
+          },
+          "away": {
+            "club": "NBE",
+            "name": "البنك"
+          },
+          "when": "الحد 27 ديسمبر · ‎5:00 PM‎"
+        }
+      },
+      "caption": "هتخلص كام؟ ⚽\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d3-1200-fb-feed",
       "publishAt": "2026-12-27T10:00:00Z",
       "slotCairo": "2026-12-27 12:00 Africa/Cairo",
