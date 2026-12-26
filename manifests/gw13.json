@@ -411,9 +411,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-114708c3.jpg",
-        "sha256": "114708c337fc95dde66c171d1045f1df36c9d7d5b7f73ae33f5df894ec0584ae",
-        "bytes": 73845,
+        "file": "1200-matchday-e944e168.jpg",
+        "sha256": "e944e16884c1d58f14e0c8ee4ec1e99eef308faa0b93e22e5eaec1ad9b0c2fa0",
+        "bytes": 75014,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -424,7 +424,7 @@
         "slug": "matchday",
         "data": {
           "gameweek": "الجولة 13",
-          "day": "الحد",
+          "day": "الأحد",
           "date": "27 ديسمبر",
           "fixtures": [
             {
@@ -495,9 +495,9 @@
       "strategy": "fb-scheduled",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-1767976a.jpg",
-        "sha256": "1767976ad36d9499828a469ccef1dd83fbeb5715cae70f6de881d2bee5c976b6",
-        "bytes": 152121,
+        "file": "1300-buildup-ab7fa375.jpg",
+        "sha256": "ab7fa375d1ef3d2002d4288a23be68e6cbe0efcc4aa5c56ff30c814efb06cf42",
+        "bytes": 152628,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -508,7 +508,7 @@
         "slug": "buildup",
         "data": {
           "gameweek": "الجولة 13",
-          "deadlineDay": "الحد 27 ديسمبر",
+          "deadlineDay": "الأحد 27 ديسمبر",
           "deadlineTime": "4:00 PM",
           "fixtures": [
             {
@@ -574,7 +574,7 @@
           ]
         }
       },
-      "caption": "جهّز فريقك لـالجولة 13 ⚽\nالديدلاين الحد ‎4:00 PM‎ ⏰\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
+      "caption": "جهّز فريقك لـالجولة 13 ⚽\nالديدلاين الأحد ‎4:00 PM‎ ⏰\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
       "link": "https://play.google.com/store/apps/details?id=com.fantasyeg.app",
       "dependsOn": null
     },
@@ -586,9 +586,9 @@
       "strategy": "tiktok-draft",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-story-1b6cca81.jpg",
-        "sha256": "1b6cca81ae23cfaaf4423867edc272d56f033618d1e3e0080077a97c81d2331f",
-        "bytes": 44167,
+        "file": "1300-buildup-story-d0e42855.jpg",
+        "sha256": "d0e4285546b08d6c99ff3403ba161007d8d1d75ebab2c1e8c1327dc00d7297e1",
+        "bytes": 45783,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -598,7 +598,7 @@
         "slug": "buildup-story",
         "texts": {
           "0": "الجولة 13",
-          "1": "الحد 4:00 PM",
+          "1": "الأحد 4:00 PM",
           "2": "الديدلاين"
         },
         "assets": {}
@@ -615,9 +615,9 @@
       "strategy": "fb-scheduled",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-c06bc7a9.jpg",
-        "sha256": "c06bc7a9c3ebde6bace31e70f9e637a7dc9fc5107f3640004f5c7f611cacb763",
-        "bytes": 69219,
+        "file": "1400-deadline-8f560e8e.jpg",
+        "sha256": "8f560e8ee35227ac1ded2dc796b8cafa8660be0b49939f9f7153519f38a02c83",
+        "bytes": 69568,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -631,10 +631,10 @@
           "title": "فاضل ساعتين",
           "share": 0.08333333333333333,
           "time": "4:00 PM",
-          "day": "الحد 27 ديسمبر"
+          "day": "الأحد 27 ديسمبر"
         }
       },
-      "caption": "اتأكد من فريقك، الديدلاين الحد ‎4:00 PM‎ ⏰",
+      "caption": "اتأكد من فريقك، الديدلاين الأحد ‎4:00 PM‎ ⏰",
       "link": null,
       "dependsOn": null,
       "maxLatenessMinutes": 60
@@ -677,9 +677,9 @@
       "strategy": "tiktok-draft",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-story-3d832c74.jpg",
-        "sha256": "3d832c74bf974045ff268b0f829620e5871d5954ee94a75a3d2814a97d647dfa",
-        "bytes": 59011,
+        "file": "1400-deadline-story-067d9864.jpg",
+        "sha256": "067d98647b32169f584fe560de2bad978e4dd3dae6f94f5ef755f938e5d76536",
+        "bytes": 60065,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -689,12 +689,12 @@
         "slug": "deadline-story",
         "texts": {
           "0": "الجولة 13",
-          "1": "الحد 4:00 PM",
+          "1": "الأحد 4:00 PM",
           "2": "آخر ميعاد لتغيير فريقك"
         },
         "assets": {}
       },
-      "caption": "الديدلاين الحد ‎4:00 PM‎ ⏰",
+      "caption": "الديدلاين الأحد ‎4:00 PM‎ ⏰",
       "link": null,
       "dependsOn": null,
       "maxLatenessMinutes": 60
