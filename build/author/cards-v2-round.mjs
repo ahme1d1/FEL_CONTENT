@@ -82,11 +82,16 @@ export function deadlineV2Card({ gameweek, deadline, publishAt, untilDeadline })
 const TABLE_ROWS = 8
 
 /** The top of the league after the last completed round. */
-export function leagueTableV2Card({ rows, roundsDone }) {
+export const leagueTableV2Card = ({ rows, roundsDone }) => tableCard(rows, `بعد ${gameweekLabel(roundsDone)}`)
+
+/** The same table on the night of the matches that changed it. `date` is any instant of that day. */
+export const leagueTableTonightV2Card = ({ rows, date }) => tableCard(rows, `بعد ماتشات ${cairoDay(date)}`)
+
+function tableCard(rows, label) {
   const top = need(rows, 'league table').slice(0, TABLE_ROWS)
   const leader = top[0]
   return card('V2_TABLE', 'table', {
-    label: `بعد ${gameweekLabel(roundsDone)}`,
+    label,
     title: `${leader.clubShort ?? leader.club} على القمة`,
     sub: `${leader.pts} نقطة بعد ${leader.p} ماتش`,
     rows: top.map((r, i) => {

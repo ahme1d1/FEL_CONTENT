@@ -120,10 +120,13 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
 function lineupActions({ prefix, previous, current, ledger, now, kickoffAt }) {
   if (now >= Date.parse(kickoffAt)) return []
-  return Object.keys(SIDES)
-    .filter((side) => LINEUP_CLUBS.has(current[side]) && current.lineups[side] && same(previous.lineups[side], current.lineups[side]))
-    .map((side) => ({ type: 'lineup', id: `${prefix}-lineup-${current[side]}-fb-feed`, side, lineup: current.lineups[side] }))
-    .filter(({ id }) => postsUnder(ledger, id).length === 0)
+  const isSettled = (side) => Boolean(current.lineups[side]) && same(previous.lineups[side], current.lineups[side])
+  const sides = Object.keys(SIDES)
+  const isBig = sides.some((side) => LINEUP_CLUBS.has(current[side]))
+  const listed = isBig
+    ? sides.filter(isSettled).map((side) => ({ type: 'lineup', id: `${prefix}-lineup-${current[side]}-fb-feed`, side, lineup: current.lineups[side] }))
+    : sides.every(isSettled) ? [{ type: 'lineupBoth', id: `${prefix}-lineup-both-fb-feed`, lineups: current.lineups }] : []
+  return listed.filter(({ id }) => postsUnder(ledger, id).length === 0)
 }
 
 /** What a reading says about everything decided here; two that differ need a third read soon. */

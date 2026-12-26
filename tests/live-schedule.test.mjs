@@ -6,17 +6,12 @@ const fx = (home, away, kickoffAt, status = 'SCHEDULED') => ({ gw: 12, home, awa
 const evening = [fx('ITT', 'ZED', '2026-12-24T15:00:00Z'), fx('CRA', 'AHL', '2026-12-24T18:00:00Z'), fx('PTJ', 'MOD', '2026-12-24T18:00:00Z')]
 const watching = (iso, ledger = [], fixtures = evening) => matchesToWatch({ fixtures, ledger, now: Date.parse(iso) }).map((f) => f.home)
 
-test('a match is watched from fifteen minutes before kickoff', () => {
-  assert.deepEqual(watching('2026-12-24T14:44:00Z'), [])
-  assert.deepEqual(watching('2026-12-24T14:45:00Z'), ['ITT'])
-  assert.deepEqual(watching('2026-12-24T17:44:00Z'), ['ITT', 'CRA'])
-  assert.deepEqual(watching('2026-12-24T17:45:00Z'), ['ITT', 'CRA', 'PTJ'])
-})
-
-// CRA-AHL: Ahly's line-up gets a card, and it comes out about an hour before kickoff.
-test('a match whose line-up gets a card is watched from ninety minutes before', () => {
+// Every match gets its line-up on a card, and those come out about an hour before kickoff.
+test('every match is watched from ninety minutes before kickoff', () => {
+  assert.deepEqual(watching('2026-12-24T13:29:00Z'), [])
+  assert.deepEqual(watching('2026-12-24T13:30:00Z'), ['ITT'])
   assert.deepEqual(watching('2026-12-24T16:29:00Z'), ['ITT'])
-  assert.deepEqual(watching('2026-12-24T16:30:00Z'), ['ITT', 'CRA'])
+  assert.deepEqual(watching('2026-12-24T16:30:00Z'), ['ITT', 'CRA', 'PTJ'])
 })
 
 test('a match whose full time was dealt with is left alone', () => {

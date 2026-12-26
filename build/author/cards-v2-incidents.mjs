@@ -17,8 +17,10 @@ import { findPlayer } from '../../live/players.mjs'
 const RED_POINTS = -3
 const PEN_MISS_POINTS = -2
 
-/** Room for a name on the pitch, by how many share the line. Measured by rendering the card. */
-const PITCH_NAME = { 1: 24, 2: 24, 3: 20, 4: 15, 5: 11 }
+/** Room for a name on a line-up. Measured by rendering it. */
+const LINEUP_NAME = { maxChars: 18 }
+/** Line-ups come out about an hour before kickoff; «in an hour» is said only when it is true. */
+const AN_HOUR = { from: 45, to: 80 }
 
 const incidentName = ({ incident, player }) => player?.name ?? incident.name
 const versus = (fixture) => `${fixture.homeClub.short} × ${fixture.awayClub.short}`
@@ -60,18 +62,36 @@ export function penaltyMissCard({ fixture, incident, player }) {
 export const halfTimeCard = ({ fixture, homeScore, awayScore }) =>
   card('V2_HALF_TIME', 'half-time', fixture, { ...teams(fixture), homeScore, awayScore })
 
-export function lineupCard({ fixture, side, lineup, players }) {
+/** A man of the squad in our own spelling, with his photo when we have one. */
+const squadMan = (club, players) => ({ name, number = null, captain = false }) => {
+  const ours = findPlayer(players, { club, name })
+  return { name: cardName(ours?.name ?? name, LINEUP_NAME), number, captain, photo: ours?.photoUrl ?? null, sel: ours?.sel ?? 0 }
+}
+
+/** One club's poster. `recentStars` are the men its last posters showed large, so another takes his turn. */
+export function lineupCard({ fixture, side, lineup, players, recentStars = [] }) {
   const club = fixture[side]
-  const man = ({ name }, inLine) => ({ name: cardName(findPlayer(players, { club, name })?.name ?? name, { maxChars: PITCH_NAME[inLine] }) })
+  const opponent = fixture[side === 'home' ? 'away' : 'home']
+  const man = squadMan(club, players)
   return card('V2_LINEUP', 'lineup', fixture, {
     match: versus(fixture),
     club,
     clubName: clubName(fixture, club),
+    opponent,
+    opponentName: clubName(fixture, opponent),
     formation: lineup.formation,
     time: kickoffTime(fixture.kickoffAt),
-    // The source lists the keeper first; the pitch is drawn with the striker on top.
-    lines: lineup.lines.map((line) => line.map((p) => man(p, line.length))).reverse(),
+    // The source lists the keeper first; the design was drawn with the striker on top.
+    lines: lineup.lines.map((line) => line.map(man)).reverse(),
+    subs: (lineup.subs ?? []).map(man),
+    recentStars,
   })
+}
+
+/** Both clubs of a match on one card, names only, keeper first. */
+export function lineupBothCard({ fixture, lineups, players }) {
+  const half = (side) => ({ club: fixture[side], name: clubName(fixture, fixture[side]), formation: lineups[side].formation, men: lineups[side].lines.flat().map(squadMan(fixture[side], players)) })
+  return card('V2_LINEUP_BOTH', 'lineup-both', fixture, { time: kickoffTime(fixture.kickoffAt), home: half('home'), away: half('away') })
 }
 
 /* ── captions ── */
@@ -92,12 +112,23 @@ export const penaltyMissCaption = (input) => caption('livePenaltyMiss', input.fi
 export const incidentCancelledCaption = ({ fixture, ...score }) => caption('incidentCancelled', fixture, 0, { score: scoreLine(fixture, score) })
 
 /** Matches that break together get different questions: their clubs' names pick the wording. */
-export const halfTimeCaption = ({ fixture, homeScore, awayScore }) =>
-  caption('halfTime', fixture, fixture.home.charCodeAt(0), { score: scoreLine(fixture, { homeScore, awayScore }) })
+export const halfTimeCaption = ({ fixture }) => caption('halfTime', fixture, 0, {})
 
-export const lineupCaption = ({ fixture, side }) =>
+/** For a card already up: the picture cannot change, so these words carry the right score. */
+export const halfTimeCorrectedCaption = ({ fixture, homeScore, awayScore }) =>
+  caption('halfTimeCorrected', fixture, 0, { score: scoreLine(fixture, { homeScore, awayScore }) })
+
+function whenItStarts(fixture, now) {
+  const minutes = (Date.parse(fixture.kickoffAt) - now) / 60_000
+  return minutes >= AN_HOUR.from && minutes <= AN_HOUR.to ? 'الماتش بعد ساعة' : `الماتش الساعة ${inlineClock(kickoffTime(fixture.kickoffAt))}`
+}
+
+export const lineupCaption = ({ fixture, side, now }) =>
   caption('lineup', fixture, 0, {
     club: clubName(fixture, fixture[side]),
     opponent: clubName(fixture, fixture[side === 'home' ? 'away' : 'home']),
-    time: inlineClock(kickoffTime(fixture.kickoffAt)),
+    when: whenItStarts(fixture, now),
   })
+
+export const lineupBothCaption = ({ fixture, now }) =>
+  caption('lineupBoth', fixture, 0, { home: fixture.homeClub.short, away: fixture.awayClub.short, when: whenItStarts(fixture, now) })

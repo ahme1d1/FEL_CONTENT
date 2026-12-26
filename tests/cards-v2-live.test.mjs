@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { cancelledCaption, correctedCaption, fullTimeCard, fullTimeCaption, goalCard, goalCaption } from '../build/author/cards-v2-live.mjs'
+import { cancelledCaption, correctedCaption, fullTimeCard, fullTimeCaption, fullTimeCorrectedCaption, goalCard, goalCaption } from '../build/author/cards-v2-live.mjs'
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 import { lintCaption } from '../build/lint-copy.mjs'
 import { readFileSync } from 'node:fs'
@@ -87,7 +87,7 @@ test('every live caption passes the house rules and names the real score', () =>
   const kinds = ['goal', 'penalty', 'own']
   const captions = [
     ...kinds.flatMap((kind) => [1, 2, 3].map((number) => goalCaption({ fixture, goal: goal({ kind }), number, homeScore: number, awayScore: 0 }))),
-    ...[[2, 1], [0, 0], [1, 1]].map(([homeScore, awayScore]) => fullTimeCaption({ fixture, match: { homeScore, awayScore } })),
+    ...[[2, 1], [0, 0], [1, 1]].map(([homeScore, awayScore]) => fullTimeCorrectedCaption({ fixture, match: { homeScore, awayScore } })),
     cancelledCaption({ fixture, homeScore: 0, awayScore: 0 }),
     correctedCaption({ fixture, goal: goal(), number: 1, homeScore: 1, awayScore: 0 }),
   ]
@@ -96,7 +96,7 @@ test('every live caption passes the house rules and names the real score', () =>
     assert.ok(!/[{}]/.test(c), c)
   }
   // Spaces around the hyphen keep each number beside its own club in right-to-left text.
-  const c = goalCaption({ fixture, goal: goal({ minute: "90+1'" }), number: 1, homeScore: 1, awayScore: 0 })
+  const c = correctedCaption({ fixture, goal: goal({ minute: "90+1'" }), number: 1, homeScore: 1, awayScore: 0 })
   assert.ok(c.includes('الزمالك 1 - 0 طلائع الجيش'), c)
   assert.ok(c.includes('الدقيقة \u200E90+1\u200E') && !c.includes("'"), c)
 })
@@ -115,7 +115,22 @@ test('an own-goal caption says whose favour it went in', () => {
 test('the caption spells the scorer the way the card does', () => {
   const input = { fixture, goal: goal({ name: 'عُدي الدباغ' }), number: 1, homeScore: 1, awayScore: 0, player }
   assert.equal(goalCard(input).data.scorer.name, 'عدي الدباغ')
-  assert.ok(goalCaption(input).includes('عدي الدباغ'))
+  assert.ok(correctedCaption(input).includes('عدي الدباغ'))
+})
+
+// The card has the names and the score, so the words say only what the goal did (owner, 2026-12-26).
+test('a goal is one shout, and says when it levels the match or takes the lead back', () => {
+  const at = (side, homeScore, awayScore) => goalCaption({ fixture, goal: goal({ side, club: side === 'home' ? 'ZAM' : 'TLG' }), number: 1, homeScore, awayScore, assist: 'أحمد زيزو' })
+  assert.equal(at('home', 1, 0), 'جوووووول للزمالك ⚽🔥')
+  assert.equal(at('home', 3, 0), 'جوووووول للزمالك ⚽🔥')
+  assert.equal(at('away', 1, 1), 'جوووووول التعادل لطلائع الجيش ⚽🔥')
+  assert.equal(at('home', 2, 1), 'جوووووول التقدم للزمالك ⚽🔥')
+  assert.equal(at('away', 3, 1), 'جوووووول لطلائع الجيش ⚽🔥')
+})
+
+test('full time says it ended and that the bonus is coming; a corrected result carries the score', () => {
+  assert.equal(fullTimeCaption(), 'الماتش خلص ✅\nالنقاط الإضافية بعد شوية ⏰')
+  assert.match(fullTimeCorrectedCaption({ fixture, match: { homeScore: 2, awayScore: 1 } }), /الزمالك 2 - 1 طلائع الجيش/)
 })
 
 test('a player name reaches the card as text, never as markup', () => {
@@ -137,14 +152,6 @@ test('a goal card names who made the goal and his three points', () => {
 test('an assister we cannot match is named without points', () => {
   const t = text(html(card({ assist: 'لاعب جديد', assister: null })))
   assert.ok(t.includes('لاعب جديد') && !t.includes('+3'))
-})
-
-test('the caption names the assist and still fits the house rules', () => {
-  for (const number of [1, 2]) {
-    const c = goalCaption({ fixture, goal: goal(), number, homeScore: number, awayScore: 0, player, assist: 'أحمد زيزو', assister: maker })
-    assert.ok(c.includes('أسيست أحمد زيزو'), c)
-    assert.deepEqual(lintCaption({ text: c, platform: 'facebook', rules: RULES }).findings, [], c)
-  }
 })
 
 test('the full-time card puts each assist under its goal', () => {

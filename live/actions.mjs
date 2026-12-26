@@ -3,10 +3,13 @@
  * one that is already there.
  */
 
-import { cancelledCaption, correctedCaption, fullTimeCaption, fullTimeCard, goalCaption, goalCard } from '../build/author/cards-v2-live.mjs'
+import { withFaces } from '../build/author/faces.mjs'
+import { cancelledCaption, correctedCaption, fullTimeCaption, fullTimeCard, fullTimeCorrectedCaption, goalCaption, goalCard } from '../build/author/cards-v2-live.mjs'
 import {
-  halfTimeCaption, halfTimeCard, incidentCancelledCaption, lineupCaption, lineupCard, penaltyMissCaption, penaltyMissCard, redCaption, redCard,
+  halfTimeCaption, halfTimeCard, halfTimeCorrectedCaption, incidentCancelledCaption, lineupBothCaption, lineupBothCard, lineupCaption, lineupCard, penaltyMissCaption, penaltyMissCard, redCaption, redCard,
 } from '../build/author/cards-v2-incidents.mjs'
+import { hasCutout } from '../build/cards-v2/cutouts.mjs'
+import { REST, pickStar } from '../build/cards-v2/templates/star.mjs'
 import { record } from '../publish/ledger.mjs'
 import { findPlayer } from './players.mjs'
 
@@ -24,6 +27,9 @@ const goalDetails = ({ goal }) => ({
   at: goal.at,
 })
 
+/** The men a club's last posters showed large, oldest first. Only posters that went up count. */
+const recentStarsOf = (club, ledger) => ledger.filter((r) => r.kind === 'lineup' && r.club === club && r.star && r.state === 'published').slice(-REST).map((r) => r.star)
+
 const INCIDENTS = {
   red: { card: redCard, caption: redCaption, details: ({ side, at }) => ({ kind: 'liveRed', side, at }) },
   // The second site gives a miss no number of its own, so these are what recognise it.
@@ -35,7 +41,7 @@ export async function putUp({ id, source, caption, details, fixture, deps, alert
   const { ledger, render, publish, clock, log } = deps
   let image
   try {
-    image = await render(source)
+    image = await render(withFaces(source, deps.players))
   } catch (err) {
     log(`  ${id}: the card did not draw: ${err.message}`)
     await alert.once(`draw:${id}`, `FEL live: a card for ${nameOf(fixture)} did not draw (${err.message}). Trying again until it is too old to post.`)
@@ -102,7 +108,7 @@ const HANDLERS = {
     }
     const input = { fixture, match: current, withScorers: action.withScorers, players: deps.players }
     const details = { kind: 'fullTime', homeScore: action.homeScore, awayScore: action.awayScore }
-    return putUp({ id: action.id, source: fullTimeCard(input), caption: fullTimeCaption(input), details, fixture, deps, alert })
+    return putUp({ id: action.id, source: fullTimeCard(input), caption: fullTimeCaption(), details, fixture, deps, alert })
   },
 
   red: (args) => putUpIncident(args),
@@ -115,8 +121,16 @@ const HANDLERS = {
   },
 
   lineup: ({ action, fixture, deps, alert }) => {
-    const input = { fixture, side: action.side, lineup: action.lineup, players: deps.players }
-    return putUp({ id: action.id, source: lineupCard(input), caption: lineupCaption(input), details: { kind: 'lineup' }, fixture, deps, alert })
+    const club = fixture[action.side]
+    const input = { fixture, side: action.side, lineup: action.lineup, players: deps.players, recentStars: recentStarsOf(club, deps.ledger.read()), now: deps.clock.now() }
+    const source = lineupCard(input)
+    const star = pickStar(source.data.lines.flat(), { recent: input.recentStars, hasPhoto: hasCutout })
+    return putUp({ id: action.id, source, caption: lineupCaption(input), details: { kind: 'lineup', club, star: star?.name ?? null }, fixture, deps, alert })
+  },
+
+  lineupBoth: ({ action, fixture, deps, alert }) => {
+    const input = { fixture, lineups: action.lineups, players: deps.players, now: deps.clock.now() }
+    return putUp({ id: action.id, source: lineupBothCard(input), caption: lineupBothCaption(input), details: { kind: 'lineup' }, fixture, deps, alert })
   },
 
   cancelIncident: ({ action, fixture, ...rest }) =>
@@ -127,7 +141,7 @@ const HANDLERS = {
 
   correctHalfTime: ({ action, fixture, ...rest }) => {
     const score = { homeScore: action.homeScore, awayScore: action.awayScore }
-    return amendPost({ action, caption: halfTimeCaption({ fixture, ...score }), state: 'corrected', extra: score, told: `the half-time score of ${nameOf(fixture)} changed to ${action.homeScore} - ${action.awayScore} after the card went up.`, ...rest })
+    return amendPost({ action, caption: halfTimeCorrectedCaption({ fixture, ...score }), state: 'corrected', extra: score, told: `the half-time score of ${nameOf(fixture)} changed to ${action.homeScore} - ${action.awayScore} after the card went up.`, ...rest })
   },
 
   cancel: ({ action, fixture, ...rest }) =>
@@ -141,7 +155,7 @@ const HANDLERS = {
 
   correctResult: ({ action, fixture, ...rest }) => {
     const score = { homeScore: action.homeScore, awayScore: action.awayScore }
-    return amendPost({ action, caption: fullTimeCaption({ fixture, match: score }), state: 'corrected', extra: score, told: `the final score of ${nameOf(fixture)} changed to ${action.homeScore} - ${action.awayScore} after the result card went up.`, ...rest })
+    return amendPost({ action, caption: fullTimeCorrectedCaption({ fixture, match: score }), state: 'corrected', extra: score, told: `the final score of ${nameOf(fixture)} changed to ${action.homeScore} - ${action.awayScore} after the result card went up.`, ...rest })
   },
 }
 

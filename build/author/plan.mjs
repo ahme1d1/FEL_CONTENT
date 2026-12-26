@@ -13,9 +13,9 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { sourceKey } from '../render-plan.mjs'
-import { anchoredInstant, slotInstant } from './slots.mjs'
+import { addCairoDays, anchoredInstant, cairoDateOf, slotInstant } from './slots.mjs'
 import { captionBrief, captionFor } from './captions.mjs'
-import { deadlinePhrase, gameweekLabel, hoursUntil, inlineClock, roundCount } from './labels.mjs'
+import { cairoDay, deadlinePhrase, gameweekLabel, hoursUntil, inlineClock, kickoffTime, roundCount } from './labels.mjs'
 import {
   buildUpCard,
   deadlineCard,
@@ -36,8 +36,10 @@ import {
   resultsCardStory,
   winnerCardStory,
 } from './cards.mjs'
+import { LINEUP_CLUBS } from '../../live/schedule.mjs'
 import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
 import { withFaces } from './faces.mjs'
+import { CLUB_BUILDERS } from './cards-v2-club.mjs'
 import { OFFDAY_BUILDERS } from './offday-builders.mjs'
 import { ROUND_V2_BUILDERS } from './round-builders.mjs'
 
@@ -86,6 +88,36 @@ export { roundCount } from './labels.mjs'
  * «يوم كامل كورة قدامك» would have been equally true of any day of any round, which is exactly
  * why it read as written by nobody.
  */
+const FIRST_STAGE_ROUNDS = 19
+/** Enough matches for «has not lost yet» to mean something. */
+const ENOUGH_PLAYED = 5
+
+/** What a match day opens with: the deadline when it is today, the first kickoff when it is not. */
+function dayLineOf({ window: w, day }) {
+  if (day.roles.includes('deadline')) return `أول يوم في الجولة، والتبديلات بتقفل الساعة ${inlineClock(kickoffTime(w.deadline))}`
+  const first = [...day.fixtures].sort((a, b) => a.kickoffAt.localeCompare(b.kickoffAt))[0]
+  return first ? `أول ماتش الساعة ${inlineClock(kickoffTime(first.kickoffAt))}` : ''
+}
+
+/** One true thing about a big club's season that the preview card does not show, as a line, or nothing. */
+function seasonFact({ home, away }, standings) {
+  const rows = [home, away].map((side) => (standings ?? []).find((r) => r.club === side?.club)).filter((r) => r && LINEUP_CLUBS.has(r.club) && r.p >= ENOUGH_PLAYED)
+  const unbeaten = rows.find((r) => r.l === 0)
+  if (unbeaten) return `${unbeaten.clubShort} لسه ما خسرش في الدوري الموسم ده\n`
+  const once = rows.find((r) => r.l === 1)
+  return once ? `${once.clubShort} خسر ماتش واحد بس لحد دلوقتي\n` : ''
+}
+
+/** The other club in this one's match of the round, and how far off it is: «بيراميدز», «الاتحاد بكرة». */
+function nextMatchOf(club, { fixtures, date }) {
+  const match = (fixtures ?? []).find((f) => f.home === club || f.away === club)
+  if (!match) return ''
+  const other = match.home === club ? match.awayClub : match.homeClub
+  const on = cairoDateOf(match.kickoffAt)
+  const when = on === date ? '' : on === addCairoDays(date, 1) ? ' بكرة' : ` يوم ${cairoDay(match.kickoffAt)}`
+  return `${other?.short ?? ''}${when}`
+}
+
 function captionVars({ window: w, day, data, publishAt, source }) {
   const roundFixtures = data.fixtures ?? []
   const finishedInRound = roundFixtures.filter((f) => f.status === 'FINISHED').length
@@ -110,6 +142,11 @@ function captionVars({ window: w, day, data, publishAt, source }) {
     // `gwStandings[0]` while the card named someone else, so a caption congratulating one manager
     // could sit under a card showing another — they agreed only as long as both were rank 1.
     winner: data.shirtWinner?.name,
+    club: source.data?.clubName,
+    against: nextMatchOf(source.data?.club, { fixtures: roundFixtures, date: day.date }),
+    dayLine: dayLineOf({ window: w, day }),
+    fact: seasonFact(source.data ?? {}, data.standings),
+    roundsLeft: roundCount(Math.max(1, FIRST_STAGE_ROUNDS - (w.gameweek - 1))),
     // The two clubs of a card about one match, and its kickoff.
     home: source.data?.home?.name,
     away: source.data?.away?.name,
@@ -234,6 +271,9 @@ const BUILDERS = {
 
   // The round's own posts on the v2 designs (round-builders.mjs). The calendar picks v1 or v2 per entry.
   ...ROUND_V2_BUILDERS,
+
+  // One big club at a time (cards-v2-club.mjs).
+  ...CLUB_BUILDERS,
 }
 
 /**
@@ -307,6 +347,14 @@ function candidatesFor(entry, day) {
   return rotated.filter((k) => !k.once || entry.kinds.indexOf(k) === ordinal - 1)
 }
 
+/**
+ * The look the v2 cards are drawn in. It travels in a post's source, so changing the look makes every post
+ * still queued count as changed and a refresh draws it again. Without it a card whose data did not move
+ * keeps the old picture. Change it with the designs, never by itself.
+ */
+const DESIGN = '2026-12-27'
+const inThisDesign = (source) => (source?.engine === 'v2' ? { ...source, design: DESIGN } : source)
+
 /** The first candidate whose builder can draw today, or every reason none could. */
 function firstBuildable(candidates, ctx) {
   const reasons = []
@@ -314,7 +362,7 @@ function firstBuildable(candidates, ctx) {
     const build = BUILDERS[candidate.card]
     try {
       if (!build) throw new Error('no builder registered')
-      return { ...candidate, source: withFaces(build(ctx), ctx.data?.players) }
+      return { ...candidate, source: inThisDesign(withFaces(build(ctx), ctx.data?.players)) }
     } catch (err) {
       reasons.push(`${candidate.card}: ${err.message}`)
     }

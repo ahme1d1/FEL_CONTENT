@@ -55,6 +55,16 @@ test('a line-up is eleven men in the lines of their formation, keeper first', ()
   assert.deepEqual(away.lines.map((line) => line.length), [1, 4, 4, 2])
 })
 
+test('a line-up carries the shirt numbers, the captain and the bench', () => {
+  const { home } = zamalek().lineups
+  const eleven = home.lines.flat()
+  assert.equal(eleven.filter((p) => p.captain).length, 1)
+  assert.equal(eleven.find((p) => p.captain).name, 'محمود حمدي الونش')
+  assert.equal(eleven.find((p) => p.name === 'عدي الدباغ').number, 98)
+  assert.equal(home.subs.length, 9)
+  assert.ok(home.subs.every((p) => p.name && !eleven.some((e) => e.playerId === p.playerId)))
+})
+
 test('before the line-ups are out there are none, which is not an error', () => {
   assert.deepEqual(parseMatch(page('match-375976-before'), 375976).lineups, { home: null, away: null })
 })

@@ -11,9 +11,10 @@
  * FEL_CONTENT keeps its zero-dependency rule.
  */
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { cutoutPath } from './cutouts.mjs'
 import { renderCardHtml } from './templates/index.mjs'
 import { FEED, FIT_SCRIPT } from './theme.mjs'
 
@@ -77,13 +78,11 @@ const shirt = clubPicture('shirts', null, 'its badge is drawn instead')
 function playerPicture(folder) {
   const cache = new Map()
   return (photo) => {
-    const id = /players\/(\d+)\./.exec(photo ?? '')?.[1]
-    if (!id) return null
-    if (!cache.has(id)) {
-      const path = join(HERE, `assets/${folder}/${id}.webp`)
-      cache.set(id, existsSync(path) ? `data:image/webp;base64,${b64(path)}` : null)
+    if (!cache.has(photo)) {
+      const path = cutoutPath(photo, folder)
+      cache.set(photo, path ? `data:image/webp;base64,${b64(path)}` : null)
     }
-    return cache.get(id)
+    return cache.get(photo)
   }
 }
 

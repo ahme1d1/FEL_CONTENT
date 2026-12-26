@@ -109,7 +109,8 @@ const STARTERS = 11
  * FilGoal orders the men keeper to striker, so the formation's own numbers cut them into lines.
  */
 function lineup(model, teamId, formation) {
-  const eleven = (model.MatchTeamsSquads ?? []).filter((p) => p.TeamId === teamId && !p.IsSpare).sort((a, b) => a.Order - b.Order)
+  const squad = (model.MatchTeamsSquads ?? []).filter((p) => p.TeamId === teamId).sort((a, b) => a.Order - b.Order)
+  const eleven = squad.filter((p) => !p.IsSpare)
   const sizes = String(formation ?? '').split('-').map(Number)
   const isWhole =
     eleven.length === STARTERS &&
@@ -119,9 +120,12 @@ function lineup(model, teamId, formation) {
     sizes.reduce((sum, n) => sum + n, 1) === STARTERS
   if (!isWhole) return null
 
-  const men = eleven.map((p) => ({ playerId: p.PersonId, name: p.PersonName.trim() }))
+  // A number can be missing on the page; the card shows a dot. `IsCaptin` is the site's own spelling.
+  const toMan = (p) => ({ playerId: p.PersonId, name: p.PersonName.trim(), number: p.ShirtNumber ?? null, captain: Boolean(p.IsCaptin) })
+  const men = eleven.map(toMan)
+  const subs = squad.filter((p) => p.IsSpare && p.PersonName?.trim()).map(toMan)
   const starts = [1, ...sizes].map((_, i, all) => all.slice(0, i).reduce((sum, n) => sum + n, 0))
-  return { formation, lines: [1, ...sizes].map((size, i) => men.slice(starts[i], starts[i] + size)) }
+  return { formation, lines: [1, ...sizes].map((size, i) => men.slice(starts[i], starts[i] + size)), subs }
 }
 
 const statusOf = ({ MatchStatusId, MatchStatusIndicatorId }) => {

@@ -15,6 +15,12 @@ const RULES = JSON.parse(
 // Must stay in step with captionVars() in plan.mjs — a template using a var this map lacks is
 // what the placeholder test below is for, so the two together catch a name drifting apart.
 const VARS = {
+  what: 'التعادل ',
+  against: 'الاتحاد بكرة',
+  when: 'الماتش بعد ساعة',
+  dayLine: 'أول ماتش الساعة \u200E5:00 PM\u200E',
+  fact: 'بيراميدز لسه ما خسرش في الدوري الموسم ده\n',
+  roundsLeft: '6 جولات',
   scorer: 'عدي الدباغ',
   player: 'أحمد شريف',
   opponent: 'الأهلي',
@@ -119,9 +125,10 @@ test('a caption is chosen, and it is one of the variants', () => {
   assert.ok(TEMPLATES.kinds.matchday.instagram.includes(text))
 })
 
-// Three matchday cards in one round posting the same line reads as a bot.
+// Three matchday cards in one round posting the same line reads as a bot. On Facebook the owner chose one
+// wording a kind (2026-12-26) and the line about the day is what differs; TikTok still takes turns.
 test('the same kind on consecutive days does not repeat itself', () => {
-  const day = (dayIndex) => captionFor({ kind: 'matchday', platform: 'facebook', gameweek: 4, dayIndex })
+  const day = (dayIndex) => captionFor({ kind: 'matchday', platform: 'tiktok', gameweek: 4, dayIndex })
   assert.notEqual(day(1), day(2))
 })
 

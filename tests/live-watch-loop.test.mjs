@@ -19,7 +19,7 @@ const QUIET = { reds: [], isHalfTime: false, halfTimeAt: null, halves: { first: 
  */
 function stage({ script, start = -5, ledger = [], over = {} }) {
   let now = KICKOFF + start * MIN
-  const seen = { posts: [], amends: [], alerts: [], saves: 0, order: [], reads: 0 }
+  const seen = { sources: [], posts: [], amends: [], alerts: [], saves: 0, order: [], reads: 0 }
   const book = [...ledger]
   const pageAt = (t) => Object.entries(script).map(([m, v]) => [Number(m), v]).sort((a, b) => a[0] - b[0]).filter(([m]) => KICKOFF + m * MIN <= t).at(-1)?.[1]
   const deps = {
@@ -36,7 +36,7 @@ function stage({ script, start = -5, ledger = [], over = {} }) {
         return { filgoalId: 375978, home: 'CRA', away: 'AHL', status: p?.status ?? 'other', endedAt: p?.endedAt ?? null, homeScore: goals.filter((g) => g.side === 'home').length, awayScore: goals.filter((g) => g.side === 'away').length, goals, ...QUIET, ...p?.more }
       },
     },
-    render: async (source) => Buffer.from(source.card),
+    render: async (source) => { seen.sources.push(source); return Buffer.from(source.card) },
     publish: async ({ caption, image }) => { seen.order.push('publish'); seen.posts.push({ at: (now - KICKOFF) / MIN, caption, card: image.toString() }); return { postId: `77_${seen.posts.length}`, remoteId: String(seen.posts.length) } },
     amend: async (a) => { seen.amends.push(a) },
     notify: async ({ text }) => { seen.alerts.push(text) },
@@ -179,7 +179,7 @@ test('a goal taken away for two minutes and given back stays one post', async ()
   await watchMatches(s.deps)
   assert.equal(s.seen.posts.length, 1)
   assert.deepEqual(state(s.book, H1), ['claimed', 'published', 'cancelled', 'restored'])
-  assert.match(s.seen.amends[1].caption, /زيزو/)
+  assert.match(s.seen.amends[1].caption, /جوووووول/)
 })
 
 test('a scorer renamed for half a minute does not touch the caption', async () => {
@@ -247,7 +247,7 @@ test('a goal waits a little for its assist, and goes out with it', async () => {
   s.deps.secondSite = assistedAt(21, 'إمام عاشور')(s)
   await watchMatches(s.deps)
   assert.equal(s.seen.posts.length, 1)
-  assert.match(s.seen.posts[0].caption, /أسيست إمام عاشور/)
+  assert.equal(s.seen.sources[0].data.assist.name, 'إمام عاشور')
   assert.ok(s.seen.posts[0].at < 21.5, `went out at ${s.seen.posts[0].at}`)
 })
 
@@ -256,7 +256,7 @@ test('a goal listed without an assist goes out after the short wait', async () =
   s.deps.secondSite = assistedAt(20, null)(s)
   await watchMatches(s.deps)
   assert.ok(s.seen.posts[0].at < 23.5)
-  assert.doesNotMatch(s.seen.posts[0].caption, /أسيست/)
+  assert.equal(s.seen.sources[0].data.assist, null)
 })
 
 test('a goal is never held back for long by a missing or broken assist source', async () => {

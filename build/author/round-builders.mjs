@@ -14,6 +14,7 @@ import { priceDayV2Card } from './cards-v2-tips.mjs'
 import {
   buildUpV2Card,
   deadlineV2Card,
+  leagueTableTonightV2Card,
   leagueTableV2Card,
   playerOfRoundV2Card,
   podiumV2Card,
@@ -85,6 +86,21 @@ export const ROUND_V2_BUILDERS = {
     const unplayed = (data.previousFixtures ?? []).filter((f) => f.status !== 'FINISHED').length
     if (unplayed) throw new Error(`the previous round still has ${unplayed} fixture(s) to play`)
     return leagueTableV2Card({ rows: need(data.standings, 'league table'), roundsDone: window.gameweek - 1 })
+  },
+
+  /**
+   * Tonight's table: once the day's last match is over, and only when the table counts it. The two are
+   * read separately, so for a moment the results can be in and the table still be this morning's.
+   */
+  leagueTableTonightV2: ({ day, data }) => {
+    const fixtures = need(day.fixtures, 'fixtures')
+    const unplayed = fixtures.filter((f) => f.status !== 'FINISHED').length
+    if (unplayed) throw new Error(`${unplayed} of ${fixtures.length} fixtures that day are not finished`)
+    const rows = need(data.standings, 'league table')
+    const played = (club) => (data.seasonFixtures ?? []).filter((f) => f.status === 'FINISHED' && (f.home === club || f.away === club)).length
+    const behind = fixtures.flatMap((f) => [f.home, f.away]).find((club) => rows.find((r) => r.club === club)?.p !== played(club))
+    if (behind) throw new Error(`the table does not count tonight's match of ${behind} yet`)
+    return leagueTableTonightV2Card({ rows, date: fixtures[0].kickoffAt })
   },
 
   // An eleven is the card we want; a round whose winner read carries no XI still gets the v1 stat

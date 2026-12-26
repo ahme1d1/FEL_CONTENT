@@ -139,11 +139,22 @@ test('a half-time post is not taken for a home goal', () => {
 
 const before = (lineups) => snap({ status: 'other', homeScore: 0, lineups, halves: { first: null, second: null } })
 
-test('the line-up of a big club is posted once, before kickoff', () => {
+test('a big club and whoever plays it each get a line-up of their own, once, before kickoff', () => {
   const s = before({ home: eleven('محمد بسام'), away: eleven('محمد الشناوي') })
   const { actions } = run(s, s, { min: -60 })
-  assert.deepEqual(actions.map((a) => [a.type, a.id, a.side]), [['lineup', `${PREFIX}-lineup-AHL-fb-feed`, 'away']])
-  assert.deepEqual(run(s, s, { min: -60, ledger: [{ id: `${PREFIX}-lineup-AHL-fb-feed`, state: 'published' }] }).actions, [])
+  assert.deepEqual(actions.map((a) => [a.type, a.id, a.side]), [['lineup', `${PREFIX}-lineup-CRA-fb-feed`, 'home'], ['lineup', `${PREFIX}-lineup-AHL-fb-feed`, 'away']])
+  const posted = ['CRA', 'AHL'].map((c) => ({ id: `${PREFIX}-lineup-${c}-fb-feed`, state: 'published' }))
+  assert.deepEqual(run(s, s, { min: -60, ledger: posted }).actions, [])
+})
+
+test('any other match gets one card for both clubs, when both line-ups are in', () => {
+  const small = (lineups) => ({ ...before(lineups), home: 'ENP', away: 'NBE' })
+  const half = small({ home: eleven('رضا السيد'), away: null })
+  assert.deepEqual(run(half, half, { min: -60 }).actions, [])
+  const s = small({ home: eleven('رضا السيد'), away: eleven('البلعوطي') })
+  const { actions } = run(s, s, { min: -60 })
+  assert.deepEqual(actions.map((a) => [a.type, a.id]), [['lineupBoth', 'gw12-live-ENP-NBE-lineup-both-fb-feed']])
+  assert.deepEqual(run(s, s, { min: -60, ledger: [{ id: 'gw12-live-ENP-NBE-lineup-both-fb-feed', state: 'published' }] }).actions, [])
 })
 
 test('a line-up still being changed waits until two reads agree', () => {

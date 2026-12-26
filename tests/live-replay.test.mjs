@@ -64,8 +64,8 @@ test('six real matches make every post they should, each once and on time', asyn
   assert.equal(goals.length, 17)
   assert.equal(count('V2_HALF_TIME'), 6)
   assert.deepEqual(posts.filter((p) => p.card === 'V2_RED_CARD').map((p) => p.data.player.name), ['أحمد شريف'])
-  assert.deepEqual(posts.filter((p) => p.card === 'V2_LINEUP').map((p) => p.data.club), ['ZAM'])
-  assert.equal(posts.length, 31)
+  assert.deepEqual(posts.filter((p) => p.card === 'V2_LINEUP').map((p) => p.data.club), ['ZAM', 'TLG'])
+  assert.equal(posts.length, 32)
   assert.equal(new Set(posts.map((p) => p.id)).size, posts.length)
   assert.deepEqual(Object.fromEntries(results.map((p) => [`${p.data.home}-${p.data.away}`, [p.data.homeScore, p.data.awayScore]])), FINAL)
   for (const p of results) {

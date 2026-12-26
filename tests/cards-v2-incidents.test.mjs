@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  halfTimeCaption, halfTimeCard, incidentCancelledCaption, lineupCaption, lineupCard, penaltyMissCaption, penaltyMissCard, redCaption, redCard,
+  halfTimeCaption, halfTimeCard, halfTimeCorrectedCaption, incidentCancelledCaption, lineupBothCaption, lineupBothCard, lineupCaption, lineupCard, penaltyMissCaption, penaltyMissCard, redCaption, redCard,
 } from '../build/author/cards-v2-incidents.mjs'
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 import { lintCaption } from '../build/lint-copy.mjs'
@@ -73,20 +73,33 @@ test('a line-up uses our own spelling of a name we know', () => {
   assert.equal(c.data.lines[1][0].name, 'عُدي الدبّاغ')
 })
 
-// Five names share the width of the pitch; twelve letters ran off its edge when rendered.
-test('a long name on a five-man line is cut to the last name', () => {
-  const five = { formation: '5-4-1', lines: [men('أحمد الشناوي'), men('محمد الدسوقي', 'علي جمال', 'محمد رجب', 'هشام حافظ', 'أحمد سامي'), men('أ ب', 'ج د', 'ه و', 'ز ح'), men('أحمد شريف')] }
-  assert.deepEqual(lineupCard({ fixture, side: 'home', lineup: five, players: [] }).data.lines[2].map((p) => p.name), ['الدسوقي', 'علي جمال', 'محمد رجب', 'هشام حافظ', 'أحمد سامي'])
+test('the poster gets the numbers, the captain, the photos and the bench', () => {
+  const full = { ...lineup, lines: lineup.lines.map((l) => l.map((p) => (p.name === 'عدي الدباغ' ? { ...p, number: 98, captain: true } : p))), subs: men('محمد عواد') }
+  const { data } = lineupCard({ fixture, side: 'home', lineup: full, players: [{ ...player, name: 'عدي الدباغ', photoUrl: 'https://x/players/17.jpg', sel: 13 }], recentStars: ['أحمد شريف'] })
+  const him = data.lines.flat().find((p) => p.name === 'عدي الدباغ')
+  assert.deepEqual([him.number, him.captain, him.photo, him.sel], [98, true, 'https://x/players/17.jpg', 13])
+  assert.deepEqual([data.subs.map((p) => p.name), data.opponent, data.recentStars], [['محمد عواد'], 'TLG', ['أحمد شريف']])
+})
+
+test('one card for both clubs names all twenty-two, keeper first', () => {
+  const c = lineupBothCard({ fixture, lineups: { home: lineup, away: { ...lineup, lines: [men('عمر رضوان'), ...lineup.lines.slice(1)] } }, players: [] })
+  assert.equal(c.card, 'V2_LINEUP_BOTH')
+  assert.deepEqual([c.data.home.men.length, c.data.away.men.length], [11, 11])
+  assert.deepEqual([c.data.home.men[0].name, c.data.away.men[0].name], ['مهدي سليمان', 'عمر رضوان'])
+  has(c, ['عمر رضوان', 'الزمالك', 'طلائع الجيش', '8:00 PM'])
 })
 
 /* ── captions ── */
 
+const HOUR_BEFORE = Date.parse(fixture.kickoffAt) - 57 * 60_000
 const captions = {
   red: redCaption({ fixture, incident: red(), player, ...score }),
   secondYellow: redCaption({ fixture, incident: red({ kind: 'secondYellow' }), player, ...score }),
   miss: penaltyMissCaption({ fixture, incident: miss, player: null, ...score }),
   half: halfTimeCaption({ fixture, ...score }),
-  lineup: lineupCaption({ fixture, side: 'home' }),
+  halfCorrected: halfTimeCorrectedCaption({ fixture, ...score }),
+  lineup: lineupCaption({ fixture, side: 'home', now: HOUR_BEFORE }),
+  lineupBoth: lineupBothCaption({ fixture, now: HOUR_BEFORE }),
   cancelled: incidentCancelledCaption({ fixture, ...score }),
 }
 
@@ -103,6 +116,20 @@ test('the captions carry the names, the minute and the score', () => {
   assert.match(captions.red, /39/)
   assert.match(captions.red, /الزمالك 1 - 0 طلائع الجيش/)
   assert.match(captions.secondYellow, /الإنذار التاني/)
-  assert.match(captions.miss, /اشرف بنشرقي/)
-  assert.match(captions.lineup, /8:00 PM/)
+})
+
+// The card carries the rest (owner, 2026-12-26).
+test('a missed penalty, half time and a line-up are one short announcement', () => {
+  assert.equal(captions.miss, 'ضربة جزاء ضايعة للزمالك ❌')
+  assert.equal(captions.half, 'الشوط الأول خلص ⏱️')
+  assert.equal(captions.lineup, 'تشكيل الزمالك قدام طلائع الجيش 📋\nالماتش بعد ساعة ⏰')
+  assert.equal(captions.lineupBoth, 'تشكيل الزمالك وطلائع الجيش 📋\nالماتش بعد ساعة ⏰')
+})
+
+test('a line-up that comes late says the time, not «in an hour»', () => {
+  assert.match(lineupCaption({ fixture, side: 'home', now: Date.parse(fixture.kickoffAt) - 20 * 60_000 }), /الماتش الساعة \u200E8:00 PM/)
+})
+
+test('a corrected half-time caption carries the right score, because the picture cannot', () => {
+  assert.match(captions.halfCorrected, /الزمالك 1 - 0 طلائع الجيش/)
 })

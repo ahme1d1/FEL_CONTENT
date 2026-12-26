@@ -613,7 +613,7 @@ test('a two-week break never posts the same card twice', () => {
   for (const kind of once) assert.ok(off.filter((p) => p.kind === kind).length <= 1, `${kind} ran twice`)
 })
 
-test('the deadline eve carries six posts, continuing the break’s count', () => {
+test('the deadline eve carries five posts, continuing the break’s count', () => {
   const window = contentWindow({
     gameweek: 12,
     fixtures: [fx('AHL', 'ZAM', '2026-12-22T15:00:00.000Z')],
@@ -624,5 +624,21 @@ test('the deadline eve carries six posts, continuing the break’s count', () =>
   assert.equal(eve.offOrdinal, lastOff.offOrdinal + 1)
   const slots = CALENDAR.days.middle.map((e) => e.slot)
   // The quiz runs once per break, on its first day, never on the eve (owner call 2026-12-17).
-  assert.deepEqual(slots, ['12:00', '13:00', '14:00', '16:00', '20:00', '21:00'])
+  assert.deepEqual(slots, ['12:00', '13:00', '16:00', '20:00', '21:00'])
+})
+
+/* ── a new look replaces what is already queued ── */
+
+// The deadline card says the same thing before and after a redesign. Compared on its data alone it was
+// kept, and the old picture would have gone out beside the new ones (2026-12-27).
+test('a post drawn in an older design counts as changed, even when it says the same', () => {
+  const window = contentWindow({ gameweek: 13, fixtures: [fx('PYR', 'ZAM', '2026-12-27T18:00:00.000Z')], previousFixtures: [] })
+  const { posts: fresh } = planPosts({ window, data: { fixtures: window.days.flatMap((d) => d.fixtures) }, authoredAt: '2026-12-27T09:00:00Z' })
+  const deadline = fresh.find((p) => p.kind === 'deadline' && p.platform === 'facebook')
+  const { design, ...old } = deadline.source
+  assert.ok(design)
+  const queued = { ...deadline, source: old, media: { sha256: 'old' } }
+  const { posts, drifted } = mergePosts({ existing: [queued], fresh, refresh: true })
+  assert.deepEqual(drifted, [deadline.id])
+  assert.equal(posts.find((p) => p.id === deadline.id).media, null)
 })

@@ -7,10 +7,9 @@
 
 import { fullTimeId } from './detect.mjs'
 
-/** The clubs whose line-ups get a card (owner, 2026-12-23): the three most followed. */
+/** The three most followed clubs. They, and whoever plays them, get a line-up card each; any other match gets one for both. */
 export const LINEUP_CLUBS = new Set(['AHL', 'ZAM', 'PYR'])
 
-const LEAD_MS = 15 * 60_000
 /**
  * Line-ups come out about an hour before kickoff. The watcher logs the minute FilGoal first shows each
  * one; correct this from those.
@@ -25,14 +24,12 @@ const FOLLOW_UP_MS = 10 * 60_000
 
 const fullTimeRecord = (fixture, ledger) => ledger.findLast((r) => r.id === fullTimeId(fixture.gw, fixture)) ?? null
 
-const leadOf = ({ home, away }) => (LINEUP_CLUBS.has(home) || LINEUP_CLUBS.has(away) ? LINEUP_LEAD_MS : LEAD_MS)
-
 /** @param {{followUp?: boolean}} input `followUp` keeps a match ten minutes past its result card */
 export function matchesToWatch({ fixtures, ledger, now, followUp = false }) {
   return fixtures.filter((f) => {
     if (f.status === 'POSTPONED') return false
     const sinceKickoff = now - Date.parse(f.kickoffAt)
-    if (sinceKickoff < -leadOf(f) || sinceKickoff > GIVE_UP_MS) return false
+    if (sinceKickoff < -LINEUP_LEAD_MS || sinceKickoff > GIVE_UP_MS) return false
     const result = fullTimeRecord(f, ledger)
     return result === null || (followUp && now - Date.parse(result.ts) <= FOLLOW_UP_MS)
   })

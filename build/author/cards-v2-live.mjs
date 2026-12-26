@@ -21,7 +21,6 @@ const ASSIST_POINTS = 3
 /** Room for a name on a full-time row, beside its minute. Measured by rendering the card. */
 const ROW_NAME = { maxChars: 18 }
 
-const CAPTION_KIND = { goal: 'liveGoal', penalty: 'livePenalty', own: 'liveOwnGoal' }
 const ROW_NOTE = { goal: '', penalty: 'جزاء', own: 'عكسي' }
 
 /** «للأهلي», «لأسيوط»: the preposition merges with «ال» and only with it. */
@@ -141,16 +140,23 @@ const goalVars = ({ fixture, goal, player, homeScore, awayScore }) => ({
   score: scoreLine(fixture, { homeScore, awayScore }),
 })
 
-export const goalCaption = (input) => {
-  const kind = input.assist ? 'liveGoalAssist' : CAPTION_KIND[input.goal.kind]
-  const vars = input.assist ? { ...goalVars(input), assist: assistName(input) } : goalVars(input)
-  return caption(kind, input.fixture, input.homeScore + input.awayScore, vars)
+/** What the goal did to the match, which the card does not say: it levelled it, or took the lead back. */
+function effectOf({ goal, homeScore, awayScore }) {
+  const [mine, theirs] = goal.side === 'home' ? [homeScore, awayScore] : [awayScore, homeScore]
+  if (mine === theirs) return 'التعادل '
+  return theirs > 0 && mine === theirs + 1 ? 'التقدم ' : ''
 }
+
+/** One shout. The card has the scorer, the minute, the assist and the score (owner, 2026-12-26). */
+export const goalCaption = (input) =>
+  caption(input.goal.kind === 'own' ? 'liveOwnGoal' : 'liveGoal', input.fixture, 0, { ...goalVars(input), what: effectOf(input) })
 
 export const correctedCaption = (input) => caption('goalCorrected', input.fixture, 0, goalVars(input))
 
 export const cancelledCaption = ({ fixture, ...score }) =>
   caption('goalCancelled', fixture, 0, { score: scoreLine(fixture, score) })
 
-export const fullTimeCaption = ({ fixture, match }) =>
-  caption('fullTime', fixture, match.homeScore + match.awayScore, { score: scoreLine(fixture, match) })
+export const fullTimeCaption = () => captionFor({ kind: 'fullTime', platform: 'facebook', gameweek: 0, dayIndex: 0, vars: {} })
+
+/** For a result card already up: the picture cannot change, so these words carry the right score. */
+export const fullTimeCorrectedCaption = ({ fixture, match }) => caption('fullTimeCorrected', fixture, 0, { score: scoreLine(fixture, match) })

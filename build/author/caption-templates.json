@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "_source": "Modelled on the page's OWN published captions, read back from the Graph API on 2026-09-02 — not from a style guide. The last ten posts (30 Aug – 1 Sep) are the reference: «مباريات النهاردة ⚽ / كابتنك لعب ولا لسه؟ 🔥», «ترتيب الدوري بعد جولتين 🏆», «الأسعار اللي طلعت ونزلت الأسبوع ده 💰». One or two lines, one emoji at the end of a line, plain and conversational.",
   "_whatChanged": "v1 was abstract («يوم كامل كورة قدامك») and v2 was closer but still stiff («باب الجولة الرابعة فتح», «شوف ناديك واقف فين», «قولنا رأيك»), all rejected. The tell is padding: facebook.minEmoji was 2, which forced a second line onto captions the page writes as one. That floor is now 1.",
   "_retired": "👇 and ownership percentages both appear in the page's AUGUST posts and in NONE from 30 Aug onward. They were dropped deliberately; the linter keeps 👇 banned and no template quotes a percentage.",
@@ -8,17 +8,7 @@
   "kinds": {
     "liveGoal": {
       "facebook": [
-        "جوووول {forClub} ⚽\n{scorer} في الدقيقة {minute}\n{score}"
-      ]
-    },
-    "liveGoalAssist": {
-      "facebook": [
-        "جوووول {forClub} ⚽\n{scorer} في الدقيقة {minute}\nأسيست {assist}\n{score}"
-      ]
-    },
-    "livePenalty": {
-      "facebook": [
-        "جوووول {forClub} من ضربة جزاء ⚽\n{scorer} في الدقيقة {minute}\n{score}"
+        "جوووووول {what}{forClub} ⚽🔥"
       ]
     },
     "liveOwnGoal": {
@@ -28,12 +18,27 @@
     },
     "fullTime": {
       "facebook": [
-        "الماتش خلص ✅\n{score}\nالنقاط الإضافية بعد شوية ⏰"
+        "الماتش خلص ✅\nالنقاط الإضافية بعد شوية ⏰"
       ]
     },
     "bonus": {
       "facebook": [
         "النقاط الإضافية نزلت ✅\nادخل شوف فريقك جاب كام نقطة 👀"
+      ]
+    },
+    "fullTimeCorrected": {
+      "facebook": [
+        "تصحيح: الماتش خلص ✅\n{score}"
+      ]
+    },
+    "halfTimeCorrected": {
+      "facebook": [
+        "تصحيح: الشوط الأول خلص ⏱️\n{score}"
+      ]
+    },
+    "lineupBoth": {
+      "facebook": [
+        "تشكيل {home} و{away} 📋\n{when} ⏰"
       ]
     },
     "goalCancelled": {
@@ -59,18 +64,17 @@
     },
     "livePenaltyMiss": {
       "facebook": [
-        "ضربة جزاء ضايعة {forClub} ❌\n{player} في الدقيقة {minute}\n{score}",
-        "{player} ضيّع ضربة جزاء {forClub} ❌\nالدقيقة {minute}\n{score}"
+        "ضربة جزاء ضايعة {forClub} ❌"
       ]
     },
     "halfTime": {
       "facebook": [
-        "الشوط الأول خلص ⏱️\n{score}"
+        "الشوط الأول خلص ⏱️"
       ]
     },
     "lineup": {
       "facebook": [
-        "تشكيل {club} الرسمي قدام {opponent} 📋\nالماتش {time} ⏰"
+        "تشكيل {club} قدام {opponent} 📋\n{when} ⏰"
       ]
     },
     "incidentCancelled": {
@@ -80,8 +84,7 @@
     },
     "preview": {
       "facebook": [
-        "{home} ولا {away}؟ 🔥\nالماتش {time}، اكتب توقعك في الكومنتات 👀",
-        "ماتش النهارده: {home} و{away} ⚽\nهتخلص كام؟ اكتب توقعك 👀"
+        "ماتش النهارده: {home} و{away} 🔥\n{fact}اكتب توقعك في الكومنتات 👀"
       ]
     },
     "deadlineStory": {
@@ -91,8 +94,7 @@
     },
     "buildUp": {
       "facebook": [
-        "جهّز فريقك لـ{gw} ⚽\nالديدلاين {deadline} ⏰\n{app}",
-        "{gw} قربت ⏰\nجهّز فريقك على التطبيق ⚽\n{app}"
+        "{gw} بتبدأ النهارده ⚽\nلسه قدامك وقت تعمل فريقك وتلعب معانا ✅\n{app}"
       ],
       "instagram": [
         "جهّز فريقك لـ{gw} ⚽\nالديدلاين {deadline} ⏰",
@@ -105,9 +107,7 @@
     },
     "matchday": {
       "facebook": [
-        "مباريات النهاردة ⚽\nكابتنك لعب ولا لسه؟ 🔥",
-        "{matches} النهاردة ⚽\nمين عندك هيلعب ؟",
-        "مستني ايه من ماتشات النهاردة؟ ⚽"
+        "ماتشات النهارده ⚽\n{dayLine} ⏰"
       ],
       "instagram": [
         "مباريات النهاردة ⚽\nكابتنك لعب ولا لسه؟ 🔥",
@@ -122,8 +122,7 @@
     },
     "matchdayFinal": {
       "facebook": [
-        "آخر يوم في {gw} ⚽\nعندك مين من {these}؟ 👀",
-        "آخر يوم في الجولة ⚽"
+        "ماتشات النهارده ⚽\nآخر يوم في الجولة 👋"
       ],
       "instagram": [
         "آخر يوم في {gw} ⚽\nعندك مين من {these}؟ 👀",
@@ -136,8 +135,7 @@
     },
     "results": {
       "facebook": [
-        "اليوم خلص ✅\nفاضل {remaining} في الجولة ⚽",
-        "نتائج مباريات اليوم ⚽"
+        "نتايج ماتشات النهارده ✅\nلسه فاضل {remaining} في الجولة ⚽"
       ],
       "instagram": [
         "اليوم خلص ✅\nفاضل {remaining} في الجولة ⚽",
@@ -150,8 +148,7 @@
     },
     "resultsFinal": {
       "facebook": [
-        "آخر يوم في الجولة خلص ✅\nالنقاط الإضافية بعد شوية ⚽",
-        "{gw} خلصت ✅\nبكرة نعرف الترتيب 🏆"
+        "الجولة خلصت ✅\nبعد شوية نعرف مين كسب التيشيرت 👕"
       ],
       "instagram": [
         "آخر يوم في الجولة خلص ✅\nالنقاط الإضافية بعد شوية ⚽",
@@ -164,8 +161,7 @@
     },
     "deadline": {
       "facebook": [
-        "اتأكد من فريقك، الديدلاين {deadline} ⏰",
-        "الديدلاين كمان {untilDeadline} ⏰"
+        "فاضل {untilDeadline} على الديدلاين ⏰\nراجع فريقك وكابتنك قبل ما التبديلات تقفل ✅"
       ],
       "instagram": [
         "اتأكد من فريقك، الديدلاين {deadline} ⏰",
@@ -178,8 +174,7 @@
     },
     "question": {
       "facebook": [
-        "مين كابتن فريقك في {gw}؟ 👀",
-        "كابتنك مين الجولة دي؟ 🤔"
+        "اختار كابتن {gw} 🔥\nاكتب اسمه في الكومنتات 👀"
       ],
       "instagram": [
         "مين كابتن فريقك في {gw}؟ 👀",
@@ -192,8 +187,7 @@
     },
     "leagueTable": {
       "facebook": [
-        "ترتيب الدوري بعد {rounds} 🏆",
-        "الترتيب اتغير بعد الجولة اللي فاتت 📊"
+        "ترتيب الدوري بعد ماتشات النهارده 📊"
       ],
       "instagram": [
         "ترتيب الدوري بعد {rounds} 🏆",
@@ -206,8 +200,7 @@
     },
     "priceChanges": {
       "facebook": [
-        "الأسعار اللي طلعت ونزلت الأسبوع ده 💰",
-        "الأسعار اتحركت 💰\nراجع فريقك قبل {deadline} ⏰"
+        "أسعار اللاعيبة اتغيرت الأسبوع ده 💰"
       ],
       "instagram": [
         "الأسعار اللي طلعت ونزلت الأسبوع ده 💰",
@@ -220,8 +213,7 @@
     },
     "podium": {
       "facebook": [
-        "أعلى 3 مديرين في {gw} 🏅",
-        "التلاتة اللي كسبوا {gw} 🏅"
+        "أعلى 3 مدربين في الجولة 🏅"
       ],
       "instagram": [
         "أعلى 3 مديرين في {gw} 🏅",
@@ -234,8 +226,7 @@
     },
     "winner": {
       "facebook": [
-        "مبروك يا {winner} 🏆\nكلّمنا في الرسايل عشان التيشيرت 👕",
-        "اكسب الجولة وخد تيشيرت ناديك 👕\nمبروك يا {winner} 🏆"
+        "ألف مبروك {winner} 🏆\nكلّمنا في الرسايل عشان نبعتلك التيشيرت 👕"
       ],
       "instagram": [
         "مبروك يا {winner} 🏆\nكلّمنا في الرسايل عشان التيشيرت 👕",
@@ -248,8 +239,7 @@
     },
     "playerOfRound": {
       "facebook": [
-        "أعلى نقط في {gw} ⚡\nكان عندك؟ 👀",
-        "ده لاعب الجولة ⚡\nعندك ولا فاتك؟ 👀"
+        "نجم الجولة ⚡\nلو ما كانش معاك، خد بالك منه الجولة الجاية 👀"
       ],
       "instagram": [
         "أعلى نقط في {gw} ⚡\nكان عندك؟ 👀",
@@ -262,8 +252,7 @@
     },
     "teamOfWeek": {
       "facebook": [
-        "فريق {gw} 🔥\nعندك كام منهم؟ 👀",
-        "أحسن 11 في الجولة 🔥\nعندك كام؟ 👀"
+        "تشكيلة الجولة 🔥"
       ],
       "instagram": [
         "فريق {gw} 🔥\nعندك كام منهم؟ 👀",
@@ -276,8 +265,7 @@
     },
     "topPlayers": {
       "facebook": [
-        "أعلى لاعيبة جابوا نقط في {gw} 🔥\nعندك حد منهم في فريقك؟ 👀",
-        "دول أعلى نقط في الجولة 🔥\nعندك حد فيهم؟ 👀"
+        "أكتر 5 لاعيبة جابوا نقط في الجولة ⚡\nبص عليهم قبل ما تعمل تبديلاتك 👀"
       ],
       "instagram": [
         "أعلى لاعيبة جابوا نقط في {gw} 🔥\nعندك حد منهم؟ 👀",
@@ -290,107 +278,96 @@
     },
     "priceDay": {
       "facebook": [
-        "مين سعره طلع ومين نزل النهارده 💰",
-        "الأسعار اتحركت النهارده 💰\nراجع فريقك قبل {deadline} ⏰"
+        "أسعار اللاعيبة اتغيرت النهارده 💰"
       ]
     },
     "injuries": {
       "facebook": [
-        "غيابات قبل {gw} 🚑\nراجع فريقك قبل {deadline} ⏰",
-        "اللاعيبة دول مش جاهزين 🚑\nشيّك على فريقك قبل الديدلاين ⏰"
+        "غيابات {gw} 🚑\nلو معاك حد منهم، غيّره قبل الديدلاين ⏰"
       ]
     },
     "roundNumbers": {
       "facebook": [
-        "الجولة اللي فاتت في أرقام 📊",
-        "أرقام الجولة اللي فاتت 📊"
+        "دي الجولة كلها في أرقام 📊"
       ]
     },
     "assistLeaders": {
       "facebook": [
-        "ملوك الأسيست بعد {rounds} 🎯",
-        "أكتر لاعيبة عملوا أسيست في الدوري الموسم ده 🎯"
+        "أكتر لاعيبة عملوا أسيست في الدوري 🎯\nكل أسيست بـ 3 نقط في فريقك ⚡"
       ]
     },
     "goalLeaders": {
       "facebook": [
-        "هدافين الدوري بعد {rounds} ⚽",
-        "أكتر لاعيبة جابوا أهداف الموسم ده ⚽"
+        "هدافين الدوري ⚽\nكل جول لمهاجم بـ 4 نقط في فريقك ⚡"
       ]
     },
     "cleanSheetLeaders": {
       "facebook": [
-        "ملوك الشباك النضيفة بعد {rounds} 🧤",
-        "أكتر لاعيبة حافظوا على شباك نضيفة الموسم ده 🧤"
+        "أكتر لاعيبة حافظوا على شباك نضيفة 🧤"
       ]
     },
     "differentials": {
       "facebook": [
-        "لاعيبة متوسط نقطهم عالي ومحدش واخد باله منهم 👀\nهتجيب حد فيهم؟ 🤔",
-        "متوسط نقط عالي ونسبة اختيار قليلة 💎\nمين فيهم هتجيبه؟ 🤔"
+        "لاعيبة نقطهم عالية ومحدش واخدهم 💎"
       ]
     },
     "mostSelected": {
       "facebook": [
-        "أكتر لاعيبة المدربين اختاروهم قبل {gw} 📈\nعندك كام واحد منهم؟ 👀",
-        "الكل معاهم قبل {gw} 📈\nوانت معاك مين فيهم؟ 👀"
+        "أكتر لاعيبة المدربين اختاروهم 📈"
       ]
     },
     "bestPicks": {
       "facebook": [
-        "الأقوى في كل مركز قبل {gw} 🔥",
-        "أحسن لاعب في كل مركز على حسب متوسط النقط 🔥"
+        "أقوى لاعب في كل مركز 🔥\nلو محتار تجيب مين، ابدأ من هنا ⚽"
       ]
     },
     "difficulty": {
       "facebook": [
-        "مين ماتشه سهل في {gw}؟ 🗓️",
-        "صعوبة ماتشات {gw} 🗓️\nخطط تبديلاتك قبل {deadline} ⏰"
+        "أسهل وأصعب ماتشات {gw} 🗓️\nاختار لاعيبتك من اللي ماتشاتهم سهلة ⚽"
       ]
     },
     "quiz": {
       "facebook": [
-        "فزورة النهارده 🧩\nمين اللاعب ده؟ اكتب اسمه في الكومنتات 👀",
-        "4 معلومات عن لاعب واحد 🧩\nعرفته؟ اكتب اسمه في الكومنتات 👀"
+        "فزورة النهارده 🧩\nاللي عارفه يكتب اسمه في الكومنتات 👀"
       ]
     },
     "quizAnswer": {
       "facebook": [
-        "إجابة فزورة النهارده ✅\nعرفته؟ 👀",
-        "ده كان اللاعب ✅\nكام واحد عرفه؟ 👀"
+        "إجابة فزورة النهارده ✅"
       ]
     },
     "compare": {
       "facebook": [
-        "مين هتختار؟ 🤔\nقولنا في الكومنتات 👀",
-        "{gw} قربت ⏰\nمين فيهم هتحطه في فريقك؟ 🤔"
+        "اتنين لاعيبة، وانت تختار واحد 🤔\nاكتب اسمه في الكومنتات 👀"
       ]
     },
     "joinApp": {
       "facebook": [
-        "العب فانتازي الدوري المصري معانا ⚽\n{app}",
-        "جهّز فريقك لـ{gw} ⚽\n{app}"
+        "اعمل فريقك والعب معانا ⚽\n{app}"
       ]
     },
     "leaderboard": {
       "facebook": [
-        "أعلى 5 في الترتيب العام بعد {rounds} 🏆",
-        "الترتيب العام بعد {rounds} 🏆"
+        "أعلى 5 في الترتيب العام 🏆\nلسه فاضل {roundsLeft} في المرحلة الأولى، يعني لسه قدامك فرصة 💪"
       ]
     },
     "predict": {
       "facebook": [
-        "توقع نتيجة الماتش ده ⚽\nاكتب توقعك في الكومنتات 👀",
-        "هتخلص كام؟ ⚽\nاكتب توقعك في الكومنتات 👀"
+        "{home} و{away} ⚽\nاكتب توقعك في الكومنتات 👀"
       ]
     },
     "goldenMatch": {
       "facebook": [
-        "ماتش الجولة الذهبي 🌟\nاكتب رقمه في الكومنتات 👀",
-        "مين أقوى ماتش في {gw}؟ 🌟"
+        "أقوى 3 ماتشات في {gw} 🔥\nاكتب رقم الماتش اللي مستنيه في الكومنتات 👀"
+      ]
+    },
+    "clubAbsent": {
+      "facebook": [
+        "غيابات {club} قدام {against} 🚑\nلو معاك حد منهم، غيّره قبل الديدلاين ⏰"
       ]
     }
   },
   "needsHuman": {},
-  "_winner": "The prize caption NAMES the winner — «مبروك يا مراد 🏆 / كلّمنا في الرسايل عشان التيشيرت 👕», read off the page on 2026-09-02. It is the one exception to the settle-day rule that a caption names nobody: congratulating an unnamed person is not a congratulation, and the name is why anyone opens the post."
+  "_winner": "The prize caption NAMES the winner — «مبروك يا مراد 🏆 / كلّمنا في الرسايل عشان التيشيرت 👕», read off the page on 2026-09-02. It is the one exception to the settle-day rule that a caption names nobody: congratulating an unnamed person is not a congratulation, and the name is why anyone opens the post.",
+  "_register": "Owner, 2026-12-26: line one says what the post is, line two adds a fact or a next step, and there is no line two when there is neither. Statements, not questions; no jokes or wishes. Match posts are one short announcement. Facebook has one wording a kind, the owner's own; TikTok keeps its older ones."
 }
