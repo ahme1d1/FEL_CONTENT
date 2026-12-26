@@ -125,6 +125,14 @@ jobs:
           LIVE_POSTS: ${{ vars.LIVE_POSTS }}
         run: node live/tick.mjs
 
+      # The same, for the bonus card about an hour after a result. AFTER_MATCH_POSTS is its own switch.
+      - name: Start the bonus post
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AFTER_MATCH_POSTS: ${{ vars.AFTER_MATCH_POSTS }}
+        run: node live/after-match-tick.mjs
+
       # author.yml asks GitHub for an hourly run and gets about eight a day, and a card that must be
       # drawn within hours of its slot is lost when the morning is skipped. After the watcher step, so
       # a match always comes first.

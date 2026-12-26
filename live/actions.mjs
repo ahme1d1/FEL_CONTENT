@@ -31,7 +31,7 @@ const INCIDENTS = {
 }
 
 /** Draw, claim, save the claim, post, record. The order is the duplicate protection. */
-async function putUp({ id, source, caption, details, fixture, deps, alert }) {
+export async function putUp({ id, source, caption, details, fixture, deps, alert }) {
   const { ledger, render, publish, clock, log } = deps
   let image
   try {

@@ -108,3 +108,20 @@ export function clock(time, size, style = '') {
   const [digits, half = ''] = String(time).replace(/[\u200e\u200f]/g, '').split(' ')
   return `<span dir="ltr" style="display:inline-flex;align-items:baseline;gap:${Math.round(size * 0.12)}px;font-family:${DISPLAY};line-height:1;white-space:nowrap;${style}"><span style="font-size:${size}px">${esc(digits)}</span><span style="font-size:${Math.round(size * 0.5)}px">${esc(half)}</span></span>`
 }
+
+/**
+ * A man placed by hand at `width`, for the cards where he stands on his club's colour. With no cut-out his
+ * club's shirt hangs in the same place: a card never has a hole in it, and never a face that is not his.
+ */
+export function placed(ctx, p, width, style) {
+  const src = p.photo ? ctx.cutout(p.photo) : null
+  const height = Math.round(width * PHOTO)
+  if (src) return `<img src="${esc(src)}" alt="" style="position:absolute;width:${width}px;height:${height}px;${style}">`
+  const k = clubKit(p.club)
+  // White on a coloured ground, or it would melt into the club's own cloth.
+  // A white shirt keeps its two lines and turns a shade darker than the white it stands on.
+  const own = k.pattern === 'hoops' ? { ...k, ground: '#D5D9DF' } : plain(k)
+  const cloth = k.ink === '#FFFFFF' ? { ...k, ground: '#FFFFFF', trim: k.ground, pattern: 'plain' } : own
+  const w = Math.round(width * 0.78)
+  return `<div style="position:absolute;width:${width}px;height:${height}px;display:flex;align-items:center;justify-content:center;${style}"><div style="position:relative;width:${w}px">${printedShirt(cloth, { width: w })}<div style="position:absolute;left:50%;top:34%;transform:translateX(-50%)">${crest(ctx, p.club, Math.round(w * 0.4))}</div></div></div>`
+}

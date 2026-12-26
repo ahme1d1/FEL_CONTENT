@@ -1,0 +1,96 @@
+# Posts the bonus card of a finished match, about an hour after its result (live/after-match.mjs).
+#
+# STARTED BY publish.yml's five-minute tick once a match's stats have been looked at twice, never by a
+# cron of its own. ITS OWN CONCURRENCY GROUP, so it can never hold up or stop the goal posts.
+name: Bonus
+# live/tick-plan.mjs reads the mode back from this name.
+run-name: Bonus ${{ inputs.dry_run && 'dry' || 'on' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Draw the cards, but post nothing'
+        type: boolean
+        default: true
+
+concurrency:
+  group: after-match
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bonus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Two minutes of browser install are wasted when there is nothing to post.
+      - name: Is a match ready?
+        id: on
+        run: |
+          set -euo pipefail
+          MATCHES=$(node live/after-match.mjs --due)
+          echo "${MATCHES:-No match is ready.}"
+          if [ -n "$MATCHES" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+
+      # Only for its pinned Playwright version, the same way author.yml does it.
+      - name: Check out FEL_WEBSITE
+        if: steps.on.outputs.yes == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ahme1d1/FEL_WEBSITE
+          ssh-key: ${{ secrets.FEL_WEBSITE_SSH_KEY }}
+          path: FEL_WEBSITE
+
+      # Bounded, because a stuck install looks like a working watcher: past this the run fails, says
+      # so, and the next tick starts another.
+      - name: Install the browser
+        if: steps.on.outputs.yes == 'true'
+        timeout-minutes: 8
+        run: live/install-browser.sh FEL_WEBSITE
+
+      - name: Draw, and post nothing
+        if: steps.on.outputs.yes == 'true' && inputs.dry_run
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+        run: node live/after-match.mjs --dry-run --out "$RUNNER_TEMP/bonus-cards"
+
+      - name: Post
+        if: steps.on.outputs.yes == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          # The token goes in on stdin so it never lands in a command line or a log.
+          printf '%s' "$FB_PAGE_TOKEN" | node live/after-match.mjs --state-dir "$RUNNER_TEMP/live-state"
+
+      - name: Keep the cards a dry run drew
+        if: always() && steps.on.outputs.yes == 'true' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: bonus-cards
+          path: ${{ runner.temp }}/bonus-cards
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Last, so it sees every step above. The next tick tries again by itself.
+      - name: Say so if this run failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n%s\n' "FEL bonus: the job stopped with an error. It is tried again within five minutes." "$RUN_URL" | node publish/notify.mjs

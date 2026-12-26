@@ -2,11 +2,9 @@
 
 import { DISPLAY, HEM, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, pair, plain } from '../kits.mjs'
-import { crest, ltr, print } from './parts.mjs'
+import { crest, ltr, placed, print } from './parts.mjs'
 const INK = '#17181C'
-const RATIO = 600 / 576
 const plus = (n, size, style = '') => ltr(`+${esc(n)}`, `font-family:${DISPLAY};font-size:${size}px;line-height:.84;${style}`)
-const man = (ctx, p, w, style) => { const src = ctx.cutout(p.photo); return src ? `<img src="${esc(src)}" alt="" style="position:absolute;width:${w}px;height:${Math.round(w * RATIO)}px;${style}">` : '' }
 
 /** Each man in his side's colours; the same club twice in a row takes its darker shade, so the men stay apart. */
 function dressed(d) {
@@ -36,7 +34,7 @@ export function bonusColumns(d, ctx) {
     const x = right
     right += w
     const face = Math.round(Math.min(w * 1.16, 470))
-    return `<div style="position:absolute;top:${from}px;bottom:${HEM}px;right:${x}px;width:${w}px;background:${p.ground};color:${p.k.ink};overflow:hidden"><div style="text-align:center;padding-top:44px">${plus(p.bonus, men.length > 3 ? 190 : [268, 224, 200][i], `color:${p.k.pop}`)}</div>${man(ctx, p, face, `left:50%;margin-left:${-face / 2}px;bottom:${label - 4}px`)}<div style="position:absolute;inset-inline:0;bottom:0;height:${label}px;background:${INK};color:#fff;padding:26px 14px 0;text-align:center">${print(p.name, i ? 58 : 66)}</div></div>`
+    return `<div style="position:absolute;top:${from}px;bottom:${HEM}px;right:${x}px;width:${w}px;background:${p.ground};color:${p.k.ink};overflow:hidden"><div style="text-align:center;padding-top:44px">${plus(p.bonus, men.length > 3 ? 190 : [268, 224, 200][i], `color:${p.k.pop}`)}</div>${placed(ctx, p, face, `left:50%;margin-left:${-face / 2}px;bottom:${label - 4}px`)}<div style="position:absolute;inset-inline:0;bottom:0;height:${label}px;background:${INK};color:#fff;padding:26px 14px 0;text-align:center">${print(p.name, i ? 58 : 66)}</div></div>`
   })
   return shirtCard({ kit: NIGHT, label: d.label, top: 128, body: head(d, ctx), under: cols.join('') })
 }

@@ -2,20 +2,15 @@
 
 import { DISPLAY, HEM, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, clubKit, plain } from '../kits.mjs'
-import { crest, print } from './parts.mjs'
+import { crest, placed, print } from './parts.mjs'
 
 const WORD = { INJURED: 'مصاب', SUSPENDED: 'موقوف', DOUBTFUL: 'مشكوك فيه' }
 const STAMP = { INJURED: ['#FFFFFF', '#C4142B'], SUSPENDED: ['#111216', '#FFFFFF'], DOUBTFUL: ['#FFC93C', '#17181C'] }
 const FLOOR = 1350 - HEM
 /** The app's photos are 192px wide: past this they look soft. */
 const PHOTO_MAX = 540
-const PHOTO_RATIO = 600 / 576
 
-const cut = (ctx, p, width, style) => {
-  const src = ctx.cutout(p.photo ?? '')
-  const w = Math.min(width, PHOTO_MAX)
-  return src ? `<img src="${esc(src)}" alt="" style="position:absolute;width:${w}px;height:${Math.round(w * PHOTO_RATIO)}px;${style}">` : ''
-}
+const cut = (ctx, p, width, style) => placed(ctx, p, Math.min(width, PHOTO_MAX), style)
 /** On a white shirt the white stamp would vanish, so there the injured one turns red. */
 const stamp = (p, size, style = '') => {
   const isOnWhite = clubKit(p.club).pattern === 'hoops'

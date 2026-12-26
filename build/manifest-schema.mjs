@@ -58,7 +58,7 @@ export const STRATEGIES = {
   'tiktok-direct': { platform: 'tiktok', media: 'any', mimes: [...IMAGE, ...VIDEO], aspect: null },
 }
 
-/** Instagram downscales above 1440px wide; we resample ourselves instead. */
+/** Facebook keeps 1638x2048 of a 4:5 picture and shrinks a larger one with a filter of its own. */
 const MAX_WIDTH = 1638
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 /** Our own editorial cap, not a platform limit. Short-form should be short. */

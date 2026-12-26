@@ -31,3 +31,8 @@ test('changing the mode replaces the watcher that is running in the other one', 
   assert.deepEqual(planTick({ mode: 'on', matches, runs: [running('Live dry', 9)] }), { cancel: [9], start: 'on' })
   assert.deepEqual(planTick({ mode: 'dry', matches, runs: [running('Live on', 9)] }), { cancel: [9], start: 'dry' })
 })
+
+test('the bonus job is told apart from the watcher by its name', () => {
+  assert.equal(planTick({ mode: 'on', matches, runs: [running('Bonus on')], job: 'Bonus' }).start, null)
+  assert.equal(planTick({ mode: 'on', matches, runs: [], job: 'Bonus' }).start, 'on')
+})

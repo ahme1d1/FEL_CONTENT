@@ -2,16 +2,14 @@
 
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, clubKit, plain } from '../kits.mjs'
-import { crest, ltr, print } from './parts.mjs'
+import { crest, ltr, placed, print } from './parts.mjs'
 
 const FLOOR = 1350 - HEM
 const YELLOW = '#FFD24A'
 const INK = '#17181C'
-const RATIO = 600 / 576
 const STAMP = { INJURED: ['مصاب', '#FFFFFF', '#C4142B'], SUSPENDED: ['موقوف', '#111216', '#FFFFFF'], DOUBTFUL: ['مشكوك فيه', '#FFC93C', INK] }
 
 const big = (v, size, style = '') => ltr(esc(v), `font-family:${DISPLAY};font-size:${size}px;line-height:.86;font-variant-numeric:tabular-nums;${style}`)
-const man = (ctx, p, w, style) => { const src = p.photo && ctx.cutout(p.photo); return src ? `<img src="${esc(src)}" alt="" style="position:absolute;width:${w}px;height:${Math.round(w * RATIO)}px;${style}">` : '' }
 const box = (style, inner) => `<div style="position:absolute;${style}">${inner}</div>`
 const solid = (k) => (k.ink === '#FFFFFF' ? k.deep : INK)
 
@@ -26,7 +24,7 @@ export function clubAbsent(d, ctx) {
   const cloth = (i) => (isWhite ? ['#FFFFFF', '#ECEDEF'] : [k.deep, k.ground])[i % 2]
   const row = (p, i) => {
     const [word, bg, ink] = isWhite && p.status === 'INJURED' ? ['مصاب', '#C4142B', '#fff'] : STAMP[p.status]
-    return `<div style="position:absolute;inset-inline:0;top:${from + i * tall}px;height:${tall}px;background:${cloth(i)};color:${k.ink};overflow:hidden">${man(ctx, p, Math.min(300, tall + 34), 'right:24px;top:12px')}
+    return `<div style="position:absolute;inset-inline:0;top:${from + i * tall}px;height:${tall}px;background:${cloth(i)};color:${k.ink};overflow:hidden">${placed(ctx, p, Math.min(300, tall + 34), 'right:24px;top:12px')}
       <div style="position:absolute;right:348px;left:290px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">${print(p.name, 96, 'line-height:1.1')}<div style="font-size:36px;font-weight:700">${esc(p.why)}</div></div>
       <div style="position:absolute;left:36px;width:230px;top:50%;transform:translateY(-50%);background:${bg};color:${ink};border-radius:12px;text-align:center;font-family:${DISPLAY};font-size:62px;line-height:1.1;padding:12px 0 4px">${word}</div></div>`
   }
@@ -79,6 +77,6 @@ export function market(d, ctx) {
   const tall = Math.floor((FLOOR - from - head) / 4)
   const arrow = (up) => `<svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;${up ? '' : 'transform:rotate(180deg)'}"><path d="M12 2 22 13H16V22H8V13H2Z" fill="#fff"></path></svg>`
   const col = (word, up, rows, edge, [a, b]) => `<div style="position:absolute;${edge}:0;width:540px;top:${from}px;bottom:${HEM}px;color:#fff;background:${a}"><div style="height:${head}px;display:flex;align-items:center;justify-content:center;gap:18px;background:${b}"><span style="font-family:${DISPLAY};font-size:86px;line-height:1.1;padding-top:12px">${word}</span>${arrow(up)}</div>
-    ${rows.slice(0, 4).map((p, i) => `<div style="position:relative;height:${tall}px;overflow:hidden;background:${i % 2 ? 'rgba(0,0,0,.14)' : 'transparent'}">${man(ctx, p, tall + 14, 'right:8px;top:10px')}<div style="position:absolute;right:${tall + 34}px;left:22px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">${print(p.name, 66, 'line-height:1.12')}<div style="display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700">${crest(ctx, p.club, 48)}<span>${esc(p.clubName)}</span></div></div></div>`).join('')}</div>`
+    ${rows.slice(0, 4).map((p, i) => `<div style="position:relative;height:${tall}px;overflow:hidden;background:${i % 2 ? 'rgba(0,0,0,.14)' : 'transparent'}">${placed(ctx, p, tall + 14, 'right:8px;top:10px')}<div style="position:absolute;right:${tall + 34}px;left:22px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">${print(p.name, 66, 'line-height:1.12')}<div style="display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700">${crest(ctx, p.club, 48)}<span>${esc(p.clubName)}</span></div></div></div>`).join('')}</div>`
   return shirtCard({ kit: NIGHT, label: d.label, top: 130, body: print('المدربين بيعملوا إيه؟', 150, 'line-height:1.1'), under: col('اشتروا', true, d.bought, 'right', ['#0C7A43', '#095F34']) + col('باعوا', false, d.sold, 'left', ['#B5172C', '#8E0F21']) })
 }
