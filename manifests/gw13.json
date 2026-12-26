@@ -12,12 +12,12 @@
       "strategy": "fb-scheduled",
       "kind": "priceDay",
       "media": {
-        "file": "1200-prices-23fb37ad.jpg",
-        "sha256": "23fb37ad9d8eb827b4aec4066d6c837db94d64c863d41dfa0389b59cb3409e30",
-        "bytes": 94079,
+        "file": "1200-prices-621bff44.jpg",
+        "sha256": "621bff44f6d9a075edd4e53e30f5d2fa82a9d9ea77c8018f02d3239938c5172f",
+        "bytes": 449122,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_PRICE_DAY",
@@ -57,12 +57,12 @@
       "strategy": "fb-scheduled",
       "kind": "differentials",
       "media": {
-        "file": "1300-differentials-b135c34f.jpg",
-        "sha256": "b135c34f7d1c2738d5a10afa5ee9d82941a3f667ab48051fc2d647d1c42ad98d",
-        "bytes": 135540,
+        "file": "1300-differentials-aad0e6d8.jpg",
+        "sha256": "aad0e6d8e4565955fb5b7954e0ff76e6bbc56ae0b771bb346a5b06d58dd1d73e",
+        "bytes": 795329,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_DIFFERENTIALS",
@@ -117,12 +117,12 @@
       "strategy": "fb-scheduled",
       "kind": "leagueTable",
       "media": {
-        "file": "1400-table-81b85cf3.jpg",
-        "sha256": "81b85cf3b403249e422165012a3dd76d54fe13b2cb95476861846185dd137deb",
-        "bytes": 117396,
+        "file": "1400-table-20e1ebbd.jpg",
+        "sha256": "20e1ebbd1f7622166a2fa1a8c281df8fa9a2dc666b01c2b94638c55dd88ce92e",
+        "bytes": 558018,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_TABLE",
@@ -212,12 +212,12 @@
       "strategy": "fb-scheduled",
       "kind": "bestPicks",
       "media": {
-        "file": "1600-best-picks-1b9e029e.jpg",
-        "sha256": "1b9e029ed4b064b8ae4cbf4e8dd09918d1ff08a2167fb46730c96d8fd2c2fec0",
-        "bytes": 130902,
+        "file": "1600-best-picks-7b4e0837.jpg",
+        "sha256": "7b4e08375db43c514159b8090cfcfc5062b547be2f795dcce48a160f9bff2188",
+        "bytes": 747725,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_BEST_PICKS",
@@ -278,12 +278,12 @@
       "strategy": "fb-scheduled",
       "kind": "question",
       "media": {
-        "file": "2000-question-dd08d52b.jpg",
-        "sha256": "dd08d52ba62f66473f6e2ca3396c80d894511c03057b3fb046d861885989cc84",
-        "bytes": 113732,
+        "file": "2000-question-b57b24f6.jpg",
+        "sha256": "b57b24f69090bfbfc0951f8ed847b732612772f99f6a506cefe7c0079ad665e5",
+        "bytes": 398406,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_CAPTAIN",
@@ -337,9 +337,9 @@
       "strategy": "tiktok-draft",
       "kind": "question",
       "media": {
-        "file": "2000-question-story-ca8aec11.jpg",
-        "sha256": "ca8aec11cf61f2d2057e654850e822450767cf982b92431742c009bb9ad56fb1",
-        "bytes": 75334,
+        "file": "2000-question-story-fb2a74b5.jpg",
+        "sha256": "fb2a74b506b90128b5ab97210c1c92df881280a1cf0211bc24a09769917044b6",
+        "bytes": 144646,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -375,12 +375,12 @@
       "strategy": "fb-scheduled",
       "kind": "predict",
       "media": {
-        "file": "2100-predict-66aa784c.jpg",
-        "sha256": "66aa784c9419f9e26951e3e4ac3c671625963de30035c8d62c9edd6c644d9f77",
-        "bytes": 103617,
+        "file": "2100-predict-f2ff9b2e.jpg",
+        "sha256": "f2ff9b2e572fead0869f802768be03d117147527823490aca17c626aab208974",
+        "bytes": 466762,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_PREDICT",
@@ -411,12 +411,12 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-e944e168.jpg",
-        "sha256": "e944e16884c1d58f14e0c8ee4ec1e99eef308faa0b93e22e5eaec1ad9b0c2fa0",
-        "bytes": 75014,
+        "file": "1200-matchday-1365ecc3.jpg",
+        "sha256": "1365ecc31d860f30816e8f338891d78acb1d75344c7ba80f633a71f78f3859f4",
+        "bytes": 540358,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_MATCHDAY",
@@ -432,19 +432,24 @@
               "homeName": "إنبي",
               "away": "NBE",
               "awayName": "البنك",
-              "time": "5:00 PM"
+              "time": "5:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d"
             },
             {
               "home": "PYR",
               "homeName": "بيراميدز",
               "away": "ZAM",
               "awayName": "الزمالك",
-              "time": "8:00 PM"
+              "time": "8:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/966.jpg?v=9f509c99",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/234.jpg?v=7b11b006"
             }
           ]
-        }
+        },
+        "design": "2026-12-27"
       },
-      "caption": "ماتشين النهاردة ⚽\nمين عندك هيلعب ؟",
+      "caption": "ماتشات النهارده ⚽\nأول يوم في الجولة، والتبديلات بتقفل الساعة ‎4:00 PM‎ ⏰",
       "link": null,
       "dependsOn": null
     },
@@ -456,9 +461,9 @@
       "strategy": "tiktok-draft",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-story-e3279a0c.jpg",
-        "sha256": "e3279a0c01c912bd155da632da906c1d72cfb3917c391e42fdad68ef48a5e912",
-        "bytes": 70040,
+        "file": "1200-matchday-story-8f62d0f0.jpg",
+        "sha256": "8f62d0f070da0856837eadef1af01b5a6199041d5bf31b9eacb4132380f38751",
+        "bytes": 132807,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -495,12 +500,12 @@
       "strategy": "fb-scheduled",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-ab7fa375.jpg",
-        "sha256": "ab7fa375d1ef3d2002d4288a23be68e6cbe0efcc4aa5c56ff30c814efb06cf42",
-        "bytes": 152628,
+        "file": "1300-buildup-e9df0d15.jpg",
+        "sha256": "e9df0d15af635fabf4c645472a6e0fb54998456a7bda83b400be470df77db194",
+        "bytes": 698198,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_BUILD_UP",
@@ -515,66 +520,87 @@
               "home": "ENP",
               "homeName": "إنبي",
               "away": "NBE",
-              "awayName": "البنك"
+              "awayName": "البنك",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d"
             },
             {
               "home": "PYR",
               "homeName": "بيراميدز",
               "away": "ZAM",
-              "awayName": "الزمالك"
+              "awayName": "الزمالك",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/966.jpg?v=9f509c99",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/234.jpg?v=7b11b006"
             },
             {
               "home": "MOK",
               "homeName": "مقاولون",
               "away": "ABQ",
-              "awayName": "أبو قير"
+              "awayName": "أبو قير",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/507.jpg?v=20e0ab36",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/698.jpg?v=2e0b6662"
             },
             {
               "home": "GON",
               "homeName": "الجونة",
               "away": "GHZ",
-              "awayName": "المحلة"
+              "awayName": "المحلة",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/71.jpg?v=0590b52f",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02"
             },
             {
               "home": "AHL",
               "homeName": "الأهلي",
               "away": "ITT",
-              "awayName": "الاتحاد"
+              "awayName": "الاتحاد",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/75.jpg?v=4ce22a50"
             },
             {
               "home": "QAN",
               "homeName": "القناة",
               "away": "PTJ",
-              "awayName": "بتروجيت"
+              "awayName": "بتروجيت",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/1193.jpg?v=bab8adce",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/552.jpg?v=e2f7cbbb"
             },
             {
               "home": "WDY",
               "homeName": "دجلة",
               "away": "ASY",
-              "awayName": "أسيوط"
+              "awayName": "أسيوط",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/138.jpg?v=5bbc5abb",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/174.jpg?v=2c0e8e91"
             },
             {
               "home": "TLG",
               "homeName": "الطلائع",
               "away": "CRA",
-              "awayName": "سيراميكا"
+              "awayName": "سيراميكا",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/614.jpg?v=258bc7db",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/43.jpg?v=81ed96f0"
             },
             {
               "home": "ZED",
               "homeName": "زد",
               "away": "SMC",
-              "awayName": "سموحة"
+              "awayName": "سموحة",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/658.jpg?v=f85749cf",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/869.jpg?v=0dfdfe28"
             },
             {
               "home": "MOD",
               "homeName": "مودرن",
               "away": "MAS",
-              "awayName": "المصري"
+              "awayName": "المصري",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9"
             }
           ]
-        }
+        },
+        "design": "2026-12-27"
       },
-      "caption": "جهّز فريقك لـالجولة 13 ⚽\nالديدلاين الأحد ‎4:00 PM‎ ⏰\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
+      "caption": "الجولة 13 بتبدأ النهارده ⚽\nلسه قدامك وقت تعمل فريقك وتلعب معانا ✅\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
       "link": "https://play.google.com/store/apps/details?id=com.fantasyeg.app",
       "dependsOn": null
     },
@@ -586,9 +612,9 @@
       "strategy": "tiktok-draft",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-story-d0e42855.jpg",
-        "sha256": "d0e4285546b08d6c99ff3403ba161007d8d1d75ebab2c1e8c1327dc00d7297e1",
-        "bytes": 45783,
+        "file": "1300-buildup-story-c1dbae5e.jpg",
+        "sha256": "c1dbae5e8f89ede82f7508581178a77e14fe68253bd6ce37cf84511d90c622f5",
+        "bytes": 83221,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -615,12 +641,12 @@
       "strategy": "fb-scheduled",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-8f560e8e.jpg",
-        "sha256": "8f560e8ee35227ac1ded2dc796b8cafa8660be0b49939f9f7153519f38a02c83",
-        "bytes": 69568,
+        "file": "1400-deadline-8df73244.jpg",
+        "sha256": "8df732442d507668208f711da1b8e05bb27773f4eb4f73185a5239a24a4be4b6",
+        "bytes": 480560,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_DEADLINE",
@@ -632,9 +658,10 @@
           "share": 0.08333333333333333,
           "time": "4:00 PM",
           "day": "الأحد 27 ديسمبر"
-        }
+        },
+        "design": "2026-12-27"
       },
-      "caption": "اتأكد من فريقك، الديدلاين الأحد ‎4:00 PM‎ ⏰",
+      "caption": "فاضل ساعتين على الديدلاين ⏰\nراجع فريقك وكابتنك قبل ما التبديلات تقفل ✅",
       "link": null,
       "dependsOn": null,
       "maxLatenessMinutes": 60
@@ -647,12 +674,12 @@
       "strategy": "fb-story",
       "kind": "deadlineStory",
       "media": {
-        "file": "1400-deadline-story-890b4b4b.jpg",
-        "sha256": "890b4b4b1d658e975c3cb5ebfd8b180d0473e26749d2ff2581d7715218436613",
-        "bytes": 89800,
+        "file": "1400-deadline-story-8788030e.jpg",
+        "sha256": "8788030e76715e93a74ca87da478a349254ccb666985a0db1b72abad838cf82e",
+        "bytes": 423143,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1920
+        "width": 1638,
+        "height": 2912
       },
       "source": {
         "card": "V2_DEADLINE_STORY",
@@ -662,7 +689,8 @@
           "label": "ديدلاين الجولة 13",
           "left": "ساعتين",
           "time": "4:00 PM"
-        }
+        },
+        "design": "2026-12-27"
       },
       "caption": "الديدلاين كمان ساعتين ⏰",
       "link": null,
@@ -677,9 +705,9 @@
       "strategy": "tiktok-draft",
       "kind": "deadline",
       "media": {
-        "file": "1400-deadline-story-067d9864.jpg",
-        "sha256": "067d98647b32169f584fe560de2bad978e4dd3dae6f94f5ef755f938e5d76536",
-        "bytes": 60065,
+        "file": "1400-deadline-story-4660606e.jpg",
+        "sha256": "4660606e254fd23f3d175e5bdc17c9cf2dda2bbfc857670a2c9df08ecf633408",
+        "bytes": 114688,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -707,12 +735,12 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-6eea112e.jpg",
-        "sha256": "6eea112e9ff40e9147f3a9fb85cc09ad90aa9fe68babb940a10eaafc7e56fe03",
-        "bytes": 113467,
+        "file": "1200-matchday-c53d1620.jpg",
+        "sha256": "c53d1620029ac3e1f46287479233bdf32b90200dba65b75d654892febb3a1927",
+        "bytes": 759525,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_MATCHDAY",
@@ -728,33 +756,42 @@
               "homeName": "مقاولون",
               "away": "ABQ",
               "awayName": "أبو قير",
-              "time": "5:00 PM"
+              "time": "5:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/507.jpg?v=20e0ab36",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/698.jpg?v=2e0b6662"
             },
             {
               "home": "GON",
               "homeName": "الجونة",
               "away": "GHZ",
               "awayName": "المحلة",
-              "time": "5:00 PM"
+              "time": "5:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/71.jpg?v=0590b52f",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02"
             },
             {
               "home": "AHL",
               "homeName": "الأهلي",
               "away": "ITT",
               "awayName": "الاتحاد",
-              "time": "8:00 PM"
+              "time": "8:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/75.jpg?v=4ce22a50"
             },
             {
               "home": "QAN",
               "homeName": "القناة",
               "away": "PTJ",
               "awayName": "بتروجيت",
-              "time": "8:00 PM"
+              "time": "8:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/1193.jpg?v=bab8adce",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/552.jpg?v=e2f7cbbb"
             }
           ]
-        }
+        },
+        "design": "2026-12-27"
       },
-      "caption": "مستني ايه من ماتشات النهاردة؟ ⚽",
+      "caption": "ماتشات النهارده ⚽\nأول ماتش الساعة ‎5:00 PM‎ ⏰",
       "link": null,
       "dependsOn": null
     },
@@ -766,9 +803,9 @@
       "strategy": "tiktok-draft",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-story-ba103643.jpg",
-        "sha256": "ba1036434deae5a9452e3662d1e1bdb699b3f21422fcc966584b230cd233b5f1",
-        "bytes": 105546,
+        "file": "1200-matchday-story-1692b351.jpg",
+        "sha256": "1692b3517782cb35a01cb58f5c2106f4c655114b58ea272bd348ea2cc0e8081f",
+        "bytes": 206759,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -815,12 +852,12 @@
       "strategy": "fb-scheduled",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-931d55de.jpg",
-        "sha256": "931d55dec62899c83c3a38bb4d729133f43943a93467834e9ab51831bc6c0433",
-        "bytes": 115057,
+        "file": "1200-matchday-4374aeb3.jpg",
+        "sha256": "4374aeb3cccab536715d265290270ba3ab134521cc0a28b650975251fe509904",
+        "bytes": 773121,
         "mime": "image/jpeg",
-        "width": 1080,
-        "height": 1350
+        "width": 1638,
+        "height": 2048
       },
       "source": {
         "card": "V2_MATCHDAY",
@@ -836,33 +873,42 @@
               "homeName": "دجلة",
               "away": "ASY",
               "awayName": "أسيوط",
-              "time": "5:00 PM"
+              "time": "5:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/138.jpg?v=5bbc5abb",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/174.jpg?v=2c0e8e91"
             },
             {
               "home": "TLG",
               "homeName": "الطلائع",
               "away": "CRA",
               "awayName": "سيراميكا",
-              "time": "5:00 PM"
+              "time": "5:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/614.jpg?v=258bc7db",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/43.jpg?v=81ed96f0"
             },
             {
               "home": "ZED",
               "homeName": "زد",
               "away": "SMC",
               "awayName": "سموحة",
-              "time": "8:00 PM"
+              "time": "8:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/658.jpg?v=f85749cf",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/869.jpg?v=0dfdfe28"
             },
             {
               "home": "MOD",
               "homeName": "مودرن",
               "away": "MAS",
               "awayName": "المصري",
-              "time": "8:00 PM"
+              "time": "8:00 PM",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9"
             }
           ]
-        }
+        },
+        "design": "2026-12-27"
       },
-      "caption": "آخر يوم في الجولة 13 ⚽\nعندك مين من الماتشات دي؟ 👀",
+      "caption": "ماتشات النهارده ⚽\nآخر يوم في الجولة 👋",
       "link": null,
       "dependsOn": null
     },
@@ -874,9 +920,9 @@
       "strategy": "tiktok-draft",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-story-30a02a9d.jpg",
-        "sha256": "30a02a9d03c8381e0e9c800a0cc825dd0aa48e6a16554b6db4fe238a0eb80782",
-        "bytes": 106273,
+        "file": "1200-matchday-story-28f1c7ec.jpg",
+        "sha256": "28f1c7ec7317bb67ed263c3bc3fcdc3232dca9a9ff6fcb421473f202379e55ce",
+        "bytes": 208281,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
