@@ -49,6 +49,7 @@ jobs:
           repository: ahme1d1/FEL_WEBSITE
           ssh-key: ${{ secrets.FEL_WEBSITE_SSH_KEY }}
           path: FEL_WEBSITE
+          persist-credentials: false
 
       # Bounded, because a stuck install looks like a working watcher: past this the run fails, says
       # so, and the next tick starts another.

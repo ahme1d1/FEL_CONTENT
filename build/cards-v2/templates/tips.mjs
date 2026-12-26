@@ -47,7 +47,7 @@ export function leaders(data, ctx) {
   const [lead, ...rest] = data.rows
   const k = plain(clubKit(lead.club))
   const photo = (r) => data.photos.find((p) => p.name === r.name)?.photo ?? null
-  const rows = rest.map((r, i) => `<div style="flex:1;display:flex;align-items:center;gap:22px;${i ? 'border-top:2px solid ${k.ink}33' : ''}">${crest(ctx, r.club, 58)}<div style="flex:1;min-width:0">${print(r.name, 52)}</div><span style="font-size:29px;opacity:.9">${esc(r.points)} نقطة</span>${value(r.value, 74, `width:96px;text-align:center;color:${k.pop}`)}</div>`)
+  const rows = rest.map((r, i) => `<div style="flex:1;display:flex;align-items:center;gap:22px;${i ? `border-top:2px solid ${k.ink}33` : ''}">${crest(ctx, r.club, 58)}<div style="flex:1;min-width:0">${print(r.name, 52)}</div><span style="font-size:29px;opacity:.9">${esc(r.points)} نقطة</span>${value(r.value, 74, `width:96px;text-align:center;color:${k.pop}`)}</div>`)
   const LOW = 118 + rest.length * 84 + 20
   return shirtCard({
     kit: k, tag: data.tag, label: data.label,

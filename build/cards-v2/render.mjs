@@ -3,8 +3,8 @@
  * The v2 card renderer: `node build/cards-v2/render.mjs jobs.json outDir`.
  *
  * Each job is `{file, card, data}`. The template's HTML goes into one Chromium page with the fonts,
- * the club crests and the players' cut-outs inlined as data URLs, so a render needs no network and no
- * other checkout's files. A card comes out 1638 wide: Facebook keeps 1638x2048 and shrinks anything
+ * the club crests and the players' cut-outs inlined as data URLs. The one thing it may fetch is the photo
+ * of a man with no cut-out, from our own API. A card comes out 1638 wide: Facebook keeps 1638x2048 and shrinks anything
  * larger with a filter of its own (measured on the page's own posts, 2026-12-26).
  *
  * Playwright is borrowed from the FEL_WEBSITE checkout that author.yml already installs it into;
@@ -24,6 +24,7 @@ const WEBSITE = process.env.FEL_WEBSITE_DIR ?? resolve(HERE, '../../../FEL_WEBSI
 export const OUTPUT_WIDTH = 1638
 const SCALE = OUTPUT_WIDTH / FEED.w
 const JPEG_QUALITY = 94
+const PHOTO_ORIGIN = 'https://api.fantasyeg.com'
 const WEIGHTS = { 400: 'Regular', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' }
 
 const b64 = (path) => readFileSync(path).toString('base64')
@@ -108,7 +109,7 @@ const SPILLS = () => {
   const isOut = (r) => r.width > 0 && (r.left < root.left - 1 || r.right > root.right + 1 || r.bottom > root.bottom + 1)
   return [...document.querySelectorAll('[data-fit],span,text')]
     .filter((el) => el.textContent.trim() && isOut(el.getBoundingClientRect()))
-    .map((el) => el.textContent.trim().slice(0, 24))
+    .map((el) => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 24))
 }
 
 /**
@@ -119,9 +120,12 @@ const SPILLS = () => {
  */
 export async function createRenderer() {
   const { chromium } = await import(join(WEBSITE, 'node_modules/@playwright/test/index.mjs'))
-  const browser = await chromium.launch()
+  // The job's environment holds the Page token, and the browser has no use for it.
+  const browser = await chromium.launch({ env: { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '' } })
   const faces = fontFaces()
   const page = await browser.newPage({ viewport: { width: FEED.w, height: FEED.h }, deviceScaleFactor: SCALE })
+  // Everything is inlined but the photo of a man with no cut-out, and that comes from our own API only.
+  await page.route(/^https?:/, (route) => (new URL(route.request().url()).origin === PHOTO_ORIGIN ? route.continue() : route.abort()))
   return {
     draw: async (job, type = 'png') => {
       await page.setContent(pageHtml(job, faces), { waitUntil: 'load' })
