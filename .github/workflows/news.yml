@@ -1,0 +1,99 @@
+# Watches the football news from noon to midnight and posts what is about our clubs (news/watch.mjs).
+#
+# STARTED BY publish.yml's tick when none is running, never by a cron of its own. ITS OWN CONCURRENCY
+# GROUP, so it can never hold up or stop the goal posts. NEWS_POSTS is the switch: `on`, `dry` or off.
+name: News
+# live/tick-plan.mjs reads the mode back from this name.
+run-name: News ${{ inputs.rehearse && 'rehearsal' || inputs.dry_run && 'dry' || 'on' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Judge and draw, but post nothing'
+        type: boolean
+        default: true
+      rehearse:
+        description: 'One look at what is listed now, whatever its age; posts nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: news-${{ inputs.rehearse && 'rehearsal' || 'watch' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Only for its pinned Playwright version, the same way author.yml does it.
+      - name: Check out FEL_WEBSITE
+        uses: actions/checkout@v4
+        with:
+          repository: ahme1d1/FEL_WEBSITE
+          ssh-key: ${{ secrets.FEL_WEBSITE_SSH_KEY }}
+          path: FEL_WEBSITE
+          persist-credentials: false
+
+      # Bounded, because a stuck install looks like a working watcher: past this the run fails, says
+      # so, and the next tick starts another.
+      - name: Install the browser
+        timeout-minutes: 8
+        run: live/install-browser.sh FEL_WEBSITE
+
+      - name: Rehearse
+        if: inputs.rehearse
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node news/watch.mjs --dry-run --once --any-age --out "$RUNNER_TEMP/news-cards"
+
+      - name: Watch, and post nothing
+        if: inputs.dry_run && !inputs.rehearse
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node news/watch.mjs --dry-run --out "$RUNNER_TEMP/news-cards"
+
+      - name: Watch and post
+        if: ${{ !inputs.dry_run && !inputs.rehearse && github.ref == 'refs/heads/main' }}
+        env:
+          FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          # The token goes in on stdin so it never lands in a command line or a log.
+          printf '%s' "$FB_PAGE_TOKEN" | node news/watch.mjs --state-dir "$RUNNER_TEMP/live-state"
+
+      - name: Keep the cards a rehearsal drew
+        if: ${{ always() && (inputs.dry_run || inputs.rehearse) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-cards
+          path: ${{ runner.temp }}/news-cards
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Last, so it sees every step above. The next tick starts another by itself.
+      - name: Say so if this run failed
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n%s\n' "FEL news: the watcher stopped with an error. The next tick starts another." "$RUN_URL" | node publish/notify.mjs

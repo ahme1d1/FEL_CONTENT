@@ -21,7 +21,8 @@ import { compare, joinApp, quizAnswer } from './engage.mjs'
 import { lineupBothNames } from './lineup-both.mjs'
 import { lineupPoster } from './lineup-poster.mjs'
 import { fullTime, goal, halfTime, penaltyMiss, preview } from './live.mjs'
-import { clubAbsent, market, news, question } from './new-posts.mjs'
+import { clubAbsent, market, question } from './new-posts.mjs'
+import { newsPixels } from './news-card.mjs'
 import { numbersFlat, quizShadow } from './quiz-flat.mjs'
 import { rankingBands } from './round-ranking.mjs'
 import { boardSteps, easyEnds, offBlack, priceFloors } from './round-three.mjs'
@@ -76,7 +77,7 @@ export const V2_CARDS = {
   V2_JOIN_APP: joinApp,
   // The three big clubs.
   V2_CLUB_ABSENT: clubAbsent,
-  V2_NEWS: news,
+  V2_NEWS: newsPixels,
   V2_QUESTION: question,
   V2_CLUB_FORM: form,
   V2_CLUB_SCORERS: scorers,

@@ -1,4 +1,4 @@
-/** The posts added on 2026-12-26: points after a match, a club's absentees, official news, the question, the market. */
+/** The posts added on 2026-12-26: points after a match, a club's absentees, the question, the market. */
 
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, clubKit, plain } from '../kits.mjs'
@@ -30,20 +30,6 @@ export function clubAbsent(d, ctx) {
   }
   const head = isWhite ? { ...k, ground: k.trim, ink: '#FFFFFF' } : k
   return shirtCard({ kit: { ...head, pattern: 'plain', hem: isWhite ? ['#16181D', '#fff'] : [INK, '#fff'] }, label: d.label, top: 136, body: `<div style="height:210px;display:flex;align-items:center;gap:32px">${crest(ctx, d.club, 200)}<div style="flex:1;min-width:0">${print(`غيابات ${d.clubName}`, 150)}</div></div>`, under: rows.map(row).join('') })
-}
-
-/* ── official news ── */
-
-export function news(d, ctx) {
-  const k = plain(clubKit(d.club))
-  const src = (d.photo && ctx.full(d.photo)) || (d.photo && ctx.cutout(d.photo))
-  return shirtCard({
-    kit: k, label: d.isOfficial === false ? 'خبر' : 'رسمي', body: '',
-    under: `${src ? `<img src="${esc(src)}" alt="" style="position:absolute;left:-44px;bottom:${HEM + 300}px;height:792px;width:auto">` : box(`left:44px;top:330px;width:480px`, crest(ctx, d.club, 480))}
-      ${src ? box(`right:${SIDE}px;top:190px;width:470px`, crest(ctx, d.club, 190)) : ''}
-      ${box(`right:${SIDE}px;top:470px;width:500px`, d.name.split(' ').map((w) => print(w, 168, 'line-height:.98')).join(''))}
-      ${box(`inset-inline:0;bottom:${HEM}px;height:304px;background:${solid(k)};color:#fff;padding:26px ${SIDE}px 0`, `${print(d.headline, 158, 'line-height:1.05')}<div data-fit style="font-size:42px;font-weight:700;margin-top:10px">${esc(d.detail)}</div>`)}`,
-  })
 }
 
 /* ── the question of the day ── */

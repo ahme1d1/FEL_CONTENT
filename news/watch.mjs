@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+/**
+ * Watches the news from noon to midnight and posts what is ours, within minutes of it coming out.
+ *
+ *   node news/watch.mjs --dry-run --out /tmp/news --once --any-age   judge what is listed now, post nothing
+ *   printf '%s' "$FB_PAGE_TOKEN" | node news/watch.mjs                the real thing (news.yml)
+ */
+
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
+import { apiReader } from '../build/author/sources.mjs'
+import { createRenderer } from '../build/cards-v2/render.mjs'
+import { dryRunOutputs, log, realOutputs } from '../live/outputs.mjs'
+import { reopening } from '../live/renderer.mjs'
+import { fetchFixtures, fetchPlayers } from '../live/sources.mjs'
+import { newsReader } from './filgoal-news.mjs'
+import { isOpen } from './pick.mjs'
+import { lookOnce } from './run.mjs'
+import { geminiWriter } from './writer.mjs'
+
+const EVERY_MS = 3 * 60_000
+/** GitHub ends a job at six hours; the next tick starts a fresh one. */
+const MAX_MS = 5.5 * 60 * 60_000
+const DAY_MS = 24 * 60 * 60_000
+
+const { values: args } = parseArgs({
+  options: { 'dry-run': { type: 'boolean' }, out: { type: 'string' }, once: { type: 'boolean' }, 'any-age': { type: 'boolean' }, 'state-dir': { type: 'string' } },
+})
+if (args['any-age'] && !args['dry-run']) throw new Error('--any-age is for rehearsals; it needs --dry-run.')
+
+/** A rehearsal at night: every story is judged as if it had just come out, at 1:00 PM of its day. */
+function rehearsal(reader) {
+  let now = Date.now()
+  return {
+    clock: { now: () => now },
+    reader: {
+      list: async () => { now = Date.parse(`${new Date().toISOString().slice(0, 10)}T11:00:00Z`); return reader.list() },
+      article: async (id) => ({ ...(await reader.article(id)), publishedAt: new Date(now - 60_000).toISOString() }),
+    },
+  }
+}
+
+async function main() {
+  const outputs = args['dry-run'] ? dryRunOutputs(args.out) : realOutputs(args['state-dir'])
+  const read = apiReader()
+  const [fixtures, players] = await Promise.all([fetchFixtures(read), fetchPlayers(read)])
+  const rules = JSON.parse(readFileSync(fileURLToPath(new URL('../build/copy-rules.json', import.meta.url)), 'utf8'))
+  const renderer = reopening(createRenderer)
+  const real = { clock: { now: Date.now }, reader: newsReader() }
+  const deps = {
+    ...outputs, players, rules, log,
+    ...(args['any-age'] ? rehearsal(real.reader) : real),
+    writer: geminiWriter({ key: process.env.GEMINI_API_KEY, log }),
+    render: (source) => renderer.draw(source, 'jpeg'),
+  }
+  const seen = new Set()
+  const started = Date.now()
+  try {
+    log(`${args['dry-run'] ? 'DRY RUN' : 'LIVE'}: watching the news`)
+    do {
+      await lookOnce({ seen, fixtures: args['any-age'] ? [] : fixtures.filter((f) => Math.abs(Date.parse(f.kickoffAt) - Date.now()) < DAY_MS), deps }).catch((err) => log(`  this look failed: ${err.message}`))
+      if (args.once) break
+      await new Promise((r) => setTimeout(r, EVERY_MS))
+    } while (isOpen(Date.now()) && Date.now() - started < MAX_MS)
+  } finally {
+    await renderer.close()
+  }
+}
+
+main().catch((err) => {
+  console.error(err.stack ?? err.message)
+  process.exit(1)
+})

@@ -133,6 +133,14 @@ jobs:
           AFTER_MATCH_POSTS: ${{ vars.AFTER_MATCH_POSTS }}
         run: node live/after-match-tick.mjs
 
+      # The news, noon to midnight. NEWS_POSTS is its own switch.
+      - name: Start or stop the news watcher
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEWS_POSTS: ${{ vars.NEWS_POSTS }}
+        run: node news/tick.mjs
+
       # author.yml asks GitHub for an hourly run and gets about eight a day, and a card that must be
       # drawn within hours of its slot is lost when the morning is skipped. After the watcher step, so
       # a match always comes first.
