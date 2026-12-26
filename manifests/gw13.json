@@ -5,6 +5,51 @@
   "mediaBase": "https://media.fantasyeg.com/gw13",
   "posts": [
     {
+      "id": "gw13-d2-1200-fb-feed",
+      "publishAt": "2026-12-26T10:00:00Z",
+      "slotCairo": "2026-12-26 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "priceDay",
+      "media": {
+        "file": "1200-prices-23fb37ad.jpg",
+        "sha256": "23fb37ad9d8eb827b4aec4066d6c837db94d64c863d41dfa0389b59cb3409e30",
+        "bytes": 94079,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1350
+      },
+      "source": {
+        "card": "V2_PRICE_DAY",
+        "engine": "v2",
+        "slug": "prices",
+        "data": {
+          "label": "السبت 26 ديسمبر",
+          "riser": {
+            "name": "أشرف بنشرقي",
+            "club": "AHL",
+            "clubName": "الأهلي",
+            "pos": "هجوم",
+            "price": "10.2",
+            "photo": null,
+            "change": "+0.1"
+          },
+          "faller": {
+            "name": "احمد بلحاج",
+            "club": "CRA",
+            "clubName": "سيراميكا",
+            "pos": "وسط",
+            "price": "7.9",
+            "photo": null,
+            "change": "−0.1"
+          }
+        }
+      },
+      "caption": "الأسعار اتحركت النهارده 💰\nراجع فريقك قبل الحد ‎4:00 PM‎ ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d2-1300-fb-feed",
       "publishAt": "2026-12-26T11:00:00Z",
       "slotCairo": "2026-12-26 13:00 Africa/Cairo",
