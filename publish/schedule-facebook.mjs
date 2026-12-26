@@ -136,7 +136,9 @@ async function main() {
   if (pulls.length) {
     const dropLog = []
     const http = args.dryRun ? dryRunHttp(dropLog) : graphHttp(token)
-    const pulled = planUnschedule({ manifest, ledger: readLedger(args.ledger), ids: pulls.map((x) => x.id) })
+    const plansOf = (ids, willResend) => planUnschedule({ manifest, ledger: readLedger(args.ledger), ids, willResend })
+    const [replaced, retired] = [plansOf(args.unschedule, true), plansOf(args.drop, false)]
+    const pulled = Object.fromEntries(Object.keys(replaced).map((k) => [k, [...replaced[k], ...retired[k]]]))
     const stateFor = new Map(pulls.map((x) => [x.id, x]))
 
     for (const id of pulled.unknown) {
@@ -144,6 +146,9 @@ async function main() {
     }
     for (const id of pulled.notScheduled) {
       console.log(`  KEPT ${id} — Facebook is not holding it; nothing to pull back`)
+    }
+    for (const id of pulled.tooClose) {
+      console.log(`  KEPT ${id} — it goes out within minutes, too soon for Facebook to take a replacement`)
     }
     for (const { id, remoteId } of pulled.toDelete) {
       console.log(`  DROP ${id} (${remoteId})`)

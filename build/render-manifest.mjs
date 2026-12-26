@@ -56,8 +56,9 @@ function encodeJpeg(pngPath, jpgPath, width) {
     '-y', '-loglevel', 'error',
     '-i', pngPath,
     '-vf', `scale=${width}:-2:flags=lanczos`,
-    '-pix_fmt', 'yuvj420p',
-    '-q:v', '2',
+    // Facebook compresses it once more, so it gets every bit of colour we have: at 4:2:0 red bled into white.
+    '-pix_fmt', 'yuvj444p',
+    '-qmin', '1', '-q:v', '1',
     jpgPath,
   ])
 }

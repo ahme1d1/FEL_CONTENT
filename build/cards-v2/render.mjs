@@ -23,7 +23,7 @@ const WEBSITE = process.env.FEL_WEBSITE_DIR ?? resolve(HERE, '../../../FEL_WEBSI
 /** What Facebook keeps of a 4:5 picture. */
 export const OUTPUT_WIDTH = 1638
 const SCALE = OUTPUT_WIDTH / FEED.w
-const JPEG_QUALITY = 94
+const JPEG_QUALITY = 98
 const PHOTO_ORIGIN = 'https://api.fantasyeg.com'
 const WEIGHTS = { 400: 'Regular', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' }
 

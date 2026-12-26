@@ -64,12 +64,16 @@ jobs:
         if: steps.on.outputs.yes == 'true' && inputs.dry_run
         env:
           FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          # The full-time caption promises the bonus post only while that post is on.
+          AFTER_MATCH_POSTS: ${{ vars.AFTER_MATCH_POSTS }}
         run: node live/watch.mjs --dry-run --out "$RUNNER_TEMP/live-cards"
 
       - name: Watch and post
         if: steps.on.outputs.yes == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
         env:
           FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
+          # The full-time caption promises the bonus post only while that post is on.
+          AFTER_MATCH_POSTS: ${{ vars.AFTER_MATCH_POSTS }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

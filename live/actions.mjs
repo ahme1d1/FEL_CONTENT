@@ -108,7 +108,7 @@ const HANDLERS = {
     }
     const input = { fixture, match: current, withScorers: action.withScorers, players: deps.players }
     const details = { kind: 'fullTime', homeScore: action.homeScore, awayScore: action.awayScore }
-    return putUp({ id: action.id, source: fullTimeCard(input), caption: fullTimeCaption(), details, fixture, deps, alert })
+    return putUp({ id: action.id, source: fullTimeCard(input), caption: fullTimeCaption({ bonusFollows: deps.bonusFollows }), details, fixture, deps, alert })
   },
 
   red: (args) => putUpIncident(args),

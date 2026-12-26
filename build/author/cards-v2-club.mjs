@@ -45,7 +45,16 @@ export function clubAbsentV2Card({ gameweek, club, players }) {
   }
 }
 
+/** The club's match of the round, or null when it has none or it was put off. */
+export const matchOf = (club, fixtures) => (fixtures ?? []).find((f) => (f.home === club || f.away === club) && f.status !== 'POSTPONED') ?? null
+
 /** `clubAbsentZAM`, `clubAbsentAHL`, `clubAbsentPYR`: a calendar entry names the club it is about. */
 export const CLUB_BUILDERS = Object.fromEntries(
-  [...LINEUP_CLUBS].map((club) => [`clubAbsent${club}`, ({ window, data }) => clubAbsentV2Card({ gameweek: window.gameweek, club, players: data.players })]),
+  [...LINEUP_CLUBS].map((club) => [
+    `clubAbsent${club}`,
+    ({ window, data }) => {
+      if (!matchOf(club, data.fixtures)) throw new Error(`${club} has no match to miss this round`)
+      return clubAbsentV2Card({ gameweek: window.gameweek, club, players: data.players })
+    },
+  ]),
 )

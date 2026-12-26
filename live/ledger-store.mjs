@@ -14,7 +14,7 @@
  */
 
 import { execFile, execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { appendLedger, readLedger } from '../publish/ledger.mjs'
@@ -62,6 +62,13 @@ async function withAttempts(what, retryMs, fn) {
   }
 }
 
+/** The file's own lines, then the given ones it does not have. */
+function writeUnion(path, lines) {
+  const there = existsSync(path) ? readLines(path) : []
+  const known = new Set(there)
+  writeFileSync(path, [...there, ...lines.filter((l) => !known.has(l))].map((l) => `${l}\n`).join(''))
+}
+
 export function openLedgerStore({ repoDir, stateDir, retryMs = RETRY_MS }) {
   openBranch(repoDir, stateDir)
   const path = join(stateDir, FILE)
@@ -79,9 +86,7 @@ export function openLedgerStore({ repoDir, stateDir, retryMs = RETRY_MS }) {
     const ours = readLines(path)
     await git(stateDir, 'fetch', '--quiet', 'origin', BRANCH)
     await git(stateDir, 'reset', '--quiet', '--hard', 'FETCH_HEAD')
-    const theirs = readLines(path)
-    const known = new Set(theirs)
-    writeFileSync(path, [...theirs, ...ours.filter((l) => !known.has(l))].map((l) => `${l}\n`).join(''))
+    writeUnion(path, ours)
   }
 
   /** In a worktree of its own, always reset to origin's main, whatever ref this job checked out. */
@@ -93,7 +98,8 @@ export function openLedgerStore({ repoDir, stateDir, retryMs = RETRY_MS }) {
       const tip = stdout.trim()
       if (!existsSync(mainDir)) await git(repoDir, 'worktree', 'add', '--quiet', '--detach', mainDir, tip)
       await git(mainDir, 'reset', '--quiet', '--hard', tip)
-      copyFileSync(path, join(mainDir, MAIN_COPY))
+      // The bonus job and the watcher both write here, so what main has and this job does not is kept.
+      writeUnion(join(mainDir, MAIN_COPY), readLines(path))
       await commitIfChanged(mainDir, MAIN_COPY, 'chore(live): record the live posts of a finished match')
       await git(mainDir, 'push', '--quiet', 'origin', 'HEAD:refs/heads/main')
     })

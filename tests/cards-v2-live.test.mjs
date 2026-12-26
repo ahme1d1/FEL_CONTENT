@@ -129,7 +129,8 @@ test('a goal is one shout, and says when it levels the match or takes the lead b
 })
 
 test('full time says it ended and that the bonus is coming; a corrected result carries the score', () => {
-  assert.equal(fullTimeCaption(), 'الماتش خلص ✅\nالنقاط الإضافية بعد شوية ⏰')
+  assert.equal(fullTimeCaption({ bonusFollows: true }), 'الماتش خلص ✅\nالنقاط الإضافية بعد شوية ⏰')
+  assert.equal(fullTimeCaption({ bonusFollows: false }), 'الماتش خلص ✅', 'no promise of a post that is switched off')
   assert.match(fullTimeCorrectedCaption({ fixture, match: { homeScore: 2, awayScore: 1 } }), /الزمالك 2 - 1 طلائع الجيش/)
 })
 

@@ -59,6 +59,7 @@ async function main() {
       players,
       reader: filgoalReader(),
       secondSite: pageReader(),
+      bonusFollows: process.env.AFTER_MATCH_POSTS === 'on',
       render: (source) => renderer.draw(source, 'jpeg'),
       clock: { now: Date.now, sleep: (ms) => new Promise((r) => setTimeout(r, ms)) },
       log,

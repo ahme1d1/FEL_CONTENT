@@ -14,6 +14,8 @@
  * Pure on purpose — the Graph call and the token live in `schedule-facebook.mjs`.
  */
 
+import { SCHEDULE_FLOOR_MS } from './schedule-plan.mjs'
+
 /**
  * The state written after Meta has let go of a post.
  *
@@ -36,6 +38,9 @@ export const UNSCHEDULED = 'unscheduled'
  */
 export const DROPPED = 'skipped'
 
+/** Room for the rest of the run between pulling a post back and sending its replacement. */
+const RESEND_MARGIN_MS = 3 * 60_000
+
 /** The most recent recorded entry for a post id, or null. */
 function latestEntry(ledger, id) {
   for (let i = ledger.length - 1; i >= 0; i -= 1) {
@@ -45,18 +50,19 @@ function latestEntry(ledger, id) {
 }
 
 /**
- * @param {{manifest: object, ledger: object[], ids: string[], now?: number}} input
+ * @param {{manifest: object, ledger: object[], ids: string[], now?: number, willResend?: boolean}} input
  *   `now` defaults to the clock. A post whose `scheduledFor` is not after it has already been
  *   published by Facebook itself, which writes nothing back — so it still reads `scheduled`.
- * @returns {{toDelete: Array<{id: string, remoteId: string}>, notScheduled: string[], unknown: string[]}}
+ * @returns {{toDelete: Array<{id: string, remoteId: string}>, notScheduled: string[], tooClose: string[], unknown: string[]}}
  *
  *   toDelete     - Meta is holding these; delete the remote post, then record UNSCHEDULED
  *   notScheduled - nothing to pull back: never scheduled, or already published
+ *   tooClose     - going out within minutes: Meta would not take the replacement, so the queued one stays
  *   unknown      - not in this manifest at all, which is almost always a typo
  */
-export function planUnschedule({ manifest, ledger = [], ids = [], now = Date.now() }) {
+export function planUnschedule({ manifest, ledger = [], ids = [], now = Date.now(), willResend = false }) {
   const known = new Set((manifest?.posts ?? []).map((p) => p.id))
-  const out = { toDelete: [], notScheduled: [], unknown: [] }
+  const out = { toDelete: [], notScheduled: [], tooClose: [], unknown: [] }
 
   for (const id of new Set(ids)) {
     if (!known.has(id)) {
@@ -74,6 +80,11 @@ export function planUnschedule({ manifest, ledger = [], ids = [], now = Date.now
     // Facebook published it at its time and told nobody: it is live on the page, not queued.
     if (entry.scheduledFor && Date.parse(entry.scheduledFor) <= now) {
       out.notScheduled.push(id)
+      continue
+    }
+
+    if (willResend && entry.scheduledFor && Date.parse(entry.scheduledFor) - now < SCHEDULE_FLOOR_MS + RESEND_MARGIN_MS) {
+      out.tooClose.push(id)
       continue
     }
 

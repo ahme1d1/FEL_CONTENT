@@ -102,3 +102,15 @@ test('a scheduled post whose time has passed is live, and is never planned for d
   assert.deepEqual(plan.toDelete, [{ id: 'gw03-d7-2000-fb-feed', remoteId: '123' }])
   assert.deepEqual(plan.notScheduled, ['gw03-d7-1400-fb-feed'])
 })
+
+/* ── a replacement needs time to go back in (review, 2026-12-27) ── */
+
+// Meta takes nothing inside ten minutes. Pulled back at 11:55, the noon post was deleted and never re-sent.
+test('a post about to go out is not pulled back to be replaced', () => {
+  const id = 'gw03-d7-1400-fb-feed'
+  const ledger = [led(id, 'scheduled', { remoteId: '122', scheduledFor: '2026-09-04T11:00:00Z' })]
+  const at = (iso, willResend) => planUnschedule({ manifest: MANIFEST, ledger, ids: [id], now: Date.parse(iso), willResend })
+  assert.deepEqual([at('2026-09-04T10:55:00Z', true).toDelete, at('2026-09-04T10:55:00Z', true).tooClose], [[], [id]])
+  assert.equal(at('2026-09-04T10:40:00Z', true).toDelete.length, 1)
+  assert.equal(at('2026-09-04T10:55:00Z', false).toDelete.length, 1, 'a post being retired has nothing to go back in')
+})

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { clubAbsentV2Card, reasonOf } from '../build/author/cards-v2-club.mjs'
+import { CLUB_BUILDERS, clubAbsentV2Card, reasonOf } from '../build/author/cards-v2-club.mjs'
 import { leagueTableTonightV2Card } from '../build/author/cards-v2-round.mjs'
 import { ROUND_V2_BUILDERS } from '../build/author/round-builders.mjs'
 import { CALENDAR, planPosts } from '../build/author/plan.mjs'
@@ -38,6 +38,13 @@ test('a club’s absentees are the ones people own, the most owned first', () =>
 test('a club nobody will miss anyone from has no post', () => {
   assert.throws(() => clubAbsentV2Card({ gameweek: 13, club: 'PYR', players: PLAYERS }), /nobody many own/)
   assert.throws(() => clubAbsentV2Card({ gameweek: 13, club: 'AHL', players: PLAYERS }), /nobody many own/)
+})
+
+test('a club whose match is off, or missing from the round, has no absentees post', () => {
+  const build = (fixtures) => CLUB_BUILDERS.clubAbsentZAM({ window: { gameweek: 13 }, data: { players: PLAYERS, fixtures } })
+  assert.throws(() => build([]), /no match/)
+  assert.throws(() => build([{ home: 'PYR', away: 'ZAM', status: 'POSTPONED' }]), /no match/)
+  assert.equal(build([{ home: 'PYR', away: 'ZAM', status: 'SCHEDULED' }]).data.club, 'ZAM')
 })
 
 /* ── the table on a match night ── */

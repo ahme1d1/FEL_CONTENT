@@ -16,6 +16,7 @@ const RULES = JSON.parse(
 // what the placeholder test below is for, so the two together catch a name drifting apart.
 const VARS = {
   what: 'التعادل ',
+  next: '\nالنقاط الإضافية بعد شوية ⏰',
   against: 'الاتحاد بكرة',
   when: 'الماتش بعد ساعة',
   dayLine: 'أول ماتش الساعة \u200E5:00 PM\u200E',

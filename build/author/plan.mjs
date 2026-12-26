@@ -39,7 +39,7 @@ import {
 import { LINEUP_CLUBS } from '../../live/schedule.mjs'
 import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
 import { withFaces } from './faces.mjs'
-import { CLUB_BUILDERS } from './cards-v2-club.mjs'
+import { CLUB_BUILDERS, matchOf } from './cards-v2-club.mjs'
 import { OFFDAY_BUILDERS } from './offday-builders.mjs'
 import { ROUND_V2_BUILDERS } from './round-builders.mjs'
 
@@ -110,7 +110,7 @@ function seasonFact({ home, away }, standings) {
 
 /** The other club in this one's match of the round, and how far off it is: «بيراميدز», «الاتحاد بكرة». */
 function nextMatchOf(club, { fixtures, date }) {
-  const match = (fixtures ?? []).find((f) => f.home === club || f.away === club)
+  const match = matchOf(club, fixtures)
   if (!match) return ''
   const other = match.home === club ? match.awayClub : match.homeClub
   const on = cairoDateOf(match.kickoffAt)

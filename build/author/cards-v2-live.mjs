@@ -156,7 +156,9 @@ export const correctedCaption = (input) => caption('goalCorrected', input.fixtur
 export const cancelledCaption = ({ fixture, ...score }) =>
   caption('goalCancelled', fixture, 0, { score: scoreLine(fixture, score) })
 
-export const fullTimeCaption = () => captionFor({ kind: 'fullTime', platform: 'facebook', gameweek: 0, dayIndex: 0, vars: {} })
+/** Promises the bonus post only when it is switched on (AFTER_MATCH_POSTS). */
+export const fullTimeCaption = ({ bonusFollows = false } = {}) =>
+  captionFor({ kind: 'fullTime', platform: 'facebook', gameweek: 0, dayIndex: 0, vars: { next: bonusFollows ? '\nالنقاط الإضافية بعد شوية ⏰' : '' } })
 
 /** For a result card already up: the picture cannot change, so these words carry the right score. */
 export const fullTimeCorrectedCaption = ({ fixture, match }) => caption('fullTimeCorrected', fixture, 0, { score: scoreLine(fixture, match) })
