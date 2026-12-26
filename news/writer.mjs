@@ -1,98 +1,120 @@
 /**
  * Asks Google's Gemini to judge one story and write it in our own words. Free tier, so it is asked rarely:
- * only about stories pick.mjs let through, once each.
+ * only about stories pick.mjs let through.
  *
  * The key arrives in the environment and goes in a header, never in an address or a log line.
  */
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
-const TIMEOUT_MS = 45_000
+const TIMEOUT_MS = 75_000
 /** «High demand»: common on the free tier, and usually over in seconds. */
 const BUSY = 503
 const BUSY_WAIT_MS = 15_000
-/** Tried in this order; the next one is used when a model's free allowance for the day is gone. */
-export const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+/**
+ * The better model has a small free allowance a day, so it only writes; the lighter one, with a large one,
+ * decides. Each list is tried in order, and a model whose allowance is gone is left alone.
+ */
+export const JUDGES = ['gemini-flash-lite-latest', 'gemini-flash-latest']
+export const WRITERS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
 
-const SCHEMA = {
+const TEXT = { type: 'STRING' }
+const VERDICT = { type: 'OBJECT', properties: { post: { type: 'BOOLEAN' }, why: TEXT, weight: { type: 'INTEGER' } }, required: ['post', 'why', 'weight'] }
+const STORY = {
   type: 'OBJECT',
-  properties: {
-    post: { type: 'BOOLEAN' }, why: { type: 'STRING' }, weight: { type: 'INTEGER' }, kind: { type: 'STRING', enum: ['news', 'quote'] },
-    club: { type: 'STRING' }, person: { type: 'STRING' }, role: { type: 'STRING' }, lines: { type: 'ARRAY', items: { type: 'STRING' } }, caption: { type: 'STRING' },
-  },
-  required: ['post', 'why', 'weight', 'kind', 'club', 'person', 'role', 'lines', 'caption'],
+  properties: { kind: { type: 'STRING', enum: ['news', 'quote'] }, club: TEXT, person: TEXT, role: TEXT, lines: { type: 'ARRAY', items: TEXT }, caption: TEXT },
+  required: ['kind', 'club', 'person', 'role', 'lines', 'caption'],
 }
 
-const RULES = `أنت محرر صفحة فيسبوك اسمها Fantasy EG عن الدوري المصري. هتقرأ خبر وتقرر ينزل ولا لأ، ولو ينزل تكتبه بكلامك.
+const PAGE = 'أنت محرر صفحة فيسبوك اسمها Fantasy EG عن الدوري المصري.'
 
-ينزل (post=true) لو الخبر يهم جمهور الكرة في مصر: انتقالات، إصابات، إيقافات، قرارات رسمية، بيانات الأندية، قايمة ماتش، مدرب جديد، تصريح قوي من لاعب أو مدرب.
-ما ينزلش (post=false) لو: خبر إداري ممل، خبر عن دوري تاني، نتيجة ماتش أو هدف أو تشكيل، إشاعة، حاجة شخصية أو سياسة أو وفاة، أو نفس موضوع حاجة نزلت قبل كده.
+const JUDGE = `${PAGE} هتقرأ خبر وتقرر ينزل على الصفحة ولا لأ.
 
-الكتابة:
-- lines: سطرين أو تلاتة، كل سطر من 12 لـ 30 حرف، بيتقروا ورا بعض كجملة واحدة بالعامية المصرية البسيطة. حط أهم كلمة أو كلمتين بين نجمتين *كده*.
-- اكتب بكلامك انت. ممنوع تنقل 6 كلمات ورا بعض من الخبر، إلا في التصريح.
-- caption: سطر واحد قصير بيقول ده خبر عن إيه، من غير ما يكرر كلام الكارت، وفي آخره إيموجي واحد.
-- ممنوع أسئلة، ممنوع هزار، ممنوع تذكر المصدر أو اسم أي موقع، ممنوع شرطة طويلة.
-- كل رقم واسم لازم يكون موجود في الخبر. ما تزودش أي معلومة ولا توقع. لو الخبر نفي أو رفض، لازم يبان إنه نفي أو رفض.
-- kind=quote لو الخبر تصريح: person اللي قاله، role وظيفته في 3 كلمات بالكتير. lines كلها كلامه هو بالنص وبس: أول سطر يبدأ بـ « وآخر سطر ينتهي بـ ». اختار أقوى جملة قالها وقسّمها على السطور. ممنوع تكتب اسمه أو «قال» أو «أكد» جوه lines، لأن اسمه مكتوب على الكارت.
-- person: اسم اللاعب أو المدرب اللي الخبر عنه، أو فاضي لو الخبر عن نادي. role فاضي لو مش تصريح.
-- club: كود النادي من القايمة.
-- «رسميا» و«رسمي» بس لو الخبر نفسه قال إنه رسمي. لو الخبر من «مصدر» يبقى مش رسمي.
-- caption لازم يقول الموضوع نفسه. ممنوع كلام ينفع لأي خبر زي «تصريحات مهمة» و«كواليس جديدة».
-- weight من 1 لـ 5: 5 خبر كبير عن الأهلي أو الزمالك (صفقة، إصابة نجم، إيقاف، قرار رسمي، مدرب). 3 خبر جمهور النادي هيتكلم فيه. 2 خبر صغير زي مساعد أو محلل أداء أو دورة تدريب. 1 محدش هيهتم بيه.
+ينزل (post=true): انتقالات، إصابات، إيقافات، قرارات رسمية، بيانات الأندية، قايمة ماتش، مدرب جديد، وتصريح قوي من لاعب أو مدرب حتى لو عن مشكلة حصلت في ماتش.
+ما ينزلش (post=false): خبر إداري ممل، دوري تاني، نتيجة ماتش أو هدف أو تشكيل، إشاعة، حاجة شخصية أو سياسة أو مرض أو وفاة، أو نفس موضوع حاجة نزلت قبل كده.
+
+weight من 1 لـ 5: 5 خبر كبير عن الأهلي أو الزمالك (صفقة، إصابة نجم، إيقاف، قرار رسمي، مدرب). 4 خبر كبير عن نادي تاني أو تصريح هيعمل كلام كتير. 3 خبر جمهور النادي هيتكلم فيه. 2 خبر صغير زي مساعد أو محلل أداء أو دورة تدريب. 1 محدش هيهتم بيه.
+why: سبب في 10 كلمات.`
+
+const WRITE = `${PAGE} هتكتب خبر على كارت بالعامية المصرية البسيطة، زي ما واحد بيحكيه لصاحبه.
+
+لو الخبر حاجة حصلت (kind=news):
+- lines: تلات سطور أو سطرين، كل سطر من 12 لـ 30 حرف، بيتقروا ورا بعض كجملة واحدة. أهم كلمة أو كلمتين بين نجمتين *كده*.
+- بكلامك انت. ممنوع تنقل جملة من الخبر.
+- person: اسم اللاعب أو المدرب اللي الخبر عنه، أو فاضي لو الخبر عن نادي. role فاضي.
+
+لو الخبر كلام حد قاله (kind=quote):
+- انسخ جملة واحدة متصلة قالها بالنص، من غير ما تشيل أو تزود أو تجمع كلمة. لازم تكون قصيرة: 90 حرف بالكتير.
+- قسّم الجملة دي على سطرين أو تلاتة، كل سطر 30 حرف بالكتير. أول سطر يبدأ بـ « وآخر سطر ينتهي بـ ». مفيش أي كلام برا القوسين.
+- person اللي قاله، role وظيفته في 3 كلمات بالكتير.
+
+في الحالتين:
+- caption: سطر واحد قصير بيقول الموضوع نفسه إيه، وفي آخره إيموجي واحد. ممنوع كلام ينفع لأي خبر زي «تصريحات مهمة» و«كواليس» و«تفاصيل».
+- كل رقم واسم لازم يكون في الخبر. ما تزودش معلومة ولا توقع. النفي أو الرفض لازم يبان.
+- «رسمي» و«رسميا» بس لو الخبر نفسه قالها. الخبر اللي من «مصدر» مش رسمي.
+- ممنوع أسئلة، ممنوع هزار، ممنوع تذكر المصدر أو اسم أي موقع أو قناة، ممنوع شرطة طويلة.
+- club: كود النادي من الأندية المسموحة.
 
 أمثلة:
-{"lines":["الأهلي بينفي *رسميا* أي مفاوضات","مع *التعاون السعودي*","لضم *إمام عاشور*"],"caption":"الأهلي بيرد على أخبار إمام عاشور ❌"}
-{"lines":["غزل المحلة بيطلب رسميا","*يلعب السوبر المصري*","بعد اعتذار الأهلي"],"caption":"المحلة عايز مكان الأهلي في السوبر 👀"}
-{"kind":"quote","person":"محمد بسام","role":"حارس سيراميكا","lines":["«جماهير الأهلي *حبايبي*","وحظي أني أتألق أمامه دائما»"],"caption":"محمد بسام بيتكلم عن جماهير الأهلي 🗣️"}`
+{"kind":"news","club":"AHL","person":"إمام عاشور","role":"","lines":["الأهلي بينفي *رسميا* أي مفاوضات","مع *التعاون السعودي*","لضم *إمام عاشور*"],"caption":"الأهلي بيرد على أخبار إمام عاشور ❌"}
+{"kind":"news","club":"GHZ","person":"","role":"","lines":["غزل المحلة بيطلب رسميا","*يلعب السوبر المصري*","بعد اعتذار الأهلي"],"caption":"المحلة عايز مكان الأهلي في السوبر 👀"}
+{"kind":"quote","club":"CRA","person":"محمد بسام","role":"حارس سيراميكا","lines":["«جماهير الأهلي *حبايبي*","وحظي أني أتألق أمامه دائما»"],"caption":"محمد بسام بيتكلم عن جماهير الأهلي 🗣️"}`
 
-const about = ({ article, clubs, recent }) => `الأندية المسموحة: ${clubs.join(', ')}
+const about = ({ article, clubs, recent = [], problems = [] }) => `الأندية المسموحة: ${clubs.join(', ')}
 نزل قبل كده: ${recent.length ? recent.join(' | ') : 'مفيش'}
 
 العنوان: ${article.title}
 الملخص: ${article.summary}
-النص: ${article.body}`
+النص: ${article.body}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
 
-/** @returns {{write: (input: {article: object, clubs: string[], recent: string[]}) => Promise<object>}} */
-export function geminiWriter({ key, fetchFn = fetch, models = MODELS, log = () => {}, sleep = null }) {
+/**
+ * @returns {{judge: (input: object) => Promise<{post: boolean, why: string, weight: number}>, write: (input: object) => Promise<object>}}
+ *   both take {article, clubs, recent}; `write` also takes the `problems` of its last try
+ */
+export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = WRITERS, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   if (!key) throw new Error('Missing required environment: GEMINI_API_KEY.')
   const spent = new Set()
-  const rest = (ms) => new Promise((r) => setTimeout(r, ms))
 
-  async function ask(model, input) {
+  async function ask({ model, system, schema, input }) {
     const res = await fetchFn(`${API}/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: RULES }] },
+        systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: 'user', parts: [{ text: about(input) }] }],
-        generationConfig: { temperature: 0.4, responseMimeType: 'application/json', responseSchema: SCHEMA },
+        generationConfig: { temperature: 0.4, responseMimeType: 'application/json', responseSchema: schema },
       }),
     })
     const body = await res.json().catch(() => ({}))
-    if (!res.ok) throw Object.assign(new Error(`${model}: HTTP ${res.status} ${String(body?.error?.message ?? '').slice(0, 160)}`), { status: res.status })
+    if (!res.ok) throw Object.assign(new Error(`${model}: HTTP ${res.status} ${String(body?.error?.message ?? '').slice(0, 90)}`), { status: res.status })
     const text = body?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('')
     if (!text) throw new Error(`${model} gave no answer (${body?.candidates?.[0]?.finishReason ?? body?.promptFeedback?.blockReason ?? 'empty'})`)
     return { ...JSON.parse(text), model }
   }
 
-  return {
-    write: async (input) => {
-      let last = new Error('every model has used its free allowance for now')
-      for (const model of models.filter((m) => !spent.has(m))) {
-        try {
-          return await ask(model, input).catch(async (err) => {
-            if (err.status !== BUSY) throw err
-            await (sleep ?? rest)(BUSY_WAIT_MS)
-            return ask(model, input)
-          })
-        } catch (err) {
-          last = err
-          log(`  ${err.message}`)
-          if (err.status === 429 || err.status === 404) spent.add(model)
-        }
-      }
-      throw last
-    },
+  async function askOnceMore(question) {
+    try {
+      return await ask(question)
+    } catch (err) {
+      if (err.status !== BUSY) throw err
+      await sleep(BUSY_WAIT_MS)
+      return ask(question)
+    }
   }
+
+  const firstOf = (models, system, schema) => async (input) => {
+    let last = new Error('every model has used its free allowance for now')
+    for (const model of models.filter((m) => !spent.has(m))) {
+      try {
+        return await askOnceMore({ model, system, schema, input })
+      } catch (err) {
+        last = err
+        log(`  ${model}: ${err.message}`)
+        if (err.status === 429 || err.status === 404) spent.add(model)
+      }
+    }
+    throw last
+  }
+
+  return { judge: firstOf(judges, JUDGE, VERDICT), write: firstOf(writers, WRITE, STORY) }
 }

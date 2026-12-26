@@ -13,18 +13,19 @@ import { newsCaption, newsCard } from './story.mjs'
 
 /** A story of less weight waits for nothing: it is left out. Match nights are full, so they ask for more. */
 export const MIN_WEIGHT = { match: 4, quiet: 3 }
-const MAX_TRIES = 2
+const MAX_TRIES = 3
 
-async function written({ article, recent, deps }) {
+/** Written, checked, and written again knowing what was wrong with it. */
+async function written({ input, deps }) {
   const { writer, players, rules, log } = deps
+  let problems = []
   for (let i = 1; i <= MAX_TRIES; i += 1) {
-    const story = await writer.write({ article, clubs: clubsOf(article, players), recent })
-    if (!story.post) return { story: null, why: `not worth a post: ${story.why}` }
-    const problems = problemsWith({ story, article, players, rules })
-    if (!problems.length) return { story }
-    log(`  ${article.id} try ${i}: ${problems.join('; ')}`)
+    const story = await writer.write({ ...input, problems })
+    problems = problemsWith({ story, article: input.article, players, rules })
+    if (!problems.length) return story
+    log(`  ${input.article.id} try ${i}: ${problems.join('; ')}`)
   }
-  return { story: null, why: 'what was written did not pass the checks' }
+  return null
 }
 
 async function consider({ item, seen, deps, max, minWeight }) {
@@ -37,9 +38,13 @@ async function consider({ item, seen, deps, max, minWeight }) {
   const today = postedToday({ ledger: ledger.read(), now: clock.now() })
   if (today.length >= max) return log(`  no  ${item.id} ${article.title}: ${max} posted today already`)
 
-  const { story, why: refused } = await written({ article, recent: today.map((r) => r.title), deps })
-  if (!story) return log(`  no  ${item.id} ${article.title}: ${refused}`)
-  if (story.weight < minWeight) return log(`  no  ${item.id} ${article.title}: weight ${story.weight}`)
+  const no = (reason) => log(`  no  ${item.id} ${article.title}: ${reason}`)
+  const input = { article, clubs: clubsOf(article, deps.players), recent: today.map((r) => r.title) }
+  const verdict = await deps.writer.judge(input)
+  if (!verdict.post) return no(verdict.why)
+  if (verdict.weight < minWeight) return no(`weight ${verdict.weight}`)
+  const story = await written({ input, deps })
+  if (!story) return no('nothing written passed the checks')
   // One interview becomes three articles; the page gets the first.
   if (story.person && today.some((r) => r.person && flat(r.person) === flat(story.person))) return log(`  no  ${item.id} ${article.title}: ${story.person} is on the page today already`)
   // The writer took a while; a story that went stale meanwhile is not news.

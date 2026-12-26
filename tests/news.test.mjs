@@ -118,7 +118,7 @@ test('the card shows the man, or the badge when the story is the club’s, and n
 
 /* ── a look at the news ── */
 
-function desk({ items = [{ id: 544983, title: IMAM.title, summary: IMAM.summary }], answers = [GOOD], now = OUT + 4 * MIN, book = [], article = IMAM } = {}) {
+function desk({ items = [{ id: 544983, title: IMAM.title, summary: IMAM.summary }], answers = [GOOD], now = OUT + 4 * MIN, book = [], article = IMAM, verdict = {} } = {}) {
   const sent = []; const asked = []; const logged = []
   const queue = [...answers]
   return {
@@ -126,7 +126,7 @@ function desk({ items = [{ id: 544983, title: IMAM.title, summary: IMAM.summary 
     deps: {
       players: PLAYERS, rules: RULES, log: (l) => logged.push(l), notify: async () => {}, clock: { now: () => now },
       reader: { list: async () => items, article: async (id) => ({ ...article, id }) },
-      writer: { write: async (input) => { asked.push(input); return queue.length > 1 ? queue.shift() : queue[0] } },
+      writer: { judge: async () => ({ post: true, why: '', weight: answers[0].weight, ...verdict }), write: async (input) => { asked.push(input); return queue.length > 1 ? queue.shift() : queue[0] } },
       ledger: { read: () => book, append: (r) => { book.push(r); return r }, save: async () => {} },
       render: async () => Buffer.from('jpg'), publish: async (p) => { sent.push(p); return { postId: '1', remoteId: '1' } },
     },
@@ -144,14 +144,15 @@ test('a story goes out once, however often it is looked at, and is asked about o
   assert.equal(again.sent.length + again.asked.length, 0, 'a new watcher knows it from the record')
 })
 
-test('a bad answer is tried once more and then dropped, never posted', async () => {
+test('a bad answer is written again knowing what was wrong, and dropped in the end, never posted', async () => {
   const bad = { ...GOOD, club: 'ZAM' }
   const fixed = desk({ answers: [bad, GOOD] })
   await look(fixed)
   assert.deepEqual([fixed.asked.length, fixed.sent.length], [2, 1])
+  assert.match(fixed.asked[1].problems.join(), /ZAM is not a club/)
   const hopeless = desk({ answers: [bad] })
   await look(hopeless)
-  assert.deepEqual([hopeless.asked.length, hopeless.sent.length], [2, 0])
+  assert.deepEqual([hopeless.asked.length, hopeless.sent.length], [3, 0])
 })
 
 test('old, small and over-the-limit stories stay off the page', async () => {
@@ -160,7 +161,10 @@ test('old, small and over-the-limit stories stay off the page', async () => {
   assert.deepEqual([old.asked.length, old.sent.length], [0, 0])
   const small = desk({ answers: [{ ...GOOD, weight: 2 }] })
   await look(small)
-  assert.equal(small.sent.length, 0)
+  assert.equal(small.asked.length, 0, 'nothing is written about a small story')
+  const dull = desk({ verdict: { post: false, why: 'ممل' } })
+  await look(dull)
+  assert.equal(dull.asked.length, 0)
   const full = desk({ book: Array.from({ length: 6 }, (_, i) => ({ id: newsId(i), kind: 'news', state: 'published', title: 'x', ts: new Date(OUT).toISOString() })) })
   await look(full)
   assert.deepEqual([full.asked.length, full.sent.length], [0, 0])
@@ -195,7 +199,7 @@ test('the key goes in a header and never in the address, and a spent model gives
   const calls = []
   const fetchFn = async (url, init) => { calls.push([url, init.headers['x-goog-api-key']]); return url.includes('/a:') ? reply(429, { error: { message: 'quota' } }) : answer(GOOD) }
   const logged = []
-  const w = geminiWriter({ key: 'SECRET', fetchFn, models: ['a', 'b'], log: (l) => logged.push(l) })
+  const w = geminiWriter({ key: 'SECRET', fetchFn, writers: ['a', 'b'], log: (l) => logged.push(l) })
   const input = { article: IMAM, clubs: ['AHL'], recent: [] }
   assert.equal((await w.write(input)).model, 'b')
   await w.write(input)
@@ -208,7 +212,7 @@ test('the key goes in a header and never in the address, and a spent model gives
 test('a busy model is asked once more after a rest, before the next one is tried', async () => {
   const waits = []; const calls = []
   const fetchFn = async (url) => { calls.push(url.match(/models\/(\w+):/)[1]); return calls.length === 1 ? reply(503, { error: { message: 'high demand' } }) : answer(GOOD) }
-  const w = geminiWriter({ key: 'K', fetchFn, models: ['a', 'b'], sleep: async (ms) => waits.push(ms) })
+  const w = geminiWriter({ key: 'K', fetchFn, writers: ['a', 'b'], sleep: async (ms) => waits.push(ms) })
   assert.equal((await w.write({ article: IMAM, clubs: [], recent: [] })).model, 'a')
   assert.deepEqual([calls, waits.length], [['a', 'a'], 1])
 })
