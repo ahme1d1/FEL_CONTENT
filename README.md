@@ -261,8 +261,8 @@ npm run live:dry     # watch tonight's matches for real, draw the cards into liv
   decided.
 - **Ledger:** the `live-ledger` branch, saved as `claimed` before every post. main gets a copy
   (`publish/live-ledger.jsonl`) once per finished match, because each push to main rebuilds Pages.
-- **The evening results post** leaves Facebook when every match that day has its own card, and goes out
-  as usual when one is missing.
+- **The evening results post** goes out on every day with more than one match, live cards or not. A day with a
+  single match skips it on Facebook when that match already has its own card.
 - **A new club in the league** needs its FilGoal and Yallakora team ids in `live/teams.json`, and its badge and
   shirt in `build/cards-v2/assets/` (copies of `FEL_API/public/assets`). Every card with a pitch shows shirts.
 

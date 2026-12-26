@@ -72,7 +72,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2))
   const outputs = args.dryRun ? dryRunOutputs(args.out) : realOutputs(args.stateDir)
   // A watcher that died between saving a result and copying it to main leaves main out of date, and
-  // the evening results post would then repeat that match.
+  // a single-match day's evening results post would then repeat that match.
   await outputs.ledger.syncMain().catch((err) => log(`main's copy of the record is not up to date: ${err.message}`))
   const read = apiReader()
   const fixtures = await fetchFixtures(read)

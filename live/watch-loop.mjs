@@ -200,7 +200,7 @@ async function step({ fixture, reading, page, state, deps, alert }) {
 /**
  * The claims were already saved, so failing here never repeats a live post, and the next save carries
  * these records too. A finished match is the exception worth a message: until main knows its card is
- * up, the evening's results post will go out as well.
+ * up, a single-match day's evening results post will repeat it.
  */
 async function saveOutcome({ ledger, log, alert, fixture, matchOver }) {
   try {

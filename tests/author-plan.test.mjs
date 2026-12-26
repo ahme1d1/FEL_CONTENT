@@ -191,18 +191,38 @@ test('once the scores are in, the same run authors the results card', () => {
   assert.equal(results.anchor, 'fixturesFinished')
 })
 
-// Each match gets its own result card at the whistle (live/watch.mjs). A second post with the same
-// scores is a repeat; a missing card is exactly what the evening post is there to cover.
-test('the evening results post stands down on Facebook when every match has its own card', () => {
-  const { posts, skipped } = playedDay3('2026-09-07T19:17:00Z', { ...DATA, postedResults: ['AHL-ZAM', 'PYR-ENP'] })
+// Each match gets its own result card at the whistle (live/watch.mjs). Owner call, 2026-12-26: a day with
+// more than one match still ends with one card of all its results. A day with a single match does not,
+// because that card would show the same score twice.
+test('a day with several matches ends with one results card even when each has its own', () => {
+  const { posts } = playedDay3('2026-09-07T19:17:00Z', { ...DATA, postedResults: ['AHL-ZAM', 'PYR-ENP'] })
+  assert.ok(posts.some((p) => p.id === 'gw04-d3-results-fb-feed'))
+})
+
+const singleMatchDay3 = (postedResults) => {
+  const played = GW4.filter((f) => f.home !== 'PYR' || !f.kickoffAt.startsWith('2026-09-07')).map((f) =>
+    f.kickoffAt.startsWith('2026-09-07') ? { ...f, status: 'FINISHED', homeScore: 2, awayScore: 1 } : f,
+  )
+  const window = contentWindow({ gameweek: 4, fixtures: played, previousFixtures: GW3_TAIL })
+  return planPosts({ window, data: { ...DATA, postedResults }, authoredAt: '2026-09-07T19:17:00Z' })
+}
+
+test('a day with one match does not repeat its own result card on Facebook', () => {
+  const { posts, skipped } = singleMatchDay3(['AHL-ZAM'])
   assert.equal(posts.some((p) => p.id === 'gw04-d3-results-fb-feed'), false)
   assert.ok(posts.some((p) => p.id === 'gw04-d3-results-tiktok'), 'TikTok gets no live cards, so it keeps this one')
   assert.match(skipped.find((x) => x.id === 'gw04-d3-results-fb-feed').reason, /own card/)
 })
 
-test('one match without its card keeps the evening results post', () => {
-  const { posts } = playedDay3('2026-09-07T19:17:00Z', { ...DATA, postedResults: ['AHL-ZAM'] })
+test('a day with one match whose own card is missing keeps the evening results post', () => {
+  const { posts } = singleMatchDay3([])
   assert.ok(posts.some((p) => p.id === 'gw04-d3-results-fb-feed'))
+})
+
+// The rule changed two days after the round it was noticed on: that night must not be posted now.
+test('a results card is never authored for a match day that is long over', () => {
+  const { posts } = playedDay3('2026-09-09T08:00:00Z', { ...DATA, postedResults: ['AHL-ZAM', 'PYR-ENP'] })
+  assert.equal(posts.some((p) => p.id.startsWith('gw04-d3-results')), false)
 })
 
 test('an anchored post is off-slot and still validates', () => {
