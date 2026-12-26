@@ -325,15 +325,16 @@ function firstBuildable(candidates, ctx) {
 const VERTICAL_PLATFORMS = new Set(['tiktok'])
 
 /**
- * Where an entry still needs to go. The evening's results post leaves Facebook once every match of
- * the day has its own full-time card there (live/watch.mjs, `data.postedResults`); if even one is
- * missing it goes out whole, because it is the only backup those scores have.
+ * Where an entry still needs to go. A day with several matches always ends with one card of all its
+ * results (owner call, 2026-12-26). A day with a single match leaves Facebook once that match has its
+ * own full-time card there (live/watch.mjs, `data.postedResults`), because the evening card would
+ * only repeat it; if the live card is missing, this one is the backup.
  */
 function platformsFor(entry, day, data) {
   if (entry.kind !== 'results') return entry.platforms
-  const posted = new Set(data.postedResults ?? [])
-  const allPosted = day.fixtures.length > 0 && day.fixtures.every((f) => posted.has(`${f.home}-${f.away}`))
-  return allPosted ? entry.platforms.filter((p) => p !== 'facebook') : entry.platforms
+  const [match, ...others] = day.fixtures
+  const isRepeat = Boolean(match) && !others.length && (data.postedResults ?? []).includes(`${match.home}-${match.away}`)
+  return isRepeat ? entry.platforms.filter((p) => p !== 'facebook') : entry.platforms
 }
 
 /**
@@ -421,7 +422,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
 
       const platforms = platformsFor(entry, day, data)
       if (platforms.length < entry.platforms.length) {
-        skipped.push({ id: `${idPrefix}-fb-feed`, reason: 'every match that day already has its own card' })
+        skipped.push({ id: `${idPrefix}-fb-feed`, reason: 'the only match that day already has its own card' })
       }
       if (!platforms.length) continue
 
