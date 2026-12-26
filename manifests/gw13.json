@@ -12,9 +12,9 @@
       "strategy": "fb-scheduled",
       "kind": "differentials",
       "media": {
-        "file": "1300-differentials-2010526c.jpg",
-        "sha256": "2010526c54045b25536aa352fc20c8b05d236527228ef1732ceae061459b92a1",
-        "bytes": 134732,
+        "file": "1300-differentials-b135c34f.jpg",
+        "sha256": "b135c34f7d1c2738d5a10afa5ee9d82941a3f667ab48051fc2d647d1c42ad98d",
+        "bytes": 135540,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -25,7 +25,7 @@
         "slug": "differentials",
         "data": {
           "label": "الجولة 13",
-          "ceiling": "6%",
+          "ceiling": "10%",
           "rows": [
             {
               "name": "حسام غانم",
@@ -34,7 +34,7 @@
               "pos": "هجوم",
               "price": "4.0",
               "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
-              "sel": "5.5%",
+              "sel": "7.2%",
               "form": "8.6"
             },
             {
@@ -44,7 +44,7 @@
               "pos": "وسط",
               "price": "7.0",
               "photo": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02",
-              "sel": "4.0%",
+              "sel": "9.8%",
               "form": "7.4"
             },
             {
@@ -233,9 +233,9 @@
       "strategy": "fb-scheduled",
       "kind": "question",
       "media": {
-        "file": "2000-question-9f5474a1.jpg",
-        "sha256": "9f5474a1ad9e2e2f793b58387213ca5522c46ae0a3cd211a6297efe2a07fd25c",
-        "bytes": 113019,
+        "file": "2000-question-dd08d52b.jpg",
+        "sha256": "dd08d52ba62f66473f6e2ca3396c80d894511c03057b3fb046d861885989cc84",
+        "bytes": 113732,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -248,34 +248,34 @@
           "label": "الجولة 13",
           "rows": [
             {
-              "name": "مصطفى زيكو",
-              "club": "PYR",
-              "clubName": "بيراميدز",
-              "pos": "وسط",
-              "price": "10.6",
-              "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a",
-              "form": "7.4",
-              "against": "ضد الزمالك"
-            },
-            {
               "name": "أحمد ياسر ريان",
               "club": "NBE",
               "clubName": "البنك",
               "pos": "هجوم",
               "price": "11.5",
               "photo": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d",
-              "form": "5.8",
+              "form": "8.0",
               "against": "ضد إنبي"
             },
             {
-              "name": "صلاح محسن",
-              "club": "MAS",
-              "clubName": "المصري",
+              "name": "مصطفى زيكو",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "وسط",
+              "price": "10.6",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/24.jpg?v=ac87553a",
+              "form": "6.2",
+              "against": "ضد الزمالك"
+            },
+            {
+              "name": "عدي الدباغ",
+              "club": "ZAM",
+              "clubName": "الزمالك",
               "pos": "هجوم",
-              "price": "9.5",
-              "photo": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9",
-              "form": "5.0",
-              "against": "ضد مودرن"
+              "price": "10.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/17.jpg?v=a0976c09",
+              "form": "5.6",
+              "against": "ضد بيراميدز"
             }
           ]
         }
@@ -292,9 +292,9 @@
       "strategy": "tiktok-draft",
       "kind": "question",
       "media": {
-        "file": "2000-question-story-c8a202b0.jpg",
-        "sha256": "c8a202b03c5d63d8ecfe99bdbc3dbe6ba194bc0954d74bc5cd63174a0c6e0f47",
-        "bytes": 75336,
+        "file": "2000-question-story-ca8aec11.jpg",
+        "sha256": "ca8aec11cf61f2d2057e654850e822450767cf982b92431742c009bb9ad56fb1",
+        "bytes": 75334,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
@@ -306,16 +306,16 @@
         "texts": {
           "0": "الجولة 13",
           "1": "كابتنك مين؟",
-          "2": "زيكو",
-          "3": "ريان",
-          "4": "محسن",
-          "5": "الدباغ"
+          "2": "ريان",
+          "3": "زيكو",
+          "4": "الدباغ",
+          "5": "محسن"
         },
         "assets": {
-          "0": "PYR",
-          "1": "NBE",
-          "2": "MAS",
-          "3": "ZAM"
+          "0": "NBE",
+          "1": "PYR",
+          "2": "ZAM",
+          "3": "MAS"
         }
       },
       "caption": "كابتنك مين الجولة دي؟ 🤔",
@@ -366,9 +366,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-a17baf47.jpg",
-        "sha256": "a17baf477f85bcf3ed6acb653f60b433f732967d14f79ef13086faa0a5e2c41d",
-        "bytes": 90295,
+        "file": "1200-matchday-114708c3.jpg",
+        "sha256": "114708c337fc95dde66c171d1045f1df36c9d7d5b7f73ae33f5df894ec0584ae",
+        "bytes": 73845,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -390,13 +390,6 @@
               "time": "5:00 PM"
             },
             {
-              "home": "GON",
-              "homeName": "الجونة",
-              "away": "GHZ",
-              "awayName": "المحلة",
-              "time": "5:00 PM"
-            },
-            {
               "home": "PYR",
               "homeName": "بيراميدز",
               "away": "ZAM",
@@ -406,7 +399,7 @@
           ]
         }
       },
-      "caption": "3 ماتشات النهاردة ⚽\nمين عندك هيلعب ؟",
+      "caption": "ماتشين النهاردة ⚽\nمين عندك هيلعب ؟",
       "link": null,
       "dependsOn": null
     },
@@ -418,15 +411,15 @@
       "strategy": "tiktok-draft",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-story-2f6f1baa.jpg",
-        "sha256": "2f6f1baa306c844a49d51a93d505290a5a2975a854d5342a102c51ff0eef6087",
-        "bytes": 86861,
+        "file": "1200-matchday-story-e3279a0c.jpg",
+        "sha256": "e3279a0c01c912bd155da632da906c1d72cfb3917c391e42fdad68ef48a5e912",
+        "bytes": 70040,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
       },
       "source": {
-        "card": "A_MATCHDAY_1080_1920_3_rows",
+        "card": "A_MATCHDAY_1080_1920_2_rows",
         "slug": "matchday-story",
         "texts": {
           "0": "الجولة 13",
@@ -434,23 +427,18 @@
           "2": "إنبي",
           "3": "5:00 PM",
           "4": "البنك",
-          "5": "الجونة",
-          "6": "5:00 PM",
-          "7": "المحلة",
-          "8": "بيراميدز",
-          "9": "8:00 PM",
-          "10": "الزمالك"
+          "5": "بيراميدز",
+          "6": "8:00 PM",
+          "7": "الزمالك"
         },
         "assets": {
           "0": "ENP",
           "1": "NBE",
-          "2": "GON",
-          "3": "GHZ",
-          "4": "PYR",
-          "5": "ZAM"
+          "2": "PYR",
+          "3": "ZAM"
         }
       },
-      "caption": "3 ماتشات النهاردة ⚽\nمين عندك هيلعب ؟",
+      "caption": "ماتشين النهاردة ⚽\nمين عندك هيلعب ؟",
       "link": null,
       "dependsOn": null
     },
@@ -462,9 +450,9 @@
       "strategy": "fb-scheduled",
       "kind": "buildUp",
       "media": {
-        "file": "1300-buildup-6fdb16bf.jpg",
-        "sha256": "6fdb16bfbf1a15fd5b0fa22fecb146956cfcd82c043f780173be41d20dff5505",
-        "bytes": 152108,
+        "file": "1300-buildup-1767976a.jpg",
+        "sha256": "1767976ad36d9499828a469ccef1dd83fbeb5715cae70f6de881d2bee5c976b6",
+        "bytes": 152121,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -485,12 +473,6 @@
               "awayName": "البنك"
             },
             {
-              "home": "GON",
-              "homeName": "الجونة",
-              "away": "GHZ",
-              "awayName": "المحلة"
-            },
-            {
               "home": "PYR",
               "homeName": "بيراميدز",
               "away": "ZAM",
@@ -503,22 +485,28 @@
               "awayName": "أبو قير"
             },
             {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "GHZ",
+              "awayName": "المحلة"
+            },
+            {
               "home": "AHL",
               "homeName": "الأهلي",
               "away": "ITT",
               "awayName": "الاتحاد"
             },
             {
-              "home": "WDY",
-              "homeName": "دجلة",
-              "away": "ASY",
-              "awayName": "أسيوط"
-            },
-            {
               "home": "QAN",
               "homeName": "القناة",
               "away": "PTJ",
               "awayName": "بتروجيت"
+            },
+            {
+              "home": "WDY",
+              "homeName": "دجلة",
+              "away": "ASY",
+              "awayName": "أسيوط"
             },
             {
               "home": "TLG",
@@ -674,9 +662,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-6e80f7bc.jpg",
-        "sha256": "6e80f7bcbb506fce087f1cddbb2e2abbec75c823807f4a12526bb4864eaba962",
-        "bytes": 79835,
+        "file": "1200-matchday-6eea112e.jpg",
+        "sha256": "6eea112e9ff40e9147f3a9fb85cc09ad90aa9fe68babb940a10eaafc7e56fe03",
+        "bytes": 113467,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -698,10 +686,24 @@
               "time": "5:00 PM"
             },
             {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "GHZ",
+              "awayName": "المحلة",
+              "time": "5:00 PM"
+            },
+            {
               "home": "AHL",
               "homeName": "الأهلي",
               "away": "ITT",
               "awayName": "الاتحاد",
+              "time": "8:00 PM"
+            },
+            {
+              "home": "QAN",
+              "homeName": "القناة",
+              "away": "PTJ",
+              "awayName": "بتروجيت",
               "time": "8:00 PM"
             }
           ]
@@ -719,15 +721,15 @@
       "strategy": "tiktok-draft",
       "kind": "matchday",
       "media": {
-        "file": "1200-matchday-story-8acf4533.jpg",
-        "sha256": "8acf4533f5d2def10088b6c618d44eac489657ad913d517d7090fd2446e42141",
-        "bytes": 71469,
+        "file": "1200-matchday-story-ba103643.jpg",
+        "sha256": "ba1036434deae5a9452e3662d1e1bdb699b3f21422fcc966584b230cd233b5f1",
+        "bytes": 105546,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1920
       },
       "source": {
-        "card": "A_MATCHDAY_1080_1920_2_rows",
+        "card": "A_MATCHDAY_1080_1920_4_rows",
         "slug": "matchday-story",
         "texts": {
           "0": "الجولة 13",
@@ -735,15 +737,25 @@
           "2": "مقاولون",
           "3": "5:00 PM",
           "4": "أبو قير",
-          "5": "الأهلي",
-          "6": "8:00 PM",
-          "7": "الاتحاد"
+          "5": "الجونة",
+          "6": "5:00 PM",
+          "7": "المحلة",
+          "8": "الأهلي",
+          "9": "8:00 PM",
+          "10": "الاتحاد",
+          "11": "القناة",
+          "12": "8:00 PM",
+          "13": "بتروجيت"
         },
         "assets": {
           "0": "MOK",
           "1": "ABQ",
-          "2": "AHL",
-          "3": "ITT"
+          "2": "GON",
+          "3": "GHZ",
+          "4": "AHL",
+          "5": "ITT",
+          "6": "QAN",
+          "7": "PTJ"
         }
       },
       "caption": "مستني ايه من ماتشات النهاردة؟ ⚽",
@@ -758,9 +770,9 @@
       "strategy": "fb-scheduled",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-9ead0955.jpg",
-        "sha256": "9ead095547a36a5cdfa8fee773da4795347a6ad3475fa9a7df8d5cb3f74a4863",
-        "bytes": 128681,
+        "file": "1200-matchday-931d55de.jpg",
+        "sha256": "931d55dec62899c83c3a38bb4d729133f43943a93467834e9ab51831bc6c0433",
+        "bytes": 115057,
         "mime": "image/jpeg",
         "width": 1080,
         "height": 1350
@@ -782,18 +794,11 @@
               "time": "5:00 PM"
             },
             {
-              "home": "QAN",
-              "homeName": "القناة",
-              "away": "PTJ",
-              "awayName": "بتروجيت",
-              "time": "5:00 PM"
-            },
-            {
               "home": "TLG",
               "homeName": "الطلائع",
               "away": "CRA",
               "awayName": "سيراميكا",
-              "time": "8:00 PM"
+              "time": "5:00 PM"
             },
             {
               "home": "ZED",
@@ -824,58 +829,41 @@
       "strategy": "tiktok-draft",
       "kind": "matchdayFinal",
       "media": {
-        "file": "1200-matchday-9ead0955.jpg",
-        "sha256": "9ead095547a36a5cdfa8fee773da4795347a6ad3475fa9a7df8d5cb3f74a4863",
-        "bytes": 128681,
+        "file": "1200-matchday-story-30a02a9d.jpg",
+        "sha256": "30a02a9d03c8381e0e9c800a0cc825dd0aa48e6a16554b6db4fe238a0eb80782",
+        "bytes": 106273,
         "mime": "image/jpeg",
         "width": 1080,
-        "height": 1350
+        "height": 1920
       },
       "source": {
-        "card": "V2_MATCHDAY",
-        "engine": "v2",
-        "slug": "matchday",
-        "data": {
-          "gameweek": "الجولة 13",
-          "day": "التلات",
-          "date": "29 ديسمبر",
-          "fixtures": [
-            {
-              "home": "WDY",
-              "homeName": "دجلة",
-              "away": "ASY",
-              "awayName": "أسيوط",
-              "time": "5:00 PM"
-            },
-            {
-              "home": "QAN",
-              "homeName": "القناة",
-              "away": "PTJ",
-              "awayName": "بتروجيت",
-              "time": "5:00 PM"
-            },
-            {
-              "home": "TLG",
-              "homeName": "الطلائع",
-              "away": "CRA",
-              "awayName": "سيراميكا",
-              "time": "8:00 PM"
-            },
-            {
-              "home": "ZED",
-              "homeName": "زد",
-              "away": "SMC",
-              "awayName": "سموحة",
-              "time": "8:00 PM"
-            },
-            {
-              "home": "MOD",
-              "homeName": "مودرن",
-              "away": "MAS",
-              "awayName": "المصري",
-              "time": "8:00 PM"
-            }
-          ]
+        "card": "A_MATCHDAY_1080_1920_4_rows",
+        "slug": "matchday-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "مباريات النهاردة",
+          "2": "دجلة",
+          "3": "5:00 PM",
+          "4": "أسيوط",
+          "5": "الطلائع",
+          "6": "5:00 PM",
+          "7": "سيراميكا",
+          "8": "زد",
+          "9": "8:00 PM",
+          "10": "سموحة",
+          "11": "مودرن",
+          "12": "8:00 PM",
+          "13": "المصري"
+        },
+        "assets": {
+          "0": "WDY",
+          "1": "ASY",
+          "2": "TLG",
+          "3": "CRA",
+          "4": "ZED",
+          "5": "SMC",
+          "6": "MOD",
+          "7": "MAS"
         }
       },
       "caption": "آخر يوم في الجولة 13 ⚽\nعندك مين من الماتشات دي؟ 👀",
