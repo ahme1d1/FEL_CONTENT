@@ -26,7 +26,12 @@ const SECOND_HAND = /كشفت تقارير|تقارير صحفية|وفقا لص
 /** Other sports, other teams, and what our own live posts already carry. */
 const NOT_OURS = /كرة سلة|كرة طائرة|كرة يد|كرة اليد|سيدات|النسائية|ناشئ|مواليد|شباب الأهلي دبي|بث مباشر|مباشر|تشكيل|انتهت|نتيجة مباراة|موعد مباراة|معلق|القنوات الناقلة|استفتاء|بالفيديو|فيديو|صور/
 
-export const clubsOf = (article) => [...new Set(article.tags.map((t) => CLUB_TAGS[t]).filter(Boolean))]
+/** Many stories are tagged with the men in them and not with a club, so a man of ours stands for his. */
+const clubOfMan = (tag, players) => {
+  const his = new Set(players.filter((p) => p.name === tag).map((p) => p.club))
+  return his.size === 1 ? [...his][0] : null
+}
+export const clubsOf = (article, players = []) => [...new Set(article.tags.map((t) => CLUB_TAGS[t] ?? clubOfMan(t, players)).filter(Boolean))]
 
 /** From the list alone, before the article is opened. */
 export function looksOurs({ title, summary }) {
@@ -35,11 +40,11 @@ export function looksOurs({ title, summary }) {
 }
 
 /** @returns {string|null} why this story is not ours to post, or null when it may be asked about */
-export function refusal({ article, now }) {
+export function refusal({ article, now, players = [] }) {
   const age = now - Date.parse(article.publishedAt)
   if (age > FRESH_MS) return `it is ${Math.round(age / MINUTE_MS)} minutes old`
   if (!looksOurs(article)) return 'it is second-hand, or not our kind of story'
-  if (!clubsOf(article).length) return 'it is about no club of ours'
+  if (!clubsOf(article, players).length) return 'it is about no club of ours'
   return null
 }
 

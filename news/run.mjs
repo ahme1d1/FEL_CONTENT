@@ -7,7 +7,7 @@
  */
 
 import { putUp } from '../live/actions.mjs'
-import { problemsWith } from './check.mjs'
+import { flat, problemsWith } from './check.mjs'
 import { clubsOf, dailyMax, isOpen, looksOurs, newsId, postedToday, refusal } from './pick.mjs'
 import { newsCaption, newsCard } from './story.mjs'
 
@@ -18,7 +18,7 @@ const MAX_TRIES = 2
 async function written({ article, recent, deps }) {
   const { writer, players, rules, log } = deps
   for (let i = 1; i <= MAX_TRIES; i += 1) {
-    const story = await writer.write({ article, clubs: clubsOf(article), recent })
+    const story = await writer.write({ article, clubs: clubsOf(article, players), recent })
     if (!story.post) return { story: null, why: `not worth a post: ${story.why}` }
     const problems = problemsWith({ story, article, players, rules })
     if (!problems.length) return { story }
@@ -32,7 +32,7 @@ async function consider({ item, seen, deps, max, minWeight }) {
   seen.add(item.id)
   if (!looksOurs(item)) return
   const article = await reader.article(item.id)
-  const why = refusal({ article, now: clock.now() })
+  const why = refusal({ article, now: clock.now(), players: deps.players })
   if (why) return log(`  no  ${item.id} ${article.title}: ${why}`)
   const today = postedToday({ ledger: ledger.read(), now: clock.now() })
   if (today.length >= max) return log(`  no  ${item.id} ${article.title}: ${max} posted today already`)
@@ -40,8 +40,10 @@ async function consider({ item, seen, deps, max, minWeight }) {
   const { story, why: refused } = await written({ article, recent: today.map((r) => r.title), deps })
   if (!story) return log(`  no  ${item.id} ${article.title}: ${refused}`)
   if (story.weight < minWeight) return log(`  no  ${item.id} ${article.title}: weight ${story.weight}`)
+  // One interview becomes three articles; the page gets the first.
+  if (story.person && today.some((r) => r.person && flat(r.person) === flat(story.person))) return log(`  no  ${item.id} ${article.title}: ${story.person} is on the page today already`)
   // The writer took a while; a story that went stale meanwhile is not news.
-  const late = refusal({ article, now: clock.now() })
+  const late = refusal({ article, now: clock.now(), players: deps.players })
   if (late) return log(`  no  ${item.id} ${article.title}: ${late}`)
 
   log(`  yes ${item.id} ${article.title}`)
@@ -49,7 +51,7 @@ async function consider({ item, seen, deps, max, minWeight }) {
     id: newsId(item.id),
     source: newsCard({ story, players: deps.players }),
     caption: newsCaption(story),
-    details: { kind: 'news', title: article.title },
+    details: { kind: 'news', title: article.title, person: story.person || null },
     fixture: { home: story.club, away: 'news', homeClub: { short: article.title }, awayClub: { short: 'FilGoal' } },
     deps,
     alert: { once: async (_key, text) => deps.notify({ text }) },

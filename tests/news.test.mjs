@@ -79,14 +79,28 @@ test('each thing that would make it false or not ours is caught', () => {
     [{ caption: 'خبر الأهلي، المصدر: في الجول ❌' }, /names the source/],
     [{ lines: ['سطر واحد بس مش كفاية'] }, /1 lines/],
     [{ caption: '' }, /one short line/],
+    [{ caption: 'تصريحات مهمة لإمام عاشور ❌' }, /fit any story/],
+    [{ lines: ['عاجل: الأهلي بينفي', 'رحيل *إمام عاشور*'] }, /«عاجل» is not in the article/],
   ]
   for (const [over, pattern] of caught) assert.match(problems(over).join(' | '), pattern)
+})
+
+// The first rehearsal wrote «رسميا» over a story that came from an unnamed source.
+test('«official» is said only when the article says it', () => {
+  const rumour = { ...IMAM, title: 'مصدر من الأهلي: العبودي ينضم كمحلل أداء', summary: '', body: '', tags: ['الأهلي'] }
+  assert.match(problems({ person: '', lines: ['شادي العبودي بينضم *رسميا*', 'للجهاز الفني للأهلي'], caption: 'محلل أداء جديد في الأهلي 🦅' }, rumour).join(), /«رسمي» is not in the article/)
+})
+
+test('a story tagged only with our players is about their club', () => {
+  assert.deepEqual(clubsOf({ tags: ['محمد بسام', 'مؤمن سليمان'] }, PLAYERS), ['CRA'])
+  assert.deepEqual(clubsOf({ tags: ['محمد بسام'] }, [...PLAYERS, { name: 'محمد بسام', club: 'ZED' }]), [], 'two men of one name are nobody')
 })
 
 test('a quote must be what the man said', () => {
   const article = { ...IMAM, title: 'محمد بسام: جماهير الأهلي "حبايبي".. وحظي أني أتألق أمامه دائما', summary: '', body: '', tags: ['سيراميكا كليوباترا'] }
   const quote = { kind: 'quote', club: 'CRA', person: 'محمد بسام', role: 'حارس سيراميكا', caption: 'محمد بسام بيتكلم عن جماهير الأهلي 🗣️' }
   assert.deepEqual(problems({ ...quote, lines: ['«جماهير الأهلي *حبايبي*', 'وحظي أني أتألق أمامه دائما»'] }, article), [])
+  assert.match(problems({ ...quote, lines: ['محمد بسام بيتكلم عن الجمهور', '«جماهير الأهلي حبايبي»'] }, article).join(), /the quote alone/)
   assert.match(problems({ ...quote, lines: ['«جماهير الأهلي أحسن جمهور', 'في مصر كلها وفي أفريقيا»'] }, article).join(), /not what was said/)
 })
 
@@ -158,6 +172,12 @@ test('what went out today is told to the writer, so one story is not posted twic
   assert.deepEqual(d.asked[0].recent, ['الأهلي يعتذر عن السوبر'])
 })
 
+test('a man is on the page once a day, however many articles one interview becomes', async () => {
+  const d = desk({ items: [{ id: 2, title: IMAM.title, summary: '' }, { id: 1, title: IMAM.title, summary: '' }] })
+  await look(d)
+  assert.equal(d.sent.length, 1)
+})
+
 test('one broken article does not cost the next one its post', async () => {
   const d = desk({ items: [{ id: 544983, title: IMAM.title, summary: '' }, { id: 1, title: 'خبر تالف عن الأهلي', summary: '' }] })
   const article = d.deps.reader.article
@@ -183,4 +203,12 @@ test('the key goes in a header and never in the address, and a spent model gives
   assert.ok(calls.every(([u, k]) => !u.includes('SECRET') && k === 'SECRET'))
   assert.ok(!logged.join().includes('SECRET'))
   assert.throws(() => geminiWriter({ key: '' }), /GEMINI_API_KEY/)
+})
+
+test('a busy model is asked once more after a rest, before the next one is tried', async () => {
+  const waits = []; const calls = []
+  const fetchFn = async (url) => { calls.push(url.match(/models\/(\w+):/)[1]); return calls.length === 1 ? reply(503, { error: { message: 'high demand' } }) : answer(GOOD) }
+  const w = geminiWriter({ key: 'K', fetchFn, models: ['a', 'b'], sleep: async (ms) => waits.push(ms) })
+  assert.equal((await w.write({ article: IMAM, clubs: [], recent: [] })).model, 'a')
+  assert.deepEqual([calls, waits.length], [['a', 'a'], 1])
 })

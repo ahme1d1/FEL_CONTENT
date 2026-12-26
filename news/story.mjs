@@ -15,7 +15,7 @@ export function newsCard({ story, players }) {
       kind: story.kind,
       club: story.club,
       photo: player?.photoUrl ?? null,
-      lines: story.lines.map((l) => String(l).trim()),
+      lines: story.lines.map((l) => String(l).trim().replace(/«\s+/g, '«').replace(/\s+»/g, '»')),
       ...(isQuote ? { who: { name: cardName(player?.name ?? story.person, NAME), role: String(story.role ?? '').trim() } } : {}),
     },
   }

@@ -34,6 +34,11 @@ function copiedRun(written, source) {
   return null
 }
 
+/** Words that make a story bigger than it is. «رسميا» was written over a story from an unnamed source. */
+const STRONG = ['رسمي', 'عاجل', 'حصري', 'مؤكد', 'نهائي', 'خطير', 'مفاج']
+/** A caption that would fit any story says nothing. */
+const EMPTY_CAPTION = /تصريحات (مهمة|قوية|نارية|جديدة)|كواليس جديدة|خبر (مهم|جديد)|تفاصيل|مفاجأة/
+
 const quotesIn = (text) => [...text.matchAll(/«([^»]+)»/g)].map((m) => m[1])
 
 /** @returns {string[]} what is wrong with it; empty means it may be posted */
@@ -47,7 +52,7 @@ export function problemsWith({ story, article, players, rules }) {
   const fail = (why) => problems.push(why)
 
   if (!['news', 'quote'].includes(story.kind)) fail(`unknown kind «${story.kind}»`)
-  if (!clubsOf(article).includes(story.club)) fail(`${story.club} is not a club this article is about`)
+  if (!clubsOf(article, players).includes(story.club)) fail(`${story.club} is not a club this article is about`)
   if (lines.length < LINES.min || lines.length > LINES.max) fail(`${lines.length} lines on the card`)
   for (const l of lines) {
     const size = l.replace(/\*/g, '').length
@@ -55,12 +60,14 @@ export function problemsWith({ story, article, players, rules }) {
     if ((l.match(/\*/g) ?? []).length % 2) fail(`an unclosed * in: ${l}`)
   }
   for (const n of flat(all).match(/\d+/g) ?? []) if (!(flat(source).match(/\d+/g) ?? []).includes(n)) fail(`the number ${n} is not in the article`)
+  for (const word of STRONG) if (flat(all).includes(flat(word)) && !flat(source).includes(flat(word))) fail(`«${word}» is not in the article`)
+  if (EMPTY_CAPTION.test(story.caption ?? '')) fail('the caption would fit any story')
   if (/[?؟]/.test(all)) fail('it asks a question')
   if (/المصدر|في الجول/.test(all)) fail('it names the source')
 
   if (story.kind === 'quote') {
     const quotes = quotesIn(card)
-    if (!quotes.length) fail('a quote without quotation marks')
+    if (!/^«[^»]+»$/.test(card.replace(/\*/g, '').trim())) fail('a quote card holds the quote alone, between « and »')
     if (!story.person) fail('a quote with nobody saying it')
     for (const q of quotes) if (!has(q)) fail(`«${q}» is not what was said`)
   } else {
