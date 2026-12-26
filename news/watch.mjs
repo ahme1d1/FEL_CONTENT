@@ -15,7 +15,7 @@ import { dryRunOutputs, log, realOutputs } from '../live/outputs.mjs'
 import { reopening } from '../live/renderer.mjs'
 import { fetchFixtures, fetchPlayers } from '../live/sources.mjs'
 import { newsReader } from './filgoal-news.mjs'
-import { isOpen } from './pick.mjs'
+import { cairoDateAt, isOpen } from './pick.mjs'
 import { lookOnce } from './run.mjs'
 import { geminiWriter } from './writer.mjs'
 
@@ -29,15 +29,12 @@ const { values: args } = parseArgs({
 })
 if (args['any-age'] && !args['dry-run']) throw new Error('--any-age is for rehearsals; it needs --dry-run.')
 
-/** A rehearsal at night: every story is judged as if it had just come out, at 1:00 PM of its day. */
+/** A rehearsal at any hour: it is 1:00 PM in Cairo, and every story listed has just come out. */
 function rehearsal(reader) {
-  let now = Date.now()
+  const now = Date.parse(`${cairoDateAt(Date.now())}T11:00:00Z`)
   return {
     clock: { now: () => now },
-    reader: {
-      list: async () => { now = Date.parse(`${new Date().toISOString().slice(0, 10)}T11:00:00Z`); return reader.list() },
-      article: async (id) => ({ ...(await reader.article(id)), publishedAt: new Date(now - 60_000).toISOString() }),
-    },
+    reader: { list: reader.list, article: async (id) => ({ ...(await reader.article(id)), publishedAt: new Date(now - 60_000).toISOString() }) },
   }
 }
 
