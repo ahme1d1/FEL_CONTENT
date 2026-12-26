@@ -38,6 +38,15 @@ function withPhotos(players, market) {
   return players.map((p) => ({ ...p, clubShort: byId.get(p.id)?.clubShort ?? p.clubShort, photoUrl: byId.get(p.id)?.photoUrl ?? null }))
 }
 
+/**
+ * The winner read has no club in it; the round's board does. Matched on name, team and points together,
+ * because two managers can share a name, and the shirt on this card is a promise.
+ */
+function clubOfWinner(winner, { gwStandings, clubs }) {
+  const rows = (gwStandings ?? []).filter((r) => r.name === winner.name && r.teamName === winner.teamName && r.gwPts === winner.gwPts)
+  return rows.length === 1 ? ((clubs ?? []).find((c) => c.id === rows[0].favoriteClubId) ?? null) : null
+}
+
 export const ROUND_V2_BUILDERS = {
   questionV2: ({ window, data }) =>
     questionV2Card({
@@ -84,7 +93,7 @@ export const ROUND_V2_BUILDERS = {
     need(data.topPlayers, 'settled gameweek')
     const winner = need(data.shirtWinner, 'shirt winner')
     return Array.isArray(winner.xi) && winner.xi.length === 11
-      ? winnerV2Card({ gameweek: window.gameweek, winner })
+      ? winnerV2Card({ gameweek: window.gameweek, winner, club: clubOfWinner(winner, data) })
       : winnerCard({ gameweek: window.gameweek, winner })
   },
 

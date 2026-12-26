@@ -54,7 +54,6 @@ const ENGAGEMENT_KINDS = new Set([
   'difficulty',
   'quiz',
   'quizAnswer',
-  'poll',
   'compare',
   'predict',
   'goldenMatch',

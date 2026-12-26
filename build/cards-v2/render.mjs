@@ -2,24 +2,27 @@
 /**
  * The v2 card renderer: `node build/cards-v2/render.mjs jobs.json outDir`.
  *
- * Each job is `{file, card, data}`. The template's HTML goes into one Chromium page with Alexandria
- * and the club crests inlined as data URLs, so a render needs no network and no other checkout's
- * files, and it is screenshotted at 2× like FEL_WEBSITE's tool (render-manifest scales to 1080).
+ * Each job is `{file, card, data}`. The template's HTML goes into one Chromium page with the fonts,
+ * the club crests and the players' cut-outs inlined as data URLs, so a render needs no network and no
+ * other checkout's files. A card comes out 1638 wide: Facebook keeps 1638x2048 and shrinks anything
+ * larger with a filter of its own (measured on the page's own posts, 2026-12-26).
  *
  * Playwright is borrowed from the FEL_WEBSITE checkout that author.yml already installs it into;
  * FEL_CONTENT keeps its zero-dependency rule.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderCardHtml } from './templates/index.mjs'
-import { FEED } from './theme.mjs'
+import { FEED, FIT_SCRIPT } from './theme.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const WEBSITE = process.env.FEL_WEBSITE_DIR ?? resolve(HERE, '../../../FEL_WEBSITE')
-const SCALE = 2
-const JPEG_QUALITY = 92
+/** What Facebook keeps of a 4:5 picture. */
+export const OUTPUT_WIDTH = 1638
+const SCALE = OUTPUT_WIDTH / FEED.w
+const JPEG_QUALITY = 94
 const WEIGHTS = { 400: 'Regular', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' }
 
 const b64 = (path) => readFileSync(path).toString('base64')
@@ -30,6 +33,7 @@ const fontFaces = () =>
       const data = b64(join(HERE, `assets/fonts/Alexandria_${weight}${name}.ttf`))
       return `@font-face{font-family:Alexandria;font-weight:${weight};src:url(data:font/ttf;base64,${data}) format('truetype')}`
     })
+    .concat(`@font-face{font-family:Lalezar;font-weight:400;src:url(data:font/ttf;base64,${b64(join(HERE, 'assets/fonts/Lalezar.ttf'))}) format('truetype')}`)
     .join('')
 
 /**
@@ -62,6 +66,28 @@ const crest = clubPicture('crests', NO_CREST, 'drawing a plain disc')
 /** The kits the app shows, from FEL_API/public/assets/shirts. */
 const shirt = clubPicture('shirts', null, 'its badge is drawn instead')
 
+/**
+ * A player with no background, by the id in his photo's address, or null: the template then hangs his
+ * club's shirt instead. Made on the owner's Mac from the full-size originals, so a new signing has none
+ * until the next batch.
+ */
+function playerPicture(folder) {
+  const cache = new Map()
+  return (photo) => {
+    const id = /players\/(\d+)\./.exec(photo ?? '')?.[1]
+    if (!id) return null
+    if (!cache.has(id)) {
+      const path = join(HERE, `assets/${folder}/${id}.webp`)
+      cache.set(id, existsSync(path) ? `data:image/webp;base64,${b64(path)}` : null)
+    }
+    return cache.get(id)
+  }
+}
+
+const cutout = playerPicture('players')
+/** Head to waist at full size, for the clubs whose own studio photos we have. */
+const full = playerPicture('players-full')
+
 /** An app screenshot from assets/app, inlined. Names are fixed by the templates, never by data. */
 const appShot = (name) => {
   if (!/^[a-z-]+\.jpg$/.test(name)) throw new Error(`not an app screenshot name: ${name}`)
@@ -70,8 +96,17 @@ const appShot = (name) => {
 
 /** A job's whole page: fonts, a reset, and the card. 800 is the heaviest weight a card uses. */
 export function pageHtml(job, faces = fontFaces()) {
-  const card = renderCardHtml(job.card, job.data, { crest, shirt, photo: (url) => url, appShot })
+  const card = renderCardHtml(job.card, job.data, { crest, shirt, photo: (url) => url, cutout, full, appShot })
   return `<!doctype html><html><head><meta charset="utf-8"><style>${faces}*{margin:0;padding:0;box-sizing:border-box}body{background:#0B1420}</style></head><body>${card}</body></html>`
+}
+
+/** Words that ended up outside the card: worth a line in the log, never a reason to lose a post. */
+const SPILLS = () => {
+  const root = document.querySelector('body > div').getBoundingClientRect()
+  const isOut = (r) => r.width > 0 && (r.left < root.left - 1 || r.right > root.right + 1 || r.bottom > root.bottom + 1)
+  return [...document.querySelectorAll('[data-fit],span,text')]
+    .filter((el) => el.textContent.trim() && isOut(el.getBoundingClientRect()))
+    .map((el) => el.textContent.trim().slice(0, 24))
 }
 
 /**
@@ -88,9 +123,15 @@ export async function createRenderer() {
   return {
     draw: async (job, type = 'png') => {
       await page.setContent(pageHtml(job, faces), { waitUntil: 'load' })
-      await page.evaluate(() => document.fonts.ready)
-      const ok = await page.evaluate(() => document.fonts.check('800 40px Alexandria'))
-      if (!ok) throw new Error(`Alexandria did not load for ${job.card}; refusing to ship a fallback font.`)
+      // Asked for by name: a weight the card never uses is otherwise left unloaded and reads as missing.
+      const failed = await page.evaluate(async () => {
+        const loaded = await Promise.allSettled([...document.fonts].map((font) => font.load()))
+        return loaded.filter((r) => r.status === 'rejected').length
+      })
+      if (failed) throw new Error(`${failed} font(s) did not load for ${job.card}; refusing to ship a fallback.`)
+      await page.evaluate(FIT_SCRIPT)
+      const spills = await page.evaluate(SPILLS)
+      if (spills.length) console.warn(`  ! ${job.card}: text outside the card: ${spills.slice(0, 3).join(' | ')}`)
       const card = page.locator('body > div').first()
       return card.screenshot({ type, ...(type === 'jpeg' ? { quality: JPEG_QUALITY } : {}) })
     },

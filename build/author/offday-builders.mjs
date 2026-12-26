@@ -3,7 +3,7 @@
  * planner's `{window, day, data}` to one card builder and lets that builder's refusal through.
  *
  * `day.offOrdinal` is the day's place in the gap. Builders whose data does not move between rounds
- * use it to page (the next three differentials, the next comparison, the next poll question), so a
+ * use it to page (the next three differentials, the next comparison), so a
  * card that comes round again in a long gap shows something new rather than the same picture.
  */
 
@@ -24,7 +24,6 @@ import {
   joinAppV2Card,
   predictV2Card,
   leaderboardV2Card,
-  pollV2Card,
   quizAnswerV2Card,
   quizV2Card,
   roundNumbersV2Card,
@@ -83,8 +82,6 @@ export const OFFDAY_BUILDERS = {
   quizV2: (ctx) => quizV2Card(quizInput(ctx)),
   quizAnswerV2: (ctx) => quizAnswerV2Card(quizInput(ctx)),
 
-  pollV2: ({ window, day, data }) =>
-    pollV2Card({ standings: data.standings, turn: turn(day), roundsPlayed: roundsPlayed(window) }),
   compareV2: ({ window, day, data }) =>
     beforeDeadline({ window, day }) ??
     compareV2Card({ gameweek: window.gameweek, players: data.players, fixtures: data.fixtures, pair: turn(day) }),

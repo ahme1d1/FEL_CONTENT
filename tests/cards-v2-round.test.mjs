@@ -16,7 +16,7 @@ import {
 import { ROUND_V2_BUILDERS } from '../build/author/round-builders.mjs'
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 
-const ctx = { crest: (code) => `crest:${code}`, shirt: (code) => `shirt:${code}`, photo: (url) => `photo:${url}` }
+const ctx = { crest: (code) => `crest:${code}`, shirt: (code) => `shirt:${code}`, photo: (url) => `photo:${url}`, cutout: () => null, full: () => null }
 const render = (src) => renderCardHtml(src.card, src.data, ctx)
 const clean = (html) => assert.doesNotMatch(html, /undefined|NaN|\[object/)
 
@@ -84,7 +84,7 @@ test('every card with a pitch dresses its players in the club shirt', () => {
   const team = teamOfWeekV2Card({ gameweek: 10, team: { formation: '3-5-2', totalPoints: 114, players: xi('3-5-2') } })
   for (const src of [winner, team]) {
     assert.equal(render(src).match(/src="shirt:/g)?.length, 11)
-    assert.doesNotMatch(render(src), /src="crest:/)
+    assert.ok((render(src).match(/src="crest:/g)?.length ?? 0) <= 1, 'only the prize shirt may carry a badge')
   }
 })
 
@@ -100,8 +100,21 @@ test('the winner card names the chip-free winner, his team and the captain on th
   assert.equal(src.data.points, 69)
   assert.equal(src.data.lines[0].find((p) => p.captain).points, 30)
   const html = render(src)
-  assert.match(html, /وياخد تيشيرت ناديه/)
+  assert.match(html, /الجايزة/)
+  assert.match(html, /تيشيرت ناديه/, 'no club known: the prize is still named')
   clean(html)
+})
+
+test('the winner’s card promises the shirt of the club on the board, and only when the board is sure', () => {
+  const winner = { name: 'Mariam', teamName: 'فريقي', gwPts: 92, xi: xi('4-4-2') }
+  const clubs = [{ id: 'ZAM', short: 'الزمالك' }]
+  const row = { rank: 1, name: 'Mariam', teamName: 'فريقي', gwPts: 92, favoriteClubId: 'ZAM' }
+  const build = (gwStandings) => ROUND_V2_BUILDERS.winnerV2({ window: { gameweek: 12 }, data: { topPlayers: [{}], shirtWinner: winner, gwStandings, clubs } })
+  const sure = build([row])
+  assert.deepEqual([sure.data.club, sure.data.clubName], ['ZAM', 'الزمالك'])
+  assert.match(render(sure), /تيشيرت الزمالك/)
+  assert.equal(build([{ ...row, teamName: 'فريق تاني' }]).data.club, null, 'the same name with another team is another manager')
+  assert.equal(build(null).data.club, null)
 })
 
 test('a winner with no eleven still gets the v1 stat card, never no prize post', () => {

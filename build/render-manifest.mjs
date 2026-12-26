@@ -9,9 +9,8 @@
  *
  * 1. Cards are rendered by FEL_WEBSITE's own render-cards.mjs rather than a copy,
  *    so the card tool and this pipeline can never drift apart.
- * 2. The 2x export is downscaled to 1080 wide HERE. Instagram's documented maximum
- *    is 1440 and it silently resamples anything larger, which is what softens Cairo
- *    at weight 900. Better our filter than theirs.
+ * 2. A v2 card is drawn 1638 wide, the size Facebook keeps, and goes out at that size. A v1 card is a
+ *    2x export and is downscaled to 1080 wide HERE: better our filter than the platform's.
  * 3. Output is JPEG. Instagram accepts no other image format and TikTok rejects PNG,
  *    so a PNG in the manifest is a post that cannot publish.
  */
@@ -23,14 +22,17 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { validateManifest } from './manifest-schema.mjs'
+import { OUTPUT_WIDTH } from './cards-v2/render.mjs'
 import { mediaName, planRenders, stampManifest } from './render-plan.mjs'
 
 const WEBSITE = process.env.FEL_WEBSITE_DIR ?? resolve(process.cwd(), '../FEL_WEBSITE')
 const RENDER_CARDS = join(WEBSITE, 'docs/marketing/build/render-cards.mjs')
 const RENDER_V2 = fileURLToPath(new URL('./cards-v2/render.mjs', import.meta.url))
 
-/** Instagram downscales above this; we do it ourselves with a filter we control. */
-const TARGET_WIDTH = 1080
+/** The v1 cards that are left are TikTok stories, 1080 wide by TikTok's own rule. */
+const V1_WIDTH = 1080
+/** A v2 card is drawn at the size Facebook keeps, so it is only encoded here, never resized. */
+const widthOf = (job) => (job.engine === 'v2' ? OUTPUT_WIDTH : V1_WIDTH)
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 function parseArgs(argv) {
@@ -49,11 +51,11 @@ function parseArgs(argv) {
 
 const run = (cmd, cmdArgs) => execFileSync(cmd, cmdArgs, { stdio: ['ignore', 'pipe', 'pipe'] }).toString()
 
-function encodeJpeg(pngPath, jpgPath) {
+function encodeJpeg(pngPath, jpgPath, width) {
   run('ffmpeg', [
     '-y', '-loglevel', 'error',
     '-i', pngPath,
-    '-vf', `scale=${TARGET_WIDTH}:-2:flags=lanczos`,
+    '-vf', `scale=${width}:-2:flags=lanczos`,
     '-pix_fmt', 'yuvj420p',
     '-q:v', '2',
     jpgPath,
@@ -134,7 +136,7 @@ async function main() {
     const results = plan.map((group) => {
       const png = join(work, group.job.file)
       const jpg = join(work, `${group.job.file}.jpg`)
-      encodeJpeg(png, jpg)
+      encodeJpeg(png, jpg, widthOf(group.job))
 
       const sha256 = sha256File(jpg)
       const bytes = statSync(jpg).size

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { CALENDAR, appLinksText } from '../build/author/plan.mjs'
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
@@ -10,7 +10,7 @@ import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 
 const read = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8')
 const TEMPLATES = JSON.parse(read('../build/author/caption-templates.json'))
-const ctx = { crest: (c) => `crest:${c}`, photo: (u) => `photo:${u}`, appShot: (n) => `app:${n}` }
+const ctx = { crest: (c) => `crest:${c}`, photo: (u) => `photo:${u}`, appShot: (n) => `app:${n}`, cutout: () => null, full: () => null, shirt: () => null }
 
 test('captions that ask people to play carry both store links, not the website', () => {
   for (const kind of ['buildUp', 'joinApp']) {
@@ -31,8 +31,8 @@ test('the one Facebook link on the build-up points at the app store', () => {
 test('no card footer or button sends people to the website', () => {
   const html = renderCardHtml('V2_JOIN_APP', {}, ctx)
   assert.doesNotMatch(html, /fantasyeg\.com/)
-  assert.match(html, /جوجل بلاي/)
-  assert.match(html, /آب ستور/)
+  assert.match(html, /Google Play/)
+  assert.match(html, /App Store/)
   assert.match(html, /app:squad\.jpg/)
 })
 
@@ -47,7 +47,8 @@ test('no template or caption says «الفورمة»', () => {
 })
 
 test('no card template prints a period word next to a time', () => {
-  for (const f of ['fixtures', 'round', 'engage', 'tips']) {
-    assert.doesNotMatch(read(`../build/cards-v2/templates/${f}.mjs`), /العصر|بالليل|الضهر|الصبح/, f)
+  const dir = new URL('../build/cards-v2/templates/', import.meta.url)
+  for (const f of readdirSync(dir, { recursive: true }).filter((name) => name.endsWith('.mjs'))) {
+    assert.doesNotMatch(read(`../build/cards-v2/templates/${f}`), /العصر|بالليل|الضهر|الصبح/, f)
   }
 })

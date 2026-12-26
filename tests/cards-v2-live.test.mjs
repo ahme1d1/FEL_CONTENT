@@ -6,7 +6,7 @@ import { lintCaption } from '../build/lint-copy.mjs'
 import { readFileSync } from 'node:fs'
 
 const RULES = JSON.parse(readFileSync(new URL('../build/copy-rules.json', import.meta.url), 'utf8'))
-const ctx = { crest: (c) => `crest:${c}`, photo: (u) => u, appShot: (n) => n }
+const ctx = { crest: (c) => `crest:${c}`, photo: (u) => u, appShot: (n) => n, cutout: () => null, full: () => null, shirt: () => null }
 const fixture = { gw: 12, home: 'ZAM', away: 'TLG', homeClub: { short: 'الزمالك' }, awayClub: { short: 'طلائع الجيش' } }
 const goal = (over = {}) => ({ kind: 'goal', side: 'home', club: 'ZAM', playerId: 1, name: 'عدي الدباغ', minute: "37'", at: '2026-12-23T18:37:00Z', ...over })
 const player = { id: 9, name: 'عدي الدباغ', club: 'ZAM', pos: 'FWD', photoUrl: 'https://api.example/9.jpg' }
@@ -16,7 +16,7 @@ const text = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' 
 
 test('a goal card says who scored, when, for whom and the score', () => {
   const t = text(html(card()))
-  for (const part of ['جوووول', 'عدي الدباغ', 'د 37', 'الهدف الأول للزمالك', 'الجولة 12', '+4']) assert.ok(t.includes(part), part)
+  for (const part of ['جوووول', 'عدي الدباغ', 'د 37', 'الهدف الأول للزمالك', '+4']) assert.ok(t.includes(part), part)
   assert.match(html(card()), /src="https:\/\/api\.example\/9\.jpg"/)
 })
 
@@ -103,7 +103,7 @@ test('every live caption passes the house rules and names the real score', () =>
 
 // After an Arabic letter, bare «90+1» is drawn as «1+90».
 test('added time is held left to right on the card', () => {
-  assert.ok(text(html(card({ goal: goal({ minute: "90+1'" }) }))).includes('د \u200E90+1\u200E'))
+  assert.match(html(card({ goal: goal({ minute: "90+1'" }) })), /<span dir="ltr"[^>]*>90\+1<\/span>/)
 })
 
 // «هدف عكسي لأسيوط» can be read as Asyut putting it in their own net.
@@ -151,5 +151,5 @@ test('the full-time card puts each assist under its goal', () => {
   const withAssist = [{ ...goals[0], assist: 'أحمد زيزو' }, goals[1], goals[2]]
   const c = fullTimeCard({ fixture, match: { homeScore: 2, awayScore: 1, goals: withAssist }, withScorers: true, players: [player, maker] })
   assert.deepEqual(c.data.homeGoals.map((g) => g.assist), ['أحمد زيزو', null])
-  assert.ok(text(html(c)).includes('أسيست · أحمد زيزو'))
+  assert.ok(text(html(c)).includes('أسيست أحمد زيزو'))
 })

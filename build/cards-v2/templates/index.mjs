@@ -1,59 +1,86 @@
 /**
- * Every v2 card, by key. A key here is what a source's `card` names and what render-plan passes on.
+ * Every card, by key. A key here is what a source's `card` names and what render-plan passes on.
  *
- * `ctx` is how a template reaches anything that is not data: `ctx.crest(code)` returns an image
- * URL for a club code, `ctx.shirt(code)` one for its kit or null when we have none, and `ctx.photo(url)` one for a player photo. The renderer provides inlined
- * data URLs; tests provide stubs. Templates never touch the disk or the network.
+ * The owner chose each design on 2026-12-26. `ctx` is how a template reaches anything that is not data:
+ * `ctx.crest(code)` a club's badge, `ctx.shirt(code)` its shirt or null, `ctx.photo(url)` a player photo,
+ * `ctx.cutout(photo)` the same man with no background or null, `ctx.full(photo)` him from head to waist at
+ * full size or null, `ctx.appShot(name)` a screen of the app. The renderer inlines them all; tests stub them.
  */
 
-import { matchday, results } from './fixtures.mjs'
-import { fullTime, goal } from './live.mjs'
-import { deadlineStory, preview } from './match.mjs'
-import { halfTime, lineup, penaltyMiss, redCard } from './incidents.mjs'
-import { bestPicks, differentials, difficulty, injuries, leaders, mostSelected, priceDay } from './tips.mjs'
-import { buildUp, captain, deadline, playerOfRound, podium, table, teamOfWeek, topPlayers, winner } from './round.mjs'
-import { compare, goldenMatch, joinApp, leaderboard, poll, predict, quiz, quizAnswer, roundNumbers } from './engage.mjs'
+import { absentBands } from './absent.mjs'
+import { predictB } from './asks.mjs'
+import { bonusColumns } from './bonus.mjs'
+import { buildUp, deadline, deadlineStory, podium } from './calm/round.mjs'
+import { captainArmband } from './captain-plain.mjs'
+import { form, scorers } from './club-form.mjs'
+import { reportPoster } from './club-report.mjs'
+import { dayTicketsFlat, goldenFaces } from './day-flat.mjs'
+import { deliveredPhone } from './delivered.mjs'
+import { elevenKits } from './eleven-faces.mjs'
+import { compare, joinApp, quizAnswer } from './engage.mjs'
+import { lineupBothNames } from './lineup-both.mjs'
+import { lineupPoster } from './lineup-poster.mjs'
+import { fullTime, goal, halfTime, penaltyMiss, preview } from './live.mjs'
+import { clubAbsent, leaders as roundLeaders, market, news, question } from './new-posts.mjs'
+import { numbersFlat, quizShadow } from './quiz-flat.mjs'
+import { boardSteps, easyEnds, offBlack, priceFloors } from './round-three.mjs'
+import { fixturesTickets } from './round-two.mjs'
+import { playerOfRound, results, table, topPlayers } from './round.mjs'
+import { bestPicks, differentials, leaders, mostSelected } from './tips.mjs'
+import { prizePitch } from './winner-prize.mjs'
 
 export const V2_CARDS = {
-  V2_MATCHDAY: matchday,
+  // Before the round.
+  V2_MATCHDAY: dayTicketsFlat,
+  V2_BUILD_UP: buildUp,
+  V2_DEADLINE: deadline,
+  V2_DEADLINE_STORY: deadlineStory,
+  V2_CAPTAIN: captainArmband,
+  V2_INJURIES: absentBands,
+  V2_MARKET: market,
+  V2_GOLDEN_MATCH: goldenFaces,
+  V2_PREDICT: predictB,
+  V2_PREVIEW: preview,
+  // During and after a match.
+  V2_LINEUP: lineupPoster,
+  V2_LINEUP_BOTH: lineupBothNames,
+  V2_GOAL: goal,
+  V2_PENALTY_MISS: penaltyMiss,
+  V2_RED_CARD: offBlack,
+  V2_HALF_TIME: halfTime,
+  V2_FULL_TIME: fullTime,
+  V2_BONUS: bonusColumns,
   V2_RESULTS: results,
-  // The off-day slate (2026-12-16).
-  V2_PRICE_DAY: priceDay,
-  V2_INJURIES: injuries,
+  V2_TABLE: table,
+  V2_ROUND_LEADERS: roundLeaders,
+  // After the round.
+  V2_WINNER: prizePitch,
+  V2_PRIZE_DELIVERED: deliveredPhone,
+  V2_PODIUM: podium,
+  V2_PLAYER_OF_ROUND: playerOfRound,
+  V2_TEAM_OF_WEEK: elevenKits,
+  V2_TOP_PLAYERS: topPlayers,
+  V2_ROUND_NUMBERS: numbersFlat,
+  // Quiet days.
+  V2_PRICE_DAY: priceFloors,
   V2_DIFFERENTIALS: differentials,
   V2_MOST_SELECTED: mostSelected,
   V2_BEST_PICKS: bestPicks,
-  V2_DIFFICULTY: difficulty,
+  V2_DIFFICULTY: easyEnds,
   V2_LEADERS: leaders,
-  V2_QUIZ: quiz,
+  V2_QUIZ: quizShadow,
   V2_QUIZ_ANSWER: quizAnswer,
-  V2_POLL: poll,
   V2_COMPARE: compare,
-  V2_LEADERBOARD: leaderboard,
-  V2_ROUND_NUMBERS: roundNumbers,
+  V2_LEADERBOARD: boardSteps,
   V2_JOIN_APP: joinApp,
-  V2_PREDICT: predict,
-  V2_GOLDEN_MATCH: goldenMatch,
-  // The round's own posts (2026-12-16).
-  V2_CAPTAIN: captain,
-  V2_BUILD_UP: buildUp,
-  V2_DEADLINE: deadline,
-  V2_TABLE: table,
-  V2_WINNER: winner,
-  V2_PODIUM: podium,
-  V2_PLAYER_OF_ROUND: playerOfRound,
-  V2_TOP_PLAYERS: topPlayers,
-  V2_TEAM_OF_WEEK: teamOfWeek,
-  // Match day (2026-12-24).
-  V2_PREVIEW: preview,
-  V2_DEADLINE_STORY: deadlineStory,
-  // A match in progress (2026-12-23), posted by live/watch.mjs.
-  V2_GOAL: goal,
-  V2_FULL_TIME: fullTime,
-  V2_RED_CARD: redCard,
-  V2_PENALTY_MISS: penaltyMiss,
-  V2_HALF_TIME: halfTime,
-  V2_LINEUP: lineup,
+  // The three big clubs.
+  V2_CLUB_ABSENT: clubAbsent,
+  V2_NEWS: news,
+  V2_QUESTION: question,
+  V2_CLUB_FORM: form,
+  V2_CLUB_SCORERS: scorers,
+  V2_CLUB_FIXTURES: fixturesTickets,
+  V2_CLUB_REPORT: reportPoster,
 }
 
 export function renderCardHtml(card, data, ctx) {

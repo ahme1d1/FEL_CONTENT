@@ -1,196 +1,58 @@
-/**
- * The "before the deadline" cards: price moves, injuries, differentials, most selected, best picks,
- * fixture difficulty and the season leaders. Ported from the 2026-12-16 canvas boards of the same
- * names (PriceChange, Injuries, Differentials, MostSelected, BestPicks, Difficulty, AssistKings).
- */
+/** Before the deadline, in the gold kit: captain, prices, absentees, picks, ownership and the run of fixtures. */
 
-import { T, esc, feedShell, rowHeight } from '../theme.mjs'
-import { avatar, crest, heading, panel } from './parts.mjs'
+import { DISPLAY, SIDE, esc, shirtCard } from '../theme.mjs'
+import { NIGHT, clubKit, onDark, plain } from '../kits.mjs'
+import { NUM, counted, crest, facts, ltr, player, print, title } from './parts.mjs'
 
-const NUM = 'font-variant-numeric:tabular-nums'
+const value = (v, size, style = '') => ltr(esc(v), `font-family:${DISPLAY};font-size:${size}px;line-height:1;${NUM};${style}`)
 
-/* ── price moves ── */
+/* ── players side by side, each a stripe of his own club ── */
 
-function priceSide(ctx, p, { up }) {
-  const ink = up ? T.up : T.down
-  const arrow = up ? 'M12 19V5M5 12l7-7 7 7' : 'M12 5v14M19 12l-7 7-7-7'
-  return `<div style="flex:1;border-radius:24px;background:${T.surface};padding:40px;display:flex;flex-direction:column;gap:24px;border-top:8px solid ${ink}">
-    <div style="display:flex;align-items:center;gap:14px;font-size:34px;font-weight:700;color:${ink}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${arrow}"></path></svg>${up ? 'سعره طلع' : 'سعره نزل'}</div>
-    <div style="display:flex;align-items:center;gap:28px">
-      ${avatar(ctx, p, 120)}
-      <div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="font-size:60px;font-weight:800">${esc(p.name)}</div><div style="font-size:28px;color:${T.dim}">${esc(p.clubName)} · ${esc(p.pos)}</div></div>
-    </div>
-    <div style="display:flex;align-items:baseline;gap:20px;margin-top:auto">
-      <span style="font-size:120px;font-weight:800;line-height:1;${NUM}">${esc(p.price)}</span>
-      <span dir="ltr" style="font-size:44px;font-weight:800;color:${ink};${NUM}">${esc(p.change)}</span>
-    </div>
-  </div>`
+export function stripes(ctx, rows, foot, head = () => '') {
+  const width = Math.floor(1080 / rows.length)
+  return `<div style="flex:1;min-height:0;display:flex;margin:22px -${SIDE}px -34px">${rows.map((p, i) => {
+    const k = clubKit(p.club)
+    return `<div style="position:relative;width:${width}px;background:${k.ground};color:${k.ink};text-align:center;display:flex;flex-direction:column">${head(p, i, k)}<div style="margin-top:auto;display:flex;justify-content:center">${player(ctx, p, width, { tile: 'transparent', radius: 0 })}</div><div style="background:${k.deep};padding:16px 14px 18px;margin-top:-6px;position:relative">${print(p.name, 56)}<div style="font-size:28px;line-height:1.35">${facts([p.clubName, p.pos], 'justify-content:center')}</div>${foot(p, k)}</div></div>`
+  }).join('')}</div>`
 }
-
-export function priceDay(data, ctx) {
-  const sides = [data.riser && priceSide(ctx, data.riser, { up: true }), data.faller && priceSide(ctx, data.faller, { up: false })]
-  return feedShell({
-    tag: 'تغيير الأسعار',
-    tone: 'tip',
-    label: data.label,
-    body: `<div style="flex:1;display:flex;flex-direction:column;gap:28px">${sides.filter(Boolean).join('')}</div>`,
-  })
-}
-
-/* ── injuries ── */
-
-const STATUS = {
-  INJURED: { label: 'مصاب', ink: T.orange, bg: 'rgba(240,138,60,0.16)' },
-  SUSPENDED: { label: 'موقوف', ink: T.down, bg: 'rgba(226,106,106,0.16)' },
-  DOUBTFUL: { label: 'مشكوك فيه', ink: T.amber, bg: 'rgba(242,193,78,0.16)' },
-}
-
-export function injuries(data, ctx) {
-  const n = data.rows.length
-  const img = n > 2 ? 90 : 110
-  const rows = data.rows.map((p) => {
-    const s = STATUS[p.status]
-    return `<div style="display:flex;align-items:center;gap:28px;background:${T.surface};border-radius:24px;padding:${n > 2 ? 24 : 32}px 36px">
-      ${avatar(ctx, p, img)}
-      <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:${n > 2 ? 42 : 48}px;font-weight:800">${esc(p.name)}</div>
-        <div style="font-size:28px;color:${T.dim}">${esc(p.clubName)} · ${esc(p.pos)} · ${esc(p.price)}</div>
-      </div>
-      <span style="padding:12px 24px;border-radius:999px;background:${s.bg};color:${s.ink};font-size:30px;font-weight:700">${s.label}</span>
-    </div>`
-  })
-  const legend = Object.values(STATUS)
-    .map((s) => `<span style="display:flex;align-items:center;gap:10px"><span style="width:16px;height:16px;border-radius:50%;background:${s.ink}"></span>${s.label}</span>`)
-    .join('')
-  return feedShell({
-    tag: 'غيابات',
-    tone: 'tip',
-    label: data.label,
-    body: `${heading('راجع فريقك\nقبل الديدلاين', `اللاعيبة دول مش جاهزين ${data.forRound}`)}
-      <div style="display:flex;flex-direction:column;gap:20px">${rows.join('')}</div>
-      <div style="margin-top:auto;display:flex;gap:24px;font-size:26px;color:${T.dim}">${legend}</div>`,
-  })
-}
-
-/* ── differentials ── */
 
 export function differentials(data, ctx) {
-  const tiles = data.rows.map(
-    (p) => `<div style="background:${T.surface};border-radius:24px;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
-      ${avatar(ctx, p, 150)}
-      <div style="font-size:38px;font-weight:800">${esc(p.name)}</div>
-      <div style="display:flex;align-items:center;gap:10px;font-size:24px;color:${T.dim}">${crest(ctx, p.club, 34)}${esc(p.clubName)} · ${esc(p.pos)} · ${esc(p.price)}</div>
-      <div dir="ltr" style="margin-top:auto;font-size:80px;font-weight:800;color:${T.goldLight};${NUM};line-height:1">${esc(p.sel)}</div>
-      <div style="font-size:24px;color:${T.dim}">متوسط نقطه ${esc(p.form)}</div>
-    </div>`,
-  )
-  return feedShell({
-    tag: 'ديفرنشال',
-    tone: 'tip',
-    label: data.label,
-    body: `${heading('محدش واخد\nباله منهم', `متوسط نقط عالي وأقل من ${data.ceiling} من المدربين معاهم`)}
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;flex:1">${tiles.join('')}</div>`,
-  })
+  const head = (p, i, k) => `<div style="padding-top:26px">${value(p.sel, 116, `display:block;color:${k.pop}`)}<div style="font-size:28px;line-height:1.3">من المدربين معاهم</div></div>`
+  return shirtCard({ kit: NIGHT, tag: 'ديفرنشال', label: data.label, body: `${title('محدش واخد باله منهم', `متوسط نقط عالي وأقل من ${data.ceiling} من المدربين معاهم`, 134)}${stripes(ctx, data.rows, (p) => `<div style="display:flex;justify-content:center;align-items:baseline;gap:12px;font-size:27px;margin-top:6px">متوسط نقطه ${value(p.form, 54)}</div><div style="font-size:27px">السعر ${esc(p.price)}</div>`, head)}` })
 }
-
-/* ── most selected ── */
-
-export function mostSelected(data, ctx) {
-  const rows = data.rows.map((p, i) => {
-    const lead = i === 0
-    return `<div style="display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <div style="display:flex;align-items:center;gap:14px">${crest(ctx, p.club, 44)}<span style="font-size:38px;font-weight:700">${esc(p.name)}</span><span style="font-size:24px;color:${T.dim}">${esc(p.pos)} · ${esc(p.clubName)}</span></div>
-        <span dir="ltr" style="font-size:44px;font-weight:800;${NUM};color:${lead ? T.goldLight : T.text}">${esc(p.sel)}%</span>
-      </div>
-      <div style="height:22px;border-radius:999px;background:${T.surface};overflow:hidden;display:flex">
-        <div style="height:22px;border-radius:999px;width:${Math.max(2, Math.min(100, Number(p.share)))}%;background:${lead ? `linear-gradient(150deg,${T.goldLight},${T.gold})` : T.deep}"></div>
-      </div>
-    </div>`
-  })
-  return feedShell({
-    tag: 'الأكثر اختيارًا',
-    tone: 'tip',
-    label: data.label,
-    body: `${heading('الكل معاهم', 'نسبة المدربين اللي اختاروا كل لاعب')}
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">${rows.join('')}</div>`,
-  })
-}
-
-/* ── best picks ── */
 
 export function bestPicks(data, ctx) {
-  const tiles = data.picks.map(
-    (p) => `<div style="background:${T.surface};border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px">
-      <span style="align-self:flex-start;padding:6px 18px;border-radius:999px;background:${T.surface2};font-size:24px;font-weight:700;color:${T.dim}">${esc(p.pos)}</span>
-      ${avatar(ctx, p, 110)}
-      <span style="font-size:42px;font-weight:800">${esc(p.name)}</span>
-      <span style="font-size:26px;color:${T.dim}">${esc(p.clubName)} · ${esc(p.price)}</span>
-      <div style="margin-top:auto;display:flex;align-items:baseline;gap:10px"><span style="font-size:64px;font-weight:800;color:${T.goldLight};${NUM};line-height:1">${esc(p.form)}</span><span style="font-size:24px;color:${T.dim}">متوسط نقطه</span></div>
-    </div>`,
-  )
-  return feedShell({
-    tag: 'أحسن اختيارات',
-    tone: 'tip',
-    label: data.label,
-    body: `${heading('الأقوى في كل مركز', `على حسب متوسط النقط قبل ${data.gameweek}`, { size: 88 })}
-      <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">${tiles.join('')}</div>`,
+  const tiles = data.picks.map((p) => {
+    const k = clubKit(p.club)
+    return `<div style="position:relative;background:${k.ground};color:${k.ink};overflow:hidden;display:flex;flex-direction:column;padding:22px 30px 18px"><div style="position:absolute;left:0;bottom:0">${player(ctx, p, 290, { tile: 'transparent', radius: 0 })}</div>
+      <div style="position:relative;font-family:${DISPLAY};font-size:52px;line-height:1.1;color:${k.pop}">${esc(p.pos)}</div><div style="position:relative;width:100%">${print(p.name, 72)}</div><div style="position:relative;font-size:29px;line-height:1.4">${esc(p.clubName)}<br>السعر ${esc(p.price)}</div>
+      <div style="position:relative;margin-top:auto">${value(p.form, 108, `color:${k.pop}`)}<div style="font-size:26px;line-height:1.2">متوسط نقطه</div></div></div>`
   })
+  return shirtCard({ kit: NIGHT, tag: 'أحسن اختيارات', label: data.label, body: `${title('الأقوى في كل مركز', '', 150)}<div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;margin:20px -${SIDE}px -34px">${tiles.join('')}</div>` })
 }
 
-/* ── fixture difficulty ── */
-
-const SCALE = { 1: [T.up, T.bg], 2: [T.lime, T.bg], 3: [T.orange, T.bg], 4: [T.down, T.bg], 5: [T.live, '#FFFFFF'] }
-
-export function difficulty(data, ctx) {
-  const h = rowHeight(data.rows.length, { available: 760, gap: 10, max: 96 })
-  const chip = (d) => `<span style="height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;background:${SCALE[d][0]};color:${SCALE[d][1]}">${esc(d)}</span>`
-  const rows = data.rows.map(
-    (r) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 40px 64px minmax(0,1fr);align-items:center;gap:12px;height:${h}px;background:${T.surface};border-radius:14px;padding:0 20px">
-      <div style="display:flex;align-items:center;gap:12px">${crest(ctx, r.home, 44)}<span style="font-size:30px;font-weight:700">${esc(r.homeName)}</span></div>
-      ${chip(r.homeDifficulty)}
-      <span style="text-align:center;font-size:22px;color:${T.dim}">×</span>
-      ${chip(r.awayDifficulty)}
-      <div style="display:flex;align-items:center;gap:12px;justify-content:flex-end"><span style="font-size:30px;font-weight:700">${esc(r.awayName)}</span>${crest(ctx, r.away, 44)}</div>
-    </div>`,
-  )
-  const legend = [1, 2, 3, 4, 5].map((d) => `<span style="width:40px;height:18px;border-radius:6px;background:${SCALE[d][0]}"></span>`).join('')
-  return feedShell({
-    tag: 'صعوبة الماتشات',
-    tone: 'tip',
-    label: data.label,
-    body: `${heading('مين ماتشه سهل؟', '', { size: 72 })}
-      <div style="display:flex;flex-direction:column;gap:10px">${rows.join('')}</div>
-      <div style="display:flex;gap:20px;align-items:center;font-size:24px;color:${T.dim};margin-top:auto"><span>سهل</span>${legend}<span>صعب</span></div>`,
+export function mostSelected(data, ctx) {
+  const rows = data.rows.map((p) => {
+    const k = clubKit(p.club)
+    const share = Math.max(2, Math.min(100, Number(p.share)))
+    return `<div style="flex:1;min-height:0;display:flex;align-items:flex-end;margin-inline-start:-${SIDE}px"><div style="position:relative;z-index:1">${player(ctx, p, 160, { tile: k.ground, radius: 0, rise: 0.3 })}</div>
+      <div style="flex:1;min-width:0"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-inline-start:22px"><div style="flex:1;min-width:0">${print(p.name, 60)}</div><span style="font-size:28px">${esc(p.clubName)}</span>${value(`${p.sel}%`, 68)}</div><div style="height:58px;background:rgba(255,255,255,.13)"><div style="height:58px;width:${share}%;background:${onDark(p.club)}"></div></div></div></div>`
   })
+  return shirtCard({ kit: NIGHT, tag: 'الأكتر اختيارًا', label: data.label, body: `${title('الكل معاهم', 'نسبة المدربين اللي اختاروا كل لاعب', 190)}<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:12px">${rows.join('')}</div>` })
 }
 
-/* ── season leaders ── */
-
-const TONES = {
-  cyan: { ink: T.cyan, tag: 'engage' },
-  gold: { ink: T.goldLight, tag: 'tip' },
-  green: { ink: T.up, tag: 'done' },
-}
+/* ── the season's best, in the leader's own kit ── */
 
 export function leaders(data, ctx) {
-  const tone = TONES[data.tone] ?? TONES.gold
-  const photos = data.photos.map(
-    (p) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">${avatar(ctx, p, 170, tone.ink)}<span style="font-size:30px;font-weight:700">${esc(p.name)}</span></div>`,
-  )
-  const rows = data.rows.map(
-    (r, i) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 120px 150px;align-items:center;height:74px;border-bottom:${i < data.rows.length - 1 ? `2px solid ${T.line}` : 'none'}">
-      <div style="display:flex;align-items:center;gap:14px">${crest(ctx, r.club, 44)}<span style="font-size:32px;font-weight:700">${esc(r.name)}</span><span style="font-size:22px;color:${T.dim}">${esc(r.pos)}</span></div>
-      <span style="text-align:center;font-size:40px;font-weight:800;color:${tone.ink};${NUM}">${esc(r.value)}</span>
-      <span style="text-align:center;font-size:28px;color:${T.dim};${NUM}">${esc(r.points)} نقطة</span>
-    </div>`,
-  )
-  return feedShell({
-    tag: data.tag,
-    tone: tone.tag,
-    label: data.label,
-    body: `${heading(data.title, `الأكتر ${data.unit} في الدوري الموسم ده`)}
-      <div style="display:flex;gap:20px">${photos.join('')}</div>
-      ${panel(rows.join(''), 'display:flex;flex-direction:column;padding:6px 32px')}`,
+  const [lead, ...rest] = data.rows
+  const k = plain(clubKit(lead.club))
+  const photo = (r) => data.photos.find((p) => p.name === r.name)?.photo ?? null
+  const rows = rest.map((r, i) => `<div style="flex:1;display:flex;align-items:center;gap:22px;${i ? 'border-top:2px solid ${k.ink}33' : ''}">${crest(ctx, r.club, 58)}<div style="flex:1;min-width:0">${print(r.name, 52)}</div><span style="font-size:29px;opacity:.9">${esc(r.points)} نقطة</span>${value(r.value, 74, `width:96px;text-align:center;color:${k.pop}`)}</div>`)
+  const LOW = 118 + rest.length * 84 + 20
+  return shirtCard({
+    kit: k, tag: data.tag, label: data.label,
+    under: `<div style="position:absolute;left:0;bottom:${LOW}px;width:480px;margin-bottom:-6px">${player(ctx, { ...lead, photo: photo(lead) }, 480, { tile: 'transparent', radius: 0 })}</div><div style="position:absolute;inset-inline:0;bottom:118px;height:${LOW - 118}px;background:${k.deep}"></div>`,
+    body: `${print(data.title, 150, 'line-height:1.05')}<div style="width:540px;margin-top:6px">${print(lead.name, 92)}<div style="display:flex;align-items:baseline;gap:22px;font-family:${DISPLAY};color:${k.pop}">${value(lead.value, 330, 'line-height:.9')}<span style="font-size:66px;line-height:1">${esc(counted(lead.value, data.unit))}</span></div></div>
+      <div style="position:absolute;inset-inline:${SIDE}px;bottom:-24px;height:${rest.length * 84}px;display:flex;flex-direction:column;color:${k.ink}">${rows.join('')}</div>`,
   })
 }

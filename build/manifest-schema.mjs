@@ -59,7 +59,7 @@ export const STRATEGIES = {
 }
 
 /** Instagram downscales above 1440px wide; we resample ourselves instead. */
-const MAX_WIDTH = 1440
+const MAX_WIDTH = 1638
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 /** Our own editorial cap, not a platform limit. Short-form should be short. */
 const MAX_REEL_SECONDS = 90

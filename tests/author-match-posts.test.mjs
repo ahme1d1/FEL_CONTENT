@@ -9,7 +9,7 @@ import { deadlineStoryV2Card, previewV2Card } from '../build/author/cards-v2-mat
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 import { validateManifest } from '../build/manifest-schema.mjs'
 
-const ctx = { crest: (c) => `crest:${c}`, photo: (u) => u, appShot: (n) => n }
+const ctx = { crest: (c) => `crest:${c}`, photo: (u) => u, appShot: (n) => n, cutout: () => null, full: () => null, shirt: () => null }
 const text = (c) => renderCardHtml(c.card, c.data, ctx).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/[\u200E\u200F]/g, '').replace(/\s+/g, ' ')
 
 const SHORT = { PYR: 'بيراميدز', ZAM: 'الزمالك', ENP: 'إنبي', NBE: 'البنك الأهلي', GON: 'الجونة', GHZ: 'المحلة' }
@@ -39,7 +39,7 @@ const preview = (over = {}) => previewV2Card({ gameweek: 13, fixtures: today, st
 test('the preview is the match between the clubs highest in the table', () => {
   const c = preview()
   assert.deepEqual([c.data.home.club, c.data.away.club], ['PYR', 'ZAM'])
-  for (const part of ['قبل الماتش', 'بيراميدز', 'الزمالك', '8:00 PM', 'الترتيب', 'النقط', 'توقع النتيجة']) assert.ok(text(c).includes(part), part)
+  for (const part of ['الجولة 13', 'بيراميدز', 'الزمالك', '8:00 PM', 'الترتيب', 'النقط', 'توقع النتيجة']) assert.ok(text(c).includes(part), part)
   assert.ok(!/ م |العصر/.test(text(c)))
 })
 
@@ -75,7 +75,9 @@ test('predicted matches are read back from the round’s own posts', () => {
 
 test('the deadline story says the time left and the time, on the 12-hour clock', () => {
   const c = deadlineStoryV2Card({ gameweek: 13, deadline: '2026-12-27T14:00:00Z', publishAt: '2026-12-27T12:00:00Z' })
-  for (const part of ['ديدلاين الجولة 13', 'فاضل', 'ساعتين', '4:00', 'PM', 'قبل أول ماتش بساعة', 'ظبّط تشكيلتك']) assert.ok(text(c).includes(part), part)
+  for (const part of ['ديدلاين الجولة 13', 'فاضل', 'ساعتين', 'PM']) assert.ok(text(c).includes(part), part)
+  // The hour itself is lit in lamps, so it is a drawing and not text.
+  assert.match(JSON.stringify(c.data), /4:00/)
   assert.doesNotMatch(text(c), /العصر/)
   assert.throws(() => deadlineStoryV2Card({ gameweek: 13, deadline: '2026-12-27T12:00:00Z', publishAt: '2026-12-27T12:00:00Z' }), /passed/)
 })

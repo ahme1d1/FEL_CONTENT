@@ -37,6 +37,7 @@ import {
   winnerCardStory,
 } from './cards.mjs'
 import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
+import { withFaces } from './faces.mjs'
 import { OFFDAY_BUILDERS } from './offday-builders.mjs'
 import { ROUND_V2_BUILDERS } from './round-builders.mjs'
 
@@ -313,7 +314,7 @@ function firstBuildable(candidates, ctx) {
     const build = BUILDERS[candidate.card]
     try {
       if (!build) throw new Error('no builder registered')
-      return { ...candidate, source: build(ctx) }
+      return { ...candidate, source: withFaces(build(ctx), ctx.data?.players) }
     } catch (err) {
       reasons.push(`${candidate.card}: ${err.message}`)
     }

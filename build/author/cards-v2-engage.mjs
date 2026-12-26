@@ -1,6 +1,6 @@
 /**
  * v2 engagement and round-recap cards for the off-day slate: the quiz and its answer, the reaction
- * poll, a player comparison, the overall leaderboard, the round in numbers and the join-the-app
+ * player comparison, the overall leaderboard, the round in numbers and the join-the-app
  * card. Approved on the 2026-12-16 canvas.
  *
  * Same contract as cards-v2-tips.mjs: plain data in, `{card, engine:'v2', slug, data}` out, and a
@@ -77,36 +77,6 @@ export function quizAnswerV2Card(input) {
   })
 }
 
-/* ─────────────────────────── poll ─────────────────────────── */
-
-/** A two-club question the league table answers. `best` picks the two clubs, `stat` their number. */
-const POLL_TOPICS = [
-  { title: 'أقوى هجوم\nفي الدوري؟', stat: 'gf', unit: 'هدف', note: 'أهداف الدوري', best: (a, b) => b.gf - a.gf },
-  { title: 'مين ياخد\nالدوري؟', stat: 'pts', unit: 'نقطة', note: 'نقط الدوري', best: (a, b) => b.pts - a.pts },
-  { title: 'أقوى دفاع\nفي الدوري؟', stat: 'ga', unit: 'هدف عليه', note: 'الأهداف اللي دخلت مرماهم', best: (a, b) => a.ga - b.ga },
-]
-
-/** The poll's question for its `turn`-th run in a break. Each question is asked once, never again. */
-export function pollTopicFor(turn) {
-  const topic = POLL_TOPICS[turn]
-  if (!topic) throw new Error(`all ${POLL_TOPICS.length} poll questions have been asked in this break`)
-  return topic
-}
-
-export function pollV2Card({ standings, turn, roundsPlayed }) {
-  const topic = pollTopicFor(turn)
-  const [a, b] = [...need(standings, 'league table')].sort((x, y) => topic.best(x, y) || x.club.localeCompare(y.club))
-  if (!b) throw new Error('the poll needs two clubs')
-  const side = (row) => ({ club: row.club, name: row.clubShort ?? row.club, value: row[topic.stat] })
-  return card('V2_POLL', 'poll', {
-    title: topic.title,
-    unit: topic.unit,
-    note: `${topic.note} بعد ${roundsPlayed}`,
-    like: side(a),
-    love: side(b),
-  })
-}
-
 /* ─────────────────────────── comparison ─────────────────────────── */
 
 /** The next opponent of a club in the coming round, as «أبو قير» or «—». */
@@ -147,6 +117,7 @@ const BOARD_ROWS = 5
 /** The overall standings after the last finished round. */
 export function leaderboardV2Card({ rows, roundsPlayed }) {
   const top = need(rows, 'leaderboard rows').slice(0, BOARD_ROWS)
+  if (top.length < 3) throw new Error(`the board has steps for three managers, got ${top.length}`)
   return card('V2_LEADERBOARD', 'leaderboard', {
     label: `لحد ${roundsPlayed}`,
     rows: top.map((r) => ({

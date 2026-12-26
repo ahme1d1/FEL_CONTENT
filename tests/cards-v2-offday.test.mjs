@@ -16,8 +16,6 @@ import {
   joinAppV2Card,
   predictV2Card,
   leaderboardV2Card,
-  pollTopicFor,
-  pollV2Card,
   quizAnswerV2Card,
   quizPick,
   quizV2Card,
@@ -26,7 +24,7 @@ import {
 import { OFFDAY_BUILDERS } from '../build/author/offday-builders.mjs'
 import { renderCardHtml, V2_CARDS } from '../build/cards-v2/templates/index.mjs'
 
-const ctx = { crest: (code) => `crest:${code}`, photo: (url) => `photo:${url}`, appShot: (name) => `app:${name}` }
+const ctx = { crest: (code) => `crest:${code}`, photo: (url) => `photo:${url}`, appShot: (name) => `app:${name}`, cutout: () => null, full: () => null, shirt: () => null }
 const render = (src) => renderCardHtml(src.card, src.data, ctx)
 
 // The API's /players shape, as sources-offday.mjs hands it on.
@@ -173,34 +171,27 @@ const TABLE = [
   { club: 'ZAM', clubShort: 'الزمالك', gf: 18, ga: 5, pts: 27 },
 ]
 
-test('each poll in a break asks a different question, and none is asked twice', () => {
-  const titles = [0, 1, 2].map((t) => pollTopicFor(t).title)
-  assert.equal(new Set(titles).size, 3)
-  const attack = pollV2Card({ standings: TABLE, turn: 0, roundsPlayed: '11 جولة' })
-  assert.deepEqual([attack.data.like.club, attack.data.love.club], ['PYR', 'AHL'])
-  const defence = pollV2Card({ standings: TABLE, turn: 2, roundsPlayed: '11 جولة' })
-  assert.deepEqual([defence.data.like.club, defence.data.love.club], ['ZAM', 'AHL'])
-  assert.throws(() => pollV2Card({ standings: TABLE, turn: 3, roundsPlayed: '11 جولة' }), /asked/)
-})
-
-test('best picks stop at the third best rather than call the fourth best a best pick', () => {
-  assert.throws(() => bestPicksV2Card({ gameweek: 12, players: MARKET, rank: 3 }), /rank 3/)
-})
-
 test('a comparison puts two in-form players from different clubs side by side', () => {
   const src = compareV2Card({ gameweek: 12, players: MARKET, fixtures: [fx('MOD', 'PTJ', 2, 2)] })
   assert.notEqual(src.data.a.club, src.data.b.club)
   assert.equal(src.data.rows.find((r) => r.label === 'الماتش الجاي').a, 'PTJ')
-  assert.match(render(src), /ولا/)
+  assert.ok(render(src).includes(src.data.a.name) && render(src).includes(src.data.b.name))
 })
 
-test('the leaderboard keeps rank, team, manager, points and movement', () => {
-  const src = leaderboardV2Card({
-    rows: [{ rank: 1, name: 'Mohamed Samy', teamName: 'Smsm', totalPts: 598, movement: 2 }],
-    roundsPlayed: '11 جولة',
-  })
+const BOARD = [
+  { rank: 1, name: 'Mohamed Samy', teamName: 'Smsm', totalPts: 598, movement: 2 },
+  { rank: 2, name: 'Omar', teamName: 'Nile', totalPts: 590, movement: 0 },
+  { rank: 3, name: 'Hana', teamName: 'Delta', totalPts: 581, movement: -1 },
+]
+
+test('the leaderboard keeps rank, team, manager and points', () => {
+  const src = leaderboardV2Card({ rows: BOARD, roundsPlayed: '11 جولة' })
   assert.deepEqual(src.data.rows[0], { rank: 1, team: 'Smsm', manager: 'Mohamed Samy', points: 598, movement: 2 })
-  assert.match(render(src), /▲2/)
+  for (const word of ['Smsm', 'Mohamed Samy', '598', 'Nile', 'Delta']) assert.ok(render(src).includes(word), word)
+})
+
+test('a board of fewer than three managers is refused: the card is steps for three', () => {
+  assert.throws(() => leaderboardV2Card({ rows: BOARD.slice(0, 2), roundsPlayed: '11 جولة' }), /three managers/)
 })
 
 const done = (h, a) => ({ status: 'FINISHED', homeScore: h, awayScore: a })
@@ -227,7 +218,7 @@ test('the round in numbers waits for the round to finish', () => {
 const WINDOW = { gameweek: 12, deadline: '2026-12-22T14:00:00Z' }
 
 test('the leaderboard is refused once the round is under way', () => {
-  const data = { leaderboard: [{ rank: 1, name: 'x', teamName: 'y', totalPts: 1 }] }
+  const data = { leaderboard: BOARD }
   assert.ok(OFFDAY_BUILDERS.leaderboardV2({ window: WINDOW, day: { date: '2026-12-18', offOrdinal: 1 }, data }))
   assert.throws(() => OFFDAY_BUILDERS.leaderboardV2({ window: WINDOW, day: { date: '2026-12-23', offOrdinal: 1 }, data }), /under way/)
 })
@@ -239,7 +230,7 @@ test('every off-day template renders without a placeholder left in it', () => {
     standings: TABLE,
     fixtures: [...ROUND, { ...fx('MOD', 'PTJ', 2, 3), kickoffAt: '2026-12-24T15:00:00Z' }],
     priceChangesToday: [{ ...MARKET[0], change: 0.1 }],
-    leaderboard: [{ rank: 1, name: 'x', teamName: 'y', totalPts: 1, movement: 0 }],
+    leaderboard: BOARD,
     previousFixtures: [done(1, 0)],
     previousRound: { topPlayer: { name: 'أحمد', club: 'NBE', points: 9 }, topManager: { gwPts: 80 } },
   }

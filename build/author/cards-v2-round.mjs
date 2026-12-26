@@ -123,7 +123,8 @@ export function pitchLines(xi, { captainId = null, topId = null } = {}) {
 export const formationOfXi = (xi) => ['DEF', 'MID', 'FWD'].map((pos) => xi.filter((p) => p.pos === pos).length).join('-')
 
 /** The chip-free top scorer and the eleven he won with. */
-export function winnerV2Card({ gameweek, winner }) {
+/** `club` is the winner's own, whose shirt he wins, or null when the board does not say. */
+export function winnerV2Card({ gameweek, winner, club = null }) {
   if (!winner?.name) throw new Error('no gameweek winner available yet')
   const captain = winner.xi?.find((p) => p.isCaptain)
   return card('V2_WINNER', 'winner', {
@@ -131,6 +132,8 @@ export function winnerV2Card({ gameweek, winner }) {
     name: cardName(winner.name, { maxChars: 22 }),
     team: winner.teamName?.trim() ?? '',
     points: winner.gwPts,
+    club: club?.id ?? null,
+    clubName: club?.short ?? null,
     lines: pitchLines(winner.xi, { captainId: captain?.playerId ?? null }),
   })
 }
