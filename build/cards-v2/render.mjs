@@ -63,7 +63,10 @@ function clubPicture(folder, missing, instead) {
 }
 
 const crest = clubPicture('crests', NO_CREST, 'drawing a plain disc')
-/** The kits the app shows, from FEL_API/public/assets/shirts. */
+/**
+ * The kits the app shows (FEL_API/public/assets/shirts, 88x109), redrawn at 292 tall with the shadow cut
+ * away: the originals blurred on a pitch. A new club's shirt needs the same treatment.
+ */
 const shirt = clubPicture('shirts', null, 'its badge is drawn instead')
 
 /**

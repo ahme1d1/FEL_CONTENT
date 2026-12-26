@@ -26,13 +26,10 @@ export const counted = (n, word) => (Number(n) >= 3 && Number(n) <= 10 ? (FEW[wo
 
 /* ── shirts ── */
 
-const KIT_PICTURE = { x: 15, y: 15, w: 59, h: 73 }
-/** The app's own picture of a club's shirt, for players on a pitch. */
+/** The app's own picture of a club's shirt, for players on a pitch. Each file is the shirt alone, edge to edge. */
 export function shirt(ctx, code, height) {
   const src = ctx.shirt(code)
-  if (!src) return crest(ctx, code, height)
-  const scale = height / KIT_PICTURE.h
-  return `<div style="position:relative;width:${Math.round(KIT_PICTURE.w * scale)}px;height:${height}px"><img src="${esc(src)}" alt="" style="position:absolute;left:${-KIT_PICTURE.x * scale}px;top:${-KIT_PICTURE.y * scale}px;transform-origin:0 0;transform:scale(${scale})"></div>`
+  return src ? `<img src="${esc(src)}" alt="" style="display:block;height:${height}px;width:auto;filter:drop-shadow(0 6px 5px rgba(0,0,0,.28))">` : crest(ctx, code, height)
 }
 
 const BODY = 'M132 20C158 40 242 40 268 20L322 42C342 50 354 64 362 82L398 172L334 204L314 170C310 236 312 322 318 404C240 416 160 416 82 404C88 322 90 236 86 170L66 204L2 172L38 82C46 64 58 50 78 42Z'

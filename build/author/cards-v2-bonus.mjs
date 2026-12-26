@@ -1,6 +1,6 @@
 /**
  * After a match: the men who took the extra points, and nobody else (owner, 2026-12-26). It goes out
- * about an hour after the result card and never replaces it, so it carries no score.
+ * about 15 minutes after the result card and never replaces it, so it carries no score.
  *
  * «النقاط الإضافية», never «البونص»: that word is retired in copy-rules.json.
  */

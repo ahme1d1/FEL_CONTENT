@@ -125,7 +125,7 @@ jobs:
           LIVE_POSTS: ${{ vars.LIVE_POSTS }}
         run: node live/tick.mjs
 
-      # The same, for the bonus card about an hour after a result. AFTER_MATCH_POSTS is its own switch.
+      # The same, for the bonus card about 15 minutes after a result. AFTER_MATCH_POSTS is its own switch.
       - name: Start the bonus post
         if: ${{ !cancelled() && inputs.dry_run != true }}
         env:

@@ -1,6 +1,6 @@
-# Posts the bonus card of a finished match, about an hour after its result (live/after-match.mjs).
+# Posts the bonus card of a finished match, about 15 minutes after its result (live/after-match.mjs).
 #
-# STARTED BY publish.yml's five-minute tick once a match's stats have been looked at twice, never by a
+# STARTED BY publish.yml's five-minute tick once a match's stats are due, never by a
 # cron of its own. ITS OWN CONCURRENCY GROUP, so it can never hold up or stop the goal posts.
 name: Bonus
 # live/tick-plan.mjs reads the mode back from this name.

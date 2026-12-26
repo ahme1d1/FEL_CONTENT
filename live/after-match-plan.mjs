@@ -1,9 +1,11 @@
 /**
  * The bonus post: which matches are ready for it, and sending it.
  *
- * A match's stats land about 2h10 after kickoff and are looked at again at 2h50. Bonus changed between
- * the two in 1 of the season's first 47 pulls, and a picture cannot be corrected once it is up, so the
- * card waits for the second look. Everything outside comes in through `deps`, as in watch-loop.mjs.
+ * A match's stats are pulled 2h10 after kickoff and are in about a minute later, some ten minutes after
+ * the whistle. The owner wants the card then (2026-12-26), not after the second pull at 2h50. That pull
+ * changed the bonus in 1 of the season's first 47 matches, and a picture cannot be corrected once it is
+ * up: accepted for the speed. A pull that failed leaves no bonus to draw, so the card waits for the next.
+ * Everything outside comes in through `deps`, as in watch-loop.mjs.
  */
 
 import { bonusCaption, bonusCard } from '../build/author/cards-v2-bonus.mjs'
@@ -11,7 +13,7 @@ import { addCairoDays, cairoDateOf, slotInstant } from '../build/author/slots.mj
 import { nameOf, putUp } from './actions.mjs'
 import { matchPrefix } from './detect.mjs'
 
-const AFTER_SECOND_LOOK_MS = (2 * 60 + 55) * 60_000
+const AFTER_FIRST_PULL_MS = (2 * 60 + 12) * 60_000
 /** Cairo hours in which the page is quiet. */
 const QUIET_FROM_HOUR = 1
 const QUIET_TO_HOUR = 12
@@ -28,7 +30,7 @@ export function matchesForBonus({ fixtures, ledger, now }) {
   if (isQuiet(now)) return []
   const known = new Set(ledger.map((r) => r.id))
   return fixtures.filter(
-    (f) => f.status === 'FINISHED' && now - Date.parse(f.kickoffAt) >= AFTER_SECOND_LOOK_MS && now < staleAt(f) && !known.has(bonusId(f)),
+    (f) => f.status === 'FINISHED' && now - Date.parse(f.kickoffAt) >= AFTER_FIRST_PULL_MS && now < staleAt(f) && !known.has(bonusId(f)),
   )
 }
 

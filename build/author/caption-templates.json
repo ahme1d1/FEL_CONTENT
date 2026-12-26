@@ -8,14 +8,12 @@
   "kinds": {
     "liveGoal": {
       "facebook": [
-        "جوووول {forClub} ⚽\n{scorer} في الدقيقة {minute}\n{score}",
-        "{scorer} يسجل {forClub} في الدقيقة {minute} ⚽\n{score}"
+        "جوووول {forClub} ⚽\n{scorer} في الدقيقة {minute}\n{score}"
       ]
     },
     "liveGoalAssist": {
       "facebook": [
-        "جوووول {forClub} ⚽\n{scorer} في الدقيقة {minute}\nأسيست {assist}\n{score}",
-        "{scorer} يسجل {forClub} في الدقيقة {minute} ⚽\nأسيست {assist}\n{score}"
+        "جوووول {forClub} ⚽\n{scorer} في الدقيقة {minute}\nأسيست {assist}\n{score}"
       ]
     },
     "livePenalty": {
@@ -30,13 +28,12 @@
     },
     "fullTime": {
       "facebook": [
-        "نهاية المباراة ✅\n{score}",
-        "الماتش خلص ✅\n{score}"
+        "الماتش خلص ✅\n{score}\nالنقاط الإضافية بعد شوية ⏰"
       ]
     },
     "bonus": {
       "facebook": [
-        "النقاط الإضافية نزلت ✅\nادخل شيّك على فريقك"
+        "النقاط الإضافية نزلت ✅\nادخل شوف فريقك جاب كام نقطة 👀"
       ]
     },
     "goalCancelled": {
@@ -68,8 +65,7 @@
     },
     "halfTime": {
       "facebook": [
-        "نهاية الشوط الأول ⏱️\n{score}\nمين أحسن لاعب لحد دلوقتي؟ 👀",
-        "بين الشوطين ⏱️\n{score}\nمين عجبك في الشوط الأول؟ 👀"
+        "الشوط الأول خلص ⏱️\n{score}"
       ]
     },
     "lineup": {

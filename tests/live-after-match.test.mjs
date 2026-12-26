@@ -11,9 +11,9 @@ const due = (now, over = {}, ledger = []) => matchesForBonus({ fixtures: [fixtur
 
 /* ── when ── */
 
-test('the bonus waits for the second look at the stats, 2h55 after kickoff', () => {
-  assert.equal(due('2026-12-27T20:54:00Z'), 0)
-  assert.equal(due('2026-12-27T20:55:00Z'), 1)
+test('the bonus goes out about 15 minutes after the whistle, once the first pull is in', () => {
+  assert.equal(due('2026-12-27T20:11:00Z'), 0)
+  assert.equal(due('2026-12-27T20:12:00Z'), 1)
 })
 
 test('nothing goes out between 1:00 AM and noon in Cairo; noon picks it up', () => {
