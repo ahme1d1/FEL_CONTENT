@@ -1,4 +1,4 @@
-/** The posts added on 2026-12-26: points after a match, a club's absentees, official news, the question, the round's leaders, the market. */
+/** The posts added on 2026-12-26: points after a match, a club's absentees, official news, the question, the market. */
 
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, clubKit, plain } from '../kits.mjs'
@@ -56,17 +56,6 @@ export function question(d, ctx) {
     body: `<div style="display:flex;justify-content:center">${crest(ctx, d.club, 290)}</div><div style="margin-top:34px;text-align:center">${d.lines.map((l) => print(l, 210, 'line-height:1.04')).join('')}</div>`,
     under: side('مع', '#FFFFFF', INK, 'right') + side('ضد', INK, '#FFFFFF', 'left'),
   })
-}
-
-/* ── the round's leaders so far ── */
-
-export function leaders(d) {
-  const from = 336
-  const [first, ...rest] = d.rows.slice(0, 5)
-  const lead = 250
-  const tall = Math.floor((FLOOR - from - lead) / rest.length)
-  const row = (p, y, h, bg, ink, size) => `<div style="position:absolute;inset-inline:0;top:${y}px;height:${h}px;background:${bg};color:${ink};display:flex;align-items:center;gap:34px;padding:0 ${SIDE}px"><span style="width:${size * 0.9}px;text-align:center">${big(p.rank, size * 1.25)}</span><div style="flex:1;min-width:0;text-align:right">${print(p.name, size, 'line-height:1.12')}<div data-fit style="font-size:32px;font-weight:600">${esc(p.team)}</div></div><div style="text-align:center">${big(p.points, size * 1.6)}</div></div>`
-  return shirtCard({ kit: NIGHT, label: d.label, top: 130, body: print('متصدرين الجولة', 172, 'line-height:1.05'), under: row(first, from, lead, YELLOW, INK, 104) + rest.map((p, i) => row(p, from + lead + i * tall, tall, i % 2 ? '#0B1634' : '#14234B', '#FFFFFF', 70)).join('') })
 }
 
 /* ── bought and sold ── */

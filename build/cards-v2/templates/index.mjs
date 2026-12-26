@@ -21,8 +21,9 @@ import { compare, joinApp, quizAnswer } from './engage.mjs'
 import { lineupBothNames } from './lineup-both.mjs'
 import { lineupPoster } from './lineup-poster.mjs'
 import { fullTime, goal, halfTime, penaltyMiss, preview } from './live.mjs'
-import { clubAbsent, leaders as roundLeaders, market, news, question } from './new-posts.mjs'
+import { clubAbsent, market, news, question } from './new-posts.mjs'
 import { numbersFlat, quizShadow } from './quiz-flat.mjs'
+import { rankingBands } from './round-ranking.mjs'
 import { boardSteps, easyEnds, offBlack, priceFloors } from './round-three.mjs'
 import { fixturesTickets } from './round-two.mjs'
 import { playerOfRound, results, table, topPlayers } from './round.mjs'
@@ -52,7 +53,7 @@ export const V2_CARDS = {
   V2_BONUS: bonusColumns,
   V2_RESULTS: results,
   V2_TABLE: table,
-  V2_ROUND_LEADERS: roundLeaders,
+  V2_ROUND_RANKING: rankingBands,
   // After the round.
   V2_WINNER: prizePitch,
   V2_PRIZE_DELIVERED: deliveredPhone,
