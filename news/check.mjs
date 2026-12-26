@@ -10,8 +10,8 @@ import { clubsOf } from './pick.mjs'
 const LINES = { min: 2, max: 3 }
 const LINE_CHARS = { min: 6, max: 34 }
 const MAX_CAPTION_CHARS = 90
-/** A run this long is their sentence. Six can be only the names: «مفاوضات مع التعاون السعودي لضم إمام». */
-const COPIED_WORDS = 7
+/** A run this long is their sentence. Seven can be only names: «مفاوضات مع التعاون السعودي لضم إمام عاشور». */
+const COPIED_WORDS = 8
 
 /** One spelling for comparing: no marks, one alef, one yeh, Western digits. */
 export const flat = (text) =>
