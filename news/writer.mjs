@@ -81,23 +81,19 @@ const about = ({ article, clubs, recent = [], problems = [], statement = '', lat
 الملخص: ${article.summary}
 النص: ${article.body}${statement ? `\n\nأخبار نزلت بعده: ${later.join(' | ') || 'مفيش'}\n\nالجملة: ${statement}` : ''}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
 
-/**
- * @returns {{judge: (input: object) => Promise<{post: boolean, why: string, weight: number}>, write: (input: object) => Promise<object>,
- *   question: (input: object) => Promise<{fits: boolean, why: string, lines: string[]}>, confirm: (input: object) => Promise<{isTrue: boolean, why: string}>}}
- *   all take {article, clubs, recent}; `write` and `question` also take the `problems` of their last try, `confirm` the `statement` and the `later` titles
- */
-export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = WRITERS, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+/** The free models behind one question: `firstOf(models, system, schema, say)` answers `(input) => object`; `say` words the input. */
+export function geminiModels({ key, fetchFn = fetch, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   if (!key) throw new Error('Missing required environment: GEMINI_API_KEY.')
   const spent = new Set()
 
-  async function ask({ model, system, schema, input }) {
+  async function ask({ model, system, schema, say, input }) {
     const res = await fetchFn(`${API}/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: 'user', parts: [{ text: about(input) }] }],
+        contents: [{ role: 'user', parts: [{ text: say(input) }] }],
         generationConfig: { temperature: 0.4, responseMimeType: 'application/json', responseSchema: schema },
       }),
     })
@@ -118,11 +114,11 @@ export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = 
     }
   }
 
-  const firstOf = (models, system, schema) => async (input) => {
+  const firstOf = (models, system, schema, say = about) => async (input) => {
     let last = new Error('every model has used its free allowance for now')
     for (const model of models.filter((m) => !spent.has(m))) {
       try {
-        return await askOnceMore({ model, system, schema, input })
+        return await askOnceMore({ model, system, schema, say, input })
       } catch (err) {
         last = err
         log(`  ${model}: ${err.message}`)
@@ -131,6 +127,15 @@ export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = 
     }
     throw last
   }
+  return firstOf
+}
 
+/**
+ * @returns {{judge: (input: object) => Promise<{post: boolean, why: string, weight: number}>, write: (input: object) => Promise<object>,
+ *   question: (input: object) => Promise<{fits: boolean, why: string, lines: string[]}>, confirm: (input: object) => Promise<{isTrue: boolean, why: string}>}}
+ *   all take {article, clubs, recent}; `write` and `question` also take the `problems` of their last try, `confirm` the `statement` and the `later` titles
+ */
+export function geminiWriter({ judges = JUDGES, writers = WRITERS, ...options }) {
+  const firstOf = geminiModels(options)
   return { judge: firstOf(judges, JUDGE, VERDICT), write: firstOf(writers, WRITE, STORY), question: firstOf(writers, ASK, STATEMENT), confirm: firstOf(judges, CONFIRM, TRUTH) }
 }

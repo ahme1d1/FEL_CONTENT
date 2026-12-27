@@ -1,0 +1,64 @@
+# Reads who is injured, suspended or back, and keeps the app's player news up to date (availability/watch.mjs).
+#
+# STARTED BY publish.yml's tick every half hour, never by a cron of its own. ITS OWN CONCURRENCY GROUP, so it
+# can never hold up or stop the goal posts. AVAILABILITY is the switch: `on`, `dry` or off.
+name: Availability
+run-name: Availability ${{ inputs.rehearse && 'rehearsal' || inputs.dry_run && 'dry' || 'on' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'A trial: decide, tell Telegram, change nothing in the app'
+        type: boolean
+        default: true
+      rehearse:
+        description: 'With dry_run: remember nothing and tell nobody, only the log'
+        type: boolean
+        default: false
+
+concurrency:
+  group: availability
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Look, and change nothing
+        if: inputs.dry_run || inputs.rehearse
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REHEARSE: ${{ inputs.rehearse }}
+        run: |
+          if [ "$REHEARSE" = "true" ]; then set -- --no-save; else set -- --state-dir "$RUNNER_TEMP/availability-state"; fi
+          node availability/watch.mjs --dry-run "$@"
+
+      - name: Look, and tell the app
+        if: ${{ !inputs.dry_run && !inputs.rehearse && github.ref == 'refs/heads/main' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AVAILABILITY_KEY: ${{ secrets.AVAILABILITY_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node availability/watch.mjs --state-dir "$RUNNER_TEMP/availability-state"
+
+      - name: Say so if this run failed
+        if: failure() && !inputs.rehearse
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n%s\n' "FEL availability: a look at who can play stopped with an error. The next is in half an hour." "$RUN_URL" | node publish/notify.mjs
