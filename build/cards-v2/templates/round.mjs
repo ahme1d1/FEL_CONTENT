@@ -30,17 +30,22 @@ export const results = (data, ctx) => day(data, ctx, {
 
 /* ── the league ── */
 
+/** Every club is a row of the one table, the leader too (the owner's call, 27 Dec 2026): his row wears his colours. */
 export function table(data, ctx) {
-  const [lead, ...rest] = data.rows
-  const k = clubKit(lead.club)
-  const cols = 'display:grid;grid-template-columns:64px 62px minmax(0,1fr) 90px 110px 110px;align-items:center;gap:0 14px'
+  const cols = 'display:grid;grid-template-columns:64px 72px minmax(0,1fr) 90px 110px 120px;align-items:center;gap:0 14px'
   const num = (v, size, style = '') => ltr(esc(v), `text-align:center;font-family:${DISPLAY};font-size:${size}px;line-height:1;${NUM};${style}`)
-  const rows = rest.map((r, i) => `<div style="${cols};flex:1;${i ? 'border-top:2px solid rgba(255,255,255,.16)' : ''}">${num(r.rank, 46, 'opacity:.75')}${crest(ctx, r.club, 60)}<div>${print(r.name, 50)}</div>${num(r.played, 38, 'opacity:.8')}${num(r.gd, 38, 'opacity:.8')}${num(r.pts, 58, `color:${NAVY.pop}`)}</div>`)
+  const row = (r, i) => {
+    const isLeader = i === 0
+    const k = isLeader ? clubKit(r.club) : NAVY
+    const look = isLeader ? `flex:1.3;margin:0 -${SIDE}px;padding:0 ${SIDE}px;background:${k.ground};color:${k.ink}` : `flex:1;${i > 1 ? 'border-top:2px solid rgba(255,255,255,.16)' : ''}`
+    const soft = isLeader ? '' : 'opacity:.8'
+    return `<div data-row="club" style="${cols};${look}">${num(r.rank, 48, soft)}${crest(ctx, r.club, isLeader ? 76 : 62)}<div>${print(r.name, isLeader ? 64 : 52)}</div>${num(r.played, 40, soft)}${num(r.gd, 40, soft)}${num(r.pts, isLeader ? 76 : 60, `color:${k.pop}`)}</div>`
+  }
   return shirtCard({
-    kit: NAVY, tag: 'جدول الدوري', label: data.label,
-    body: `<div style="position:relative;margin:14px -${SIDE}px 0;padding:0 ${SIDE}px;height:290px;background:${k.ground};color:${k.ink};display:flex;align-items:center;gap:34px;flex-shrink:0">${crest(ctx, lead.club, 220)}<div style="flex:1;min-width:0">${print(data.title.replace(` على القمة`, ''), 124, 'line-height:1')}<div style="font-family:${DISPLAY};font-size:56px;line-height:1.1;color:${k.pop}">على القمة</div></div><div style="text-align:center;font-family:${DISPLAY};line-height:.9">${ltr(esc(lead.pts), 'font-size:210px')}<div style="font-size:42px;line-height:1">نقطة</div></div></div>
-      <div style="${cols};font-size:26px;height:62px;flex-shrink:0;opacity:.85"><span></span><span></span><span>النادي</span><span style="text-align:center">لعب</span><span style="text-align:center">فرق</span><span style="text-align:center">نقط</span></div>
-      <div style="flex:1;display:flex;flex-direction:column">${rows.join('')}</div>`,
+    kit: NAVY, tag: 'جدول الدوري', label: data.label, bottom: 14,
+    body: `<div style="flex-shrink:0;padding-bottom:26px">${print('ترتيب الدوري', 132, 'line-height:1.05')}</div>
+      <div style="${cols};font-size:28px;height:58px;flex-shrink:0;opacity:.85"><span></span><span></span><span>النادي</span><span style="text-align:center">لعب</span><span style="text-align:center">فرق</span><span style="text-align:center">نقط</span></div>
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column">${data.rows.map(row).join('')}</div>`,
   })
 }
 

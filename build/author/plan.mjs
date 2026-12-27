@@ -357,7 +357,7 @@ function candidatesFor(entry, day) {
  * still queued count as changed and a refresh draws it again. Without it a card whose data did not move
  * keeps the old picture. Change it with the designs, never by itself.
  */
-const DESIGN = '2026-12-27'
+const DESIGN = '2026-12-27-app-colours'
 const inThisDesign = (source) => (source?.engine === 'v2' ? { ...source, design: DESIGN } : source)
 
 /** The first candidate whose builder can draw today, or every reason none could. */

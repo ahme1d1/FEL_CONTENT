@@ -1,5 +1,6 @@
 /** The one block of club colour a card is allowed, and quiet rows for everything else. */
 
+import { APP } from '../../app-colours.mjs'
 import { DISPLAY, esc } from '../../theme.mjs'
 import { LIGHT, NAVY, clubKit } from '../../kits.mjs'
 import { NUM, crest, ltr, print } from './parts.mjs'
@@ -18,7 +19,7 @@ export function matchRow(ctx, f, { height, middle, middleWidth = 210, on = NAVY 
   const dark = on === NAVY
   const size = Math.round(height > 220 ? 84 : Math.min(62, height * (height < 110 ? 0.66 : 0.4)))
   const name = (t, side) => `<div style="flex:1;min-width:0;text-align:${side}">${print(t, size)}</div>`
-  return `<div data-row="fixture" style="display:flex;align-items:center;gap:20px;height:${height}px;flex-shrink:0;background:${dark ? '#20386A' : '#FFFFFF'};color:${dark ? '#fff' : LIGHT.ink};border-radius:${Math.min(22, height / 5)}px;overflow:hidden">${cap(ctx, f.home, Math.min(height * 0.96, 200))}${name(f.homeName, 'right')}<div style="width:${middleWidth}px;flex-shrink:0;display:flex;align-items:center;justify-content:center">${middle}</div>${name(f.awayName, 'left')}${cap(ctx, f.away, Math.min(height * 0.96, 200))}</div>`
+  return `<div data-row="fixture" style="display:flex;align-items:center;gap:20px;height:${height}px;flex-shrink:0;background:${dark ? APP.surface2 : '#FFFFFF'};color:${dark ? '#fff' : LIGHT.ink};border-radius:${Math.min(22, height / 5)}px;overflow:hidden">${cap(ctx, f.home, Math.min(height * 0.96, 200))}${name(f.homeName, 'right')}<div style="width:${middleWidth}px;flex-shrink:0;display:flex;align-items:center;justify-content:center">${middle}</div>${name(f.awayName, 'left')}${cap(ctx, f.away, Math.min(height * 0.96, 200))}</div>`
 }
 
 /** A thin line that shows on any ground. */

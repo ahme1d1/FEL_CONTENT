@@ -1,5 +1,6 @@
 /** The riddle with the man himself in shadow, and the round's numbers as four blocks of colour. */
 
+import { APP } from '../app-colours.mjs'
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, clubKit } from '../kits.mjs'
 import { NUM, clock, counted, print } from './parts.mjs'
@@ -18,7 +19,7 @@ export function quizShadow(data, ctx) {
   })
 }
 
-const BLOCKS = [['#12834A', '#FFFFFF'], [YELLOW, DARK], ['#1D3A78', '#FFFFFF'], ['#B81730', '#FFFFFF']]
+const BLOCKS = [['#12834A', '#FFFFFF'], [YELLOW, DARK], [APP.surface2, '#FFFFFF'], ['#B81730', '#FFFFFF']]
 export function numbersFlat(data, ctx) {
   const star = data.topPlayer
   const k = star ? clubKit(star.club) : null
