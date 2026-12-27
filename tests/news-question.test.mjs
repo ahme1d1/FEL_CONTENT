@@ -32,7 +32,7 @@ function desk({ book = [news()], answer = { fits: true, why: '', lines: GOOD }, 
     render: async (s) => { assert.match(renderCardHtml(s.card, s.data, { crest: (c) => c }), /مع/); return Buffer.from('jpg') },
     publish: async (p) => { sent.push(p); return { postId: '1', remoteId: '1' } },
   }
-  return { sent, calls, records, ask: () => askOnce({ asked, fixtures, deps }) }
+  return { sent, calls, records, deps, ask: () => askOnce({ asked, fixtures, deps }) }
 }
 
 test('a story on the page for an hour becomes the day’s one question', async () => {
@@ -60,12 +60,21 @@ test('nothing is asked while a match is on, or about to be', async () => {
   for (const [minutes, calls] of [[-30, 0], [45, 0], [180, 2]]) { const d = on(minutes); await d.ask(); assert.equal(d.calls.length, calls, `${minutes}`) }
 })
 
-test('a story nobody would argue about, a bad statement and one the article does not say are dropped, and tried once', async () => {
-  for (const [over, calls] of [[{ answer: { fits: false, why: 'إصابة', lines: [] } }, 1], [{ answer: { fits: true, why: '', lines: ['كلام'] } }, 2], [{ truth: { isTrue: false, why: 'لسه' } }, 2]]) {
+test('a story nobody would argue about, a bad statement and one the article does not say are dropped, after one more try', async () => {
+  for (const [over, calls] of [[{ answer: { fits: false, why: 'إصابة', lines: [] } }, 1], [{ answer: { fits: true, why: '', lines: ['كلام'] } }, 2], [{ truth: { isTrue: false, why: 'لسه' } }, 4]]) {
     const d = desk(over)
     await d.ask(); await d.ask()
     assert.deepEqual([d.sent.length, d.calls.length], [0, calls])
   }
+})
+
+test('a wrong word is put right once the writer is told about it', async () => {
+  const d = desk()
+  const verdicts = [{ isTrue: false, why: 'اعتذر مش رفض' }, { isTrue: true, why: '' }]
+  d.deps.writer.confirm = async () => verdicts.shift()
+  await d.ask()
+  assert.equal(d.sent.length, 1)
+  assert.match(d.calls.at(-1).problems.join(), /اعتذر مش رفض/)
 })
 
 test('what nobody should vote on never reaches a model', async () => {
