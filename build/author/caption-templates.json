@@ -366,6 +366,21 @@
         "أقوى 3 ماتشات في {gw} 🔥\nاكتب رقم الماتش اللي مستنيه في الكومنتات 👀"
       ]
     },
+    "clubStar": {
+      "facebook": [
+        "نجم {club} قدام {opponent} ⚡"
+      ]
+    },
+    "market": {
+      "facebook": [
+        "أكتر لاعيبة المدربين اشتروهم وباعوهم قبل {gw} 🔄"
+      ]
+    },
+    "newsQuestion": {
+      "facebook": [
+        "{topic} {dot}\nقول رأيك في الكومنتات 👀"
+      ]
+    },
     "clubForm": {
       "facebook": [
         "آخر 5 ماتشات {forClub} في الدوري 📋\nبيلعب النهارده مع {opponent} الساعة {time} ⏰"

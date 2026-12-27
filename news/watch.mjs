@@ -16,6 +16,7 @@ import { reopening } from '../live/renderer.mjs'
 import { fetchFixtures, fetchPlayers } from '../live/sources.mjs'
 import { newsReader } from './filgoal-news.mjs'
 import { cairoDateAt, isOpen } from './pick.mjs'
+import { askOnce } from './question.mjs'
 import { lookOnce } from './run.mjs'
 import { geminiWriter } from './writer.mjs'
 
@@ -34,6 +35,7 @@ function rehearsal(reader) {
   const now = Date.parse(`${cairoDateAt(Date.now())}T11:00:00Z`)
   return {
     clock: { now: () => now },
+    questionAfterMs: 0,
     reader: { list: reader.list, article: async (id) => ({ ...(await reader.article(id)), publishedAt: new Date(now - 60_000).toISOString() }) },
   }
 }
@@ -52,11 +54,14 @@ async function main() {
     render: (source) => renderer.draw(source, 'jpeg'),
   }
   const seen = new Set()
+  const asked = new Set()
   const started = Date.now()
   try {
     log(`${args['dry-run'] ? 'DRY RUN' : 'LIVE'}: watching the news`)
     do {
-      await lookOnce({ seen, fixtures: args['any-age'] ? [] : fixtures.filter((f) => Math.abs(Date.parse(f.kickoffAt) - Date.now()) < DAY_MS), deps }).catch((err) => log(`  this look failed: ${err.message}`))
+      const near = args['any-age'] ? [] : fixtures.filter((f) => Math.abs(Date.parse(f.kickoffAt) - Date.now()) < DAY_MS)
+      await lookOnce({ seen, fixtures: near, deps }).catch((err) => log(`  this look failed: ${err.message}`))
+      await askOnce({ asked, fixtures: near, deps }).catch((err) => log(`  no question this time: ${err.message}`))
       if (args.once) break
       await new Promise((r) => setTimeout(r, EVERY_MS))
     } while (isOpen(Date.now()) && Date.now() - started < MAX_MS)

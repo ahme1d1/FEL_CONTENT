@@ -21,6 +21,7 @@ import {
 import {
   compareV2Card,
   goldenMatchV2Card,
+  marketV2Card,
   joinAppV2Card,
   predictV2Card,
   leaderboardV2Card,
@@ -70,7 +71,7 @@ export const OFFDAY_BUILDERS = {
   injuriesV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? injuriesV2Card({ gameweek: window.gameweek, players: data.players }),
   differentialsV2: ({ window, day, data }) =>
     beforeDeadline({ window, day }) ??
-    differentialsV2Card({ gameweek: window.gameweek, players: data.players, page: turn(day) }),
+    differentialsV2Card({ gameweek: window.gameweek, players: data.players }),
   mostSelectedV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? mostSelectedV2Card({ gameweek: window.gameweek, players: data.players }),
   bestPicksV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? bestPicksV2Card({ gameweek: window.gameweek, players: data.players, rank: turn(day) }),
   difficultyV2: ({ window, day, data }) => beforeDeadline({ window, day }) ?? difficultyV2Card({ gameweek: window.gameweek, fixtures: data.fixtures }),
@@ -90,16 +91,11 @@ export const OFFDAY_BUILDERS = {
     beforeDeadline(ctx)
     return leaderboardV2Card({ rows: ctx.data.leaderboard, roundsPlayed: roundsPlayed(ctx.window) })
   },
-  roundNumbersV2: (ctx) => {
-    beforeDeadline(ctx)
-    const { window, data } = ctx
-    return roundNumbersV2Card({
-      gameweek: window.gameweek - 1,
-      fixtures: data.previousFixtures,
-      topPlayer: data.previousRound?.topPlayer,
-      topManager: data.previousRound?.topManager,
-    })
-  },
+  // The day after the round, about the round itself: `topPlayers` answers once it is settled.
+  roundNumbersV2: ({ window, data }) =>
+    roundNumbersV2Card({ gameweek: window.gameweek, fixtures: data.fixtures, topPlayer: data.topPlayers?.[0], topManager: data.gwStandings?.[0] }),
+
+  marketV2: (ctx) => beforeDeadline(ctx) ?? marketV2Card({ gameweek: ctx.window.gameweek, movers: ctx.data.market, players: ctx.data.players }),
 
   joinAppV2: () => joinAppV2Card(),
 

@@ -157,6 +157,22 @@ export function joinAppV2Card() {
   return card('V2_JOIN_APP', 'join-app', {})
 }
 
+const MARKET_ROWS = 4
+
+/** Who managers bought and sold for the coming round. The API gives the order and no numbers, so neither does the card. */
+export function marketV2Card({ gameweek, movers, players }) {
+  const byId = new Map((players ?? []).map((p) => [p.id, p]))
+  const side = (list, what) => {
+    const men = (list ?? []).filter((m) => byId.has(m.playerId)).slice(0, MARKET_ROWS)
+    if (men.length < MARKET_ROWS) throw new Error(`only ${men.length} players ${what} by enough managers so far`)
+    return men.map(({ playerId }) => {
+      const p = byId.get(playerId)
+      return { name: cardName(p.name, { maxChars: 18 }), club: p.club, clubName: p.clubShort ?? p.club, photo: p.photoUrl ?? null }
+    })
+  }
+  return card('V2_MARKET', 'market', { label: `قبل ${gameweekLabel(gameweek)}`, bought: side(movers?.bought, 'bought'), sold: side(movers?.sold, 'sold') })
+}
+
 /* ─────────────────────────── predict & golden match ─────────────────────────── */
 
 /** «الخميس 24 ديسمبر · 8:00 PM». */

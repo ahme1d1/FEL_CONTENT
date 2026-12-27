@@ -25,6 +25,9 @@ const STORY = {
   required: ['kind', 'club', 'person', 'role', 'lines', 'caption'],
 }
 
+const STATEMENT = { type: 'OBJECT', properties: { fits: { type: 'BOOLEAN' }, why: TEXT, lines: { type: 'ARRAY', items: TEXT } }, required: ['fits', 'why', 'lines'] }
+const TRUTH = { type: 'OBJECT', properties: { isTrue: { type: 'BOOLEAN' }, why: TEXT }, required: ['isTrue', 'why'] }
+
 const PAGE = 'أنت محرر صفحة فيسبوك اسمها Fantasy EG عن الدوري المصري.'
 
 const JUDGE = `${PAGE} هتقرأ خبر وتقرر ينزل على الصفحة ولا لأ.
@@ -59,16 +62,29 @@ const WRITE = `${PAGE} هتكتب خبر على كارت بالعامية الم
 {"kind":"news","club":"GHZ","person":"","role":"","lines":["غزل المحلة بيطلب رسميا","*يلعب السوبر المصري*","بعد اعتذار الأهلي"],"caption":"المحلة عايز مكان الأهلي في السوبر 👀"}
 {"kind":"quote","club":"CRA","person":"محمد بسام","role":"حارس سيراميكا","lines":["«جماهير الأهلي *حبايبي*","وحظي أني أتألق أمامه دائما»"],"caption":"محمد بسام بيتكلم عن جماهير الأهلي 🗣️"}`
 
-const about = ({ article, clubs, recent = [], problems = [] }) => `الأندية المسموحة: ${clubs.join(', ')}
+const ASK = `${PAGE} هتقرأ خبر وتقرر ينفع يبقى «سؤال اليوم» ولا لأ. الكارت فيه جملة واحدة عن حاجة النادي عملها أو قررها، والناس بترد عليها «مع» أو «ضد».
+
+ينفع (fits=true): قرار أو موقف من النادي نفسه والجمهور ممكن يختلف عليه: اعتذار عن بطولة، بيع لاعب، تجديد، تعيين مدرب، طلب رسمي، اعتراض.
+ما ينفعش (fits=false): إصابة أو مرض أو وفاة، إيقاف، كلام عن أخلاق حد أو حياته، سياسة، حاجة لسه ما حصلتش، خبر من مصدر مش رسمي، مقارنة أو خناقة مع نادي تاني، أو حاجة محدش هيختلف عليها.
+
+lines: سطرين بالظبط، كل سطر من 4 لـ 17 حرف، بيتقروا ورا بعض كجملة واحدة بالعامية المصرية. لازم اسم النادي يبقى فيها. جملة خبرية، مش سؤال، من غير رأيك ومن غير علامات. ما تزودش معلومة. النفي أو الرفض لازم يبان.
+why: السبب في 10 كلمات.
+
+مثال: {"fits":true,"why":"قرار رسمي والجمهور مختلف عليه","lines":["الأهلي اعتذر","عن السوبر"]}`
+
+const CONFIRM = `${PAGE} هتقرأ خبر وجملة عنه. isTrue=true بس لو الخبر بيقول الجملة دي بالظبط إنها حصلت فعلا، والنادي نفسه هو اللي عملها. لو ناقصة لدرجة تغيّر المعنى، أو لسه ما حصلتش، أو الخبر من مصدر مش رسمي، يبقى false. why: السبب في 10 كلمات.`
+
+const about = ({ article, clubs, recent = [], problems = [], statement = '' }) => `الأندية المسموحة: ${clubs.join(', ')}
 نزل قبل كده: ${recent.length ? recent.join(' | ') : 'مفيش'}
 
 العنوان: ${article.title}
 الملخص: ${article.summary}
-النص: ${article.body}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
+النص: ${article.body}${statement ? `\n\nالجملة: ${statement}` : ''}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
 
 /**
- * @returns {{judge: (input: object) => Promise<{post: boolean, why: string, weight: number}>, write: (input: object) => Promise<object>}}
- *   both take {article, clubs, recent}; `write` also takes the `problems` of its last try
+ * @returns {{judge: (input: object) => Promise<{post: boolean, why: string, weight: number}>, write: (input: object) => Promise<object>,
+ *   question: (input: object) => Promise<{fits: boolean, why: string, lines: string[]}>, confirm: (input: object) => Promise<{isTrue: boolean, why: string}>}}
+ *   all take {article, clubs, recent}; `write` and `question` also take the `problems` of their last try, `confirm` the `statement`
  */
 export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = WRITERS, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   if (!key) throw new Error('Missing required environment: GEMINI_API_KEY.')
@@ -116,5 +132,5 @@ export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = 
     throw last
   }
 
-  return { judge: firstOf(judges, JUDGE, VERDICT), write: firstOf(writers, WRITE, STORY) }
+  return { judge: firstOf(judges, JUDGE, VERDICT), write: firstOf(writers, WRITE, STORY), question: firstOf(writers, ASK, STATEMENT), confirm: firstOf(judges, CONFIRM, TRUTH) }
 }

@@ -4,6 +4,7 @@
 import { apiReader } from '../build/author/sources.mjs'
 import { readLedger } from '../publish/ledger.mjs'
 import { matchesForBonus } from './after-match-plan.mjs'
+import { readyClubStar } from './club-star.mjs'
 import { MAIN_COPY } from './ledger-store.mjs'
 import { gh } from './now.mjs'
 import { readyRoundPosts } from './round-night.mjs'
@@ -19,7 +20,8 @@ async function ready() {
     const input = { fixtures: await fetchFixtures(read), ledger: readLedger(MAIN_COPY), now: Date.now() }
     const matches = matchesForBonus(input).map((f) => `${f.home}-${f.away}`)
     const round = await readyRoundPosts({ ...input, scheduled: readLedger('publish/ledger.jsonl'), read, log: console.log })
-    return [...matches, ...round.map((p) => p.id)]
+    const star = await readyClubStar({ ...input, read, log: console.log })
+    return [...matches, ...star.map((p) => p.id), ...round.map((p) => p.id)]
   } catch (err) {
     console.log(`::warning::Could not read the fixtures, so no post after a match was started this time: ${err.message}`)
     return []

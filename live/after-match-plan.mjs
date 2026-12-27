@@ -21,7 +21,7 @@ const STALE_AFTER_NOON_MS = 2 * 60 * 60_000
 
 export const cairoHour = (now) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hourCycle: 'h23' }).format(now))
 /** The page sleeps from 1:00 AM to noon. */
-const isQuiet = (now) => cairoHour(now) >= QUIET_FROM_HOUR && cairoHour(now) < QUIET_TO_HOUR
+export const isQuiet = (now) => cairoHour(now) >= QUIET_FROM_HOUR && cairoHour(now) < QUIET_TO_HOUR
 const staleAt = (fixture) => Date.parse(slotInstant(addCairoDays(cairoDateOf(fixture.kickoffAt), 1), '12:00').publishAt) + STALE_AFTER_NOON_MS
 
 export const bonusId = (fixture) => `${matchPrefix(fixture.gw, fixture)}-bonus-fb-feed`

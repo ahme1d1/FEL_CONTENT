@@ -55,8 +55,7 @@ function stubApi(overrides = {}) {
     '/players/season-stats': ok([{ playerId: 7, name: 'حسام غانم', club: 'ZAM', goals: 4, assists: 2 }]),
     '/leagues/global?per_page=5': ok({ data: [{ rank: 1, name: 'Mohamed Samy', teamName: 'Smsm', totalPts: 598 }] }),
     '/players/price-changes?window=24h': ok({ risers: [], fallers: [] }),
-    '/gameweeks/3/top-players?limit=1': ok([{ playerId: 7, name: 'حسام غانم', points: 16 }]),
-    '/gameweeks/3/standings?limit=1': ok({ data: [{ rank: 1, name: 'مدير', gwPts: 92 }] }),
+    '/gameweeks/4/market-movers?limit=8': ok({ bought: [{ playerId: 7 }], sold: [] }),
     ...overrides,
   }
   const fetchFn = async (url) => {
@@ -156,7 +155,7 @@ test('a genuine failure is thrown, never turned into a missing card', async () =
 })
 
 test('the first gameweek does not ask for a round before it', async () => {
-  const { read, seen } = stubApi({ '/fixtures?gw=1': ok([]), '/gameweeks/1/standings?limit=3': fail(404, 'GAMEWEEK_NOT_SETTLED'), '/gameweeks/1/top-players?limit=50': fail(404, 'GAMEWEEK_NOT_SETTLED'), '/gameweeks/1/shirt-winner': fail(404, 'GAMEWEEK_NOT_SETTLED'), '/gameweeks/1/team-of-week?formations=3-4-3,3-5-2,4-3-3,4-4-2,4-5-1,5-2-3,5-3-2,5-4-1': fail(404, 'GAMEWEEK_NOT_SETTLED') })
+  const { read, seen } = stubApi({ '/gameweeks/1/market-movers?limit=8': fail(404, 'NOT_FOUND'), '/fixtures?gw=1': ok([]), '/gameweeks/1/standings?limit=3': fail(404, 'GAMEWEEK_NOT_SETTLED'), '/gameweeks/1/top-players?limit=50': fail(404, 'GAMEWEEK_NOT_SETTLED'), '/gameweeks/1/shirt-winner': fail(404, 'GAMEWEEK_NOT_SETTLED'), '/gameweeks/1/team-of-week?formations=3-4-3,3-5-2,4-3-3,4-4-2,4-5-1,5-2-3,5-3-2,5-4-1': fail(404, 'GAMEWEEK_NOT_SETTLED') })
   await fetchGameweekData({ gameweek: 1, read })
   assert.equal(seen.some((p) => p.includes('gw=0')), false)
 })
@@ -228,7 +227,7 @@ test('it gives up after the attempt budget rather than hanging the run', async (
 
 // ── off days ─────────────────────────────────────────────────────────────────
 
-test('the off-day slate reads the market, season totals, the board and the round just played', async () => {
+test('the off-day slate reads the market, season totals, the board and what managers buy and sell', async () => {
   const { read } = stubApi()
   const data = await fetchGameweekData({ gameweek: 4, read })
   assert.equal(data.players[0].clubShort, 'الزمالك')
@@ -236,8 +235,7 @@ test('the off-day slate reads the market, season totals, the board and the round
   assert.equal(data.seasonStats[0].clubShort, 'الزمالك')
   assert.equal(data.leaderboard[0].teamName, 'Smsm')
   assert.equal(data.priceChangesToday, null, 'a quiet day of prices is no card, not an empty one')
-  assert.equal(data.previousRound.topPlayer.points, 16)
-  assert.equal(data.previousRound.topManager.gwPts, 92)
+  assert.deepEqual(data.market, { bought: [{ playerId: 7 }], sold: [] })
   assert.deepEqual(data.seasonFixtures.map((f) => f.gw), [3, 4])
 })
 

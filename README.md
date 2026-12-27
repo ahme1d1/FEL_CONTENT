@@ -336,15 +336,21 @@ Those crons are now a backstop rather than the clock. See «The clock is not Git
 | day role | slots |
 |---|---|
 | build-up | 20:00 build-up |
-| middle | 12:00 prices · 14:00 league table · 20:00 captain poll |
+| quiet day 1 | 12:00 prices · 16:00 best picks · 18:00 quiz · 21:00 join the app · 22:30 quiz answer |
+| quiet day 2 | 12:00 Ahly scorers · 13:00 most selected · 14:00 assists · 16:00 difficulty · 18:00 Zamalek scorers · 20:00 comparison · 21:00 leaderboard |
+| quiet day 3 | 12:00 predict · 13:00 differentials · 14:00 Ahly's next matches · 16:00 golden match · 18:00 Zamalek's next matches |
+| deadline eve | 12:00 prices · 14:00 bought and sold · 20:00 captain · 21:00 predict, and whatever a short break had no day for |
 | deadline day | 12:00 matchday · 14:00 deadline, and the deadline story · 16:00 match preview · results |
 | match day | 12:00 matchday · 14:00 Ahly form, 15:00 Zamalek form (each only when it plays) · 16:00 match preview · results |
-| settle day | 12:00 player of the round · 16:00 team of the week · 20:00 top players · 12:30 winner and 13:00 podium **only as a backup** |
+| settle day | 12:00 player of the round · 14:00 the round in numbers · 16:00 team of the week · 20:00 top players · 12:30 winner and 13:00 podium **only as a backup** |
 
 **The round's own posts go out at night, from the after-match job** (`live/round-night.mjs`, since 2026-12-27),
 not from this calendar. On a match night that is not the round's last: the ranking, 2h50 after the last
 kickoff, once every match has its bonus. On the last night: the winner from 3h16 after the last kickoff, once the round is settled,
 the last look at the stats (3h10) is over and the results card is out, and the top three 15 minutes later. Nothing goes out from 2:00 AM to noon.
+
+A big club's best man (`live/club-star.mjs`) follows the bonus card of its match by about ten minutes. One
+question a day (`news/question.mjs`) comes out of an Ahly or Zamalek story already on the page.
 
 Nothing can jump the gun: `/gameweeks/:gw/top-players` answers 404 `GAMEWEEK_NOT_SETTLED` until the round is
 settled, and the winner and the podium both ask it first. `/gameweeks/:gw/standings` is NOT that signal, it

@@ -291,7 +291,7 @@ test('re-authoring an anchored post does not mint a duplicate', () => {
 test('a day that finished long ago is dropped rather than posted late', () => {
   const { posts, skipped } = playedDay3('2026-09-09T12:00:00Z')
   assert.equal(posts.some((p) => p.id === 'gw04-d3-results-fb-feed'), false)
-  assert.ok(skipped.some((s) => /too late .* over the 24h limit/.test(s.reason)), JSON.stringify(skipped))
+  assert.ok(skipped.some((s) => /too late .* over the 7h limit/.test(s.reason)), JSON.stringify(skipped))
 })
 
 test('a slot that has already gone is skipped rather than made invalid', () => {
@@ -570,7 +570,7 @@ test('a once kind runs in the first pass through its list and never comes round 
   ])
 })
 
-test('the shipped slate authors eight captioned posts on a gap day', () => {
+test('the shipped slate authors the first quiet day’s five captioned posts', () => {
   const window = contentWindow({
     gameweek: 12,
     fixtures: [fx('AHL', 'ZAM', '2026-12-22T15:00:00.000Z')],
@@ -590,11 +590,10 @@ test('the shipped slate authors eight captioned posts on a gap day', () => {
     ],
     priceChangesToday: [{ ...players[0], change: 0.1 }],
     leaderboard: [{ rank: 1, name: 'مدير', teamName: 'فريق', totalPts: 600, movement: 0 }],
-    previousRound: { topPlayer: { name: 'لاعب', club: 'AHL', points: 16 }, topManager: { gwPts: 92 } },
   }
   const { posts, skipped } = planPosts({ window, data, authoredAt: '2026-12-17T08:00:00Z' })
   const day = posts.filter((p) => p.id.startsWith('gw12-o1217-'))
-  assert.deepEqual(day.map((p) => p.slotCairo.slice(11, 16)), ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00', '22:30'], JSON.stringify(skipped))
+  assert.deepEqual(day.map((p) => p.slotCairo.slice(11, 16)), ['12:00', '16:00', '18:00', '21:00', '22:30'], JSON.stringify(skipped))
   assert.ok(day.every((p) => typeof p.caption === 'string' && p.platform === 'facebook'))
   const manifest = buildManifest({ gameweek: 12, authoredAt: '2026-12-17T08:00:00Z', posts })
   const findings = validateManifest(manifest).filter((f) => f.ruleId !== 'missing-media')
@@ -629,7 +628,6 @@ test('a two-week break never posts the same card twice', () => {
     ],
     priceChangesToday: null,
     leaderboard: [{ rank: 1, name: 'مدير', teamName: 'فريق', totalPts: 600, movement: 0 }],
-    previousRound: { topPlayer: { name: 'لاعب', club: 'AHL', points: 16 }, topManager: { gwPts: 92 } },
   }
   // Freshness is what spreads authoring over the break; lift it here to see the whole break at once.
   const calendar = { ...CALENDAR, days: { ...CALENDAR.days, offDay: CALENDAR.days.offDay.map(({ freshWithinHours, ...e }) => e) } }
@@ -651,7 +649,7 @@ test('a two-week break never posts the same card twice', () => {
   for (const kind of once) assert.ok(off.filter((p) => p.kind === kind).length <= 1, `${kind} ran twice`)
 })
 
-test('the deadline eve carries five posts, continuing the break’s count', () => {
+test('the deadline eve has its own posts, continuing the break’s count', () => {
   const window = contentWindow({
     gameweek: 12,
     fixtures: [fx('AHL', 'ZAM', '2026-12-22T15:00:00.000Z')],
@@ -662,13 +660,33 @@ test('the deadline eve carries five posts, continuing the break’s count', () =
   assert.equal(eve.offOrdinal, lastOff.offOrdinal + 1)
   const slots = CALENDAR.days.middle.map((e) => e.slot)
   // The quiz runs once per break, on its first day, never on the eve (owner call 2026-12-17).
-  assert.deepEqual(slots, ['12:00', '13:00', '16:00', '20:00', '21:00'])
+  assert.deepEqual(slots, ['12:00', '13:00', '14:00', '16:00', '18:00', '20:00', '21:00'])
 })
 
 /* ── a new look replaces what is already queued ── */
 
 // The deadline card says the same thing before and after a redesign. Compared on its data alone it was
 // kept, and the old picture would have gone out beside the new ones (2026-12-27).
+/* ── the approved week, day by day ── */
+
+const kindsFor = (role, ordinal) =>
+  CALENDAR.days[role].flatMap((e) => {
+    const first = (e.kinds ?? [{ kind: e.kind }]).find((k) => (k.on || k.upTo ? k.on === ordinal || ordinal <= k.upTo : !k.once || ordinal === 1))
+    return first ? [`${e.slot} ${first.kind}`] : []
+  })
+
+test('each quiet day of the break has the posts the owner approved for it', () => {
+  assert.deepEqual(kindsFor('offDay', 1), ['12:00 priceDay', '16:00 bestPicks', '18:00 quiz', '21:00 joinApp', '22:30 quizAnswer'])
+  assert.deepEqual(kindsFor('offDay', 2), ['12:00 clubScorers', '13:00 mostSelected', '14:00 assistLeaders', '16:00 difficulty', '18:00 clubScorers', '20:00 compare', '21:00 leaderboard'])
+  assert.deepEqual(kindsFor('offDay', 3), ['12:00 predict', '13:00 differentials', '14:00 clubNext', '16:00 goldenMatch', '18:00 clubNext'])
+})
+
+test('a short break moves what it has no day for to the eve, and a long one never repeats it there', () => {
+  assert.deepEqual(kindsFor('middle', 4), ['12:00 priceDay', '14:00 market', '20:00 question', '21:00 predict'])
+  assert.deepEqual(kindsFor('middle', 2), ['12:00 priceDay', '13:00 differentials', '14:00 market', '16:00 goldenMatch', '18:00 compare', '20:00 question', '21:00 predict'])
+  assert.deepEqual(kindsFor('middle', 1), ['12:00 priceDay', '13:00 differentials', '14:00 market', '16:00 goldenMatch', '18:00 bestPicks', '20:00 question', '21:00 predict'])
+})
+
 test('a post drawn in an older design counts as changed, even when it says the same', () => {
   const window = contentWindow({ gameweek: 13, fixtures: [fx('PYR', 'ZAM', '2026-12-27T18:00:00.000Z')], previousFixtures: [] })
   const { posts: fresh } = planPosts({ window, data: { fixtures: window.days.flatMap((d) => d.fixtures) }, authoredAt: '2026-12-27T09:00:00Z' })

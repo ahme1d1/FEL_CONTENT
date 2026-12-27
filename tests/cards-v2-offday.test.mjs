@@ -19,6 +19,7 @@ import {
   quizAnswerV2Card,
   quizPick,
   quizV2Card,
+  marketV2Card,
   roundNumbersV2Card,
 } from '../build/author/cards-v2-engage.mjs'
 import { OFFDAY_BUILDERS } from '../build/author/offday-builders.mjs'
@@ -229,13 +230,16 @@ test('every off-day template renders without a placeholder left in it', () => {
     seasonStats: STATS,
     standings: TABLE,
     fixtures: [...ROUND, { ...fx('MOD', 'PTJ', 2, 3), kickoffAt: '2026-12-24T15:00:00Z' }],
+    market: { bought: MARKET.slice(0, 4).map((p) => ({ playerId: p.id })), sold: MARKET.slice(4, 8).map((p) => ({ playerId: p.id })) },
     priceChangesToday: [{ ...MARKET[0], change: 0.1 }],
     leaderboard: BOARD,
-    previousFixtures: [done(1, 0)],
-    previousRound: { topPlayer: { name: 'أحمد', club: 'NBE', points: 9 }, topManager: { gwPts: 80 } },
+    topPlayers: [{ name: 'أحمد', club: 'NBE', points: 9 }],
+    gwStandings: [{ gwPts: 80 }],
   }
   for (const [name, build] of Object.entries(OFFDAY_BUILDERS)) {
-    const src = build({ window: WINDOW, day: { date: '2026-12-17', offOrdinal: 1 }, data })
+    // The round in numbers is about a round that is over; every other card here is about the coming one.
+    const own = name === 'roundNumbersV2' ? { ...data, fixtures: [done(1, 0)] } : data
+    const src = build({ window: WINDOW, day: { date: '2026-12-17', offOrdinal: 1 }, data: own })
     const html = render(src)
     assert.doesNotMatch(html, /undefined|NaN|\[object/, name)
   }
@@ -301,4 +305,16 @@ test('the quiz never asks about a player an earlier round already used', async (
 test('a season that has used every eligible player has no quiz rather than a repeat', () => {
   const ids = MARKET.filter((p) => p.total >= 30).map((p) => p.id)
   assert.throws(() => quizPick({ players: MARKET, seasonStats: STATS, gameweek: 12, ordinal: 1, used: ids }), /players with 30\+ points/)
+})
+
+/* ── bought and sold ── */
+
+test('the market card has four men a side, in the API’s order, and no numbers', () => {
+  const ids = (from) => MARKET.slice(from, from + 4).map((p) => ({ playerId: p.id }))
+  const src = marketV2Card({ gameweek: 14, movers: { bought: [{ playerId: 99999 }, ...ids(0)], sold: ids(4) }, players: MARKET })
+  assert.equal(src.data.label, 'قبل الجولة 14')
+  assert.deepEqual([src.data.bought.length, src.data.sold.length], [4, 4], 'a man who is not in the list is passed over')
+  assert.match(render(src), /اشتروا/)
+  assert.throws(() => marketV2Card({ gameweek: 14, movers: { bought: ids(0).slice(1), sold: ids(4) }, players: MARKET }), /only 3 players bought/)
+  assert.throws(() => marketV2Card({ gameweek: 14, movers: null, players: MARKET }), /only 0/)
 })

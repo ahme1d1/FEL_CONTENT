@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { postRoundNight, readyRoundPosts, roundPostsDue } from '../live/round-night.mjs'
+import { postReady } from '../live/ready-posts.mjs'
+import { readyRoundPosts, roundPostsDue } from '../live/round-night.mjs'
 
 const CLUBS = { ENP: 'إنبي', NBE: 'البنك', PYR: 'بيراميدز', ZAM: 'الزمالك', AHL: 'الأهلي', ITT: 'الاتحاد', ZED: 'زد', SMC: 'سموحة', MOD: 'مودرن', MAS: 'المصري' }
 const fx = (home, away, kickoffAt, status = 'FINISHED') => ({ id: `${home}-${away}`, gw: 13, home, away, kickoffAt, status, homeClub: { id: home, short: CLUBS[home] }, awayClub: { id: away, short: CLUBS[away] } })
@@ -132,7 +133,7 @@ test('a post goes out once and is recorded under its kind', async () => {
     render: async () => Buffer.from('jpg'), publish: async (p) => { sent.push(p); return { postId: 'p1', remoteId: 'r1' } },
     players: [], clock: { now: () => at('2026-12-29T21:20:00Z') }, log: () => {}, notify: async () => {},
   }
-  await postRoundNight({ posts: await ready('2026-12-29T21:20:00Z'), deps })
+  await postReady({ posts: await ready('2026-12-29T21:20:00Z'), deps })
   assert.equal(sent.length, 1)
   assert.deepEqual(book.map((r) => [r.id, r.state, r.kind]), [['gw13-round-winner-fb-feed', 'claimed', 'winner'], ['gw13-round-winner-fb-feed', 'published', 'winner']])
   assert.deepEqual(await ready('2026-12-29T21:21:00Z', { ledger: book }), [])

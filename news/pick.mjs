@@ -55,8 +55,8 @@ export const isOpen = (now) => Number(cairo(now, { hour: '2-digit', hourCycle: '
 
 const SENT = new Set(['claimed', 'published', 'unconfirmed'])
 /** What has gone out today, newest last. */
-export const postedToday = ({ ledger, now }) => {
-  const byId = new Map(ledger.filter((r) => r.kind === 'news').map((r) => [r.id, r]))
+export const postedToday = ({ ledger, now, kind = 'news' }) => {
+  const byId = new Map(ledger.filter((r) => r.kind === kind).map((r) => [r.id, r]))
   return [...byId.values()].filter((r) => SENT.has(r.state) && cairoDateAt(Date.parse(r.ts)) === cairoDateAt(now))
 }
 
