@@ -141,6 +141,14 @@ jobs:
           NEWS_POSTS: ${{ vars.NEWS_POSTS }}
         run: node news/tick.mjs
 
+      # Who can play, every half hour. AVAILABILITY is its own switch: `on`, `dry` or off.
+      - name: Start a look at who can play
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AVAILABILITY: ${{ vars.AVAILABILITY }}
+        run: node availability/tick.mjs
+
       # author.yml asks GitHub for an hourly run and gets about eight a day, and a card that must be
       # drawn within hours of its slot is lost when the morning is skipped. After the watcher step, so
       # a match always comes first.

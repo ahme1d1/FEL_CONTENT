@@ -359,6 +359,18 @@ answers from live ranks mid-round, which is right for the ranking and wrong for 
 The noon backup is authored within three hours of its slot and never on the night itself, because Facebook
 would hold it and post a second winner. It is skipped when the live ledger says the post is up, or may be.
 
+## Who can play
+
+`availability/` reads FilGoal and Yallakora every half hour from 10:00 AM and keeps the app's player news, and
+with it the managers' alerts, up to date. A club's or the league's own statement counts at once; a site's own
+report needs the other site to agree; when they disagree nothing changes and Telegram says so. A free model
+reads each story, `claims.mjs` keeps only what the story itself holds, and every decision is read once more
+before it is sent. Bans end with their matches, injuries when the man plays. What people type in the admin
+board is respected and followed the same way.
+
+`AVAILABILITY` is the switch: `on` changes the app, `dry` only tells Telegram what it would do. Its memory is
+the `availability-ledger` branch. Rehearse: `gh workflow run availability.yml -f dry_run=true`.
+
 ## Captions
 
 Two registers, split by what a post is FOR. **Engagement** posts close on a question — matchday,

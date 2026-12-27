@@ -19,8 +19,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { appendLedger, readLedger } from '../publish/ledger.mjs'
 
-const BRANCH = 'live-ledger'
-const FILE = 'live-ledger.jsonl'
+const LIVE = { branch: 'live-ledger', file: 'live-ledger.jsonl' }
 export const MAIN_COPY = 'publish/live-ledger.jsonl'
 /** Seconds between attempts, in units of `retryMs`: long enough to outlast a GitHub hiccup, short for a goal. */
 const BACKOFF = [1, 3, 8, 15]
@@ -30,7 +29,7 @@ const IDENTITY = ['-c', 'user.name=fel-live', '-c', 'user.email=noreply@fantasye
 const run = promisify(execFile)
 const git = (cwd, ...args) => run('git', [...IDENTITY, ...args], { cwd })
 
-function openBranch(repoDir, stateDir) {
+function openBranch(repoDir, stateDir, BRANCH) {
   if (existsSync(stateDir)) return
   const now = (...args) => execFileSync('git', args, { cwd: repoDir, stdio: 'pipe' })
   const exists = now('ls-remote', '--heads', 'origin', BRANCH).toString().trim() !== ''
@@ -69,8 +68,9 @@ function writeUnion(path, lines) {
   writeFileSync(path, [...there, ...lines.filter((l) => !known.has(l))].map((l) => `${l}\n`).join(''))
 }
 
-export function openLedgerStore({ repoDir, stateDir, retryMs = RETRY_MS }) {
-  openBranch(repoDir, stateDir)
+/** `branch` and `file` are for a job that keeps a book of its own; `syncMain` is only for the live posts' one. */
+export function openLedgerStore({ repoDir, stateDir, retryMs = RETRY_MS, branch: BRANCH = LIVE.branch, file: FILE = LIVE.file }) {
+  openBranch(repoDir, stateDir, BRANCH)
   const path = join(stateDir, FILE)
   const mainDir = `${stateDir}-main`
 
