@@ -44,3 +44,4 @@
 {"ts":"2026-12-27T13:31:09.001Z","id":"news-545000-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
 {"ts":"2026-12-27T14:13:56.279Z","id":"gw13-live-ENP-NBE-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
 {"ts":"2026-12-27T14:13:59.511Z","id":"gw13-live-ENP-NBE-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134424739405259","remoteId":"122134424739405259","kind":"lineup"}
+{"ts":"2026-12-27T15:20:50.651Z","id":"gw13-live-ENP-NBE-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":133352,"kind":"goal"},"at":"2026-12-27T15:15:10.383Z"}
