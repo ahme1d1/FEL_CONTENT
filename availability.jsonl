@@ -277,3 +277,12 @@
 {"type":"read","site":"Yallakora","story":579896,"ts":"2026-12-27T21:25:38.222Z"}
 {"type":"claim","ts":"2026-12-27T21:25:38.222Z","story":579898,"playerId":193,"club":"AHL","name":"إمام عاشور","state":"back","isOfficial":false,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579898/x","title":"مفاضلة في الهجوم وعودة غائب.. كيف يفكر سامي قمصان لمواجهة الاتحاد السكندري؟","at":"2026-12-27T21:16:00.000Z"}
 {"type":"read","site":"Yallakora","story":579898,"ts":"2026-12-27T21:25:38.222Z"}
+{"type":"claim","ts":"2026-12-27T21:55:40.739Z","story":545049,"playerId":956,"club":"ZAM","name":"عمر جابر","state":"suspended","isOfficial":false,"cause":"third_yellow","matches":1,"isLong":false,"site":"FilGoal","url":"https://www.filgoal.com/articles/545049","title":"ثنائي الزمالك يغيب عن مواجهة دجلة","at":"2026-12-27T21:26:00.000Z"}
+{"type":"claim","ts":"2026-12-27T21:55:40.739Z","story":545049,"playerId":14,"club":"ZAM","name":"محمد شحاتة","state":"suspended","isOfficial":false,"cause":"third_yellow","matches":1,"isLong":false,"site":"FilGoal","url":"https://www.filgoal.com/articles/545049","title":"ثنائي الزمالك يغيب عن مواجهة دجلة","at":"2026-12-27T21:26:00.000Z"}
+{"type":"read","site":"FilGoal","story":545049,"ts":"2026-12-27T21:55:40.739Z"}
+{"type":"read","site":"FilGoal","story":545050,"ts":"2026-12-27T21:55:40.739Z"}
+{"type":"claim","ts":"2026-12-27T21:55:48.471Z","story":579900,"playerId":956,"club":"ZAM","name":"عمر جابر","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579900/x","title":"تراكم الإنذارات.. الزمالك يعلن غياب ثنائي الفريق عن مباراة وادي دجلة","at":"2026-12-27T21:27:00.000Z"}
+{"type":"claim","ts":"2026-12-27T21:55:48.471Z","story":579900,"playerId":14,"club":"ZAM","name":"محمد شحاتة","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579900/x","title":"تراكم الإنذارات.. الزمالك يعلن غياب ثنائي الفريق عن مباراة وادي دجلة","at":"2026-12-27T21:27:00.000Z"}
+{"type":"read","site":"Yallakora","story":579900,"ts":"2026-12-27T21:55:48.471Z"}
+{"type":"read","site":"Yallakora","story":579903,"ts":"2026-12-27T21:55:48.471Z"}
+{"type":"read","site":"Yallakora","story":579905,"ts":"2026-12-27T21:55:48.471Z"}
