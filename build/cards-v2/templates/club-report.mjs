@@ -1,4 +1,4 @@
-/** After a match: the club's best man. The caption says it in words; the card shows him. Three shapes beside the first one. */
+/** After a match: the man with the most points in it. The caption says it in words; the card shows him. Three shapes beside the first one. */
 
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { clubKit, plain } from '../kits.mjs'
@@ -18,6 +18,6 @@ export function reportPoster(data, ctx) {
   return shirtCard({
     kit: k, label: data.label, bottom: 0,
     under: `<div aria-hidden="true" style="position:absolute;inset-inline:0;top:150px;text-align:center;font-family:${DISPLAY};font-size:${digits > 1 ? 860 : 980}px;line-height:.8;color:${k.pop}">${esc(top.points)}</div><div style="position:absolute;left:50%;margin-left:-390px;bottom:${HEM + 236}px">${cut(ctx, top, 780)}</div><div aria-hidden="true" style="position:absolute;inset-inline:0;bottom:${HEM}px;height:242px;background:${s.bg}"></div>`,
-    body: `<div style="position:absolute;inset-inline:${SIDE}px;bottom:0;height:242px;color:${s.ink};display:flex;align-items:center;gap:30px">${crest(ctx, data.club, 150)}<div style="flex:1;min-width:0">${print(top.name, 112, 'line-height:1.05')}<div style="font-size:35px">أعلى نقط في ${esc(data.clubName)}</div></div><div style="text-align:center;font-family:${DISPLAY};line-height:1">${value(top.points, 130)}<div style="font-size:44px">${counted(top.points, 'نقطة')}</div></div></div>`,
+    body: `<div style="position:absolute;inset-inline:${SIDE}px;bottom:0;height:242px;color:${s.ink};display:flex;align-items:center;gap:30px">${crest(ctx, data.club, 150)}<div style="flex:1;min-width:0">${print(top.name, 112, 'line-height:1.05')}<div style="font-size:35px">أعلى نقط في الماتش</div></div><div style="text-align:center;font-family:${DISPLAY};line-height:1">${value(top.points, 130)}<div style="font-size:44px">${counted(top.points, 'نقطة')}</div></div></div>`,
   })
 }

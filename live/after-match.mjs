@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Post the bonus card of every match whose stats are in, and the round's own posts of the night: its ranking,
- * its winner, its top three (round-night.mjs), and a big club's best man (club-star.mjs). Runs for a minute and leaves.
+ * its winner, its top three (round-night.mjs), and the best man of a big club's match (club-star.mjs). Runs for a minute and leaves.
  *
  *   node live/after-match.mjs --due                         one line per post that is ready, or nothing
  *   node live/after-match.mjs --dry-run --out /tmp/bonus    draw the cards, post nothing, save nothing

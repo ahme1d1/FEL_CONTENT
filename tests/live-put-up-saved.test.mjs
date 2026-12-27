@@ -1,4 +1,4 @@
-/** A post's outcome must reach the live-ledger branch, not only its claim: the club stars wait for «published» there. */
+/** A post's outcome must reach the live-ledger branch, not only its claim: the star of the match waits for «published» there. */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { putUpAndSave } from '../live/actions.mjs'
@@ -31,12 +31,12 @@ function world({ failSaveNo = 0, publish = async () => ({ postId: '1_2', remoteI
 }
 const states = (records, id) => records.filter((r) => r.id === id).map((r) => r.state)
 
-test('the bonus card is saved as published, so the best men of both clubs follow it', async () => {
+test('the bonus card is saved as published, so the best man of the match follows it', async () => {
   const { deps, seen } = world()
   await postBonus({ fixtures: [MATCH], deps })
   assert.deepEqual(states(seen.saved, bonusId(MATCH)), ['claimed', 'published'])
   const due = starsDue({ fixtures: [MATCH], ledger: seen.saved, now: NOW + 9 * 60_000 })
-  assert.deepEqual(due.map((d) => d.club), ['PYR', 'ZAM'])
+  assert.equal(due.length, 1)
 })
 
 test('the round’s own posts are saved as published too', async () => {

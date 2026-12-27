@@ -350,7 +350,7 @@ not from this calendar. On a match night that is not the round's last: the ranki
 kickoff, once every match has its bonus. On the last night: the winner from 3h16 after the last kickoff, once the round is settled,
 the last look at the stats (3h10) is over and the results card is out, and the top three 15 minutes later. Nothing goes out from 2:00 AM to noon.
 
-A big club's best man (`live/club-star.mjs`) follows the bonus card of its match by about ten minutes. One
+The best man of a big club's match, from either side (`live/club-star.mjs`), follows its bonus card by about ten minutes, one a match. One
 question a day (`news/question.mjs`) comes out of an Ahly or Zamalek story already on the page.
 
 Nothing can jump the gun: `/gameweeks/:gw/top-players` answers 404 `GAMEWEEK_NOT_SETTLED` until the round is

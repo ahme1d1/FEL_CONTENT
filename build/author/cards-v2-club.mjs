@@ -124,17 +124,15 @@ export function clubScorersV2Card({ club, clubName, after, seasonStats, players 
 /** Fewer points than this and «أعلى نقط» praises a bad night. */
 const STAR_MIN_POINTS = 6
 
-/** The club's best man of the match, once the points are in. `points` is the round's players with their points. */
-export function clubStarV2Card({ fixture, club, points, players }) {
+/** The man with the most points in the match, whichever side he is on. `points` is the round's players with their points. */
+export function matchStarV2Card({ fixture, points }) {
   const [best] = (points ?? [])
-    .filter((p) => p.club === club)
+    .filter((p) => plays(p.club)(fixture))
     .toSorted((a, b) => b.points - a.points || b.bonus - a.bonus || a.playerId - b.playerId)
-  if (!best || best.points < STAR_MIN_POINTS) throw new Error(`nobody of ${club} has ${STAR_MIN_POINTS} points`)
-  const p = (players ?? []).find((x) => x.id === best.playerId)
-  return v2('V2_CLUB_REPORT', 'star', club, {
+  if (!best || best.points < STAR_MIN_POINTS) throw new Error(`nobody in the match has ${STAR_MIN_POINTS} points`)
+  return v2('V2_CLUB_REPORT', 'star', best.club, {
     label: gameweekLabel(fixture.gw),
-    clubName: nameOfClub(club, fixture),
-    rows: [{ name: cardName(p?.name ?? best.name, NAME), club, photo: p?.photoUrl ?? null, points: best.points }],
+    rows: [{ name: cardName(best.name, NAME), club: best.club, photo: null, points: best.points }],
   })
 }
 
