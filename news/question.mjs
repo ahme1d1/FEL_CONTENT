@@ -53,28 +53,28 @@ export function questionProblems({ lines, club, article, rules }) {
   return problems
 }
 
-async function written({ article, club, deps }) {
+/**
+ * The statement for this story, or why there is none. One that is badly made, or not what the article says, is
+ * written once more knowing why.
+ */
+async function statementFor({ article, club, later, deps }) {
+  if (!isForAVote(article)) return { why: 'nobody votes on that' }
   let problems = []
   for (let i = 1; i <= MAX_TRIES; i += 1) {
     const answer = await deps.writer.question({ article, clubs: [club], problems })
     if (!answer.fits) return { why: answer.why }
     problems = questionProblems({ lines: answer.lines, club, article, rules: deps.rules })
-    if (!problems.length) return { lines: answer.lines.map((l) => String(l).trim()) }
+    if (problems.length) continue
+    const lines = answer.lines.map((l) => String(l).trim())
+    const verdict = await deps.writer.confirm({ article, clubs: [club], statement: lines.join(' '), later })
+    if (verdict.isTrue) return { lines }
+    problems = [`«${lines.join(' ')}»: ${verdict.why}`]
   }
   return { why: problems.join('; ') }
 }
 
 const isMatchOn = (fixtures, now) =>
   fixtures.some((f) => f.status !== 'POSTPONED' && now - Date.parse(f.kickoffAt) >= MATCH_FROM_MS && now - Date.parse(f.kickoffAt) <= MATCH_TO_MS)
-
-/** The statement for this story, or why there is none. */
-async function statementFor({ article, club, later, deps }) {
-  if (!isForAVote(article)) return { why: 'nobody votes on that' }
-  const { lines, why } = await written({ article, club, deps })
-  if (!lines) return { why }
-  const verdict = await deps.writer.confirm({ article, clubs: [club], statement: lines.join(' '), later })
-  return verdict.isTrue ? { lines } : { why: `«${lines.join(' ')}»: ${verdict.why}` }
-}
 
 /** `asked` keeps a story whose try broke from being tried every three minutes; one that was turned down is in the ledger. `deps.questionAfterMs` is a rehearsal's. */
 export async function askOnce({ asked, fixtures, deps }) {
