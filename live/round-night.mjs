@@ -12,7 +12,6 @@ import { roundRankingV2Card } from '../build/author/cards-v2-round.mjs'
 import { ROUND_V2_BUILDERS } from '../build/author/round-builders.mjs'
 import { cairoDateOf } from '../build/author/slots.mjs'
 import { gameweekLabel } from '../build/author/labels.mjs'
-import { putUp } from './actions.mjs'
 import { cairoHour } from './after-match-plan.mjs'
 
 const MINUTE_MS = 60_000
@@ -123,6 +122,9 @@ const SOURCES = {
   }),
 }
 
+/** What an alert calls a post that is about a round and not a match. */
+const asFixture = ({ kind, gw }) => ({ home: roundTag(gw), away: kind, homeClub: { short: gameweekLabel(gw) }, awayClub: { short: kind } })
+
 /** The due posts whose numbers are in, each with its card and caption. One that is not ready is left for the next look. */
 export async function readyRoundPosts({ fixtures, ledger, scheduled, now, read, log }) {
   const ready = []
@@ -131,20 +133,10 @@ export async function readyRoundPosts({ fixtures, ledger, scheduled, now, read, 
       const { source, winner } = await SOURCES[kind]({ gw, matches, read })
       if (source.engine !== 'v2') throw new Error('it has no picture in the new design; noon posts the old one')
       const caption = captionFor({ kind, platform: 'facebook', gameweek: gw, dayIndex: 0, vars: { winner } })
-      ready.push({ kind, id, gw, source, caption })
+      ready.push({ kind, id, source, caption, fixture: asFixture({ kind, gw }) })
     } catch (err) {
       log(`  ${id}: not yet: ${err.message}`)
     }
   }
   return ready
-}
-
-/** What an alert calls a post that is about a round and not a match. */
-const asFixture = ({ kind, gw }) => ({ home: roundTag(gw), away: kind, homeClub: { short: gameweekLabel(gw) }, awayClub: { short: kind } })
-
-export async function postRoundNight({ posts, deps }) {
-  const alert = { once: async (_key, text) => deps.notify({ text }) }
-  for (const post of posts) {
-    await putUp({ id: post.id, source: post.source, caption: post.caption, details: { kind: post.kind }, fixture: asFixture(post), deps, alert })
-  }
 }

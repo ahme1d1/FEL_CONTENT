@@ -339,13 +339,17 @@ const dayTag = (day) => (day.index != null ? `d${day.index}` : `o${day.date.slic
 function candidatesFor(entry, day) {
   if (!entry.kinds) return [{ kind: entry.kind, card: entry.card }]
   const ordinal = day.offOrdinal ?? 1
-  const start = (ordinal - 1) % entry.kinds.length
-  const rotated = [...entry.kinds.slice(start), ...entry.kinds.slice(0, start)]
+  // `on: 2` is the second day's own post; `upTo: 3` is the eve standing in for a day the break never reached.
+  const isDated = (k) => Boolean(k.on || k.upTo)
+  const todays = entry.kinds.filter((k) => k.on === ordinal || ordinal <= k.upTo)
+  const turns = entry.kinds.filter((k) => !isDated(k))
+  const start = turns.length ? (ordinal - 1) % turns.length : 0
+  const rotated = [...turns.slice(start), ...turns.slice(0, start)]
   // A `once` kind draws data that does not move between rounds (a leaderboard, the season leaders),
   // so it runs on ITS OWN turn of the first pass and nowhere else: not on a later lap, and not as
   // another day's fall-through either, or it would post twice in one gap. Owner call, 2026-12-16:
   // no repeats at all; a long break posts fewer cards rather than the same card again.
-  return rotated.filter((k) => !k.once || entry.kinds.indexOf(k) === ordinal - 1)
+  return [...todays, ...rotated.filter((k) => !k.once || turns.indexOf(k) === ordinal - 1)]
 }
 
 /**
@@ -410,6 +414,8 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
       // A once-per-gap card shows something that does not move while no football is played (the
       // overall leaderboard), so one day of the gap carries it and the rest leave the slot quiet.
       if (entry.oncePerGap && day.offOrdinal !== 1) continue
+      // What the eve carries, on the day before it, for a round that has no eve.
+      if (entry.whenNoEve && window.days.some((d) => d.roles.includes('middle'))) continue
 
       // Two ways a post gets its instant. A SLOTTED entry lands on one of the six calendar slots,
       // which is right for anything the calendar can predict — a matchday card in the morning, a

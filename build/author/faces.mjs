@@ -45,6 +45,7 @@ const NEEDS_FACES = {
   V2_TEAM_OF_WEEK: LINES,
   V2_WINNER: LINES,
   V2_TOP_PLAYERS: ROWS,
+  V2_CLUB_REPORT: ROWS,
   V2_ROUND_NUMBERS: (data, { photoOf }) => (data.topPlayer ? { ...data, topPlayer: { ...data.topPlayer, photo: photoOf(data.topPlayer) } } : data),
 }
 

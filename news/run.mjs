@@ -56,7 +56,7 @@ async function consider({ item, seen, deps, max, minWeight }) {
     id: newsId(item.id),
     source: newsCard({ story, players: deps.players }),
     caption: newsCaption(story),
-    details: { kind: 'news', title: article.title, person: story.person || null },
+    details: { kind: 'news', title: article.title, person: story.person || null, club: story.club, story: story.kind },
     fixture: { home: story.club, away: 'news', homeClub: { short: article.title }, awayClub: { short: 'FilGoal' } },
     deps,
     alert: { once: async (_key, text) => deps.notify({ text }) },

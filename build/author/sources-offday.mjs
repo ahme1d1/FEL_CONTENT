@@ -1,6 +1,6 @@
 /**
  * What the off-day slate reads: the whole player market, season totals, the overall leaderboard,
- * the last day's price moves, and two facts about the round just played.
+ * the last day's price moves, and who managers are buying and selling for this round.
  *
  * One `/players` read of the full market serves six cards (injuries, differentials, most selected,
  * best picks, comparison, quiz). The whole season's fixtures are read for each club's last three results. The API has dedicated `/players/injuries` and `/differentials`
@@ -13,6 +13,9 @@
 
 /** The whole market fits one page: 714 active players on 2026-12-16, and the API caps a page at 1000. */
 const MARKET_PAGE = 1000
+
+/** More than the card's four a side: a man who has left the market list is passed over. */
+const MARKET_SIDE = 8
 
 /** Leaderboard rows on the card. */
 const BOARD_ROWS = 5
@@ -29,15 +32,13 @@ export const absolutePhoto = (href, apiBase) =>
  *   clubs: Array<{id: string, short: string}>, apiBase: string}} input
  */
 export async function fetchOffDayData({ gameweek, take, clubs, apiBase }) {
-  const previous = gameweek - 1
-  const [market, seasonStats, board, pricesToday, season, prevTop, prevBoard] = await Promise.all([
+  const [market, seasonStats, board, pricesToday, season, movers] = await Promise.all([
     take(`/players?per_page=${MARKET_PAGE}`, 'players'),
     take('/players/season-stats', 'seasonStats'),
     take(`/leagues/global?per_page=${BOARD_ROWS}`, 'leaderboard'),
     take('/players/price-changes?window=24h', 'priceChangesToday'),
     take('/fixtures', 'seasonFixtures'),
-    previous >= 1 ? take(`/gameweeks/${previous}/top-players?limit=1`, 'previousTopPlayer') : null,
-    previous >= 1 ? take(`/gameweeks/${previous}/standings?limit=1`, 'previousBoard') : null,
+    take(`/gameweeks/${gameweek}/market-movers?limit=${MARKET_SIDE}`, 'market'),
   ])
 
   const shortById = new Map((clubs ?? []).map((c) => [c.id, c.short]))
@@ -55,9 +56,6 @@ export async function fetchOffDayData({ gameweek, take, clubs, apiBase }) {
     leaderboard: board ? rows(board) : null,
     priceChangesToday: today.length ? today.map((c) => ({ ...c, clubShort: clubShort(c.club) })) : null,
     seasonFixtures: season ? rows(season) : null,
-    previousRound: {
-      topPlayer: prevTop ? (rows(prevTop)[0] ?? null) : null,
-      topManager: prevBoard ? (rows(prevBoard)[0] ?? null) : null,
-    },
+    market: movers,
   }
 }

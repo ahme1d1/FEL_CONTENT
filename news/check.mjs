@@ -22,7 +22,7 @@ export const flat = (text) =>
     .replace(/\s+/g, ' ')
     .trim()
 
-const NEGATIVE = /(^|\s)(ينفي|نفي|بينفي|نفت|تنفي|يرفض|رفض|بيرفض|لن|لم|ليس|عدم|يعتذر|اعتذر|مش|مفيش|من غير|الغاء|يلغي|لا)(\s|$)/
+export const NEGATIVE = /(^|\s)(ينفي|نفي|بينفي|نفت|تنفي|يرفض|رفض|بيرفض|لن|لم|ليس|عدم|يعتذر|اعتذر|مش|مفيش|من غير|الغاء|يلغي|لا)(\s|$)/
 
 function copiedRun(written, source) {
   const words = flat(written).split(' ')
@@ -35,7 +35,7 @@ function copiedRun(written, source) {
 }
 
 /** Words that make a story bigger than it is. «رسميا» was written over a story from an unnamed source. */
-const STRONG = ['رسمي', 'عاجل', 'حصري', 'مؤكد', 'نهائي', 'خطير', 'مفاج']
+export const STRONG = ['رسمي', 'عاجل', 'حصري', 'مؤكد', 'نهائي', 'خطير', 'مفاج']
 /** A caption that would fit any story says nothing. */
 const EMPTY_CAPTION = /تصريحات (مهمة|قوية|نارية|جديدة)|كواليس جديدة|خبر (مهم|جديد)|تفاصيل|مفاجأة/
 

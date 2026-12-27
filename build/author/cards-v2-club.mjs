@@ -63,7 +63,7 @@ const NEXT_MATCHES = 4
 
 const plays = (club) => (f) => f.home === club || f.away === club
 /** The match as this club sees it: the other side's code and name, and which goals are its own. */
-const seenBy = (club, f) =>
+export const seenBy = (club, f) =>
   f.home === club
     ? { opponent: f.away, opponentName: f.awayClub.short, own: f.homeScore, theirs: f.awayScore }
     : { opponent: f.home, opponentName: f.homeClub.short, own: f.awayScore, theirs: f.homeScore }
@@ -106,6 +106,23 @@ export function clubScorersV2Card({ club, clubName, after, seasonStats, players 
       const p = byId.get(s.playerId)
       return { name: cardName(p?.name ?? s.name, NAME), club, photo: p?.photoUrl ?? null, goals: s.goals, assists: s.assists }
     }),
+  })
+}
+
+/** Fewer points than this and «أعلى نقط» praises a bad night. */
+const STAR_MIN_POINTS = 6
+
+/** The club's best man of the match, once the points are in. `points` is the round's players with their points. */
+export function clubStarV2Card({ fixture, club, points, players }) {
+  const [best] = (points ?? [])
+    .filter((p) => p.club === club)
+    .toSorted((a, b) => b.points - a.points || b.bonus - a.bonus || a.playerId - b.playerId)
+  if (!best || best.points < STAR_MIN_POINTS) throw new Error(`nobody of ${club} has ${STAR_MIN_POINTS} points`)
+  const p = (players ?? []).find((x) => x.id === best.playerId)
+  return v2('V2_CLUB_REPORT', 'star', club, {
+    label: gameweekLabel(fixture.gw),
+    clubName: nameOfClub(club, fixture),
+    rows: [{ name: cardName(p?.name ?? best.name, NAME), club, photo: p?.photoUrl ?? null, points: best.points }],
   })
 }
 

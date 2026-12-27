@@ -166,7 +166,8 @@ const clubPosts = (window, authoredAt, extra = {}) =>
     .map((p) => [p.slotCairo.slice(0, 16), p.kind, p.source.data.club, p.caption])
 
 test('the break carries each club’s scorers on its second day and its next matches on its third', () => {
-  assert.deepEqual(clubPosts(GAP14, '2026-12-31T20:00:00Z').map((p) => p.slice(0, 3)), [['2027-01-01 18:00', 'clubScorers', 'ZAM'], ['2027-01-01 20:00', 'clubScorers', 'AHL']])
+  assert.deepEqual(clubPosts(GAP14, '2026-12-31T20:00:00Z').map((p) => p.slice(0, 3)), [['2027-01-01 18:00', 'clubScorers', 'ZAM']])
+  assert.deepEqual(clubPosts(GAP14, '2027-01-01T08:00:00Z').map((p) => p.slice(0, 3))[0], ['2027-01-01 12:00', 'clubScorers', 'AHL'])
   const third = clubPosts(GAP14, '2027-01-01T20:00:00Z')
   assert.deepEqual(third.map((p) => p.slice(0, 3)), [['2027-01-02 14:00', 'clubNext', 'AHL'], ['2027-01-02 18:00', 'clubNext', 'ZAM']])
   assert.equal(third[0][3], 'ماتشات الأهلي الجاية في الدوري 🗓️\nظبّط تبديلاتك عليها ⚽')
