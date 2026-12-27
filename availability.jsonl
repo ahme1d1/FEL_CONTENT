@@ -197,3 +197,12 @@
 {"type":"read","site":"FilGoal","story":545024,"ts":"2026-12-27T16:55:43.335Z"}
 {"type":"read","site":"FilGoal","story":545025,"ts":"2026-12-27T16:55:43.335Z"}
 {"type":"read","site":"Yallakora","story":579838,"ts":"2026-12-27T16:55:43.852Z"}
+{"type":"read","site":"FilGoal","story":545026,"ts":"2026-12-27T17:25:44.170Z"}
+{"type":"read","site":"FilGoal","story":545027,"ts":"2026-12-27T17:25:44.170Z"}
+{"type":"read","site":"FilGoal","story":545028,"ts":"2026-12-27T17:25:44.170Z"}
+{"type":"read","site":"Yallakora","story":579842,"ts":"2026-12-27T17:26:07.745Z"}
+{"type":"claim","ts":"2026-12-27T17:26:07.745Z","story":579845,"playerId":839,"club":"ITT","name":"حسام حسن","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":null,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579845/x","title":"غيابات بالجملة.. قائمة الاتحاد السكندري في مباراة الأهلي بالدوري الممتاز","at":"2026-12-27T17:13:00.000Z"}
+{"type":"claim","ts":"2026-12-27T17:26:07.745Z","story":579845,"playerId":1072,"club":"ITT","name":"ميدو مصطفى","state":"injured","isOfficial":true,"injury":"تمزق في أربطة الكاحل","isLong":true,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579845/x","title":"غيابات بالجملة.. قائمة الاتحاد السكندري في مباراة الأهلي بالدوري الممتاز","at":"2026-12-27T17:13:00.000Z"}
+{"type":"claim","ts":"2026-12-27T17:26:07.745Z","story":579845,"playerId":1081,"club":"ITT","name":"أحمد السيد","state":"injured","isOfficial":false,"injury":"إصابة في العضلة الضامة","isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579845/x","title":"غيابات بالجملة.. قائمة الاتحاد السكندري في مباراة الأهلي بالدوري الممتاز","at":"2026-12-27T17:13:00.000Z"}
+{"type":"read","site":"Yallakora","story":579845,"ts":"2026-12-27T17:26:07.745Z"}
+{"type":"read","site":"Yallakora","story":579846,"ts":"2026-12-27T17:26:07.745Z"}
