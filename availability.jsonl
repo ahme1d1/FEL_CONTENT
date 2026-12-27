@@ -259,3 +259,13 @@
 {"type":"set","mode":"on","key":"260:AVAILABLE:","playerId":260,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5in7003c1vo6dzx1aqmn"],"ts":"2026-12-27T20:25:53.725Z"}
 {"type":"set","mode":"on","key":"966:SUSPENDED:موقوف ماتش واحد بسبب الإنذار التالت.","playerId":966,"newsStatus":"SUSPENDED","news":"موقوف ماتش واحد بسبب الإنذار التالت.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579873/x"],"ts":"2026-12-27T20:26:02.708Z"}
 {"type":"ban","playerId":966,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5inf003i1vo64s59gaex","ts":"2026-12-27T20:26:02.844Z"}
+{"type":"read","site":"FilGoal","story":545045,"ts":"2026-12-27T20:55:36.213Z"}
+{"type":"read","site":"FilGoal","story":545046,"ts":"2026-12-27T20:55:36.213Z"}
+{"type":"read","site":"FilGoal","story":545047,"ts":"2026-12-27T20:55:36.213Z"}
+{"type":"read","site":"Yallakora","story":579884,"ts":"2026-12-27T20:55:36.840Z"}
+{"type":"read","site":"Yallakora","story":579885,"ts":"2026-12-27T20:55:36.840Z"}
+{"type":"read","site":"Yallakora","story":579886,"ts":"2026-12-27T20:55:36.840Z"}
+{"type":"read","site":"Yallakora","story":579887,"ts":"2026-12-27T20:55:36.840Z"}
+{"type":"read","site":"Yallakora","story":579888,"ts":"2026-12-27T20:55:36.840Z"}
+{"type":"read","site":"Yallakora","story":579889,"ts":"2026-12-27T20:55:36.840Z"}
+{"type":"read","site":"Yallakora","story":579890,"ts":"2026-12-27T20:55:36.840Z"}
