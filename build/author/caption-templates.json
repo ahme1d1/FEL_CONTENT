@@ -26,6 +26,11 @@
         "النقاط الإضافية نزلت ✅\nادخل شوف فريقك جاب كام نقطة 👀"
       ]
     },
+    "roundRanking": {
+      "facebook": [
+        "لسه فاضل ماتشات والترتيب ممكن يتغير 🔥"
+      ]
+    },
     "fullTimeCorrected": {
       "facebook": [
         "تصحيح: الماتش خلص ✅\n{score}"
@@ -359,6 +364,21 @@
     "goldenMatch": {
       "facebook": [
         "أقوى 3 ماتشات في {gw} 🔥\nاكتب رقم الماتش اللي مستنيه في الكومنتات 👀"
+      ]
+    },
+    "clubForm": {
+      "facebook": [
+        "آخر 5 ماتشات {forClub} في الدوري 📋\nبيلعب النهارده مع {opponent} الساعة {time} ⏰"
+      ]
+    },
+    "clubScorers": {
+      "facebook": [
+        "هدافين {club} في الدوري ⚽\n{goalGap}"
+      ]
+    },
+    "clubNext": {
+      "facebook": [
+        "ماتشات {club} الجاية في الدوري 🗓️\n{comesBack}"
       ]
     },
     "clubAbsent": {

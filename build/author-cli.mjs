@@ -27,6 +27,7 @@ import { predictedFixtures } from './author/predict-history.mjs'
 import { usedQuizPlayers } from './author/quiz-history.mjs'
 import { readLedger } from '../publish/ledger.mjs'
 import { MAIN_COPY } from '../live/ledger-store.mjs'
+import { roundPostsUp } from '../live/round-night.mjs'
 import { publishedFullTimes } from '../live/schedule.mjs'
 
 function parseArgs(argv) {
@@ -100,12 +101,15 @@ async function main() {
   const manifests = readdirSync('manifests')
     .filter((f) => /^gw\d+\.json$/.test(f))
     .map((f) => readJson(`manifests/${f}`))
+  const liveLedger = readLedger(MAIN_COPY)
   const planData = {
     ...data,
     usedQuizPlayers: usedQuizPlayers(manifests, args.gameweek),
     predictedFixtures: predictedFixtures(manifests, args.gameweek),
     // Matches whose result card the live watcher already put on the page.
-    postedResults: publishedFullTimes({ fixtures: data.fixtures, ledger: readLedger(MAIN_COPY) }).map((f) => `${f.home}-${f.away}`),
+    postedResults: publishedFullTimes({ fixtures: data.fixtures, ledger: liveLedger }).map((f) => `${f.home}-${f.away}`),
+    // The winner and the top three, when the after-match job put them up the night the round settled.
+    postedRound: roundPostsUp({ gameweek: args.gameweek, ledger: liveLedger }),
   }
 
   const { posts: fresh, skipped } = planPosts({ window, data: planData, authoredAt: planningAt })

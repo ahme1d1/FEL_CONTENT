@@ -58,10 +58,12 @@ const plan = (over = {}) => planPosts({ window: WINDOW, data: DATA, authoredAt: 
 // LIVE board's rank 1. On GW4 that published a Bench Boost manager on 93 points to Facebook and
 // Instagram, for a prize that was the chip-free manager's at rank 4.
 
+/** 10:30 AM Cairo on the settle day: the first pass that may write the Facebook backup. */
+const SETTLE_MORNING = '2026-09-09T07:30:00Z'
 const prizePosts = (posts) => posts.filter((p) => String(p.source?.slug ?? '').startsWith('winner'))
 
 test('every surface of the prize post names the chip-free winner, never the board leader', () => {
-  const { posts } = plan()
+  const { posts } = plan({ authoredAt: SETTLE_MORNING })
   const prize = prizePosts(posts)
   assert.ok(prize.length >= 2, 'the settle day plans a prize post per platform')
 
@@ -78,7 +80,7 @@ test('every surface of the prize post names the chip-free winner, never the boar
 // failed" is what made the wrong name publishable: that row is rank 1, provisional before
 // settlement and chip-inclusive always. No post is the correct outcome.
 test('a round with no chip-free winner plans no prize post rather than naming rank 1', () => {
-  const { posts } = plan({ data: { ...DATA, shirtWinner: null } })
+  const { posts } = plan({ authoredAt: SETTLE_MORNING, data: { ...DATA, shirtWinner: null } })
   assert.deepEqual(prizePosts(posts), [])
   assert.equal(JSON.stringify(posts).includes('مدير 1'), true, 'the podium still names the board')
 })
@@ -86,10 +88,46 @@ test('a round with no chip-free winner plans no prize post rather than naming ra
 // The correction must not spill onto the ranking cards. Rank is rank: the podium names whoever
 // actually scored most, chips and all, exactly as the leaderboard does.
 test('the podium still ranks the board, chips and all', () => {
-  const { posts } = plan()
+  const { posts } = plan({ authoredAt: SETTLE_MORNING })
   const podium = posts.find((p) => p.source?.slug === 'podium')
   assert.ok(podium, 'the settle day plans a podium')
   assert.ok(JSON.stringify(podium.source.data).includes('مدير 1'))
+})
+
+// The after-match job posts both the night the round settles (live/round-night.mjs). Noon is for a night it missed.
+const settleMorning = (over = {}) => {
+  return plan({ authoredAt: SETTLE_MORNING, data: { ...DATA, ...over } }).posts.filter((p) => ['winner', 'podium'].includes(p.kind)).map((p) => [p.kind, p.platform])
+}
+
+test('a winner already named last night is not named again at noon', () => {
+  assert.deepEqual(settleMorning({ postedRound: ['winner', 'podium'] }), [['winner', 'tiktok']])
+  assert.deepEqual(settleMorning({ postedRound: ['winner'] }), [['winner', 'tiktok'], ['podium', 'facebook']])
+})
+
+// Its caption is «بعد شوية نعرف مين كسب التيشيرت».
+test('a results card that is still missing when the winner is out stays off Facebook', () => {
+  const day = WINDOW.days.find((d) => d.date === '2026-09-08')
+  const over = { ...day, fixtures: day.fixtures.map((f) => ({ ...f, status: 'FINISHED', homeScore: 1, awayScore: 0 })) }
+  const window = { ...WINDOW, days: WINDOW.days.map((d) => (d === day ? over : d)) }
+  const results = (postedRound) => plan({ window, authoredAt: '2026-09-08T21:40:00Z', data: { ...DATA, postedRound } }).posts.filter((p) => p.kind === 'resultsFinal').map((p) => p.platform)
+  assert.deepEqual(results([]), ['facebook', 'tiktok'])
+  assert.deepEqual(results(['winner']), ['tiktok'])
+})
+
+test('a night with no winner post is made good at noon', () => {
+  assert.deepEqual(settleMorning(), [['winner', 'tiktok'], ['winner', 'facebook'], ['podium', 'facebook']])
+})
+
+// Facebook takes a post two days ahead. Handed over at 11:05 PM, the noon copy would be a second winner post.
+test('the noon backup is not written on the night itself', () => {
+  const { posts, skipped } = plan({ authoredAt: '2026-09-08T21:05:00Z' })
+  assert.deepEqual(posts.filter((p) => p.platform === 'facebook' && ['winner', 'podium'].includes(p.kind)), [])
+  assert.ok(skipped.some((s) => /winner is authored within/.test(s.reason)))
+})
+
+test('the day after the round opens with its best player', () => {
+  const { posts } = plan({ authoredAt: '2026-09-08T21:05:00Z' })
+  assert.equal(posts.find((p) => p.id === 'gw04-d5-1200-fb-feed').kind, 'playerOfRound')
 })
 
 test('a day wears one calendar role even when it holds two', () => {
@@ -276,7 +314,7 @@ test('the deadline post carries a tighter lateness budget than the six-hour defa
 
 // Reversed 2026-09-02: the settle-day posts are templated, so a settled round authors unattended.
 test('the settle-day posts arrive captioned, so nothing blocks a settled round', () => {
-  const { posts } = plan()
+  const { posts } = plan({ authoredAt: SETTLE_MORNING })
   const podium = posts.find((p) => p.kind === 'podium')
   assert.match(podium.caption, /\S/)
   assert.equal('captionBrief' in podium, false)

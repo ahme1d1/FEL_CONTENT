@@ -1,4 +1,5 @@
-# Posts the bonus card of a finished match, about 15 minutes after its result (live/after-match.mjs).
+# Posts the bonus card of a finished match, about 15 minutes after its result, and the round's own posts of
+# the night: its ranking, its winner, its top three (live/after-match.mjs).
 #
 # STARTED BY publish.yml's five-minute tick once a match's stats are due, never by a
 # cron of its own. ITS OWN CONCURRENCY GROUP, so it can never hold up or stop the goal posts.
@@ -33,13 +34,13 @@ jobs:
           node-version: '24'
 
       # Two minutes of browser install are wasted when there is nothing to post.
-      - name: Is a match ready?
+      - name: Is a post ready?
         id: on
         run: |
           set -euo pipefail
-          MATCHES=$(node live/after-match.mjs --due)
-          echo "${MATCHES:-No match is ready.}"
-          if [ -n "$MATCHES" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+          POSTS=$(node live/after-match.mjs --due)
+          echo "${POSTS:-Nothing is ready.}"
+          if [ -n "$POSTS" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
 
       # Only for its pinned Playwright version, the same way author.yml does it.
       - name: Check out FEL_WEBSITE

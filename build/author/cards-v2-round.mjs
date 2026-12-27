@@ -101,6 +101,18 @@ function tableCard(rows, label) {
   })
 }
 
+const RANKING_ROWS = 5
+
+/** Who leads the round while it is still being played, each in the colours of the club he supports. */
+export function roundRankingV2Card({ gameweek, rows }) {
+  const top = need(rows, 'gameweek board').slice(0, RANKING_ROWS)
+  if (top.length < RANKING_ROWS) throw new Error(`the ranking takes ${RANKING_ROWS} managers, got ${top.length}`)
+  return card('V2_ROUND_RANKING', 'round-ranking', {
+    label: gameweekLabel(gameweek),
+    rows: top.map((r) => ({ rank: r.rank, name: r.name, team: r.teamName?.trim() ?? '', points: r.gwPts, club: r.favoriteClubId ?? null })),
+  })
+}
+
 /* ─────────────────────────── settle day ─────────────────────────── */
 
 /** Room for a name under a crest on the pitch, by how many share its line. */

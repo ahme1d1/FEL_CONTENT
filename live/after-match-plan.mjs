@@ -14,13 +14,13 @@ import { nameOf, putUp } from './actions.mjs'
 import { matchPrefix } from './detect.mjs'
 
 const AFTER_FIRST_PULL_MS = (2 * 60 + 12) * 60_000
-/** Cairo hours in which the page is quiet. */
 const QUIET_FROM_HOUR = 1
 const QUIET_TO_HOUR = 12
 /** Two hours after the next day opens at noon, nobody is still asking about last night's bonus. */
 const STALE_AFTER_NOON_MS = 2 * 60 * 60_000
 
-const cairoHour = (now) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hourCycle: 'h23' }).format(now))
+export const cairoHour = (now) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hourCycle: 'h23' }).format(now))
+/** The page sleeps from 1:00 AM to noon. */
 const isQuiet = (now) => cairoHour(now) >= QUIET_FROM_HOUR && cairoHour(now) < QUIET_TO_HOUR
 const staleAt = (fixture) => Date.parse(slotInstant(addCairoDays(cairoDateOf(fixture.kickoffAt), 1), '12:00').publishAt) + STALE_AFTER_NOON_MS
 
