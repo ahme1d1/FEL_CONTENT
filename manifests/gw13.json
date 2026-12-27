@@ -895,6 +895,198 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d3-results-fb-feed",
+      "publishAt": "2026-12-27T20:56:33Z",
+      "slotCairo": "2026-12-27 22:56 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "2256-results-d5230291.jpg",
+        "sha256": "d5230291319e34b4873df2dfbd34c4b4dd152c6422e5986f8252ed4c5d2d8fe4",
+        "bytes": 486361,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_RESULTS",
+        "engine": "v2",
+        "slug": "results",
+        "data": {
+          "gameweek": "الجولة 13",
+          "day": "الأحد",
+          "date": "27 ديسمبر",
+          "fixtures": [
+            {
+              "home": "ENP",
+              "homeName": "إنبي",
+              "away": "NBE",
+              "awayName": "البنك",
+              "homeScore": 1,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/544.jpg?v=9ab5392d"
+            },
+            {
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "away": "ZAM",
+              "awayName": "الزمالك",
+              "homeScore": 1,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/22.jpg?v=f90ebcaf",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/234.jpg?v=7b11b006"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "نتايج ماتشات النهارده ✅\nلسه فاضل 8 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d3-results-tiktok",
+      "publishAt": "2026-12-27T20:56:33Z",
+      "slotCairo": "2026-12-27 22:56 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "2256-results-story-69d1248a.jpg",
+        "sha256": "69d1248ab66fb526be607324971e41725d041f4b64122625c2a93cc2971cf5b8",
+        "bytes": 138131,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920_2_rows",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "نتايج النهاردة",
+          "2": "إنبي",
+          "3": "1",
+          "5": "0",
+          "6": "البنك",
+          "7": "بيراميدز",
+          "8": "1",
+          "10": "0",
+          "11": "الزمالك"
+        },
+        "assets": {
+          "0": "ENP",
+          "1": "NBE",
+          "2": "PYR",
+          "3": "ZAM"
+        }
+      },
+      "caption": "اليوم خلص ✅\nفاضل 8 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d3-leagueTable-fb-feed",
+      "publishAt": "2026-12-27T21:11:33Z",
+      "slotCairo": "2026-12-27 23:11 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leagueTable",
+      "media": {
+        "file": "2311-table-1874a892.jpg",
+        "sha256": "1874a892920becf8efe72553cb0a45443d7eb921b1b291488dd5e5f368c0d54a",
+        "bytes": 472109,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_TABLE",
+        "engine": "v2",
+        "slug": "table",
+        "data": {
+          "label": "بعد ماتشات الأحد",
+          "title": "بيراميدز على القمة",
+          "sub": "37 نقطة بعد 13 ماتش",
+          "rows": [
+            {
+              "rank": 1,
+              "club": "PYR",
+              "name": "بيراميدز",
+              "played": 13,
+              "gd": "+22",
+              "pts": 37
+            },
+            {
+              "rank": 2,
+              "club": "AHL",
+              "name": "الأهلي",
+              "played": 12,
+              "gd": "+11",
+              "pts": 27
+            },
+            {
+              "rank": 3,
+              "club": "ZAM",
+              "name": "الزمالك",
+              "played": 13,
+              "gd": "+7",
+              "pts": 26
+            },
+            {
+              "rank": 4,
+              "club": "ITT",
+              "name": "الاتحاد",
+              "played": 12,
+              "gd": "+7",
+              "pts": 22
+            },
+            {
+              "rank": 5,
+              "club": "CRA",
+              "name": "سيراميكا",
+              "played": 12,
+              "gd": "+6",
+              "pts": 21
+            },
+            {
+              "rank": 6,
+              "club": "MOD",
+              "name": "مودرن",
+              "played": 12,
+              "gd": "+5",
+              "pts": 21
+            },
+            {
+              "rank": 7,
+              "club": "ENP",
+              "name": "إنبي",
+              "played": 13,
+              "gd": "-1",
+              "pts": 20
+            },
+            {
+              "rank": 8,
+              "club": "ZED",
+              "name": "زد",
+              "played": 12,
+              "gd": "+2",
+              "pts": 18
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ترتيب الدوري بعد ماتشات النهارده 📊",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw13-d4-1200-fb-feed",
       "publishAt": "2026-12-28T10:00:00Z",
       "slotCairo": "2026-12-28 12:00 Africa/Cairo",
