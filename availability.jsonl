@@ -286,3 +286,7 @@
 {"type":"read","site":"Yallakora","story":579900,"ts":"2026-12-27T21:55:48.471Z"}
 {"type":"read","site":"Yallakora","story":579903,"ts":"2026-12-27T21:55:48.471Z"}
 {"type":"read","site":"Yallakora","story":579905,"ts":"2026-12-27T21:55:48.471Z"}
+{"type":"set","mode":"on","key":"956:SUSPENDED:موقوف ماتش واحد بسبب الإنذار التالت.","playerId":956,"newsStatus":"SUSPENDED","news":"موقوف ماتش واحد بسبب الإنذار التالت.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579900/x"],"ts":"2026-12-27T21:56:04.031Z"}
+{"type":"ban","playerId":956,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5ini003k1vo6qke29jft","ts":"2026-12-27T21:56:04.050Z"}
+{"type":"set","mode":"on","key":"14:SUSPENDED:موقوف ماتش واحد بسبب الإنذار التالت.","playerId":14,"newsStatus":"SUSPENDED","news":"موقوف ماتش واحد بسبب الإنذار التالت.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579900/x"],"ts":"2026-12-27T21:56:10.454Z"}
+{"type":"ban","playerId":14,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5ini003k1vo6qke29jft","ts":"2026-12-27T21:56:10.454Z"}
