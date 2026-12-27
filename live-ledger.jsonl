@@ -59,3 +59,4 @@
 {"ts":"2026-12-27T17:21:25.988Z","id":"news-545017-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
 {"ts":"2026-12-27T17:21:26.368Z","id":"gw13-live-ENP-NBE-bonus-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
 {"ts":"2026-12-27T17:23:55.852Z","id":"gw13-live-PYR-ZAM-lineup-ZAM-fb-feed","state":"claimed","kind":"lineup","club":"ZAM","star":"محمد شحاتة"}
+{"ts":"2026-12-27T17:24:00.653Z","id":"gw13-live-PYR-ZAM-lineup-ZAM-fb-feed","state":"published","postId":"1236455056218105_122134440687405259","remoteId":"122134440687405259","kind":"lineup","club":"ZAM","star":"محمد شحاتة"}
