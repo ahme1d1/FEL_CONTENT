@@ -12,3 +12,6 @@ export function cutoutPath(photo, folder = 'players') {
 }
 
 export const hasCutout = (photo) => cutoutPath(photo) !== null
+
+/** Whether the line-up can show him from head to waist. */
+export const hasLargePhoto = (photo) => cutoutPath(photo, 'players-side') !== null || cutoutPath(photo, 'players-full') !== null

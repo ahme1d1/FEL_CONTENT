@@ -8,7 +8,7 @@ import { cancelledCaption, correctedCaption, fullTimeCaption, fullTimeCard, full
 import {
   halfTimeCaption, halfTimeCard, halfTimeCorrectedCaption, incidentCancelledCaption, lineupBothCaption, lineupBothCard, lineupCaption, lineupCard, penaltyMissCaption, penaltyMissCard, redCaption, redCard,
 } from '../build/author/cards-v2-incidents.mjs'
-import { hasCutout } from '../build/cards-v2/cutouts.mjs'
+import { hasCutout, hasLargePhoto } from '../build/cards-v2/cutouts.mjs'
 import { REST, pickStar } from '../build/cards-v2/templates/star.mjs'
 import { record } from '../publish/ledger.mjs'
 import { findPlayer } from './players.mjs'
@@ -124,7 +124,7 @@ const HANDLERS = {
     const club = fixture[action.side]
     const input = { fixture, side: action.side, lineup: action.lineup, players: deps.players, recentStars: recentStarsOf(club, deps.ledger.read()), now: deps.clock.now() }
     const source = lineupCard(input)
-    const star = pickStar(source.data.lines.flat(), { recent: input.recentStars, hasPhoto: hasCutout })
+    const star = pickStar(source.data.lines.flat(), { recent: input.recentStars, hasPhoto: hasCutout, hasLarge: hasLargePhoto })
     return putUp({ id: action.id, source, caption: lineupCaption(input), details: { kind: 'lineup', club, star: star?.name ?? null }, fixture, deps, alert })
   },
 

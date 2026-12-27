@@ -33,7 +33,7 @@ export function lineupPoster(data, ctx) {
   const own = clubKit(data.club)
   const k = { ...own, pattern: own.pattern === 'hex' ? 'hex' : 'plain' }
   const men = sheet(data)
-  const star = pickStar(men, { recent: data.recentStars ?? [], hasPhoto: (url) => Boolean(ctx.cutout(url)) })
+  const star = pickStar(men, { recent: data.recentStars ?? [], hasPhoto: (url) => Boolean(ctx.cutout(url)), hasLarge: (url) => Boolean(ctx.side?.(url) ?? ctx.full?.(url)) })
   const isStudio = Boolean(star && studioOf(ctx, star))
   const [main, second] = cloth(clubKit(data.club))
   const under = `${pixels(main, [{ x: 0, y: 470, reach: 21 }, { x: 0, y: 1000, reach: 24 }], { seed: 3, second, avoid: [{ x: 0, y: 0, w: 1080, h: 334 }, { x: 560, y: 0, w: 520, h: 1350 }] })}
