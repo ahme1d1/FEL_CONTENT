@@ -7,7 +7,7 @@ import { clubsOf, dailyMax, isOpen, looksOurs, newsId, refusal } from '../news/p
 import { problemsWith } from '../news/check.mjs'
 import { lookOnce } from '../news/run.mjs'
 import { newsCard } from '../news/story.mjs'
-import { geminiWriter } from '../news/writer.mjs'
+import { geminiModels, geminiWriter } from '../news/writer.mjs'
 import { renderCardHtml } from '../build/cards-v2/templates/index.mjs'
 
 const file = (path) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
@@ -223,4 +223,12 @@ test('a busy model is asked once more after a rest, before the next one is tried
   const w = geminiWriter({ key: 'K', fetchFn, writers: ['a', 'b'], sleep: async (ms) => waits.push(ms) })
   assert.equal((await w.write({ article: IMAM, clubs: [], recent: [] })).model, 'a')
   assert.deepEqual([calls, waits.length], [['a', 'a'], 1])
+})
+
+test('a job that asks many questions rests between them, and waits out the limit of a minute', async () => {
+  const waits = []; let calls = 0
+  const fetchFn = async () => { calls += 1; return calls === 1 ? reply(429, { error: { message: 'quota' } }) : answer({ ok: true }) }
+  const firstOf = geminiModels({ key: 'K', fetchFn, paceMs: 5, sleep: async (ms) => waits.push(ms) })
+  assert.equal((await firstOf(['a'], 's', {}, () => 'x')({})).ok, true)
+  assert.deepEqual(waits, [5, 65_000])
 })

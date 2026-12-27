@@ -10,6 +10,7 @@ const TIMEOUT_MS = 75_000
 /** «High demand»: common on the free tier, and usually over in seconds. */
 const BUSY = 503
 const BUSY_WAIT_MS = 15_000
+const QUOTA_MINUTE_MS = 65_000
 /**
  * The better model has a small free allowance a day, so it only writes; the lighter one, with a large one,
  * decides. Each list is tried in order, and a model whose allowance is gone is left alone.
@@ -81,8 +82,8 @@ const about = ({ article, clubs, recent = [], problems = [], statement = '', lat
 الملخص: ${article.summary}
 النص: ${article.body}${statement ? `\n\nأخبار نزلت بعده: ${later.join(' | ') || 'مفيش'}\n\nالجملة: ${statement}` : ''}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
 
-/** The free models behind one question: `firstOf(models, system, schema, say)` answers `(input) => object`; `say` words the input. */
-export function geminiModels({ key, fetchFn = fetch, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+/** The free models behind one question: `firstOf(models, system, schema, say)` answers `(input) => object`; `say` words the input. `paceMs` rests before each question. */
+export function geminiModels({ key, fetchFn = fetch, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), paceMs = 0 }) {
   if (!key) throw new Error('Missing required environment: GEMINI_API_KEY.')
   const spent = new Set()
 
@@ -108,14 +109,16 @@ export function geminiModels({ key, fetchFn = fetch, log = () => {}, sleep = (ms
     try {
       return await ask(question)
     } catch (err) {
-      if (err.status !== BUSY) throw err
-      await sleep(BUSY_WAIT_MS)
+      // A paced job asks many questions in a row, so its first 429 is the limit of a minute, not of the day.
+      if (err.status !== BUSY && !(paceMs && err.status === 429)) throw err
+      await sleep(err.status === 429 ? QUOTA_MINUTE_MS : BUSY_WAIT_MS)
       return ask(question)
     }
   }
 
   const firstOf = (models, system, schema, say = about) => async (input) => {
     let last = new Error('every model has used its free allowance for now')
+    if (paceMs) await sleep(paceMs)
     for (const model of models.filter((m) => !spent.has(m))) {
       try {
         return await askOnceMore({ model, system, schema, say, input })
