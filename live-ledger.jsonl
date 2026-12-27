@@ -53,3 +53,4 @@
 {"ts":"2026-12-27T15:58:09.101Z","id":"gw13-live-ENP-NBE-ht-fb-feed","state":"published","postId":"1236455056218105_122134433637405259","remoteId":"122134433637405259","kind":"halfTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-27T17:10:15.830Z","id":"gw13-live-ENP-NBE-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-27T17:10:20.422Z","id":"gw13-live-ENP-NBE-ft-fb-feed","state":"published","postId":"1236455056218105_122134439199405259","remoteId":"122134439199405259","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T17:13:37.979Z","id":"gw13-live-PYR-ZAM-lineup-PYR-fb-feed","state":"claimed","kind":"lineup","club":"PYR","star":"أحمد الشناوي"}
