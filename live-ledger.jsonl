@@ -65,3 +65,4 @@
 {"ts":"2026-12-27T18:43:39.323Z","id":"gw13-live-PYR-ZAM-pen-a1-fb-feed","state":"claimed","kind":"livePenaltyMiss","side":"away","name":"عدي دباغ","minute":41}
 {"ts":"2026-12-27T18:43:44.150Z","id":"gw13-live-PYR-ZAM-pen-a1-fb-feed","state":"published","postId":"1236455056218105_122134452081405259","remoteId":"122134452081405259","kind":"livePenaltyMiss","side":"away","name":"عدي دباغ","minute":41}
 {"ts":"2026-12-27T18:56:04.242Z","id":"gw13-live-PYR-ZAM-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T18:56:09.408Z","id":"gw13-live-PYR-ZAM-ht-fb-feed","state":"published","postId":"1236455056218105_122134453053405259","remoteId":"122134453053405259","kind":"halfTime","homeScore":1,"awayScore":0}
