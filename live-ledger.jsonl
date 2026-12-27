@@ -43,3 +43,4 @@
 {"ts":"2026-12-27T11:32:17.183Z","id":"news-545000-fb-feed","state":"claimed","kind":"news","title":"خبر في الجول - الأهلي منفتح على رحيل بقرار.. وهذه مطالبه المالية","person":"منصف بقرار","club":"AHL","story":"news"}
 {"ts":"2026-12-27T13:31:09.001Z","id":"news-545000-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
 {"ts":"2026-12-27T14:13:56.279Z","id":"gw13-live-ENP-NBE-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
+{"ts":"2026-12-27T14:13:59.511Z","id":"gw13-live-ENP-NBE-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134424739405259","remoteId":"122134424739405259","kind":"lineup"}
