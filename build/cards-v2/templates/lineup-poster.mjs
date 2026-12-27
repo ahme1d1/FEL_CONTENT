@@ -18,6 +18,8 @@ const cloth = (k) => (k.pattern === 'hoops' ? [k.trim, '#9E0015'] : [k.deep, k.t
  * stay sharp: past about 600 pixels it goes soft.
  */
 const SOFT_AT = 600
+/** The substitutes keep clear of a studio figure's arm, which reaches further across than a small photo. */
+const BESIDE_STUDIO = 424
 function figure(ctx, star) {
   const studio = ctx.full?.(star.photo)
   return studio
@@ -31,6 +33,7 @@ export function lineupPoster(data, ctx) {
   const k = { ...own, pattern: own.pattern === 'hex' ? 'hex' : 'plain' }
   const men = sheet(data)
   const star = pickStar(men, { recent: data.recentStars ?? [], hasPhoto: (url) => Boolean(ctx.cutout(url)) })
+  const isStudio = Boolean(star && ctx.full?.(star.photo))
   const [main, second] = cloth(clubKit(data.club))
   const under = `${pixels(main, [{ x: 0, y: 470, reach: 21 }, { x: 0, y: 1000, reach: 24 }], { seed: 3, second, avoid: [{ x: 0, y: 0, w: 1080, h: 334 }, { x: 560, y: 0, w: 520, h: 1350 }] })}
     ${star ? figure(ctx, star) : `<div style="position:absolute;left:40px;bottom:${HEM + 60}px">${shirt(ctx, data.club, 620)}</div>`}`
@@ -42,6 +45,6 @@ export function lineupPoster(data, ctx) {
       <div style="width:512px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between">
         <div style="display:flex;align-items:center;gap:18px;font-family:${DISPLAY};font-size:42px;line-height:1.1;flex-shrink:0">${crest(ctx, data.club, 74)}${data.opponent ? crest(ctx, data.opponent, 74) : ''}<span style="padding-top:6px;white-space:nowrap">${clock(data.time, 48)}</span></div>
         <div style="display:flex;flex-direction:column;gap:3px">${men.map(row).join('')}</div>
-        ${subs ? `<div style="flex-shrink:0"><div style="font-family:${DISPLAY};font-size:38px;line-height:1.1;color:${k.pop}">البدلاء</div><div style="font-size:26px;font-weight:700;line-height:1.42">${subs}</div></div>` : ''}</div>`,
+        ${subs ? `<div style="flex-shrink:0"><div style="font-family:${DISPLAY};font-size:38px;line-height:1.1;color:${k.pop}">البدلاء</div><div style="max-width:${isStudio ? BESIDE_STUDIO : 512}px;font-size:26px;font-weight:700;line-height:1.36">${subs}</div></div>` : ''}</div>`,
   })
 }

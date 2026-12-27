@@ -161,3 +161,10 @@ test('the full-time card puts each assist under its goal', () => {
   assert.deepEqual(c.data.homeGoals.map((g) => g.assist), ['أحمد زيزو', null])
   assert.ok(text(html(c)).includes('أسيست أحمد زيزو'))
 })
+
+test('the substitutes keep clear of a large photo, and use the full width beside a small one', () => {
+  const data = { gameweek: 'الجولة 13', club: 'ZAM', clubName: 'الزمالك', time: '8:00 PM', subs: [{ name: 'محمد عواد' }], lines: [[{ name: 'محمد شحاتة', number: 17, photo: 'https://x/players/14.jpg', sel: 9 }]] }
+  const draw = (full) => renderCardHtml('V2_LINEUP', data, { crest: () => '', shirt: () => null, photo: (u) => u, cutout: () => 'cut', full: () => full })
+  const width = (html) => Number(/max-width:(\d+)px[^>]*>(?:<span[^>]*>)?محمد عواد/.exec(html)?.[1])
+  assert.ok(width(draw('studio')) < width(draw(null)))
+})
