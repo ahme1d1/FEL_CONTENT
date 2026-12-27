@@ -206,3 +206,4 @@
 {"type":"claim","ts":"2026-12-27T17:26:07.745Z","story":579845,"playerId":1081,"club":"ITT","name":"أحمد السيد","state":"injured","isOfficial":false,"injury":"إصابة في العضلة الضامة","isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579845/x","title":"غيابات بالجملة.. قائمة الاتحاد السكندري في مباراة الأهلي بالدوري الممتاز","at":"2026-12-27T17:13:00.000Z"}
 {"type":"read","site":"Yallakora","story":579845,"ts":"2026-12-27T17:26:07.745Z"}
 {"type":"read","site":"Yallakora","story":579846,"ts":"2026-12-27T17:26:07.745Z"}
+{"type":"set","mode":"on","key":"1000:AVAILABLE:","playerId":1000,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5in300391vo6tafnezat"],"ts":"2026-12-27T17:26:17.158Z"}
