@@ -24,9 +24,9 @@ const MATCH_TO_MS = 150 * MINUTE_MS
 const MAX_TRIES = 2
 /** The good model's free allowance is about twenty answers a day, and the news needs most of it. */
 const MAX_STORIES_A_DAY = 3
-/** Nobody votes on a man's health, a death, a punishment or a fight, nor on what no club has announced. */
+/** Nobody votes on a man's health, a death, a punishment or a fight, nor on a rumour or a club denying one. */
 const NOT_FOR_A_VOTE =
-  /إصاب|اصاب|مصاب|جراح|مريض|مرض|علاج|مستشفى|وفاة|توفي|رحيل والد|عزاء|حداد|إيقاف|ايقاف|موقوف|عقوب|طرد|حبس|محكمة|قضية|نيابة|بلاغ|اشتباك|اعتداء|شجار|عنصري|إهانة|سياس|مصدر|يكشف حقيقة|مبدئيا|تقارير/
+  /إصاب|اصاب|مصاب|جراح|مريض|مرض|علاج|مستشفى|وفاة|توفي|رحيل والد|عزاء|حداد|إيقاف|ايقاف|موقوف|عقوب|طرد|حبس|محكمة|قضية|نيابة|بلاغ|اشتباك|اعتداء|شجار|عنصري|إهانة|سياس|مصدر|يكشف حقيقة|مبدئيا|تقارير|(^|\s)(ب?ينفي|ب?تنفي|نفى|نفت|نفي)(\s|$)/
 /** Two lines in the largest letters a card has. */
 const LINE_CHARS = { min: 4, max: 17 }
 

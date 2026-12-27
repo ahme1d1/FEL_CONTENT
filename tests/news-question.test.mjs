@@ -69,7 +69,7 @@ test('a story nobody would argue about, a bad statement and one the article does
 })
 
 test('what nobody should vote on never reaches a model', async () => {
-  for (const title of ['الزمالك يعلن خضوع حسين لبيب لعملية جراحية', 'الأهلي ينعى والد لاعبه بعد وفاة مفاجئة', 'الزمالك يقرر التظلم ضد عقوبة معتمد جمال', 'مصدر من الأهلي يوضح أسباب الاعتذار', 'إصابة نجم الأهلي']) {
+  for (const title of ['الزمالك يعلن خضوع حسين لبيب لعملية جراحية', 'الأهلي ينعى والد لاعبه بعد وفاة مفاجئة', 'الزمالك يقرر التظلم ضد عقوبة معتمد جمال', 'مصدر من الأهلي يوضح أسباب الاعتذار', 'إصابة نجم الأهلي', 'الأهلي ينفي وجود مفاوضات مع التعاون السعودي']) {
     const d = desk({ article: { ...SUPER, title, summary: '' } })
     await d.ask()
     assert.deepEqual([d.sent.length, d.calls.length], [0, 0], title)
