@@ -6,7 +6,7 @@
  * at most one request to the writer.
  */
 
-import { putUp } from '../live/actions.mjs'
+import { putUpAndSave } from '../live/actions.mjs'
 import { flat, problemsWith } from './check.mjs'
 import { clubsOf, dailyMax, isOpen, looksOurs, newsId, postedToday, refusal } from './pick.mjs'
 import { newsCaption, newsCard } from './story.mjs'
@@ -52,7 +52,7 @@ async function consider({ item, seen, deps, max, minWeight }) {
   if (late) return log(`  no  ${item.id} ${article.title}: ${late}`)
 
   log(`  yes ${item.id} ${article.title}`)
-  await putUp({
+  await putUpAndSave({
     id: newsId(item.id),
     source: newsCard({ story, players: deps.players }),
     caption: newsCaption(story),

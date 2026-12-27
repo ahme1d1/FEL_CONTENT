@@ -9,7 +9,7 @@
 
 import { captionFor } from '../build/author/captions.mjs'
 import { lintCaption } from '../build/lint-copy.mjs'
-import { putUp } from '../live/actions.mjs'
+import { putUpAndSave } from '../live/actions.mjs'
 import { record } from '../publish/ledger.mjs'
 import { NEGATIVE, STRONG, flat } from './check.mjs'
 import { cairoDateAt, postedToday } from './pick.mjs'
@@ -104,7 +104,7 @@ export async function askOnce({ asked, fixtures, deps }) {
   }
   const topic = lines.join(' ')
 
-  await putUp({
+  await putUpAndSave({
     id: questionId(article.id),
     source: { card: 'V2_QUESTION', engine: 'v2', slug: 'question', data: { club, lines } },
     caption: captionFor({ kind: 'newsQuestion', platform: 'facebook', gameweek: 0, dayIndex: 0, vars: { topic, dot: CLUBS[club].dot } }),

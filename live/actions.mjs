@@ -73,6 +73,20 @@ export async function putUp({ id, source, caption, details, fixture, deps, alert
   }
 }
 
+/**
+ * For the jobs that post and leave. The watcher saves outcomes itself; these saved only the claim, so on
+ * 27 Dec 2026 the bonus card stayed «claimed» on the branch and the club stars that wait for it never came.
+ */
+export async function putUpAndSave(args) {
+  await putUp(args)
+  const { ledger, log } = args.deps
+  try {
+    await ledger.save()
+  } catch (err) {
+    log(`  ${args.id}: the outcome is recorded here but not saved yet: ${err.message}`)
+  }
+}
+
 async function amendPost({ action, caption, state, extra = {}, told, deps, alert }) {
   const { ledger, amend, clock, log } = deps
   let outcome = 'The caption on that post now says so.'

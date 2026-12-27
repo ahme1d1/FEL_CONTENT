@@ -10,7 +10,7 @@
 
 import { bonusCaption, bonusCard } from '../build/author/cards-v2-bonus.mjs'
 import { addCairoDays, cairoDateOf, slotInstant } from '../build/author/slots.mjs'
-import { nameOf, putUp } from './actions.mjs'
+import { nameOf, putUpAndSave } from './actions.mjs'
 import { matchPrefix } from './detect.mjs'
 
 const AFTER_FIRST_PULL_MS = (2 * 60 + 12) * 60_000
@@ -41,7 +41,7 @@ export async function postBonus({ fixtures, deps }) {
   for (const fixture of matchesForBonus({ fixtures, ledger: ledger.read(), now: clock.now() })) {
     try {
       const source = bonusCard({ fixture, events: await eventsOf(fixture.id), players })
-      await putUp({ id: bonusId(fixture), source, caption: bonusCaption({ fixture }), details: { kind: 'bonus' }, fixture, deps, alert })
+      await putUpAndSave({ id: bonusId(fixture), source, caption: bonusCaption({ fixture }), details: { kind: 'bonus' }, fixture, deps, alert })
     } catch (err) {
       log(`  ${nameOf(fixture)}: not yet: ${err.message}`)
     }
