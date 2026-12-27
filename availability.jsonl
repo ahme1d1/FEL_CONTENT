@@ -240,3 +240,9 @@
 {"type":"read","site":"Yallakora","story":579867,"ts":"2026-12-27T19:24:07.888Z"}
 {"type":"read","site":"Yallakora","story":579868,"ts":"2026-12-27T19:24:07.888Z"}
 {"type":"read","site":"Yallakora","story":579869,"ts":"2026-12-27T19:24:07.888Z"}
+{"type":"read","site":"FilGoal","story":545040,"ts":"2026-12-27T19:55:40.872Z"}
+{"type":"claim","ts":"2026-12-27T19:55:40.872Z","story":545041,"playerId":966,"club":"PYR","name":"محمد الشيبي","state":"suspended","isOfficial":false,"cause":"third_yellow","matches":1,"isLong":false,"site":"FilGoal","url":"https://www.filgoal.com/articles/545041","title":"الشيبي يغيب عن مباراة بيراميدز المقبلة لتراكم الإنذارات","at":"2026-12-27T19:41:00.000Z"}
+{"type":"read","site":"FilGoal","story":545041,"ts":"2026-12-27T19:55:40.872Z"}
+{"type":"read","site":"Yallakora","story":579871,"ts":"2026-12-27T19:55:47.298Z"}
+{"type":"claim","ts":"2026-12-27T19:55:47.298Z","story":579873,"playerId":966,"club":"PYR","name":"محمد الشيبي","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579873/x","title":"لتراكم الإنذارات.. بيراميدز يفقد الشيبي أمام المقاولون العرب","at":"2026-12-27T19:45:00.000Z"}
+{"type":"read","site":"Yallakora","story":579873,"ts":"2026-12-27T19:55:47.298Z"}
