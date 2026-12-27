@@ -730,3 +730,15 @@
 {"ts":"2026-12-26T22:48:34.574Z","id":"gw13-d3-1400-fb-feed","state":"scheduled","remoteId":"122134368483405259","scheduledFor":"2026-12-27T12:00:00Z"}
 {"ts":"2026-12-26T22:48:34.574Z","id":"gw13-d4-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"c53d1620029ac3e1f46287479233bdf32b90200dba65b75d654892febb3a1927"}
 {"ts":"2026-12-26T22:48:36.761Z","id":"gw13-d4-1200-fb-feed","state":"scheduled","remoteId":"122134368531405259","scheduledFor":"2026-12-28T10:00:00Z"}
+{"ts":"2026-12-27T04:41:49.371Z","id":"gw13-d3-1200-fb-feed","state":"unscheduled","remoteId":"122134368387405259"}
+{"ts":"2026-12-27T04:41:52.676Z","id":"gw13-d3-1300-fb-feed","state":"unscheduled","remoteId":"122134368435405259"}
+{"ts":"2026-12-27T04:41:55.966Z","id":"gw13-d3-1400-fb-feed","state":"unscheduled","remoteId":"122134368483405259"}
+{"ts":"2026-12-27T04:41:59.709Z","id":"gw13-d4-1200-fb-feed","state":"unscheduled","remoteId":"122134368531405259"}
+{"ts":"2026-12-27T04:41:59.712Z","id":"gw13-d3-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"794f202f2144d321c9fcbd55c4239fddcc0f51eb7444464a475377e4c16a17af"}
+{"ts":"2026-12-27T04:42:01.508Z","id":"gw13-d3-1200-fb-feed","state":"scheduled","remoteId":"122134386387405259","scheduledFor":"2026-12-27T10:00:00Z"}
+{"ts":"2026-12-27T04:42:01.508Z","id":"gw13-d3-1300-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"3df8beb156d66821004124c681724d7b58ccb992c48734331fc3e1ffb9f6b1d9"}
+{"ts":"2026-12-27T04:42:03.609Z","id":"gw13-d3-1300-fb-feed","state":"scheduled","remoteId":"122134386435405259","scheduledFor":"2026-12-27T11:00:00Z"}
+{"ts":"2026-12-27T04:42:03.610Z","id":"gw13-d3-1400-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"d4d0e730b1d3a3fa18706f07b2fd8b7b323c22439b1a98804e573acb8e7f0502"}
+{"ts":"2026-12-27T04:42:05.496Z","id":"gw13-d3-1400-fb-feed","state":"scheduled","remoteId":"122134386489405259","scheduledFor":"2026-12-27T12:00:00Z"}
+{"ts":"2026-12-27T04:42:05.497Z","id":"gw13-d4-1200-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"d63f3e8e1deb6eb6a8ad692e0c56fb15d1fe21bedd435cda3048f845f714e39c"}
+{"ts":"2026-12-27T04:42:07.320Z","id":"gw13-d4-1200-fb-feed","state":"scheduled","remoteId":"122134386537405259","scheduledFor":"2026-12-28T10:00:00Z"}
