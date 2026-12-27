@@ -37,3 +37,5 @@
 {"ts":"2026-12-24T20:05:25.804Z","id":"gw12-live-PTJ-MOD-ft-fb-feed","state":"published","postId":"1236455056218105_122134177791405259","remoteId":"122134177791405259","kind":"fullTime","homeScore":0,"awayScore":1}
 {"ts":"2026-12-24T20:08:51.174Z","id":"gw12-live-CRA-AHL-red-25079-fb-feed","state":"cancelled"}
 {"ts":"2026-12-27T10:26:56.126Z","id":"news-544998-fb-feed","state":"claimed","kind":"news","title":"في الجول يكشف أسباب رغبة التعاون في استعارة إمام عاشور بدلا من شرائه","person":"إمام عاشور","club":"AHL","story":"news"}
+{"ts":"2026-12-27T10:27:00.748Z","id":"news-544998-fb-feed","state":"published","postId":"1236455056218105_122134409025405259","remoteId":"122134409025405259","kind":"news","title":"في الجول يكشف أسباب رغبة التعاون في استعارة إمام عاشور بدلا من شرائه","person":"إمام عاشور","club":"AHL","story":"news"}
+{"ts":"2026-12-27T11:27:56.339Z","id":"question-544998-fb-feed","state":"claimed","kind":"question","club":"AHL","title":"الأهلي رفض إعارة إمام عاشور"}
