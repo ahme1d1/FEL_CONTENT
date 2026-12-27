@@ -57,3 +57,15 @@
 {"ts":"2026-12-27T17:13:42.581Z","id":"gw13-live-PYR-ZAM-lineup-PYR-fb-feed","state":"published","postId":"1236455056218105_122134439499405259","remoteId":"122134439499405259","kind":"lineup","club":"PYR","star":"أحمد الشناوي"}
 {"ts":"2026-12-27T17:16:05.761Z","id":"gw13-live-ENP-NBE-bonus-fb-feed","state":"claimed","kind":"bonus"}
 {"ts":"2026-12-27T17:16:05.761Z","id":"gw13-live-ENP-NBE-bonus-fb-feed","state":"published","postId":"1236455056218105_122134439757405259","remoteId":"122134439757405259","kind":"bonus"}
+{"ts":"2026-12-27T17:21:25.988Z","id":"news-545017-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
+{"ts":"2026-12-27T17:21:26.368Z","id":"gw13-live-ENP-NBE-bonus-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
+{"ts":"2026-12-27T17:23:55.852Z","id":"gw13-live-PYR-ZAM-lineup-ZAM-fb-feed","state":"claimed","kind":"lineup","club":"ZAM","star":"محمد شحاتة"}
+{"ts":"2026-12-27T17:24:00.653Z","id":"gw13-live-PYR-ZAM-lineup-ZAM-fb-feed","state":"published","postId":"1236455056218105_122134440687405259","remoteId":"122134440687405259","kind":"lineup","club":"ZAM","star":"محمد شحاتة"}
+{"ts":"2026-12-27T18:09:12.989Z","id":"gw13-live-PYR-ZAM-h1-fb-feed","state":"claimed","kind":"livePenalty","scorer":{"playerId":23124,"kind":"penalty"},"at":"2026-12-27T18:08:23.050Z"}
+{"ts":"2026-12-27T18:09:18.538Z","id":"gw13-live-PYR-ZAM-h1-fb-feed","state":"published","postId":"1236455056218105_122134449015405259","remoteId":"122134449015405259","kind":"livePenalty","scorer":{"playerId":23124,"kind":"penalty"},"at":"2026-12-27T18:08:23.050Z"}
+{"ts":"2026-12-27T18:43:39.323Z","id":"gw13-live-PYR-ZAM-pen-a1-fb-feed","state":"claimed","kind":"livePenaltyMiss","side":"away","name":"عدي دباغ","minute":41}
+{"ts":"2026-12-27T18:43:44.150Z","id":"gw13-live-PYR-ZAM-pen-a1-fb-feed","state":"published","postId":"1236455056218105_122134452081405259","remoteId":"122134452081405259","kind":"livePenaltyMiss","side":"away","name":"عدي دباغ","minute":41}
+{"ts":"2026-12-27T18:56:04.242Z","id":"gw13-live-PYR-ZAM-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T18:56:09.408Z","id":"gw13-live-PYR-ZAM-ht-fb-feed","state":"published","postId":"1236455056218105_122134453053405259","remoteId":"122134453053405259","kind":"halfTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T20:04:04.578Z","id":"gw13-live-PYR-ZAM-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T20:04:10.213Z","id":"gw13-live-PYR-ZAM-ft-fb-feed","state":"published","postId":"1236455056218105_122134457439405259","remoteId":"122134457439405259","kind":"fullTime","homeScore":1,"awayScore":0}
