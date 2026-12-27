@@ -41,3 +41,15 @@
 {"ts":"2026-12-27T11:27:56.339Z","id":"question-544998-fb-feed","state":"claimed","kind":"question","club":"AHL","title":"الأهلي رفض إعارة إمام عاشور"}
 {"ts":"2026-12-27T11:28:00.239Z","id":"question-544998-fb-feed","state":"published","postId":"1236455056218105_122134412313405259","remoteId":"122134412313405259","kind":"question","club":"AHL","title":"الأهلي رفض إعارة إمام عاشور"}
 {"ts":"2026-12-27T11:32:17.183Z","id":"news-545000-fb-feed","state":"claimed","kind":"news","title":"خبر في الجول - الأهلي منفتح على رحيل بقرار.. وهذه مطالبه المالية","person":"منصف بقرار","club":"AHL","story":"news"}
+{"ts":"2026-12-27T13:31:09.001Z","id":"news-545000-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
+{"ts":"2026-12-27T14:13:56.279Z","id":"gw13-live-ENP-NBE-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
+{"ts":"2026-12-27T14:13:59.511Z","id":"gw13-live-ENP-NBE-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134424739405259","remoteId":"122134424739405259","kind":"lineup"}
+{"ts":"2026-12-27T15:20:50.651Z","id":"gw13-live-ENP-NBE-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":133352,"kind":"goal"},"at":"2026-12-27T15:15:10.383Z"}
+{"ts":"2026-12-27T15:20:54.404Z","id":"gw13-live-ENP-NBE-h1-fb-feed","state":"published","postId":"1236455056218105_122134429863405259","remoteId":"122134429863405259","kind":"liveGoal","scorer":{"playerId":133352,"kind":"goal"},"at":"2026-12-27T15:15:10.383Z"}
+{"ts":"2026-12-27T15:41:47.891Z","id":"gw13-live-ENP-NBE-red-223892-fb-feed","state":"claimed","kind":"liveRed","side":"home","at":"2026-12-27T15:41:10.383Z"}
+{"ts":"2026-12-27T15:41:52.340Z","id":"gw13-live-ENP-NBE-red-223892-fb-feed","state":"published","postId":"1236455056218105_122134431711405259","remoteId":"122134431711405259","kind":"liveRed","side":"home","at":"2026-12-27T15:41:10.383Z"}
+{"ts":"2026-12-27T15:49:24.341Z","id":"news-545017-fb-feed","state":"claimed","kind":"news","title":"الأهلي: المحكمة الإدارية ترفض طعن الزمالك بشأن لقب نادي القرن","person":null,"club":"AHL","story":"news"}
+{"ts":"2026-12-27T15:58:03.424Z","id":"gw13-live-ENP-NBE-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T15:58:09.101Z","id":"gw13-live-ENP-NBE-ht-fb-feed","state":"published","postId":"1236455056218105_122134433637405259","remoteId":"122134433637405259","kind":"halfTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T17:10:15.830Z","id":"gw13-live-ENP-NBE-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T17:10:20.422Z","id":"gw13-live-ENP-NBE-ft-fb-feed","state":"published","postId":"1236455056218105_122134439199405259","remoteId":"122134439199405259","kind":"fullTime","homeScore":1,"awayScore":0}
