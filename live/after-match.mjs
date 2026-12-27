@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Post the bonus card of every match whose stats have been looked at twice. Runs for a minute and leaves.
+ * Post the bonus card of every match whose stats are in, and the round's own posts of the night: its ranking,
+ * its winner, its top three (round-night.mjs). Runs for a minute and leaves.
  *
- *   node live/after-match.mjs --due                         one line per match that is ready, or nothing
+ *   node live/after-match.mjs --due                         one line per post that is ready, or nothing
  *   node live/after-match.mjs --dry-run --out /tmp/bonus    draw the cards, post nothing, save nothing
  *   node live/after-match.mjs --dry-run --now 2026-12-24T21:00:00Z   rehearse a night that has passed
  *   printf '%s' "$FB_PAGE_TOKEN" | node live/after-match.mjs         the real thing (after-match.yml)
@@ -16,7 +17,11 @@ import { matchesForBonus, postBonus } from './after-match-plan.mjs'
 import { MAIN_COPY } from './ledger-store.mjs'
 import { dryRunOutputs, log, realOutputs } from './outputs.mjs'
 import { reopening } from './renderer.mjs'
+import { postRoundNight, readyRoundPosts } from './round-night.mjs'
 import { fetchFixtures, fetchPlayers } from './sources.mjs'
+
+/** What author.yml handed to Facebook, and for when. */
+const SCHEDULED_POSTS = 'publish/ledger.jsonl'
 
 const { values: args } = parseArgs({
   options: { due: { type: 'boolean' }, 'dry-run': { type: 'boolean' }, out: { type: 'string' }, now: { type: 'string' }, 'state-dir': { type: 'string' } },
@@ -28,30 +33,37 @@ if (Number.isNaN(now)) throw new Error('--now must be an ISO time.')
 async function main() {
   const read = apiReader()
   const fixtures = await fetchFixtures(read)
+  const scheduled = readLedger(SCHEDULED_POSTS)
+  const readyNow = async (ledger, say) => ({
+    matches: matchesForBonus({ fixtures, ledger, now }),
+    round: await readyRoundPosts({ fixtures, ledger, scheduled, now, read, log: say }),
+  })
   if (args.due) {
-    // main's copy: the same one the watcher's tick reads.
-    for (const f of matchesForBonus({ fixtures, ledger: readLedger(MAIN_COPY), now })) console.log(`${f.home}-${f.away}`)
+    // main's copy: the same one the watcher's tick reads. Only the names go to stdout, which the workflow reads.
+    const { matches, round } = await readyNow(readLedger(MAIN_COPY), console.error)
+    for (const f of matches) console.log(`${f.home}-${f.away}`)
+    for (const post of round) console.log(post.id)
     return
   }
   const outputs = args['dry-run'] ? dryRunOutputs(args.out) : realOutputs(args['state-dir'])
-  const ready = matchesForBonus({ fixtures, ledger: outputs.ledger.read(), now })
-  log(`bonus: ${ready.map((f) => `${f.home}-${f.away}`).join(', ') || 'no match is ready'}`)
-  if (!ready.length) return
+  const { matches, round } = await readyNow(outputs.ledger.read(), log)
+  log(`ready: ${[...matches.map((f) => `${f.home}-${f.away}`), ...round.map((p) => p.id)].join(', ') || 'nothing'}`)
+  // Started for a post that is already up: main's copy of the record is behind, so bring it level.
+  if (!matches.length && !round.length) return outputs.ledger.syncMain()
   const players = await fetchPlayers(read)
   const renderer = reopening(createRenderer)
+  const deps = {
+    ...outputs,
+    players,
+    eventsOf: async (id) => (await read(`/fixtures/${id}/events`)).players,
+    render: (source) => renderer.draw(source, 'jpeg'),
+    clock: { now: () => now },
+    log,
+  }
   try {
-    await postBonus({
-      fixtures,
-      deps: {
-        ...outputs,
-        players,
-        eventsOf: async (id) => (await read(`/fixtures/${id}/events`)).players,
-        render: (source) => renderer.draw(source, 'jpeg'),
-        clock: { now: () => now },
-        log,
-      },
-    })
-    // So the tick, which reads main, does not start this job again for the same match.
+    await postBonus({ fixtures, deps })
+    await postRoundNight({ posts: round, deps })
+    // So the tick, which reads main, does not start this job again for the same post.
     await outputs.ledger.syncMain()
   } finally {
     await renderer.close()

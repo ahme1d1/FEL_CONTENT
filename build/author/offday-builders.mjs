@@ -39,7 +39,7 @@ import {
  */
 const turn = (day) => (day.offOrdinal ?? 1) - 1
 
-const roundsPlayed = (window) => roundCount(Math.max(1, window.gameweek - 1))
+export const roundsPlayed = (window) => roundCount(Math.max(1, window.gameweek - 1))
 
 /**
  * Cards about the round just played, and cards that advise for the coming one («قبل الجولة 12»,
@@ -47,7 +47,7 @@ const roundsPlayed = (window) => roundCount(Math.max(1, window.gameweek - 1))
  * inside a round they would describe a board that is moving and a «next match» already played.
  * Returns undefined so a builder can read `beforeDeadline(ctx) ?? build()`.
  */
-function beforeDeadline({ window, day }) {
+export function beforeDeadline({ window, day }) {
   if (day.date >= cairoDateOf(window.deadline)) throw new Error(`gameweek ${window.gameweek} is under way`)
 }
 

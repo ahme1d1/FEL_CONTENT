@@ -338,19 +338,20 @@ Those crons are now a backstop rather than the clock. See «The clock is not Git
 | build-up | 20:00 build-up |
 | middle | 12:00 prices · 14:00 league table · 20:00 captain poll |
 | deadline day | 12:00 matchday · 14:00 deadline, and the deadline story · 16:00 match preview · results |
-| match day | 12:00 matchday · 16:00 match preview · results |
-| settle day | **12:00 winner + shirt** · 13:00 podium · 14:00 player of the round · 16:00 team of the week · 20:00 top players |
+| match day | 12:00 matchday · 14:00 Ahly form, 15:00 Zamalek form (each only when it plays) · 16:00 match preview · results |
+| settle day | 12:00 player of the round · 16:00 team of the week · 20:00 top players · 12:30 winner and 13:00 podium **only as a backup** |
 
-The settle day leads with the prize post, because that is the one the audience waits for. Note
-that **12:00 is noon, eleven hours after the ~01:00 settlement run** — not before it. Nothing can
-jump the gun even if the clock slips: the winner and podium builders both gate on `topPlayers`,
-whose endpoint 404s `GAMEWEEK_NOT_SETTLED` until bonus points are in, which is the API's own
-signal that a round is final. `/gameweeks/:gw/standings` is NOT that signal — it answers from live
-ranks mid-round, and authoring against it named the current leader as champion.
+**The round's own posts go out at night, from the after-match job** (`live/round-night.mjs`, since 2026-12-27),
+not from this calendar. On a match night that is not the round's last: the ranking, 2h50 after the last
+kickoff, once every match has its bonus. On the last night: the winner from 3h16 after the last kickoff, once the round is settled,
+the last look at the stats (3h10) is over and the results card is out, and the top three 15 minutes later. Nothing goes out from 2:00 AM to noon.
 
-An earlier slot was considered and rejected on mechanics: the authoring workflow's nearest run is
-01:20 Cairo, it needs 5–8 minutes to render and push, and Meta refuses anything scheduled less
-than ten minutes ahead. 02:30 is the earliest that would work at all.
+Nothing can jump the gun: `/gameweeks/:gw/top-players` answers 404 `GAMEWEEK_NOT_SETTLED` until the round is
+settled, and the winner and the podium both ask it first. `/gameweeks/:gw/standings` is NOT that signal, it
+answers from live ranks mid-round, which is right for the ranking and wrong for a winner.
+
+The noon backup is authored within three hours of its slot and never on the night itself, because Facebook
+would hold it and post a second winner. It is skipped when the live ledger says the post is up, or may be.
 
 ## Captions
 

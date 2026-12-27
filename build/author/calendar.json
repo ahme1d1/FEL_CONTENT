@@ -183,6 +183,25 @@
         ]
       },
       {
+        "slot": "14:00",
+        "kind": "clubForm",
+        "card": "clubFormAHL",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 8,
+        "_note": "Ahly at 2:00 PM and Zamalek at 3:00 PM, each only on a day it plays. Not on the deadline day, which is full."
+      },
+      {
+        "slot": "15:00",
+        "kind": "clubForm",
+        "card": "clubFormZAM",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 8
+      },
+      {
         "slot": "16:00",
         "kind": "preview",
         "card": "previewV2",
@@ -221,10 +240,27 @@
         "kind": "winner",
         "card": "winnerV2",
         "platforms": [
-          "facebook",
           "tiktok"
         ],
-        "_note": "The weekly prize. STAT card, not P_WINNER_THEIR_TEAM: that one needs the winner's XI from an auth-gated endpoint."
+        "_note": "TikTok only. On Facebook the winner and the top three go up the night the round settles (live/round-night.mjs)."
+      },
+      {
+        "slot": "12:00",
+        "kind": "playerOfRound",
+        "card": "playerOfRoundV2",
+        "platforms": [
+          "facebook"
+        ]
+      },
+      {
+        "slot": "12:30",
+        "kind": "winner",
+        "card": "winnerV2",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 3,
+        "_note": "The backup for a night the after-match job missed; skipped when the post is already up. 3h, so it is never handed to Facebook on the night itself."
       },
       {
         "slot": "13:00",
@@ -232,15 +268,9 @@
         "card": "podiumV2",
         "platforms": [
           "facebook"
-        ]
-      },
-      {
-        "slot": "14:00",
-        "kind": "playerOfRound",
-        "card": "playerOfRoundV2",
-        "platforms": [
-          "facebook"
-        ]
+        ],
+        "freshWithinHours": 3,
+        "_note": "The backup for a night the after-match job missed; skipped when the post is already up. 3h, so it is never handed to Facebook on the night itself."
       },
       {
         "slot": "16:00",
@@ -330,6 +360,11 @@
             "kind": "mostSelected",
             "card": "mostSelectedV2",
             "once": true
+          },
+          {
+            "kind": "clubNext",
+            "card": "clubNextAHL",
+            "once": true
           }
         ],
         "platforms": [
@@ -363,6 +398,16 @@
             "kind": "quiz",
             "card": "quizV2",
             "once": true
+          },
+          {
+            "kind": "clubScorers",
+            "card": "clubScorersZAM",
+            "once": true
+          },
+          {
+            "kind": "clubNext",
+            "card": "clubNextZAM",
+            "once": true
           }
         ],
         "platforms": [
@@ -376,6 +421,11 @@
           {
             "kind": "compare",
             "card": "compareV2",
+            "once": true
+          },
+          {
+            "kind": "clubScorers",
+            "card": "clubScorersAHL",
             "once": true
           }
         ],
@@ -421,7 +471,7 @@
     ]
   },
   "_tiktok": "TikTok takes a 1080x1920 story card for every kind that has one — see STORY_BUILDERS in plan.mjs. Matchday and results joined on 2026-09-02 once build-cards.py grew short row variants of their story cards; before that the only layouts held eight and four rows.",
-  "_settleDay": "The prize post leads the day. Owner call, 2026-09-02: the round's winner is what the audience is waiting for once a gameweek settles, so it goes out first rather than third. Settlement itself runs around 01:00 Cairo and the day starts at noon, so 12:00 is as immediate as the grid allows.",
+  "_settleDay": "Owner call, 2026-12-26: the winner and the top three go up the night the round settles, about an hour after the last match, from the after-match job. The day after opens with the player of the round; the winner at 12:30 and the top three at 13:00 are only the backup.",
   "_freshness": "freshWithinHours holds back a card whose data keeps moving until its slot is close. A card is a snapshot and mergePosts keeps it, so one authored four days early publishes what was true when it rendered. Prices are a rolling 168h window, hence 24h; the table needs the previous round finished, hence 48h plus its own completeness check in plan.mjs.",
   "_buildUp": "Owner call, 2026-09-04: the build-up moved to the DEADLINE DAY. It used to have its own day — the morning after the previous round's last match — which put «الجولة الرابعة قربت» in front of people three days before the deadline it was announcing. The day itself is deliberately KEPT and left empty: `day.index` is part of every post id and `mergePosts` keys on that id, so dropping the day would renumber every later day and mint a duplicate of every post in the week.",
   "_offDay": "Owner call, 2026-12-16: the page posts every day, including the days between rounds, 8 posts a day. Each slot rotates through its kinds by the day's place in the gap (offOrdinal) and falls through to the next kind when one cannot be drawn. NO REPEATS (owner call, 2026-12-16): a kind marked `once` holds data that does not move between rounds and runs only on its own turn of the first pass, never as a fall-through and never on a later lap. The paging kinds (differentials, best picks, comparison, poll, quiz) show new content each run and stop when they run out. A long break posts fewer cards rather than the same card twice. The quiz (18:00) and its answer (22:30) are drawn from the same snapshot by quizPick, so they always name the same player. No fan-league card: the API has no club fan leagues with join codes (2026-12-16). Memes stay manual. Every off-day slot is authored within 24h of its slot: a card drawn days ahead would carry numbers from before the previous round settled. Predict the score (12:00, one coming fixture per day) and the golden match vote (13:00, once) fill long breaks (owner call, 2026-12-16: only the formats already approved on the canvas).",

@@ -39,7 +39,7 @@ import {
 import { LINEUP_CLUBS } from '../../live/schedule.mjs'
 import { matchdayV2Card, resultsV2Card } from './cards-v2.mjs'
 import { withFaces } from './faces.mjs'
-import { CLUB_BUILDERS, matchOf } from './cards-v2-club.mjs'
+import { CLUB_BUILDERS, clubCaptionVars, matchOf } from './cards-v2-club.mjs'
 import { OFFDAY_BUILDERS } from './offday-builders.mjs'
 import { ROUND_V2_BUILDERS } from './round-builders.mjs'
 
@@ -153,6 +153,7 @@ function captionVars({ window: w, day, data, publishAt, source }) {
     time: source.data?.time ? inlineClock(source.data.time) : undefined,
     // Owner call 2026-12-17: calls to action point to the app, with both store links.
     app: appLinksText(CALENDAR.appLinks),
+    ...clubCaptionVars({ source, day, data, publishAt }),
   }
 }
 
@@ -377,12 +378,15 @@ const VERTICAL_PLATFORMS = new Set(['tiktok'])
  * Where an entry still needs to go. A day with several matches always ends with one card of all its
  * results (owner call, 2026-12-26). A day with a single match leaves Facebook once that match has its
  * own full-time card there (live/watch.mjs, `data.postedResults`), because the evening card would
- * only repeat it; if the live card is missing, this one is the backup.
+ * only repeat it; if the live card is missing, this one is the backup. The winner and the top three are the
+ * same kind of backup: they go up the night the round settles (live/round-night.mjs, `data.postedRound`).
  */
 function platformsFor(entry, day, data) {
-  if (entry.kind !== 'results') return entry.platforms
   const [match, ...others] = day.fixtures
-  const isRepeat = Boolean(match) && !others.length && (data.postedResults ?? []).includes(`${match.home}-${match.away}`)
+  const isOnlyMatchUp = Boolean(match) && !others.length && (data.postedResults ?? []).includes(`${match.home}-${match.away}`)
+  const postedRound = data.postedRound ?? []
+  // The last results card says the winner comes next, so once the winner is out it is too late for it.
+  const isRepeat = entry.kind === 'results' ? isOnlyMatchUp || postedRound.includes('winner') : postedRound.includes(entry.kind)
   return isRepeat ? entry.platforms.filter((p) => p !== 'facebook') : entry.platforms
 }
 
@@ -471,7 +475,7 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
 
       const platforms = platformsFor(entry, day, data)
       if (platforms.length < entry.platforms.length) {
-        skipped.push({ id: `${idPrefix}-fb-feed`, reason: 'the only match that day already has its own card' })
+        skipped.push({ id: `${idPrefix}-fb-feed`, reason: 'it already has its own card on the page, or the winner is out' })
       }
       if (!platforms.length) continue
 

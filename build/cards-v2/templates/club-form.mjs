@@ -31,7 +31,7 @@ export function form(data, ctx) {
   const white = isWhite(data.club)
   const fill = white ? { ...solid(data.club), deep: k.ink } : k
   const chipOf = (r) => (white && r !== 'D' ? `<span style="width:160px;text-align:center;font-family:${DISPLAY};font-size:46px;line-height:1.1;padding:13px 0 7px;border-radius:14px;color:#fff;background:${r === 'W' ? fill.ground : k.ink}">${WORD[r]}</span>` : chip(r, k, 160))
-  return shirtCard({ kit: k, label: data.label, body: `${head(ctx, data, 'آخر 5 ماتشات', `قبل ماتش ${data.next}`)}${white ? chest(k.trim, 26, 18, 'margin-top:18px') : ''}<div style="display:flex;flex-shrink:0;margin:${white ? 18 : 24}px 0 ${white ? 14 : 20}px">${tally(data, white ? 170 : 190, white ? k.trim : 'inherit')}</div><div style="flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:-20px">${matches(ctx, data, k, chipOf)}</div>` })
+  return shirtCard({ kit: k, label: data.label, body: `${head(ctx, data, 'آخر 5 ماتشات', `في الدوري، قبل ماتش ${data.next}`)}${white ? chest(k.trim, 26, 18, 'margin-top:18px') : ''}<div style="display:flex;flex-shrink:0;margin:${white ? 18 : 24}px 0 ${white ? 14 : 20}px">${tally(data, white ? 170 : 190, white ? k.trim : 'inherit')}</div><div style="flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:-20px">${matches(ctx, data, k, chipOf)}</div>` })
 }
 
 /* ── scorers ── */
