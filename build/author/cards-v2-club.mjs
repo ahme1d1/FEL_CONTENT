@@ -91,11 +91,23 @@ export function clubFormV2Card({ club, today, seasonFixtures }) {
   })
 }
 
+/**
+ * What a man did for this club, or null. `club` on a season row is where he is now, so a January
+ * signing would bring his autumn goals along; `byClub` says whose they were. An API without it yet
+ * is read the old way.
+ */
+function shareFor(club, stats) {
+  if (!stats.byClub) return stats.club === club ? stats : null
+  const share = stats.byClub.find((s) => s.club === club)
+  return share ? { ...stats, goals: share.goals, assists: share.assists } : null
+}
+
 /** Most goals first, then most assists. Every row has scored: a name with a 0 is not a scorer. */
 export function clubScorersV2Card({ club, clubName, after, seasonStats, players }) {
   const byId = new Map((players ?? []).map((p) => [p.id, p]))
   const top = (seasonStats ?? [])
-    .filter((s) => s.club === club && s.goals > 0)
+    .map((s) => shareFor(club, s))
+    .filter((s) => s !== null && s.goals > 0)
     .toSorted((a, b) => b.goals - a.goals || b.assists - a.assists || b.points - a.points || a.playerId - b.playerId)
     .slice(0, SCORER_ROWS)
   if (top.length < SCORER_ROWS) throw new Error(`${club} has only ${top.length} scorers so far`)

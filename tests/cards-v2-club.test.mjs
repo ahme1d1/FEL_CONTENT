@@ -120,6 +120,19 @@ test('the scorers are the club’s own four, goals first and then assists', () =
   assert.match(html(c), /هدافين الأهلي/)
 })
 
+// A January signing brings his season total with him; the goals stay with the club he scored them for.
+test('a man’s goals count for the club he scored them for, not the one he is at now', () => {
+  const split = (id, club, byClub) => ({ ...scorer(id, byClub.reduce((n, s) => n + s.goals, 0), 0, club), byClub })
+  const c = scorersOf([
+    split(1, 'AHL', [{ club: 'SMC', goals: 8, assists: 1 }, { club: 'AHL', goals: 1, assists: 0 }]),
+    split(2, 'ZAM', [{ club: 'AHL', goals: 4, assists: 2 }]),
+    split(3, 'AHL', [{ club: 'AHL', goals: 3, assists: 0 }]),
+    split(4, 'AHL', [{ club: 'AHL', goals: 2, assists: 0 }]),
+    split(5, 'AHL', [{ club: 'SMC', goals: 5, assists: 0 }]),
+  ])
+  assert.deepEqual(c.data.rows.map((r) => [r.name, r.goals, r.assists, r.club]), [['هداف 2', 4, 2, 'AHL'], ['هداف 3', 3, 0, 'AHL'], ['هداف 4', 2, 0, 'AHL'], ['هداف 1', 1, 0, 'AHL']])
+})
+
 test('too few scorers is no card', () => {
   assert.throws(() => scorersOf([scorer(1, 2, 0), scorer(2, 1, 0), scorer(3, 0, 4)]), /scorers/)
 })
