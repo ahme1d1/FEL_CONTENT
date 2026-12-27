@@ -64,3 +64,4 @@
 {"ts":"2026-12-27T18:09:18.538Z","id":"gw13-live-PYR-ZAM-h1-fb-feed","state":"published","postId":"1236455056218105_122134449015405259","remoteId":"122134449015405259","kind":"livePenalty","scorer":{"playerId":23124,"kind":"penalty"},"at":"2026-12-27T18:08:23.050Z"}
 {"ts":"2026-12-27T18:43:39.323Z","id":"gw13-live-PYR-ZAM-pen-a1-fb-feed","state":"claimed","kind":"livePenaltyMiss","side":"away","name":"عدي دباغ","minute":41}
 {"ts":"2026-12-27T18:43:44.150Z","id":"gw13-live-PYR-ZAM-pen-a1-fb-feed","state":"published","postId":"1236455056218105_122134452081405259","remoteId":"122134452081405259","kind":"livePenaltyMiss","side":"away","name":"عدي دباغ","minute":41}
+{"ts":"2026-12-27T18:56:04.242Z","id":"gw13-live-PYR-ZAM-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":1,"awayScore":0}
