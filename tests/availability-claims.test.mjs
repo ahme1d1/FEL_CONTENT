@@ -38,6 +38,12 @@ test('«official» and the kind of injury are kept only when the article has the
   assert.equal(check([said({ injury: 'الرباط الصليبي' })], { ...ARTICLE, body: `${ARTICLE.body} في الرباط الصليبي` }).claims[0].injury, 'الرباط الصليبي')
 })
 
+test('«إصابة» by itself is not a kind of injury', () => {
+  const hurt = { ...ARTICLE, body: 'محمود حمدي الونش إصابة، للإصابة، مزق في العضلة الخلفية.' }
+  for (const word of ['إصابة', 'للإصابة', 'الإصابة', '']) assert.equal(check([said({ injury: word })], hurt).claims[0].injury, undefined, word)
+  assert.equal(check([said({ injury: 'مزق في العضلة الخلفية' })], hurt).claims[0].injury, 'مزق في العضلة الخلفية')
+})
+
 test('only stories about who can play are read, and none that a site repeats from a paper', () => {
   assert.equal(isWorthReading(ARTICLE), true)
   assert.equal(isWorthReading({ title: 'الأهلي يعتذر عن السوبر', summary: '' }), false)

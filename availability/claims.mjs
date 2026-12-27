@@ -52,7 +52,9 @@ export function checkedClaims({ answer, article, site, url, players }) {
     if (!isHim({ player, seen, squad: players.filter((p) => p.club === player.club) })) return no(`${c.seen} may not be ${player.name}`)
     if (!PROOF[c.state].test(text)) return no('the article has no word for it')
     const matches = Number.isInteger(c.matches) && c.matches > 0 && c.matches <= MAX_MATCHES ? c.matches : null
-    const injury = c.state === 'injured' && c.injury && text.includes(flat(c.injury)) ? String(c.injury).trim() : null
+    // «إصابة» alone, or «للإصابة», says nothing the status does not.
+    const kindOf = String(c.injury ?? '').trim()
+    const injury = c.state === 'injured' && flat(kindOf).replace(/^(ل?ل?ا?ل?اصابه|مصاب)$/, '') && text.includes(flat(kindOf)) ? kindOf : null
     return [{
       playerId: player.id, club: player.club, name: player.name, state: c.state,
       isOfficial: c.official === true && OFFICIAL.test(text),

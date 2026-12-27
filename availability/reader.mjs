@@ -34,7 +34,10 @@ const story = ({ article }) => `العنوان: ${article.title}\nالملخص: 
 const withSquads = (input) => `القايمة:\n${input.squad.map((p) => `${p.id}: ${p.name} (${p.clubName ?? p.club})`).join('\n')}\n\n${story(input)}`
 const withStatement = (input) => `${story(input)}\n\nالجملة: ${input.statement}`
 
+/** The free tier allows about fifteen questions a minute, and the news job uses the same key. */
+const PACE_MS = 5_000
+
 export function availabilityReader(options) {
-  const firstOf = geminiModels(options)
+  const firstOf = geminiModels({ paceMs: PACE_MS, ...options })
   return { read: firstOf(JUDGES, READ, CLAIMS, withSquads), confirm: firstOf(JUDGES, CONFIRM, TRUTH, withStatement) }
 }
