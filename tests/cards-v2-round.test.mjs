@@ -163,3 +163,11 @@ test('the captain card prints the Arabic club name, not the code the price read 
   assert.equal(src.data.rows[0].clubName, 'بيراميدز')
   assert.match(src.data.rows[0].photo, /^https:/)
 })
+
+test('the league leader is a row of the table like every other club', () => {
+  const clubs = ['PYR', 'AHL', 'ZAM', 'ITT', 'CRA', 'MOD', 'ZED', 'MAS']
+  const src = leagueTableV2Card({ rows: clubs.map((club, i) => ({ club, clubShort: club, p: 12, gf: 20, ga: 9, pts: 34 - i })), roundsDone: 12 })
+  const html = renderCardHtml(src.card, src.data, { crest: () => '', shirt: () => null, photo: (u) => u, cutout: () => null, full: () => null })
+  assert.equal(html.match(/data-row="club"/g).length, clubs.length)
+  assert.doesNotMatch(html, /على القمة/)
+})
