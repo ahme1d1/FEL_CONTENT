@@ -3,6 +3,7 @@
  * Watches the news from noon to midnight and posts what is ours, within minutes of it coming out.
  *
  *   node news/watch.mjs --dry-run --out /tmp/news --once --any-age   judge what is listed now, post nothing
+ *   node news/watch.mjs --dry-run --out /tmp/news --ask 544949:AHL,544940:ZAM   the question each story would become
  *   printf '%s' "$FB_PAGE_TOKEN" | node news/watch.mjs                the real thing (news.yml)
  */
 
@@ -26,9 +27,9 @@ const MAX_MS = 5.5 * 60 * 60_000
 const DAY_MS = 24 * 60 * 60_000
 
 const { values: args } = parseArgs({
-  options: { 'dry-run': { type: 'boolean' }, out: { type: 'string' }, once: { type: 'boolean' }, 'any-age': { type: 'boolean' }, 'state-dir': { type: 'string' } },
+  options: { 'dry-run': { type: 'boolean' }, out: { type: 'string' }, once: { type: 'boolean' }, 'any-age': { type: 'boolean' }, ask: { type: 'string' }, 'state-dir': { type: 'string' } },
 })
-if (args['any-age'] && !args['dry-run']) throw new Error('--any-age is for rehearsals; it needs --dry-run.')
+if ((args['any-age'] || args.ask) && !args['dry-run']) throw new Error('--any-age and --ask are for rehearsals; they need --dry-run.')
 
 /** A rehearsal at any hour: it is 1:00 PM in Cairo, and every story listed has just come out. */
 function rehearsal(reader) {
@@ -37,6 +38,17 @@ function rehearsal(reader) {
     clock: { now: () => now },
     questionAfterMs: 0,
     reader: { list: reader.list, article: async (id) => ({ ...(await reader.article(id)), publishedAt: new Date(now - 60_000).toISOString() }) },
+  }
+}
+
+/** Each story on its own, as if it were the only one on the page today. */
+async function rehearseQuestions(list, deps) {
+  for (const [id, club] of list.split(',').map((x) => x.trim().split(':'))) {
+    log(`question about ${id} (${club})`)
+    const posted = { id: `news-${id}-fb-feed`, kind: 'news', state: 'published', story: 'news', club, ts: new Date(deps.clock.now()).toISOString() }
+    const book = [posted]
+    const ledger = { read: () => book, append: (r) => { book.push(r) }, save: async () => {} }
+    await askOnce({ asked: new Set(), fixtures: [], deps: { ...deps, ledger } }).catch((err) => log(`  failed: ${err.message}`))
   }
 }
 
@@ -49,7 +61,7 @@ async function main() {
   const real = { clock: { now: Date.now }, reader: newsReader() }
   const deps = {
     ...outputs, players, rules, log,
-    ...(args['any-age'] ? rehearsal(real.reader) : real),
+    ...(args['any-age'] || args.ask ? rehearsal(real.reader) : real),
     writer: geminiWriter({ key: process.env.GEMINI_API_KEY, log }),
     render: (source) => renderer.draw(source, 'jpeg'),
   }
@@ -58,6 +70,7 @@ async function main() {
   const started = Date.now()
   try {
     log(`${args['dry-run'] ? 'DRY RUN' : 'LIVE'}: watching the news`)
+    if (args.ask) return await rehearseQuestions(args.ask, deps)
     do {
       const near = args['any-age'] ? [] : fixtures.filter((f) => Math.abs(Date.parse(f.kickoffAt) - Date.now()) < DAY_MS)
       await lookOnce({ seen, fixtures: near, deps }).catch((err) => log(`  this look failed: ${err.message}`))

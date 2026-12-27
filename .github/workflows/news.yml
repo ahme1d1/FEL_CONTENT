@@ -17,6 +17,10 @@ on:
         description: 'One look at what is listed now, whatever its age; posts nothing'
         type: boolean
         default: false
+      ask:
+        description: 'With rehearse: stories to try as the question of the day, e.g. 544949:AHL,544943:ZAM'
+        type: string
+        default: ''
 
 concurrency:
   group: news-${{ inputs.rehearse && 'rehearsal' || 'watch' }}
@@ -56,7 +60,10 @@ jobs:
         env:
           FEL_WEBSITE_DIR: ${{ github.workspace }}/FEL_WEBSITE
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node news/watch.mjs --dry-run --once --any-age --out "$RUNNER_TEMP/news-cards"
+          ASK: ${{ inputs.ask }}
+        run: |
+          if [ -n "$ASK" ]; then set -- --ask "$ASK"; else set -- --once --any-age; fi
+          node news/watch.mjs --dry-run --out "$RUNNER_TEMP/news-cards" "$@"
 
       - name: Watch, and post nothing
         if: inputs.dry_run && !inputs.rehearse
