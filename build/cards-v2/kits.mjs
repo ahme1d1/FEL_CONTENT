@@ -1,12 +1,14 @@
 /**
  * The kits. A card is a football shirt: its ground, ink and trim come from one of these. Club kits follow
- * the badge and the shirt the app shows; Fantasy EG has three of its own, one for each kind of post.
+ * the badge and the shirt the app shows; Fantasy EG's own take the app's colours (app-colours.mjs).
  */
 
-const NAVY_INK = '#0F1C38'
+import { APP } from './app-colours.mjs'
+
+const NAVY_INK = APP.bg
 const WHITE = '#FFFFFF'
 
-const kit = (ground, ink, deep, { trim = ink, pop = '#FFD24A', pattern = 'plain', change = null } = {}) => ({ ground, ink, deep, trim, pop, pattern, change })
+const kit = (ground, ink, deep, { trim = ink, pop = APP.goldLight, pattern = 'plain', change = null } = {}) => ({ ground, ink, deep, trim, pop, pattern, change })
 
 const BLACK = '#141518'
 
@@ -46,15 +48,15 @@ export const CLUB_KITS = {
 export const topInk = (k) => (k.pattern === 'sleeves' ? k.ground : k.pattern === 'yoke' ? WHITE : k.ink)
 
 /** The page's own two colours, for posts that belong to no club: gold before the deadline, navy for the rest. */
-export const GOLD = kit('#F4B52E', NAVY_INK, '#DB9A14', { pop: NAVY_INK })
-export const NAVY = kit('#13274F', '#FFFFFF', '#0B1935', { trim: '#F4B52E', pop: '#F4B52E' })
+export const GOLD = kit(APP.gold, NAVY_INK, APP.goldPress, { pop: NAVY_INK })
+export const NAVY = { ...kit(APP.bg, WHITE, APP.bg, { trim: APP.gold, pop: APP.gold }), hem: [APP.surface, WHITE] }
 /** The deep ground for general cards: the owner finds pale ones weak. */
-export const NIGHT = { ...kit('#0B1634', WHITE, '#071026', { trim: '#F4B52E', pop: '#F4B52E' }), hem: ['#071026', WHITE] }
+export const NIGHT = { ...NAVY, deep: APP.surface }
 /** The quiet ground for anything about a club or a match: the club's colour is then one block on it, not the whole card. */
-export const LIGHT = kit('#F1F3F7', NAVY_INK, '#DFE4ED', { trim: '#F4B52E', pop: NAVY_INK })
+export const LIGHT = kit('#F1F3F7', NAVY_INK, '#DFE4ED', { trim: APP.gold, pop: NAVY_INK })
 
 /** A club without a kit here still gets a card, in the page's own navy. */
-export const clubKit = (code) => { const k = CLUB_KITS[code]; return k ? { ...k, hem: hemOf(k) } : NAVY }
+export const clubKit = (code) => { const k = CLUB_KITS[code]; return k ? { ...k, hem: hemOf(k) } : { ...NAVY, ground: APP.surface2 } }
 
 /** The bottom strip belongs to the club too: the shirt's darker shade, or its dark ink when the shirt is pale. */
 const hemOf = (k) => (k.pattern === 'hoops' ? [k.trim, WHITE] : k.ink === WHITE ? [k.deep, WHITE] : [k.ink, WHITE])
@@ -109,6 +111,6 @@ const luminance = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => linear(parse
 /** The club's colour as a bar or a line on the deep ground, or its second colour when the first would sink into it. */
 export function onDark(code) {
   const k = clubKit(code)
-  const shows = (hex) => (luminance(hex) + 0.05) / (luminance('#0B1634') + 0.05) >= 2
+  const shows = (hex) => (luminance(hex) + 0.05) / (luminance(APP.bg) + 0.05) >= 2
   return [k.ground, k.trim, k.pop].find(shows) ?? WHITE
 }

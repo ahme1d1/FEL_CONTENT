@@ -1,5 +1,6 @@
 /** The round's winner and what the winner gets: the shirt is the hero, and the card says it is the prize. */
 
+import { APP } from '../app-colours.mjs'
 import { DISPLAY, SIDE, esc, shirtCard } from '../theme.mjs'
 import { clubKit } from '../kits.mjs'
 import { NUM, counted, crest, print } from './parts.mjs'
@@ -12,7 +13,7 @@ const round = (label) => String(label).replace('الجولة', '').trim()
 const stage = (code) => { const { ground } = dress(code); return { ...ground, pattern: ground.pattern === 'hex' ? 'hex' : 'plain' } }
 const isYellow = (k) => k.ink !== '#FFFFFF'
 /** The gold of the prize, or navy where the club itself is yellow. */
-const prizeColors = (k) => (isYellow(k) ? { bg: DARK, ink: YELLOW, shade: '#1D2C4F' } : { bg: YELLOW, ink: DARK, shade: '#CF9114' })
+const prizeColors = (k) => (isYellow(k) ? { bg: DARK, ink: YELLOW, shade: APP.surface2 } : { bg: YELLOW, ink: DARK, shade: APP.goldPress })
 const says = (data) => `تيشيرت ${data.clubName ?? 'ناديه'}`
 
 /* ── the shirt, from the front, with the badge on it ── */

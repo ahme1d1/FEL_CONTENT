@@ -4,12 +4,13 @@
  * `*words*` in a line are those. A quote names who said it.
  */
 
+import { APP } from '../app-colours.mjs'
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { clubKit, plain } from '../kits.mjs'
 import { crest, print } from './parts.mjs'
 import { pixels } from './pixels.mjs'
 
-const FLOOR = 1350 - HEM, INK = '#17181C', YELLOW = '#FFD24A'
+const FLOOR = 1350 - HEM, INK = '#17181C', YELLOW = APP.goldLight
 /** A white-shirt club stands on its red, so the words stay white on a colour. */
 const stage = (code) => { const k = clubKit(code); return k.pattern === 'hoops' ? { ...plain(k), ground: k.trim, deep: '#A80016', ink: '#FFFFFF', pop: YELLOW, hem: ['#16181D', '#fff'] } : { ...plain(k), pattern: k.pattern === 'hex' ? 'hex' : 'plain' } }
 const lit = (k) => (k.ink === '#FFFFFF' ? YELLOW : INK)

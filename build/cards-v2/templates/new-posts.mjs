@@ -1,11 +1,12 @@
 /** The posts added on 2026-12-26: points after a match, a club's absentees, the question, the market. */
 
+import { APP } from '../app-colours.mjs'
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { NIGHT, clubKit, plain } from '../kits.mjs'
 import { crest, ltr, placed, print } from './parts.mjs'
 
 const FLOOR = 1350 - HEM
-const YELLOW = '#FFD24A'
+const YELLOW = APP.goldLight
 const INK = '#17181C'
 const STAMP = { INJURED: ['مصاب', '#FFFFFF', '#C4142B'], SUSPENDED: ['موقوف', '#111216', '#FFFFFF'], DOUBTFUL: ['مشكوك فيه', '#FFC93C', INK] }
 

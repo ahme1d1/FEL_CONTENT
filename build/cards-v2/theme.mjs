@@ -2,6 +2,7 @@
  * The frame every card shares: a quiet ground, one line at the top, and the hem with the store buttons. Display type is Lalezar, everything small is Alexandria.
  */
 
+import { APP } from './app-colours.mjs'
 import { NAVY, topInk } from './kits.mjs'
 
 export const FEED = { w: 1080, h: 1350 }
@@ -21,7 +22,7 @@ const LOGO_PATHS = [
   ['nonzero', 'M305.7,328.6L764.2,7.7L970.5,489.1L878.8,512L695.4,145.2Z'],
   ['nonzero', 'M429.5,722.9L457,759.6L145.2,970.5ZM496,796.3L528,823.8L328.6,1016.3ZM391.7,632.3L403.1,666.7L53.5,764.2Z'],
 ]
-export const logo = (size, fill = '#F4B52E') =>
+export const logo = (size, fill = APP.gold) =>
   `<svg viewBox="0 0 1024 1024" width="${size}" height="${size}" aria-hidden="true" style="display:block">${LOGO_PATHS.map(([rule, d]) => `<path fill="${fill}" fill-rule="${rule}" d="${d}"></path>`).join('')}</svg>`
 
 const APPLE = 'M17.05 12.04c-.03-3.05 2.49-4.51 2.6-4.58-1.42-2.07-3.62-2.36-4.4-2.39-1.86-.19-3.65 1.1-4.6 1.1-.96 0-2.42-1.08-4-1.05-2.04.03-3.95 1.19-5 3.02-2.13 3.69-.55 9.13 1.53 12.12 1.02 1.46 2.21 3.1 3.79 3.04 1.53-.06 2.1-.99 3.94-.99 1.84 0 2.36.99 3.97.96 1.65-.03 2.69-1.48 3.69-2.94 1.16-1.69 1.64-3.32 1.66-3.41-.04-.02-3.18-1.22-3.21-4.85zM14.04 3.4C14.86 2.4 15.42 1 15.27 0c-.86.04-1.94.58-2.79 1.59-.77.88-1.45 2.32-1.27 3.27.97.07 1.96-.49 2.83-1.46z'

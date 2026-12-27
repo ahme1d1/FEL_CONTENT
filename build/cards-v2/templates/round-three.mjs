@@ -1,5 +1,6 @@
 /** General cards on dark grounds: the managers at the top, price moves, a sending-off, easy and hard fixtures. */
 
+import { APP } from '../app-colours.mjs'
 import { DISPLAY, HEM, SIDE, esc, shirtCard } from '../theme.mjs'
 import { GOLD, NIGHT } from '../kits.mjs'
 import { crest, facts, player, print, split } from './parts.mjs'
@@ -7,7 +8,7 @@ import { value } from './calm/block.mjs'
 
 const UP = '#12834A'
 const DOWN = '#B81730'
-const PANEL = '#1B2C57'
+const PANEL = APP.surface2
 const flush = `margin:0 -${SIDE}px`
 
 /* ── the managers at the top ── */
