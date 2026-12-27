@@ -5,9 +5,11 @@ import { FILGOAL } from '../live/filgoal.mjs'
 const LIST = `${FILGOAL}/articles`
 const TIMEOUT_MS = 20_000
 /** Enough of a story to check facts against; the rest is background. */
-const MAX_BODY_CHARS = 1800
-/** Where a story's own text ends and links to other stories begin: their names must not count as this one's. */
-const RELATED = 'أخبار متعلقة'
+const MAX_BODY_CHARS = 2500
+/** Links to other stories, dropped into the middle of this one: their names must not count as this one's. */
+const RELATED_BOX = /<div class="related[^"]*">[\s\S]*?<\/div>/g
+/** Where the story ends. */
+const AFTER_THE_STORY = /<div class="(?:tags|ntva_box)"/
 
 const ENTITIES = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'", '&nbsp;': ' ' }
 const plain = (html) =>
@@ -47,7 +49,7 @@ function articleData(html, id) {
 export function parseArticle(html, id) {
   const data = articleData(html, id)
   const blocks = [...html.matchAll(/<div[^>]+class="details[^"]*"[^>]*>/g)]
-  const text = blocks.length ? plain(html.slice(blocks.at(-1).index, blocks.at(-1).index + 12_000)).split(RELATED)[0] : ''
+  const text = blocks.length ? plain(html.slice(blocks.at(-1).index).replace(RELATED_BOX, ' ').split(AFTER_THE_STORY)[0]) : ''
   return {
     id,
     title: plain(String(data.headLine ?? data.name ?? '').split('|').at(-1)),

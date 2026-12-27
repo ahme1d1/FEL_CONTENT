@@ -36,6 +36,14 @@ test('an article gives its facts and its tags, and stops before the links to oth
 
 /* ── picking ── */
 
+// FilGoal puts its related links in the middle, and the list of absent players came after them (26 Dec 2026).
+test('a story goes on after the box of related links, whose names are not its own', () => {
+  const html = `<script type="application/ld+json">{"@type":"Article","headLine":"غيابات الزمالك","datePublished":"2026-12-26T20:47:00Z"}</script>
+    <div class="details"><p>يستعد الزمالك.</p><div class="related right_border"><h6>أخبار متعلقة:</h6><a href="/articles/1/x"><span>إصابة أيمن شوكت</span></a></div>
+    <p>أحمد فتوح للإصابة.</p><div class="tags"><a>الزمالك</a></div></div><div class="ntva_box">عبد المنعم</div>`
+  assert.equal(parseArticle(html, 1).body, 'يستعد الزمالك. أحمد فتوح للإصابة.')
+})
+
 test('only a fresh story about one of our clubs is asked about', () => {
   assert.equal(refusal({ article: IMAM, now: OUT + 5 * MIN }), null)
   assert.match(refusal({ article: IMAM, now: OUT + 31 * MIN }), /31 minutes old/)
