@@ -47,9 +47,23 @@ test('a red card over ten minutes old is closed as skipped, not posted', () => {
   assert.deepEqual(types(run(s, s, { min: 41 })), [['skip', RED]])
 })
 
-test('nothing new is posted once the result is up', () => {
-  const s = snap({ status: 'finished', reds: [red(90)], misses: [miss(90)], halves: { first: at(-15), second: at(45) } })
-  assert.deepEqual(run(s, s, { min: 92, ledger: [{ id: `${PREFIX}-ft-fb-feed`, state: 'published' }] }).actions, [])
+const RESULT = { id: `${PREFIX}-ft-fb-feed`, state: 'published' }
+
+// 24 Dec 2026: the site named the wrong man at the whistle and the right two seven minutes later.
+test('a red card listed after the result is still posted, while it is fresh', () => {
+  const s = snap({ status: 'finished', reds: [red(90)] })
+  assert.deepEqual(types(run(s, s, { min: 98, ledger: [RESULT] })), [['red', RED]])
+  assert.deepEqual(run(s, s, { min: 98, ledger: [RESULT, { id: RED, state: 'published', postId: '1_1' }] }).actions, [])
+})
+
+test('a red card listed too long after it happened is closed as skipped, result or not', () => {
+  const s = snap({ status: 'finished', reds: [red(90)] })
+  assert.deepEqual(types(run(s, s, { min: 101, ledger: [RESULT] })), [['skip', RED]])
+})
+
+test('no missed penalty is posted once the result is up', () => {
+  const s = snap({ status: 'finished', misses: [miss(90)], halves: { first: at(-15), second: at(45) } })
+  assert.deepEqual(run(s, s, { min: 92, ledger: [RESULT] }).actions, [])
 })
 
 test('a red card taken back after posting is corrected, and given back is restored', () => {

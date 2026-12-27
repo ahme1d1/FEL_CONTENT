@@ -47,9 +47,9 @@ function missedAt({ minute }, { first, second }) {
  * @param {{type: string, listed: object[], posts: object[], isSame: (incident: object, post: object) => boolean,
  *   isStillThere: (post: object) => boolean, seenBefore: (incident: object) => boolean,
  *   at: (incident: object) => number|null, newId: (incident: object) => string}} input `newId` is
- *   called once for each new post, in order
+ *   called once for each new post, in order; `isClosed` refuses anything not posted yet
  */
-function incidentActions({ type, listed, posts, isSame, isStillThere, seenBefore, at, newId, current, now, resultIsOut }) {
+function incidentActions({ type, listed, posts, isSame, isStillThere, seenBefore, at, newId, isClosed = false, current, now }) {
   const score = scoreOf(current)
   const actions = []
   for (const incident of listed) {
@@ -59,7 +59,7 @@ function incidentActions({ type, listed, posts, isSame, isStillThere, seenBefore
       continue
     }
     const when = at(incident)
-    if (resultIsOut || when === null || !seenBefore(incident)) continue
+    if (isClosed || when === null || !seenBefore(incident)) continue
     const id = newId(incident)
     const isStale = now - when > STALE_MS
     actions.push(isStale ? { type: 'skip', id, reason: `the ${type} is too old to post`, incidentType: type, incident } : { type, id, incident, ...score })
@@ -70,6 +70,10 @@ function incidentActions({ type, listed, posts, isSame, isStillThere, seenBefore
   return [...gone, ...actions]
 }
 
+/**
+ * A red card is not closed by the result: cards shown at the whistle are typed in minutes later, and
+ * the first name can be the wrong one. Its age alone decides, and the watcher leaves soon after.
+ */
 function redActions({ prefix, previous, current, ledger, ...rest }) {
   const idOf = (red) => `${prefix}-red-${red.playerId}-fb-feed`
   const isSame = (red, post) => post.id === idOf(red)
@@ -88,7 +92,7 @@ function redActions({ prefix, previous, current, ledger, ...rest }) {
 
 const MISS_ID = /-pen-[ha](\d+)-fb-feed$/
 
-function missActions({ prefix, previous, current, ledger, ...rest }) {
+function missActions({ prefix, previous, current, ledger, resultIsOut, ...rest }) {
   if (current.misses === null) return []
   const posts = postsUnder(ledger, `${prefix}-pen-`)
   const numbers = (side) => posts.filter((p) => p.side === side).map((p) => Number(p.id.match(MISS_ID)?.[1] ?? 0))
@@ -96,7 +100,7 @@ function missActions({ prefix, previous, current, ledger, ...rest }) {
   // id of one already posted.
   const last = { home: Math.max(0, ...numbers('home')), away: Math.max(0, ...numbers('away')) }
   return incidentActions({
-    ...rest, current, posts, isSame: isSameMiss, type: 'penaltyMiss',
+    ...rest, current, posts, isSame: isSameMiss, type: 'penaltyMiss', isClosed: resultIsOut,
     listed: withoutRepeats(current.misses, isSameMiss),
     isStillThere: (post) => current.misses.some((m) => isSameMiss(m, post)),
     seenBefore: (miss) => (previous.misses ?? []).some((m) => isSameMiss(m, miss) && m.name === miss.name),

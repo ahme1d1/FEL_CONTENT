@@ -246,7 +246,8 @@ npm run live:dry     # watch tonight's matches for real, draw the cards into liv
 - **Assists:** Yallakora's match pages (`live/yallakora.mjs`), because FilGoal lists none. A goal waits up
   to two minutes for its assist, then goes out without it. Yallakora never decides whether a goal is posted.
 - **Red cards, half time and line-ups:** the same FilGoal page. A red card costs 3 points, a second yellow
-  the same 3. A line-up is posted only when all eleven are listed and they fit the formation, never after
+  the same 3. One listed after the result card still goes out, up to ten minutes after it was shown; goals and
+  missed penalties do not. A line-up is posted only when all eleven are listed and they fit the formation, never after
   kickoff. The log says how long before kickoff each line-up was first listed.
 - **Missed penalties:** Yallakora only. FilGoal listed neither of GW11's two. Neither site names the keeper,
   so no card says a penalty was saved. One is recognised by its taker or its minute, and a page that lists
