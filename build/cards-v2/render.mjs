@@ -90,6 +90,8 @@ function playerPicture(folder) {
 const cutout = playerPicture('players')
 /** Head to waist at full size, for the clubs whose own studio photos we have. */
 const full = playerPicture('players-full')
+/** The same for a man whose picture is cut on his right: he can only stand at a card's left edge, as in the line-up. */
+const side = playerPicture('players-side')
 
 /** An app screenshot from assets/app, inlined. Names are fixed by the templates, never by data. */
 const appShot = (name) => {
@@ -99,7 +101,7 @@ const appShot = (name) => {
 
 /** A job's whole page: fonts, a reset, and the card. 800 is the heaviest weight a card uses. */
 export function pageHtml(job, faces = fontFaces()) {
-  const card = renderCardHtml(job.card, job.data, { crest, shirt, photo: (url) => url, cutout, full, appShot })
+  const card = renderCardHtml(job.card, job.data, { crest, shirt, photo: (url) => url, cutout, full, side, appShot })
   return `<!doctype html><html><head><meta charset="utf-8"><style>${faces}*{margin:0;padding:0;box-sizing:border-box}body{background:#0B1420}</style></head><body>${card}</body></html>`
 }
 
