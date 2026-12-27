@@ -139,3 +139,9 @@
 {"type":"read","site":"Yallakora","story":579752,"ts":"2026-12-27T01:50:53.881Z"}
 {"type":"read","site":"Yallakora","story":579753,"ts":"2026-12-27T01:50:53.881Z"}
 {"type":"read","site":"Yallakora","story":579755,"ts":"2026-12-27T01:50:53.881Z"}
+{"type":"set","mode":"on","key":"957:INJURED:مصاب، ومش هيلحق الماتش الجاي.","playerId":957,"newsStatus":"INJURED","news":"مصاب، ومش هيلحق الماتش الجاي.","sources":["https://www.filgoal.com/articles/544978","https://www.yallakora.com/egyptian-league/3031/news/579747/x"],"ts":"2026-12-27T01:51:30.857Z"}
+{"type":"injury","playerId":957,"news":"مصاب، ومش هيلحق الماتش الجاي.","since":"2026-12-27T01:51:30.857Z","ts":"2026-12-27T01:51:30.857Z"}
+{"type":"set","mode":"on","key":"263:INJURED:مصاب، ومش هيلحق الماتش الجاي.","playerId":263,"newsStatus":"INJURED","news":"مصاب، ومش هيلحق الماتش الجاي.","sources":["https://www.filgoal.com/articles/544978","https://www.yallakora.com/egyptian-league/3031/news/579747/x"],"ts":"2026-12-27T01:51:42.765Z"}
+{"type":"injury","playerId":263,"news":"مصاب، ومش هيلحق الماتش الجاي.","since":"2026-12-27T01:51:42.765Z","ts":"2026-12-27T01:51:42.765Z"}
+{"type":"set","mode":"on","key":"960:INJURED:مصاب، ومش هيلحق الماتش الجاي.","playerId":960,"newsStatus":"INJURED","news":"مصاب، ومش هيلحق الماتش الجاي.","sources":["https://www.filgoal.com/articles/544978","https://www.yallakora.com/egyptian-league/3031/news/579747/x"],"ts":"2026-12-27T01:51:54.770Z"}
+{"type":"injury","playerId":960,"news":"مصاب، ومش هيلحق الماتش الجاي.","since":"2026-12-27T01:51:54.770Z","ts":"2026-12-27T01:51:54.770Z"}
