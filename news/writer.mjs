@@ -72,19 +72,19 @@ why: السبب في 10 كلمات.
 
 مثال: {"fits":true,"why":"قرار رسمي والجمهور مختلف عليه","lines":["الأهلي اعتذر","عن السوبر"]}`
 
-const CONFIRM = `${PAGE} هتقرأ خبر وجملة عنه. isTrue=true بس لو الخبر بيقول الجملة دي بالظبط إنها حصلت فعلا، والنادي نفسه هو اللي عملها. لو ناقصة لدرجة تغيّر المعنى، أو لسه ما حصلتش، أو الخبر من مصدر مش رسمي، يبقى false. why: السبب في 10 كلمات.`
+const CONFIRM = `${PAGE} هتقرأ خبر وجملة عنه. isTrue=true بس لو الخبر بيقول الجملة دي بالظبط إنها حصلت فعلا، والنادي نفسه هو اللي عملها. لو ناقصة لدرجة تغيّر المعنى، أو لسه ما حصلتش، أو الخبر من مصدر مش رسمي، أو خبر نزل بعده بينفيه أو بيغيّره، يبقى false. كمان false لو الجملة عن إصابة أو مرض أو وفاة أو عقوبة أو خناقة. why: السبب في 10 كلمات.`
 
-const about = ({ article, clubs, recent = [], problems = [], statement = '' }) => `الأندية المسموحة: ${clubs.join(', ')}
+const about = ({ article, clubs, recent = [], problems = [], statement = '', later = [] }) => `الأندية المسموحة: ${clubs.join(', ')}
 نزل قبل كده: ${recent.length ? recent.join(' | ') : 'مفيش'}
 
 العنوان: ${article.title}
 الملخص: ${article.summary}
-النص: ${article.body}${statement ? `\n\nالجملة: ${statement}` : ''}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
+النص: ${article.body}${statement ? `\n\nأخبار نزلت بعده: ${later.join(' | ') || 'مفيش'}\n\nالجملة: ${statement}` : ''}${problems.length ? `\n\nكتبته قبل كده واترفض للأسباب دي، صلّحها:\n- ${problems.join('\n- ')}` : ''}`
 
 /**
  * @returns {{judge: (input: object) => Promise<{post: boolean, why: string, weight: number}>, write: (input: object) => Promise<object>,
  *   question: (input: object) => Promise<{fits: boolean, why: string, lines: string[]}>, confirm: (input: object) => Promise<{isTrue: boolean, why: string}>}}
- *   all take {article, clubs, recent}; `write` and `question` also take the `problems` of their last try, `confirm` the `statement`
+ *   all take {article, clubs, recent}; `write` and `question` also take the `problems` of their last try, `confirm` the `statement` and the `later` titles
  */
 export function geminiWriter({ key, fetchFn = fetch, judges = JUDGES, writers = WRITERS, log = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   if (!key) throw new Error('Missing required environment: GEMINI_API_KEY.')

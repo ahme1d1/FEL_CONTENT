@@ -3,7 +3,38 @@
   "_source": "posting-runbook.md §2. Slots must be members of SLOTS_CAIRO in build/manifest-schema.mjs, which is also what six of the publish workflow's seven crons fire on (the seventh polls the evening for the anchored results post). The real clock is external - see README, 'The clock is not GitHub's'.",
   "link": "https://play.google.com/store/apps/details?id=com.fantasyeg.app",
   "days": {
-    "buildUp": [],
+    "buildUp": [
+      {
+        "slot": "18:00",
+        "kind": "goldenMatch",
+        "card": "goldenMatchV2",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24,
+        "whenNoEve": true
+      },
+      {
+        "slot": "21:00",
+        "kind": "question",
+        "card": "questionV2",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 24,
+        "whenNoEve": true
+      },
+      {
+        "slot": "22:30",
+        "kind": "market",
+        "card": "marketV2",
+        "platforms": [
+          "facebook"
+        ],
+        "freshWithinHours": 4,
+        "whenNoEve": true
+      }
+    ],
     "middle": [
       {
         "slot": "12:00",
@@ -510,7 +541,7 @@
   "_tiktok": "TikTok takes a 1080x1920 story card for every kind that has one — see STORY_BUILDERS in plan.mjs. Matchday and results joined on 2026-09-02 once build-cards.py grew short row variants of their story cards; before that the only layouts held eight and four rows.",
   "_settleDay": "Owner call, 2026-12-26: the winner and the top three go up the night the round settles, about an hour after the last match, from the after-match job. The day after opens with the player of the round; the winner at 12:30 and the top three at 13:00 are only the backup.",
   "_freshness": "freshWithinHours holds back a card whose data keeps moving until its slot is close. A card is a snapshot and mergePosts keeps it, so one authored four days early publishes what was true when it rendered. Prices are a rolling 168h window, hence 24h; the table needs the previous round finished, hence 48h plus its own completeness check in plan.mjs.",
-  "_buildUp": "Owner call, 2026-09-04: the build-up moved to the DEADLINE DAY. It used to have its own day — the morning after the previous round's last match — which put «الجولة الرابعة قربت» in front of people three days before the deadline it was announcing. The day itself is deliberately KEPT and left empty: `day.index` is part of every post id and `mergePosts` keys on that id, so dropping the day would renumber every later day and mint a duplicate of every post in the week.",
+  "_buildUp": "Owner call, 2026-09-04: the build-up moved to the DEADLINE DAY. It used to have its own day — the morning after the previous round's last match — which put «الجولة الرابعة قربت» in front of people three days before the deadline it was announcing. The day itself is deliberately KEPT and left empty: `day.index` is part of every post id and `mergePosts` keys on that id, so dropping the day would renumber every later day and mint a duplicate of every post in the week. Its only posts are for a round whose deadline is the very next day (`whenNoEve`, round 16 on 29 Jan 2027): the golden match, the captain and what managers bought and sold, in the hours the settle day leaves free.",
   "_offDay": "Owner's approved week, 2026-12-26: each quiet day has its own posts. `on: 2` runs a kind on the second day of the break and no other, so nothing repeats; a kind with neither `on` nor `upTo` takes turns with the others like it and fills a slot whose own post cannot be drawn. A break longer than five days keeps the noon post and the news. Every slot is authored within 24h of itself: a card drawn days ahead would carry numbers from before the previous round settled.",
   "_v2": "Round posts moved to the v2 designs on 2026-12-16. Rollback per entry: drop the V2 suffix from its `card`. TikTok keeps the v1 story cards (STORY_BUILDERS).",
   "_middle": "The deadline eve continues the break's count. `upTo: 3` runs a kind here only when the break was too short to reach its own day (the golden match is day 3's), so every round gets it once. The captain and what managers bought and sold are always here.",

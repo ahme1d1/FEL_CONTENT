@@ -414,6 +414,8 @@ export function planPosts({ window, data, authoredAt, calendar = CALENDAR }) {
       // A once-per-gap card shows something that does not move while no football is played (the
       // overall leaderboard), so one day of the gap carries it and the rest leave the slot quiet.
       if (entry.oncePerGap && day.offOrdinal !== 1) continue
+      // What the eve carries, on the day before it, for a round that has no eve.
+      if (entry.whenNoEve && window.days.some((d) => d.roles.includes('middle'))) continue
 
       // Two ways a post gets its instant. A SLOTTED entry lands on one of the six calendar slots,
       // which is right for anything the calendar can predict — a matchday card in the morning, a

@@ -687,6 +687,17 @@ test('a short break moves what it has no day for to the eve, and a long one neve
   assert.deepEqual(kindsFor('middle', 1), ['12:00 priceDay', '13:00 differentials', '14:00 market', '16:00 goldenMatch', '18:00 bestPicks', '20:00 question', '21:00 predict'])
 })
 
+test('a round whose deadline is the day after its build-up still gets its golden match, captain and market', () => {
+  const played = [fx('AHL', 'ZAM', '2027-01-28T18:00:00.000Z', { status: 'FINISHED', homeScore: 1, awayScore: 0 })]
+  const slots = (first) => {
+    const window = contentWindow({ gameweek: 16, fixtures: [fx('AHL', 'ZAM', first)], previousFixtures: played })
+    const { posts, skipped } = planPosts({ window, data: { ...DATA, players: [] }, authoredAt: '2027-01-29T08:00:00Z' })
+    return [...posts, ...skipped].filter((p) => p.id.startsWith('gw16-d1-')).map((p) => p.id.slice(8, 12)).sort()
+  }
+  assert.deepEqual(slots('2027-01-30T15:00:00.000Z'), ['1800', '2100', '2230'])
+  assert.deepEqual(slots('2027-01-31T15:00:00.000Z'), [], 'the eve has them')
+})
+
 test('a post drawn in an older design counts as changed, even when it says the same', () => {
   const window = contentWindow({ gameweek: 13, fixtures: [fx('PYR', 'ZAM', '2026-12-27T18:00:00.000Z')], previousFixtures: [] })
   const { posts: fresh } = planPosts({ window, data: { fixtures: window.days.flatMap((d) => d.fixtures) }, authoredAt: '2026-12-27T09:00:00Z' })
