@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { APP } from '../build/cards-v2/app-colours.mjs'
 import { CLUB_KITS, GOLD, NAVY, NIGHT, clubKit } from '../build/cards-v2/kits.mjs'
+import { boardSteps } from '../build/cards-v2/templates/round-three.mjs'
 import { logo } from '../build/cards-v2/theme.mjs'
 
 const ROOT = new URL('../build/cards-v2/', import.meta.url)
@@ -33,4 +34,12 @@ test('the bottom strip and an unknown club stand out from the night ground', () 
 test('clubs keep their own shirts', () => {
   assert.equal(CLUB_KITS.AHL.ground, '#C8102E')
   assert.equal(CLUB_KITS.PYR.ground, '#1F2853')
+})
+
+test('the two waiting under the podium stand apart from the bottom strip', () => {
+  const rows = [1, 2, 3, 4, 5].map((rank) => ({ rank, team: `فريق ${rank}`, manager: `مدرب ${rank}`, points: 700 - rank }))
+  const html = boardSteps({ label: 'لحد 12 جولة', rows })
+  const waiting = [...html.matchAll(/data-row="waiting" style="[^"]*background:(#[0-9A-F]{6})/g)].map((m) => m[1])
+  assert.equal(waiting.length, 2)
+  for (const ground of waiting) assert.ok(![NIGHT.hem[0], NIGHT.ground].includes(ground), ground)
 })
