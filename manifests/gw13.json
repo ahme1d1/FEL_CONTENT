@@ -212,9 +212,9 @@
       "strategy": "fb-scheduled",
       "kind": "bestPicks",
       "media": {
-        "file": "1600-best-picks-0bb7d529.jpg",
-        "sha256": "0bb7d529eac2842a686637133f6bfa8f70b497585ee0f4a911ba63a1ce378cc8",
-        "bytes": 731826,
+        "file": "1600-best-picks-03cfe1cb.jpg",
+        "sha256": "03cfe1cb1104d3e0694444b6690aaacc0931f18e6f5e9e0173c0698805b2aebb",
+        "bytes": 745372,
         "mime": "image/jpeg",
         "width": 1638,
         "height": 2048
@@ -493,6 +493,66 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d3-1230-fb-feed",
+      "publishAt": "2026-12-27T10:30:00Z",
+      "slotCairo": "2026-12-27 12:30 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "clubAbsent",
+      "media": {
+        "file": "1230-absent-zam-be0b10c8.jpg",
+        "sha256": "be0b10c8751814bc84e9ebc243a0770b71cf9a2b1f271bde7af0c20e86d1aaee",
+        "bytes": 529093,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_CLUB_ABSENT",
+        "engine": "v2",
+        "slug": "absent-zam",
+        "data": {
+          "club": "ZAM",
+          "clubName": "الزمالك",
+          "label": "الجولة 13",
+          "rows": [
+            {
+              "name": "محمود الونش",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/13.jpg?v=59fe63d0",
+              "status": "INJURED",
+              "why": "مزق عضلي"
+            },
+            {
+              "name": "شيكو بانزا",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/260.jpg?v=4ba33957",
+              "status": "SUSPENDED",
+              "why": "الإنذار التالت"
+            },
+            {
+              "name": "أحمد شريف",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/18.jpg?v=5e3fbd59",
+              "status": "SUSPENDED",
+              "why": "طرد"
+            },
+            {
+              "name": "أحمد فتوح",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/957.jpg?v=eb2db394",
+              "status": "INJURED",
+              "why": ""
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "غيابات الزمالك قدام بيراميدز 🚑\nلو معاك حد منهم، غيّره قبل الديدلاين ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d3-1300-fb-feed",
       "publishAt": "2026-12-27T11:00:00Z",
       "slotCairo": "2026-12-27 13:00 Africa/Cairo",
@@ -634,6 +694,59 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d3-1330-fb-feed",
+      "publishAt": "2026-12-27T11:30:00Z",
+      "slotCairo": "2026-12-27 13:30 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "clubAbsent",
+      "media": {
+        "file": "1330-absent-ahl-df3f9ab0.jpg",
+        "sha256": "df3f9ab0a371e7ce3c96354245d6ea8ef7a8472064324e6400bbd45e76d3960d",
+        "bytes": 652978,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_CLUB_ABSENT",
+        "engine": "v2",
+        "slug": "absent-ahl",
+        "data": {
+          "club": "AHL",
+          "clubName": "الأهلي",
+          "label": "الجولة 13",
+          "rows": [
+            {
+              "name": "ياسر إبراهيم",
+              "club": "AHL",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/3.jpg?v=57e5f22b",
+              "status": "SUSPENDED",
+              "why": "3 ماتشات"
+            },
+            {
+              "name": "عمر الساعي",
+              "club": "AHL",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/196.jpg?v=60bda62c",
+              "status": "SUSPENDED",
+              "why": "الإنذار التالت"
+            },
+            {
+              "name": "عمرو الجزار",
+              "club": "AHL",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/187.jpg?v=2513fe00",
+              "status": "INJURED",
+              "why": "الرباط الصليبي"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "غيابات الأهلي قدام الاتحاد بكرة 🚑\nلو معاك حد منهم، غيّره قبل الديدلاين ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d3-1400-fb-feed",
       "publishAt": "2026-12-27T12:00:00Z",
       "slotCairo": "2026-12-27 14:00 Africa/Cairo",
@@ -726,6 +839,60 @@
       "link": null,
       "dependsOn": null,
       "maxLatenessMinutes": 60
+    },
+    {
+      "id": "gw13-d3-1600-fb-feed",
+      "publishAt": "2026-12-27T14:00:00Z",
+      "slotCairo": "2026-12-27 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "preview",
+      "media": {
+        "file": "1600-preview-d81d7294.jpg",
+        "sha256": "d81d7294df01edb6ce33d9644863c25e01852f62e91198849cb320c55eff1bfd",
+        "bytes": 554331,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_PREVIEW",
+        "engine": "v2",
+        "slug": "preview",
+        "data": {
+          "gameweek": "الجولة 13",
+          "when": "الأحد 27 ديسمبر · ‎8:00 PM‎",
+          "time": "8:00 PM",
+          "home": {
+            "club": "PYR",
+            "name": "بيراميدز",
+            "position": 1,
+            "points": 34,
+            "form": [
+              "D",
+              "W",
+              "W"
+            ],
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/966.jpg?v=9f509c99"
+          },
+          "away": {
+            "club": "ZAM",
+            "name": "الزمالك",
+            "position": 3,
+            "points": 26,
+            "form": [
+              "W",
+              "L",
+              "D"
+            ],
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/234.jpg?v=7b11b006"
+          }
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ماتش النهارده: بيراميدز والزمالك 🔥\nبيراميدز لسه ما خسرش في الدوري الموسم ده\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
     },
     {
       "id": "gw13-d4-1200-fb-feed",
