@@ -56,3 +56,5 @@
 {"ts":"2026-12-27T17:13:37.979Z","id":"gw13-live-PYR-ZAM-lineup-PYR-fb-feed","state":"claimed","kind":"lineup","club":"PYR","star":"أحمد الشناوي"}
 {"ts":"2026-12-27T17:13:42.581Z","id":"gw13-live-PYR-ZAM-lineup-PYR-fb-feed","state":"published","postId":"1236455056218105_122134439499405259","remoteId":"122134439499405259","kind":"lineup","club":"PYR","star":"أحمد الشناوي"}
 {"ts":"2026-12-27T17:16:05.761Z","id":"gw13-live-ENP-NBE-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-27T17:21:25.988Z","id":"news-545017-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
+{"ts":"2026-12-27T17:21:26.368Z","id":"gw13-live-ENP-NBE-bonus-fb-feed","state":"unconfirmed","reason":"the watcher stopped while posting"}
