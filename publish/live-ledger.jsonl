@@ -69,3 +69,5 @@
 {"ts":"2026-12-27T18:56:09.408Z","id":"gw13-live-PYR-ZAM-ht-fb-feed","state":"published","postId":"1236455056218105_122134453053405259","remoteId":"122134453053405259","kind":"halfTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-27T20:04:04.578Z","id":"gw13-live-PYR-ZAM-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-27T20:04:10.213Z","id":"gw13-live-PYR-ZAM-ft-fb-feed","state":"published","postId":"1236455056218105_122134457439405259","remoteId":"122134457439405259","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-27T20:26:13.698Z","id":"gw13-live-PYR-ZAM-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-27T20:26:13.698Z","id":"gw13-live-PYR-ZAM-bonus-fb-feed","state":"published","postId":"1236455056218105_122134458729405259","remoteId":"122134458729405259","kind":"bonus"}
