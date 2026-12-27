@@ -271,3 +271,9 @@
 {"type":"read","site":"Yallakora","story":579890,"ts":"2026-12-27T20:55:36.840Z"}
 {"type":"set","mode":"on","key":"260:SUSPENDED:موقوف ماتش واحد بسبب الإنذار التالت.","playerId":260,"newsStatus":"SUSPENDED","news":"موقوف ماتش واحد بسبب الإنذار التالت.","sources":["https://www.filgoal.com/articles/544978","https://www.yallakora.com/egyptian-league/3031/news/579747/x"],"ts":"2026-12-27T20:56:03.998Z"}
 {"type":"ban","playerId":260,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5ini003k1vo6qke29jft","ts":"2026-12-27T20:56:03.999Z"}
+{"type":"read","site":"FilGoal","story":545048,"ts":"2026-12-27T21:25:37.660Z"}
+{"type":"read","site":"Yallakora","story":579894,"ts":"2026-12-27T21:25:38.222Z"}
+{"type":"read","site":"Yallakora","story":579895,"ts":"2026-12-27T21:25:38.222Z"}
+{"type":"read","site":"Yallakora","story":579896,"ts":"2026-12-27T21:25:38.222Z"}
+{"type":"claim","ts":"2026-12-27T21:25:38.222Z","story":579898,"playerId":193,"club":"AHL","name":"إمام عاشور","state":"back","isOfficial":false,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/579898/x","title":"مفاضلة في الهجوم وعودة غائب.. كيف يفكر سامي قمصان لمواجهة الاتحاد السكندري؟","at":"2026-12-27T21:16:00.000Z"}
+{"type":"read","site":"Yallakora","story":579898,"ts":"2026-12-27T21:25:38.222Z"}
