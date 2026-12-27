@@ -290,6 +290,19 @@ test('a red card goes out within a minute of being listed', async () => {
   assert.equal(s.book.at(-1).kind, 'liveRed')
 })
 
+// 24 Dec 2026, CRA 2-2 AHL: the first name was wrong, and both real men were refused as after the result.
+test('two red cards named after the result each go out once, and the wrong man is corrected', async () => {
+  const over = (reds) => ({ status: 'finished', endedAt: at(110), more: { reds } })
+  const sentOff = (side, playerId, name) => ({ ...redAt(111), side, club: side === 'home' ? 'CRA' : 'AHL', playerId, name })
+  const wrong = sentOff('home', 25079, 'لاعب آخر')
+  const real = [sentOff('home', 18062, 'محمد بسام'), sentOff('away', 22404, 'ياسر إبراهيم')]
+  const s = stage({ script: { 0: live(), 111: over([wrong]), 118: over(real) }, start: 109 })
+  await watchMatches(s.deps)
+  const idOf = (man) => `gw12-live-CRA-AHL-red-${man.playerId}-fb-feed`
+  assert.deepEqual(state(s.book, idOf(wrong)), ['claimed', 'published', 'cancelled'])
+  for (const man of real) assert.deepEqual(state(s.book, idOf(man)), ['claimed', 'published'])
+})
+
 test('a red card taken back is corrected once, after a minute without it', async () => {
   const s = stage({ script: { 0: live(), 30: live({ reds: [redAt(30)] }), 33: live() }, start: 28, over: { maxMs: 12 * MIN } })
   await watchMatches(s.deps)
