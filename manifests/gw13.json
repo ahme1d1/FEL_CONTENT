@@ -1326,6 +1326,230 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d4-results-fb-feed",
+      "publishAt": "2026-12-28T20:41:52Z",
+      "slotCairo": "2026-12-28 22:41 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "results",
+      "media": {
+        "file": "2241-results-4d8e4303.jpg",
+        "sha256": "4d8e4303aa3d204eaad1eb6b048ba94387a671c509fe4caa09c3aaed229d0e1f",
+        "bytes": 624833,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_RESULTS",
+        "engine": "v2",
+        "slug": "results",
+        "data": {
+          "gameweek": "الجولة 13",
+          "day": "الاتنين",
+          "date": "28 ديسمبر",
+          "fixtures": [
+            {
+              "home": "GON",
+              "homeName": "الجونة",
+              "away": "GHZ",
+              "awayName": "المحلة",
+              "homeScore": 0,
+              "awayScore": 1,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/71.jpg?v=0590b52f",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02"
+            },
+            {
+              "home": "MOK",
+              "homeName": "مقاولون",
+              "away": "ABQ",
+              "awayName": "أبو قير",
+              "homeScore": 1,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/507.jpg?v=20e0ab36",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/698.jpg?v=2e0b6662"
+            },
+            {
+              "home": "AHL",
+              "homeName": "الأهلي",
+              "away": "ITT",
+              "awayName": "الاتحاد",
+              "homeScore": 3,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/75.jpg?v=4ce22a50"
+            },
+            {
+              "home": "QAN",
+              "homeName": "القناة",
+              "away": "PTJ",
+              "awayName": "بتروجيت",
+              "homeScore": 0,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/1193.jpg?v=bab8adce",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/552.jpg?v=e2f7cbbb"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "نتايج ماتشات النهارده ✅\nلسه فاضل 4 ماتشات في الجولة ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d4-results-tiktok",
+      "publishAt": "2026-12-28T20:41:52Z",
+      "slotCairo": "2026-12-28 22:41 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "results",
+      "media": {
+        "file": "2241-results-story-bfe95654.jpg",
+        "sha256": "bfe95654c1eff98a5768568b3341bcbc29845eef330d5ad5ea3c467f0fae3dcc",
+        "bytes": 219413,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "نتايج النهاردة",
+          "2": "الجونة",
+          "3": "0",
+          "5": "1",
+          "6": "المحلة",
+          "7": "مقاولون",
+          "8": "1",
+          "10": "0",
+          "11": "أبو قير",
+          "12": "الأهلي",
+          "13": "3",
+          "15": "0",
+          "16": "الاتحاد",
+          "17": "القناة",
+          "18": "0",
+          "20": "0",
+          "21": "بتروجيت"
+        },
+        "assets": {
+          "0": "GON",
+          "1": "GHZ",
+          "2": "MOK",
+          "3": "ABQ",
+          "4": "AHL",
+          "5": "ITT",
+          "6": "QAN",
+          "7": "PTJ"
+        }
+      },
+      "caption": "نتائج مباريات اليوم ⚽",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d4-leagueTable-fb-feed",
+      "publishAt": "2026-12-28T20:56:52Z",
+      "slotCairo": "2026-12-28 22:56 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leagueTable",
+      "media": {
+        "file": "2256-table-f9c03723.jpg",
+        "sha256": "f9c03723419a3f704203ef325329c12af68940f1ad00f5d679f66b8a50a796f4",
+        "bytes": 484050,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_TABLE",
+        "engine": "v2",
+        "slug": "table",
+        "data": {
+          "label": "بعد ماتشات الاتنين",
+          "title": "بيراميدز على القمة",
+          "sub": "37 نقطة بعد 13 ماتش",
+          "rows": [
+            {
+              "rank": 1,
+              "club": "PYR",
+              "name": "بيراميدز",
+              "played": 13,
+              "gd": "+22",
+              "pts": 37
+            },
+            {
+              "rank": 2,
+              "club": "AHL",
+              "name": "الأهلي",
+              "played": 13,
+              "gd": "+14",
+              "pts": 30
+            },
+            {
+              "rank": 3,
+              "club": "ZAM",
+              "name": "الزمالك",
+              "played": 13,
+              "gd": "+7",
+              "pts": 26
+            },
+            {
+              "rank": 4,
+              "club": "ITT",
+              "name": "الاتحاد",
+              "played": 13,
+              "gd": "+4",
+              "pts": 22
+            },
+            {
+              "rank": 5,
+              "club": "CRA",
+              "name": "سيراميكا",
+              "played": 12,
+              "gd": "+6",
+              "pts": 21
+            },
+            {
+              "rank": 6,
+              "club": "MOD",
+              "name": "مودرن",
+              "played": 12,
+              "gd": "+5",
+              "pts": 21
+            },
+            {
+              "rank": 7,
+              "club": "ENP",
+              "name": "إنبي",
+              "played": 13,
+              "gd": "-1",
+              "pts": 20
+            },
+            {
+              "rank": 8,
+              "club": "MOK",
+              "name": "مقاولون",
+              "played": 13,
+              "gd": "+3",
+              "pts": 19
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ترتيب الدوري بعد ماتشات النهارده 📊",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
       "id": "gw13-d5-1200-fb-feed",
       "publishAt": "2026-12-29T10:00:00Z",
       "slotCairo": "2026-12-29 12:00 Africa/Cairo",
