@@ -99,3 +99,11 @@
 {"ts":"2026-12-28T16:50:42.757Z","id":"gw13-live-MOK-ABQ-h1-fb-feed","state":"published","postId":"1236455056218105_122134544631405259","remoteId":"122134544631405259","kind":"liveGoal","scorer":{"playerId":221796,"kind":"goal"},"at":"2026-12-28T16:42:54.983Z"}
 {"ts":"2026-12-28T17:00:57.444Z","id":"gw13-live-MOK-ABQ-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-28T17:01:03.283Z","id":"gw13-live-MOK-ABQ-ft-fb-feed","state":"published","postId":"1236455056218105_122134545375405259","remoteId":"122134545375405259","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-28T17:05:55.294Z","id":"gw13-live-AHL-ITT-lineup-AHL-fb-feed","state":"claimed","kind":"lineup","club":"AHL","star":"أشرف بنشرقي"}
+{"ts":"2026-12-28T17:05:59.831Z","id":"gw13-live-AHL-ITT-lineup-AHL-fb-feed","state":"published","postId":"1236455056218105_122134546065405259","remoteId":"122134546065405259","kind":"lineup","club":"AHL","star":"أشرف بنشرقي"}
+{"ts":"2026-12-28T17:06:00.073Z","id":"gw13-live-AHL-ITT-lineup-ITT-fb-feed","state":"claimed","kind":"lineup","club":"ITT","star":"صبحى سليمان"}
+{"ts":"2026-12-28T17:06:05.963Z","id":"gw13-live-AHL-ITT-lineup-ITT-fb-feed","state":"published","postId":"1236455056218105_122134546119405259","remoteId":"122134546119405259","kind":"lineup","club":"ITT","star":"صبحى سليمان"}
+{"ts":"2026-12-28T17:16:05.874Z","id":"gw13-live-MOK-ABQ-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-28T17:16:05.874Z","id":"gw13-live-MOK-ABQ-bonus-fb-feed","state":"published","postId":"1236455056218105_122134547247405259","remoteId":"122134547247405259","kind":"bonus"}
+{"ts":"2026-12-28T17:16:05.874Z","id":"gw13-live-GON-GHZ-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-28T17:16:05.874Z","id":"gw13-live-GON-GHZ-bonus-fb-feed","state":"published","postId":"1236455056218105_122134547367405259","remoteId":"122134547367405259","kind":"bonus"}
