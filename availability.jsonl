@@ -290,3 +290,11 @@
 {"type":"ban","playerId":956,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5ini003k1vo6qke29jft","ts":"2026-12-27T21:56:04.050Z"}
 {"type":"set","mode":"on","key":"14:SUSPENDED:موقوف ماتش واحد بسبب الإنذار التالت.","playerId":14,"newsStatus":"SUSPENDED","news":"موقوف ماتش واحد بسبب الإنذار التالت.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579900/x"],"ts":"2026-12-27T21:56:10.454Z"}
 {"type":"ban","playerId":14,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5ini003k1vo6qke29jft","ts":"2026-12-27T21:56:10.454Z"}
+{"type":"read","site":"FilGoal","story":545051,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545052,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545053,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545054,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545055,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545056,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545057,"ts":"2026-12-28T08:00:58.528Z"}
+{"type":"read","site":"FilGoal","story":545058,"ts":"2026-12-28T08:00:58.528Z"}
