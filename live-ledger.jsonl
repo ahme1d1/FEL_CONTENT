@@ -121,3 +121,4 @@
 {"ts":"2026-12-28T18:56:03.178Z","id":"gw13-live-QAN-PTJ-ht-fb-feed","state":"published","postId":"1236455056218105_122134554177405259","remoteId":"122134554177405259","kind":"halfTime","homeScore":0,"awayScore":0}
 {"ts":"2026-12-28T19:24:14.290Z","id":"gw13-live-AHL-ITT-h2-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":132860,"kind":"goal"},"at":"2026-12-28T19:19:54.003Z"}
 {"ts":"2026-12-28T19:24:18.909Z","id":"gw13-live-AHL-ITT-h2-fb-feed","state":"published","postId":"1236455056218105_122134555857405259","remoteId":"122134555857405259","kind":"liveGoal","scorer":{"playerId":132860,"kind":"goal"},"at":"2026-12-28T19:19:54.003Z"}
+{"ts":"2026-12-28T19:55:43.332Z","id":"gw13-live-AHL-ITT-h3-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":113494,"kind":"goal"},"at":"2026-12-28T19:51:54.003Z"}
