@@ -90,3 +90,4 @@
 {"ts":"2026-12-28T15:41:01.989Z","id":"gw13-live-GON-GHZ-a1-fb-feed","state":"published","postId":"1236455056218105_122134538283405259","remoteId":"122134538283405259","kind":"liveGoal","scorer":{"playerId":238046,"kind":"goal"},"at":"2026-12-28T15:36:35.850Z"}
 {"ts":"2026-12-28T15:50:24.314Z","id":"gw13-live-GON-GHZ-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":1}
 {"ts":"2026-12-28T15:50:29.619Z","id":"gw13-live-GON-GHZ-ht-fb-feed","state":"published","postId":"1236455056218105_122134539093405259","remoteId":"122134539093405259","kind":"halfTime","homeScore":0,"awayScore":1}
+{"ts":"2026-12-28T15:51:27.981Z","id":"gw13-live-MOK-ABQ-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":0}
