@@ -417,3 +417,11 @@
 {"type":"set","mode":"on","key":"1190:AVAILABLE:","playerId":1190,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5ind003g1vo69ysfmhrj"],"ts":"2026-12-28T20:31:19.528Z"}
 {"type":"set","mode":"on","key":"2:INJURED:إصابة في إجهاد في العضلة الضامة اليسرى.","playerId":2,"newsStatus":"INJURED","news":"إصابة في إجهاد في العضلة الضامة اليسرى.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579850/x"],"ts":"2026-12-28T20:31:46.726Z"}
 {"type":"injury","playerId":2,"news":"إصابة في إجهاد في العضلة الضامة اليسرى.","since":"2026-12-28T20:31:46.726Z","ts":"2026-12-28T20:31:46.727Z"}
+{"type":"read","site":"FilGoal","story":545135,"ts":"2026-12-28T21:00:45.914Z"}
+{"type":"read","site":"FilGoal","story":545136,"ts":"2026-12-28T21:00:45.914Z"}
+{"type":"read","site":"FilGoal","story":545138,"ts":"2026-12-28T21:00:45.914Z"}
+{"type":"read","site":"Yallakora","story":580022,"ts":"2026-12-28T21:02:44.922Z"}
+{"type":"claim","ts":"2026-12-28T21:02:44.922Z","story":580024,"playerId":904,"club":"ZAM","name":"محمد إبراهيم","state":"injured","isOfficial":true,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580024/x","title":"تغيير إداري وملف شركة الكرة.. 5 قرارات عاجلة من مجلس إدارة نادي الزمالك","at":"2026-12-28T20:46:00.000Z"}
+{"type":"read","site":"Yallakora","story":580024,"ts":"2026-12-28T21:02:44.922Z"}
+{"type":"read","site":"Yallakora","story":580025,"ts":"2026-12-28T21:02:44.922Z"}
+{"type":"read","site":"Yallakora","story":580027,"ts":"2026-12-28T21:02:44.922Z"}
