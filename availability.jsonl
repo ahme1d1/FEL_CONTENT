@@ -412,3 +412,8 @@
 {"type":"read","site":"Yallakora","story":580019,"ts":"2026-12-28T20:30:33.155Z"}
 {"type":"read","site":"Yallakora","story":580020,"ts":"2026-12-28T20:30:33.155Z"}
 {"type":"read","site":"Yallakora","story":580021,"ts":"2026-12-28T20:30:33.155Z"}
+{"type":"set","mode":"on","key":"196:AVAILABLE:","playerId":196,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5inb003f1vo6a1rkhsob"],"ts":"2026-12-28T20:31:04.208Z"}
+{"type":"set","mode":"on","key":"839:AVAILABLE:","playerId":839,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5inb003f1vo6a1rkhsob"],"ts":"2026-12-28T20:31:11.914Z"}
+{"type":"set","mode":"on","key":"1190:AVAILABLE:","playerId":1190,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5ind003g1vo69ysfmhrj"],"ts":"2026-12-28T20:31:19.528Z"}
+{"type":"set","mode":"on","key":"2:INJURED:إصابة في إجهاد في العضلة الضامة اليسرى.","playerId":2,"newsStatus":"INJURED","news":"إصابة في إجهاد في العضلة الضامة اليسرى.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579850/x"],"ts":"2026-12-28T20:31:46.726Z"}
+{"type":"injury","playerId":2,"news":"إصابة في إجهاد في العضلة الضامة اليسرى.","since":"2026-12-28T20:31:46.726Z","ts":"2026-12-28T20:31:46.727Z"}
