@@ -116,3 +116,4 @@
 {"ts":"2026-12-28T18:51:23.675Z","id":"gw13-live-AHL-ITT-h1-fb-feed","state":"claimed","kind":"livePenalty","scorer":{"playerId":132860,"kind":"penalty"},"at":"2026-12-28T18:48:17.373Z"}
 {"ts":"2026-12-28T18:51:28.170Z","id":"gw13-live-AHL-ITT-h1-fb-feed","state":"published","postId":"1236455056218105_122134553643405259","remoteId":"122134553643405259","kind":"livePenalty","scorer":{"playerId":132860,"kind":"penalty"},"at":"2026-12-28T18:48:17.373Z"}
 {"ts":"2026-12-28T18:51:40.554Z","id":"gw13-live-AHL-ITT-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-28T18:51:45.387Z","id":"gw13-live-AHL-ITT-ht-fb-feed","state":"published","postId":"1236455056218105_122134553757405259","remoteId":"122134553757405259","kind":"halfTime","homeScore":1,"awayScore":0}
