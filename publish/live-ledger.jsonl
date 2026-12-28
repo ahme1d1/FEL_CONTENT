@@ -83,3 +83,19 @@
 {"ts":"2026-12-28T10:51:39.741Z","id":"news-545081-fb-feed","state":"claimed","kind":"news","title":"حازم إمام: سعيد جدا بـ الزمالك وما يفعله معتمد جمال ضد المنطق","person":"حازم إمام","club":"ZAM","story":"quote"}
 {"ts":"2026-12-28T10:51:46.019Z","id":"news-545081-fb-feed","state":"published","postId":"1236455056218105_122134518345405259","remoteId":"122134518345405259","kind":"news","title":"حازم إمام: سعيد جدا بـ الزمالك وما يفعله معتمد جمال ضد المنطق","person":"حازم إمام","club":"ZAM","story":"quote"}
 {"ts":"2026-12-28T11:03:49.047Z","id":"question-545074-fb-feed","state":"skipped","kind":"question","reason":"إجراء إداري لترتيبات السفر والجمهور لا يختلف عليه"}
+{"ts":"2026-12-28T14:04:10.211Z","id":"gw13-live-MOK-ABQ-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
+{"ts":"2026-12-28T14:04:17.037Z","id":"gw13-live-MOK-ABQ-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134532385405259","remoteId":"122134532385405259","kind":"lineup"}
+{"ts":"2026-12-28T14:08:17.217Z","id":"gw13-live-GON-GHZ-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
+{"ts":"2026-12-28T14:08:22.808Z","id":"gw13-live-GON-GHZ-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134532739405259","remoteId":"122134532739405259","kind":"lineup"}
+{"ts":"2026-12-28T15:40:57.425Z","id":"gw13-live-GON-GHZ-a1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":238046,"kind":"goal"},"at":"2026-12-28T15:36:35.850Z"}
+{"ts":"2026-12-28T15:41:01.989Z","id":"gw13-live-GON-GHZ-a1-fb-feed","state":"published","postId":"1236455056218105_122134538283405259","remoteId":"122134538283405259","kind":"liveGoal","scorer":{"playerId":238046,"kind":"goal"},"at":"2026-12-28T15:36:35.850Z"}
+{"ts":"2026-12-28T15:50:24.314Z","id":"gw13-live-GON-GHZ-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":1}
+{"ts":"2026-12-28T15:50:29.619Z","id":"gw13-live-GON-GHZ-ht-fb-feed","state":"published","postId":"1236455056218105_122134539093405259","remoteId":"122134539093405259","kind":"halfTime","homeScore":0,"awayScore":1}
+{"ts":"2026-12-28T15:51:27.981Z","id":"gw13-live-MOK-ABQ-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-28T15:51:32.255Z","id":"gw13-live-MOK-ABQ-ht-fb-feed","state":"published","postId":"1236455056218105_122134539255405259","remoteId":"122134539255405259","kind":"halfTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-28T16:22:48.810Z","id":"gw13-live-MOK-ABQ-red-136090-fb-feed","state":"claimed","kind":"liveRed","side":"away","at":"2026-12-28T16:12:54.983Z"}
+{"ts":"2026-12-28T16:22:54.481Z","id":"gw13-live-MOK-ABQ-red-136090-fb-feed","state":"published","postId":"1236455056218105_122134541895405259","remoteId":"122134541895405259","kind":"liveRed","side":"away","at":"2026-12-28T16:12:54.983Z"}
+{"ts":"2026-12-28T16:50:37.824Z","id":"gw13-live-MOK-ABQ-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":221796,"kind":"goal"},"at":"2026-12-28T16:42:54.983Z"}
+{"ts":"2026-12-28T16:50:42.757Z","id":"gw13-live-MOK-ABQ-h1-fb-feed","state":"published","postId":"1236455056218105_122134544631405259","remoteId":"122134544631405259","kind":"liveGoal","scorer":{"playerId":221796,"kind":"goal"},"at":"2026-12-28T16:42:54.983Z"}
+{"ts":"2026-12-28T17:00:57.444Z","id":"gw13-live-MOK-ABQ-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
+{"ts":"2026-12-28T17:01:03.283Z","id":"gw13-live-MOK-ABQ-ft-fb-feed","state":"published","postId":"1236455056218105_122134545375405259","remoteId":"122134545375405259","kind":"fullTime","homeScore":1,"awayScore":0}
