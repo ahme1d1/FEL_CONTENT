@@ -128,3 +128,7 @@
 {"ts":"2026-12-28T20:00:04.426Z","id":"gw13-live-AHL-ITT-ft-fb-feed","state":"published","postId":"1236455056218105_122134558575405259","remoteId":"122134558575405259","kind":"fullTime","homeScore":3,"awayScore":0}
 {"ts":"2026-12-28T20:03:21.198Z","id":"gw13-live-QAN-PTJ-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":0,"awayScore":0}
 {"ts":"2026-12-28T20:03:26.125Z","id":"gw13-live-QAN-PTJ-ft-fb-feed","state":"published","postId":"1236455056218105_122134559001405259","remoteId":"122134559001405259","kind":"fullTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-QAN-PTJ-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-QAN-PTJ-bonus-fb-feed","state":"published","postId":"1236455056218105_122134559955405259","remoteId":"122134559955405259","kind":"bonus"}
+{"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-AHL-ITT-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-AHL-ITT-bonus-fb-feed","state":"published","postId":"1236455056218105_122134560039405259","remoteId":"122134560039405259","kind":"bonus"}
