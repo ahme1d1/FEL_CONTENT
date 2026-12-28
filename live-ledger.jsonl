@@ -96,3 +96,4 @@
 {"ts":"2026-12-28T16:22:54.481Z","id":"gw13-live-MOK-ABQ-red-136090-fb-feed","state":"published","postId":"1236455056218105_122134541895405259","remoteId":"122134541895405259","kind":"liveRed","side":"away","at":"2026-12-28T16:12:54.983Z"}
 {"ts":"2026-12-28T16:50:37.824Z","id":"gw13-live-MOK-ABQ-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":221796,"kind":"goal"},"at":"2026-12-28T16:42:54.983Z"}
 {"ts":"2026-12-28T16:50:42.757Z","id":"gw13-live-MOK-ABQ-h1-fb-feed","state":"published","postId":"1236455056218105_122134544631405259","remoteId":"122134544631405259","kind":"liveGoal","scorer":{"playerId":221796,"kind":"goal"},"at":"2026-12-28T16:42:54.983Z"}
+{"ts":"2026-12-28T17:00:57.444Z","id":"gw13-live-MOK-ABQ-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":0}
