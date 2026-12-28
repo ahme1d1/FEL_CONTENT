@@ -132,3 +132,5 @@
 {"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-QAN-PTJ-bonus-fb-feed","state":"published","postId":"1236455056218105_122134559955405259","remoteId":"122134559955405259","kind":"bonus"}
 {"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-AHL-ITT-bonus-fb-feed","state":"claimed","kind":"bonus"}
 {"ts":"2026-12-28T20:16:20.470Z","id":"gw13-live-AHL-ITT-bonus-fb-feed","state":"published","postId":"1236455056218105_122134560039405259","remoteId":"122134560039405259","kind":"bonus"}
+{"ts":"2026-12-28T20:30:55.186Z","id":"gw13-live-AHL-ITT-star-fb-feed","state":"claimed","kind":"clubStar"}
+{"ts":"2026-12-28T20:30:55.186Z","id":"gw13-live-AHL-ITT-star-fb-feed","state":"published","postId":"1236455056218105_122134561359405259","remoteId":"122134561359405259","kind":"clubStar"}
