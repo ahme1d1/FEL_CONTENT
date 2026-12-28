@@ -429,3 +429,11 @@
 {"type":"ban","playerId":839,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5inr003r1vo6tupjvm4a","ts":"2026-12-28T21:03:20.870Z"}
 {"type":"set","mode":"on","key":"196:SUSPENDED:موقوف ماتش واحد بسبب الإنذار التالت.","playerId":196,"newsStatus":"SUSPENDED","news":"موقوف ماتش واحد بسبب الإنذار التالت.","sources":["https://www.yallakora.com/egyptian-league/3031/news/579850/x"],"ts":"2026-12-28T21:03:37.395Z"}
 {"type":"ban","playerId":196,"news":"موقوف ماتش واحد بسبب الإنذار التالت.","until":"cmswi5ink003l1vo6bad2yk5y","ts":"2026-12-28T21:03:37.396Z"}
+{"type":"claim","ts":"2026-12-28T21:30:37.749Z","story":545137,"playerId":904,"club":"ZAM","name":"محمد إبراهيم","state":"injured","isOfficial":true,"isLong":false,"site":"FilGoal","url":"https://www.filgoal.com/articles/545137","title":"في غياب لبيب.. 5 قرارات من مجلس إدارة الزمالك","at":"2026-12-28T20:43:00.000Z"}
+{"type":"read","site":"FilGoal","story":545137,"ts":"2026-12-28T21:30:37.749Z"}
+{"type":"read","site":"FilGoal","story":545139,"ts":"2026-12-28T21:30:37.749Z"}
+{"type":"read","site":"FilGoal","story":545140,"ts":"2026-12-28T21:30:37.749Z"}
+{"type":"read","site":"FilGoal","story":545141,"ts":"2026-12-28T21:30:37.749Z"}
+{"type":"read","site":"Yallakora","story":580029,"ts":"2026-12-28T21:31:00.148Z"}
+{"type":"read","site":"Yallakora","story":580030,"ts":"2026-12-28T21:31:00.148Z"}
+{"type":"read","site":"Yallakora","story":580031,"ts":"2026-12-28T21:31:00.148Z"}
