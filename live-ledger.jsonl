@@ -111,3 +111,4 @@
 {"ts":"2026-12-28T17:42:20.155Z","id":"gw13-live-QAN-PTJ-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
 {"ts":"2026-12-28T17:42:25.517Z","id":"gw13-live-QAN-PTJ-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134549113405259","remoteId":"122134549113405259","kind":"lineup"}
 {"ts":"2026-12-28T18:17:26.624Z","id":"gw13-live-QAN-PTJ-a1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":134836,"kind":"goal"},"at":"2026-12-28T18:11:40.780Z"}
+{"ts":"2026-12-28T18:17:31.433Z","id":"gw13-live-QAN-PTJ-a1-fb-feed","state":"published","postId":"1236455056218105_122134551249405259","remoteId":"122134551249405259","kind":"liveGoal","scorer":{"playerId":134836,"kind":"goal"},"at":"2026-12-28T18:11:40.780Z"}
