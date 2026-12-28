@@ -1204,6 +1204,128 @@
       "dependsOn": null
     },
     {
+      "id": "gw13-d4-1400-fb-feed",
+      "publishAt": "2026-12-28T12:00:00Z",
+      "slotCairo": "2026-12-28 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "clubForm",
+      "media": {
+        "file": "1400-form-ahl-e02bee25.jpg",
+        "sha256": "e02bee252cd0c562daccc8c56c2c9d79e606a355f49b0c65df4033c2a491f988",
+        "bytes": 650134,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_CLUB_FORM",
+        "engine": "v2",
+        "slug": "form-ahl",
+        "data": {
+          "club": "AHL",
+          "label": "الجولة 13",
+          "clubName": "الأهلي",
+          "next": "الاتحاد",
+          "rows": [
+            {
+              "opponent": "CRA",
+              "opponentName": "سيراميكا",
+              "round": "الجولة 12",
+              "score": "2 - 2",
+              "result": "D"
+            },
+            {
+              "opponent": "ASY",
+              "opponentName": "أسيوط",
+              "round": "الجولة 11",
+              "score": "4 - 1",
+              "result": "W"
+            },
+            {
+              "opponent": "GHZ",
+              "opponentName": "المحلة",
+              "round": "الجولة العاشرة",
+              "score": "2 - 1",
+              "result": "W"
+            },
+            {
+              "opponent": "PYR",
+              "opponentName": "بيراميدز",
+              "round": "الجولة التاسعة",
+              "score": "0 - 2",
+              "result": "L"
+            },
+            {
+              "opponent": "MOD",
+              "opponentName": "مودرن",
+              "round": "الجولة التامنة",
+              "score": "1 - 0",
+              "result": "W"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "آخر 5 ماتشات للأهلي في الدوري 📋\nبيلعب النهارده مع الاتحاد الساعة ‎8:00 PM‎ ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d4-1600-fb-feed",
+      "publishAt": "2026-12-28T14:00:00Z",
+      "slotCairo": "2026-12-28 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "preview",
+      "media": {
+        "file": "1600-preview-7c700114.jpg",
+        "sha256": "7c70011467971d841273960462574a67b80d8c07d24ba08995e277931be7852a",
+        "bytes": 511894,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_PREVIEW",
+        "engine": "v2",
+        "slug": "preview",
+        "data": {
+          "gameweek": "الجولة 13",
+          "when": "الاتنين 28 ديسمبر · ‎8:00 PM‎",
+          "time": "8:00 PM",
+          "home": {
+            "club": "AHL",
+            "name": "الأهلي",
+            "position": 2,
+            "points": 27,
+            "form": [
+              "D",
+              "W",
+              "W"
+            ],
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c"
+          },
+          "away": {
+            "club": "ITT",
+            "name": "الاتحاد",
+            "position": 4,
+            "points": 22,
+            "form": [
+              "W",
+              "W",
+              "D"
+            ],
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/75.jpg?v=4ce22a50"
+          }
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ماتش النهارده: الأهلي والاتحاد 🔥\nالأهلي خسر ماتش واحد بس لحد دلوقتي\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw13-d5-1200-fb-feed",
       "publishAt": "2026-12-29T10:00:00Z",
       "slotCairo": "2026-12-29 12:00 Africa/Cairo",
