@@ -102,3 +102,4 @@
 {"ts":"2026-12-28T17:05:59.831Z","id":"gw13-live-AHL-ITT-lineup-AHL-fb-feed","state":"published","postId":"1236455056218105_122134546065405259","remoteId":"122134546065405259","kind":"lineup","club":"AHL","star":"أشرف بنشرقي"}
 {"ts":"2026-12-28T17:06:00.073Z","id":"gw13-live-AHL-ITT-lineup-ITT-fb-feed","state":"claimed","kind":"lineup","club":"ITT","star":"صبحى سليمان"}
 {"ts":"2026-12-28T17:06:05.963Z","id":"gw13-live-AHL-ITT-lineup-ITT-fb-feed","state":"published","postId":"1236455056218105_122134546119405259","remoteId":"122134546119405259","kind":"lineup","club":"ITT","star":"صبحى سليمان"}
+{"ts":"2026-12-28T17:16:05.874Z","id":"gw13-live-MOK-ABQ-bonus-fb-feed","state":"claimed","kind":"bonus"}
