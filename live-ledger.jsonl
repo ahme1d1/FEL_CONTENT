@@ -169,3 +169,4 @@
 {"ts":"2026-12-29T18:54:16.203Z","id":"gw13-live-ZED-SMC-ht-fb-feed","state":"published","postId":"1236455056218105_122134654401405259","remoteId":"122134654401405259","kind":"halfTime","homeScore":0,"awayScore":0}
 {"ts":"2026-12-29T19:45:38.958Z","id":"gw13-live-ZED-SMC-red-241968-fb-feed","state":"claimed","kind":"liveRed","side":"away","at":"2026-12-29T19:44:21.340Z"}
 {"ts":"2026-12-29T19:45:44.570Z","id":"gw13-live-ZED-SMC-red-241968-fb-feed","state":"published","postId":"1236455056218105_122134657347405259","remoteId":"122134657347405259","kind":"liveRed","side":"away","at":"2026-12-29T19:44:21.340Z"}
+{"ts":"2026-12-29T19:49:01.368Z","id":"gw13-live-MOD-MAS-red-222785-fb-feed","state":"claimed","kind":"liveRed","side":"home","at":"2026-12-29T19:47:14.440Z"}
