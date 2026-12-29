@@ -141,3 +141,4 @@
 {"ts":"2026-12-29T14:38:01.894Z","id":"gw13-live-WDY-ASY-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134636401405259","remoteId":"122134636401405259","kind":"lineup"}
 {"ts":"2026-12-29T15:35:46.232Z","id":"gw13-live-WDY-ASY-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":243926,"kind":"goal"},"at":"2026-12-29T15:30:02.290Z"}
 {"ts":"2026-12-29T15:35:50.504Z","id":"gw13-live-WDY-ASY-h1-fb-feed","state":"published","postId":"1236455056218105_122134639707405259","remoteId":"122134639707405259","kind":"liveGoal","scorer":{"playerId":243926,"kind":"goal"},"at":"2026-12-29T15:30:02.290Z"}
+{"ts":"2026-12-29T15:49:24.881Z","id":"gw13-live-WDY-ASY-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":1,"awayScore":1}
