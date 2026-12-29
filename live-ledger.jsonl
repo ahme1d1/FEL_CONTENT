@@ -182,3 +182,4 @@
 {"ts":"2026-12-29T20:16:15.582Z","id":"gw13-live-MOD-MAS-bonus-fb-feed","state":"claimed","kind":"bonus"}
 {"ts":"2026-12-29T20:16:15.582Z","id":"gw13-live-MOD-MAS-bonus-fb-feed","state":"published","postId":"1236455056218105_122134660359405259","remoteId":"122134660359405259","kind":"bonus"}
 {"ts":"2026-12-29T21:21:16.672Z","id":"gw13-round-winner-fb-feed","state":"claimed","kind":"winner"}
+{"ts":"2026-12-29T21:21:16.672Z","id":"gw13-round-winner-fb-feed","state":"published","postId":"1236455056218105_122134665141405259","remoteId":"122134665141405259","kind":"winner"}
