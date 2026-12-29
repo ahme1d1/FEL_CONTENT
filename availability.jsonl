@@ -515,3 +515,4 @@
 {"type":"read","site":"FilGoal","story":545184,"ts":"2026-12-29T20:30:51.961Z"}
 {"type":"read","site":"FilGoal","story":545185,"ts":"2026-12-29T20:30:51.961Z"}
 {"type":"read","site":"Yallakora","story":580163,"ts":"2026-12-29T20:30:57.223Z"}
+{"type":"set","mode":"on","key":"87:AVAILABLE:","playerId":87,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5in5003a1vo6n9mkgap7"],"ts":"2026-12-29T20:31:00.158Z"}
