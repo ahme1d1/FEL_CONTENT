@@ -164,3 +164,4 @@
 {"ts":"2026-12-29T17:37:29.168Z","id":"gw13-live-ZED-SMC-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
 {"ts":"2026-12-29T17:37:33.112Z","id":"gw13-live-ZED-SMC-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134648683405259","remoteId":"122134648683405259","kind":"lineup"}
 {"ts":"2026-12-29T18:53:08.582Z","id":"gw13-live-MOD-MAS-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-29T18:53:12.900Z","id":"gw13-live-MOD-MAS-ht-fb-feed","state":"published","postId":"1236455056218105_122134654251405259","remoteId":"122134654251405259","kind":"halfTime","homeScore":0,"awayScore":0}
