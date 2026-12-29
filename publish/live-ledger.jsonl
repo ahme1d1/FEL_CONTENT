@@ -178,3 +178,7 @@
 {"ts":"2026-12-29T20:03:56.550Z","id":"gw13-live-ZED-SMC-ft-fb-feed","state":"published","postId":"1236455056218105_122134658919405259","remoteId":"122134658919405259","kind":"fullTime","homeScore":1,"awayScore":0}
 {"ts":"2026-12-29T20:04:57.276Z","id":"gw13-live-MOD-MAS-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":0,"awayScore":0}
 {"ts":"2026-12-29T20:05:01.391Z","id":"gw13-live-MOD-MAS-ft-fb-feed","state":"published","postId":"1236455056218105_122134659159405259","remoteId":"122134659159405259","kind":"fullTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-29T20:16:15.582Z","id":"gw13-live-ZED-SMC-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-29T20:16:15.582Z","id":"gw13-live-ZED-SMC-bonus-fb-feed","state":"published","postId":"1236455056218105_122134660275405259","remoteId":"122134660275405259","kind":"bonus"}
+{"ts":"2026-12-29T20:16:15.582Z","id":"gw13-live-MOD-MAS-bonus-fb-feed","state":"claimed","kind":"bonus"}
+{"ts":"2026-12-29T20:16:15.582Z","id":"gw13-live-MOD-MAS-bonus-fb-feed","state":"published","postId":"1236455056218105_122134660359405259","remoteId":"122134660359405259","kind":"bonus"}
