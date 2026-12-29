@@ -1719,6 +1719,230 @@
       "caption": "ماتش النهارده: مودرن والمصري 🔥\nاكتب توقعك في الكومنتات 👀",
       "link": null,
       "dependsOn": null
+    },
+    {
+      "id": "gw13-d5-results-fb-feed",
+      "publishAt": "2026-12-29T20:36:53Z",
+      "slotCairo": "2026-12-29 22:36 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "resultsFinal",
+      "media": {
+        "file": "2236-results-1a499556.jpg",
+        "sha256": "1a4995567c0eef733cc40eb743b94b6db819cd67241ab86974b15c5e9dd8771a",
+        "bytes": 627568,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_RESULTS",
+        "engine": "v2",
+        "slug": "results",
+        "data": {
+          "gameweek": "الجولة 13",
+          "day": "التلات",
+          "date": "29 ديسمبر",
+          "fixtures": [
+            {
+              "home": "WDY",
+              "homeName": "دجلة",
+              "away": "ASY",
+              "awayName": "أسيوط",
+              "homeScore": 1,
+              "awayScore": 1,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/138.jpg?v=5bbc5abb",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/174.jpg?v=2c0e8e91"
+            },
+            {
+              "home": "TLG",
+              "homeName": "الطلائع",
+              "away": "CRA",
+              "awayName": "سيراميكا",
+              "homeScore": 1,
+              "awayScore": 1,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/132.jpg?v=df78df94",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/43.jpg?v=81ed96f0"
+            },
+            {
+              "home": "MOD",
+              "homeName": "مودرن",
+              "away": "MAS",
+              "awayName": "المصري",
+              "homeScore": 0,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9"
+            },
+            {
+              "home": "ZED",
+              "homeName": "زد",
+              "away": "SMC",
+              "awayName": "سموحة",
+              "homeScore": 1,
+              "awayScore": 0,
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/658.jpg?v=f85749cf",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/869.jpg?v=0dfdfe28"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "الجولة خلصت ✅\nبعد شوية نعرف مين كسب التيشيرت 👕",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d5-results-tiktok",
+      "publishAt": "2026-12-29T20:36:53Z",
+      "slotCairo": "2026-12-29 22:36 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "resultsFinal",
+      "media": {
+        "file": "2236-results-story-41864b64.jpg",
+        "sha256": "41864b6417775d1ef0185915ab621cd63d04e283e8831dfaa5e1dad386c1e3bb",
+        "bytes": 223331,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "B_RESULTS_1080_1920",
+        "slug": "results-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "نتايج النهاردة",
+          "2": "دجلة",
+          "3": "1",
+          "5": "1",
+          "6": "أسيوط",
+          "7": "الطلائع",
+          "8": "1",
+          "10": "1",
+          "11": "سيراميكا",
+          "12": "مودرن",
+          "13": "0",
+          "15": "0",
+          "16": "المصري",
+          "17": "زد",
+          "18": "1",
+          "20": "0",
+          "21": "سموحة"
+        },
+        "assets": {
+          "0": "WDY",
+          "1": "ASY",
+          "2": "TLG",
+          "3": "CRA",
+          "4": "MOD",
+          "5": "MAS",
+          "6": "ZED",
+          "7": "SMC"
+        }
+      },
+      "caption": "آخر يوم في الجولة خلص ✅",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d5-leagueTable-fb-feed",
+      "publishAt": "2026-12-29T20:51:53Z",
+      "slotCairo": "2026-12-29 22:51 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leagueTable",
+      "media": {
+        "file": "2251-table-6c36e2d2.jpg",
+        "sha256": "6c36e2d214d8d67704cfde683f66ef6e9d70d108a16bfbf82e106fce30c6753f",
+        "bytes": 476137,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_TABLE",
+        "engine": "v2",
+        "slug": "table",
+        "data": {
+          "label": "بعد ماتشات التلات",
+          "title": "بيراميدز على القمة",
+          "sub": "37 نقطة بعد 13 ماتش",
+          "rows": [
+            {
+              "rank": 1,
+              "club": "PYR",
+              "name": "بيراميدز",
+              "played": 13,
+              "gd": "+22",
+              "pts": 37
+            },
+            {
+              "rank": 2,
+              "club": "AHL",
+              "name": "الأهلي",
+              "played": 13,
+              "gd": "+14",
+              "pts": 30
+            },
+            {
+              "rank": 3,
+              "club": "ZAM",
+              "name": "الزمالك",
+              "played": 13,
+              "gd": "+7",
+              "pts": 26
+            },
+            {
+              "rank": 4,
+              "club": "CRA",
+              "name": "سيراميكا",
+              "played": 13,
+              "gd": "+6",
+              "pts": 22
+            },
+            {
+              "rank": 5,
+              "club": "MOD",
+              "name": "مودرن",
+              "played": 13,
+              "gd": "+5",
+              "pts": 22
+            },
+            {
+              "rank": 6,
+              "club": "ITT",
+              "name": "الاتحاد",
+              "played": 13,
+              "gd": "+4",
+              "pts": 22
+            },
+            {
+              "rank": 7,
+              "club": "ZED",
+              "name": "زد",
+              "played": 13,
+              "gd": "+3",
+              "pts": 21
+            },
+            {
+              "rank": 8,
+              "club": "ENP",
+              "name": "إنبي",
+              "played": 13,
+              "gd": "-1",
+              "pts": 20
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ترتيب الدوري بعد ماتشات النهارده 📊",
+      "link": null,
+      "dependsOn": null,
+      "anchor": "fixturesFinished"
     }
   ]
 }
