@@ -171,3 +171,4 @@
 {"ts":"2026-12-29T19:45:44.570Z","id":"gw13-live-ZED-SMC-red-241968-fb-feed","state":"published","postId":"1236455056218105_122134657347405259","remoteId":"122134657347405259","kind":"liveRed","side":"away","at":"2026-12-29T19:44:21.340Z"}
 {"ts":"2026-12-29T19:49:01.368Z","id":"gw13-live-MOD-MAS-red-222785-fb-feed","state":"claimed","kind":"liveRed","side":"home","at":"2026-12-29T19:47:14.440Z"}
 {"ts":"2026-12-29T19:49:06.438Z","id":"gw13-live-MOD-MAS-red-222785-fb-feed","state":"published","postId":"1236455056218105_122134657755405259","remoteId":"122134657755405259","kind":"liveRed","side":"home","at":"2026-12-29T19:47:14.440Z"}
+{"ts":"2026-12-29T20:01:17.021Z","id":"gw13-live-ZED-SMC-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":221778,"kind":"goal"},"at":"2026-12-29T19:57:21.340Z"}
