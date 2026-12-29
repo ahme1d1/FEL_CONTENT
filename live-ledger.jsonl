@@ -153,3 +153,4 @@
 {"ts":"2026-12-29T16:24:37.369Z","id":"gw13-live-TLG-CRA-a1-fb-feed","state":"published","postId":"1236455056218105_122134642761405259","remoteId":"122134642761405259","kind":"livePenalty","scorer":{"playerId":243936,"kind":"penalty"},"at":"2026-12-29T16:20:43.193Z"}
 {"ts":"2026-12-29T17:01:19.227Z","id":"gw13-live-TLG-CRA-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":1}
 {"ts":"2026-12-29T17:01:24.077Z","id":"gw13-live-TLG-CRA-ft-fb-feed","state":"published","postId":"1236455056218105_122134646283405259","remoteId":"122134646283405259","kind":"fullTime","homeScore":1,"awayScore":1}
+{"ts":"2026-12-29T17:03:11.469Z","id":"gw13-live-WDY-ASY-ft-fb-feed","state":"claimed","kind":"fullTime","homeScore":1,"awayScore":1}
