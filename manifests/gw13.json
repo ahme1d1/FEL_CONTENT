@@ -1943,6 +1943,449 @@
       "link": null,
       "dependsOn": null,
       "anchor": "fixturesFinished"
+    },
+    {
+      "id": "gw13-d6-1200-fb-feed",
+      "publishAt": "2026-12-30T10:00:00Z",
+      "slotCairo": "2026-12-30 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "playerOfRound",
+      "media": {
+        "file": "1200-player-2a57559a.jpg",
+        "sha256": "2a57559a4cffc77b2e16e310957b96a9c0751c9ca5e0b1b5d52a1e254c1ac460",
+        "bytes": 629904,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_PLAYER_OF_ROUND",
+        "engine": "v2",
+        "slug": "player",
+        "data": {
+          "label": "الجولة 13",
+          "name": "أحمد زيزو",
+          "pos": "لاعب وسط",
+          "club": "AHL",
+          "clubName": "الأهلي",
+          "points": 16,
+          "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2"
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "نجم الجولة ⚡\nلو ما كانش معاك، خد بالك منه الجولة الجاية 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d6-1200-tiktok",
+      "publishAt": "2026-12-30T10:00:00Z",
+      "slotCairo": "2026-12-30 12:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "winner",
+      "media": {
+        "file": "1200-winner-story-2b285eee.jpg",
+        "sha256": "2b285eee2f6431f9456e915bc1b072dbcf0cda1020bd96fc13bfa533ed593ab6",
+        "bytes": 83069,
+        "mime": "image/jpeg",
+        "width": 1080,
+        "height": 1920
+      },
+      "source": {
+        "card": "D_STAT_1080_1920",
+        "slug": "winner-story",
+        "texts": {
+          "0": "الجولة 13",
+          "1": "ahmedh",
+          "2": "95 نقطة · وياخد تيشيرت ناديه"
+        },
+        "assets": {}
+      },
+      "caption": "بطل الجولة ahmedh 🏆",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d6-1400-fb-feed",
+      "publishAt": "2026-12-30T12:00:00Z",
+      "slotCairo": "2026-12-30 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "roundNumbers",
+      "media": {
+        "file": "1400-round-numbers-87929e38.jpg",
+        "sha256": "87929e388477685cdfb92fae6a9eba7e01a912ddb8159523f000c0f95f8be552",
+        "bytes": 552153,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_ROUND_NUMBERS",
+        "engine": "v2",
+        "slug": "round-numbers",
+        "data": {
+          "label": "الجولة 13",
+          "tiles": [
+            {
+              "label": "ماتش",
+              "value": 10,
+              "tone": ""
+            },
+            {
+              "label": "هدف",
+              "value": 12,
+              "tone": "gold"
+            },
+            {
+              "label": "شباك نضيفة",
+              "value": 10,
+              "tone": ""
+            },
+            {
+              "label": "أعلى سكور مدرب",
+              "value": 95,
+              "tone": "cyan"
+            }
+          ],
+          "topPlayer": {
+            "name": "أحمد زيزو",
+            "club": "AHL",
+            "points": 16,
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2"
+          }
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "دي الجولة كلها في أرقام 📊",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d6-1600-fb-feed",
+      "publishAt": "2026-12-30T14:00:00Z",
+      "slotCairo": "2026-12-30 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "teamOfWeek",
+      "media": {
+        "file": "1600-team-of-week-98298a63.jpg",
+        "sha256": "98298a63366e2096dc6e112dfcafa2d3602b5b59c2e601accc232c0059fca717",
+        "bytes": 768964,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_TEAM_OF_WEEK",
+        "engine": "v2",
+        "slug": "team-of-week",
+        "data": {
+          "label": "الجولة 13 · ⁦5-4-1⁩",
+          "total": 132,
+          "lines": [
+            [
+              {
+                "name": "تشي بوندي",
+                "club": "ASY",
+                "points": 9,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1206.jpg?v=8883624e"
+              }
+            ],
+            [
+              {
+                "name": "أحمد زيزو",
+                "club": "AHL",
+                "points": 16,
+                "captain": false,
+                "top": true,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2"
+              },
+              {
+                "name": "البانوبي",
+                "club": "ZED",
+                "points": 11,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1175.jpg?v=4464d8d5"
+              },
+              {
+                "name": "أحمد عتمان",
+                "club": "GHZ",
+                "points": 11,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/385.jpg?v=b0abe8a4"
+              },
+              {
+                "name": "ناصر ماهر",
+                "club": "PYR",
+                "points": 10,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/274.jpg?v=086edcdc"
+              }
+            ],
+            [
+              {
+                "name": "أحمد كهربا",
+                "club": "MOK",
+                "points": 15,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1105.jpg?v=f6b80e23"
+              },
+              {
+                "name": "هادي رياض",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/945.jpg?v=c5783a36"
+              },
+              {
+                "name": "توفيق محمد",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/947.jpg?v=cc27a770"
+              },
+              {
+                "name": "محمد شرقية",
+                "club": "ENP",
+                "points": 10,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/353.jpg?v=cf54e49a"
+              },
+              {
+                "name": "عبدو جودة",
+                "club": "ZED",
+                "points": 10,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1218.jpg?v=06af07ea"
+              }
+            ],
+            [
+              {
+                "name": "أحمد الشناوي",
+                "club": "PYR",
+                "points": 14,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/19.jpg?v=df97135b"
+              }
+            ]
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "تشكيلة الجولة 🔥",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d6-1600-tiktok",
+      "publishAt": "2026-12-30T14:00:00Z",
+      "slotCairo": "2026-12-30 16:00 Africa/Cairo",
+      "platform": "tiktok",
+      "strategy": "tiktok-draft",
+      "kind": "teamOfWeek",
+      "media": {
+        "file": "1600-team-of-week-98298a63.jpg",
+        "sha256": "98298a63366e2096dc6e112dfcafa2d3602b5b59c2e601accc232c0059fca717",
+        "bytes": 768964,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_TEAM_OF_WEEK",
+        "engine": "v2",
+        "slug": "team-of-week",
+        "data": {
+          "label": "الجولة 13 · ⁦5-4-1⁩",
+          "total": 132,
+          "lines": [
+            [
+              {
+                "name": "تشي بوندي",
+                "club": "ASY",
+                "points": 9,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1206.jpg?v=8883624e"
+              }
+            ],
+            [
+              {
+                "name": "أحمد زيزو",
+                "club": "AHL",
+                "points": 16,
+                "captain": false,
+                "top": true,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2"
+              },
+              {
+                "name": "البانوبي",
+                "club": "ZED",
+                "points": 11,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1175.jpg?v=4464d8d5"
+              },
+              {
+                "name": "أحمد عتمان",
+                "club": "GHZ",
+                "points": 11,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/385.jpg?v=b0abe8a4"
+              },
+              {
+                "name": "ناصر ماهر",
+                "club": "PYR",
+                "points": 10,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/274.jpg?v=086edcdc"
+              }
+            ],
+            [
+              {
+                "name": "أحمد كهربا",
+                "club": "MOK",
+                "points": 15,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1105.jpg?v=f6b80e23"
+              },
+              {
+                "name": "هادي رياض",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/945.jpg?v=c5783a36"
+              },
+              {
+                "name": "توفيق محمد",
+                "club": "AHL",
+                "points": 13,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/947.jpg?v=cc27a770"
+              },
+              {
+                "name": "محمد شرقية",
+                "club": "ENP",
+                "points": 10,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/353.jpg?v=cf54e49a"
+              },
+              {
+                "name": "عبدو جودة",
+                "club": "ZED",
+                "points": 10,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/1218.jpg?v=06af07ea"
+              }
+            ],
+            [
+              {
+                "name": "أحمد الشناوي",
+                "club": "PYR",
+                "points": 14,
+                "captain": false,
+                "top": false,
+                "photo": "https://api.fantasyeg.com/api/v1/assets/players/19.jpg?v=df97135b"
+              }
+            ]
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أحسن 11 في الجولة 🔥\nعندك كام؟ 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw13-d6-2000-fb-feed",
+      "publishAt": "2026-12-30T18:00:00Z",
+      "slotCairo": "2026-12-30 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "topPlayers",
+      "media": {
+        "file": "2000-top-players-60cd7d36.jpg",
+        "sha256": "60cd7d36f92f604597edad9f96adfe8b7ec20fde8b89bf606e820c0dc247006a",
+        "bytes": 690766,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_TOP_PLAYERS",
+        "engine": "v2",
+        "slug": "top-players",
+        "data": {
+          "label": "الجولة 13",
+          "rows": [
+            {
+              "rank": 1,
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "meta": "لاعب وسط · الأهلي",
+              "points": 16,
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2"
+            },
+            {
+              "rank": 2,
+              "name": "أحمد كهربا",
+              "club": "MOK",
+              "meta": "مدافع · مقاولون",
+              "points": 15,
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/1105.jpg?v=f6b80e23"
+            },
+            {
+              "rank": 3,
+              "name": "أحمد الشناوي",
+              "club": "PYR",
+              "meta": "حارس · بيراميدز",
+              "points": 14,
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/19.jpg?v=df97135b"
+            },
+            {
+              "rank": 4,
+              "name": "هادي رياض",
+              "club": "AHL",
+              "meta": "مدافع · الأهلي",
+              "points": 13,
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/945.jpg?v=c5783a36"
+            },
+            {
+              "rank": 5,
+              "name": "توفيق محمد",
+              "club": "AHL",
+              "meta": "مدافع · الأهلي",
+              "points": 13,
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/947.jpg?v=cc27a770"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أكتر 5 لاعيبة جابوا نقط في الجولة ⚡\nبص عليهم قبل ما تعمل تبديلاتك 👀",
+      "link": null,
+      "dependsOn": null
     }
   ]
 }
