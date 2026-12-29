@@ -150,3 +150,4 @@
 {"ts":"2026-12-29T16:17:22.267Z","id":"gw13-live-TLG-CRA-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":247131,"kind":"goal"},"at":"2026-12-29T16:12:43.193Z"}
 {"ts":"2026-12-29T16:17:27.332Z","id":"gw13-live-TLG-CRA-h1-fb-feed","state":"published","postId":"1236455056218105_122134642407405259","remoteId":"122134642407405259","kind":"liveGoal","scorer":{"playerId":247131,"kind":"goal"},"at":"2026-12-29T16:12:43.193Z"}
 {"ts":"2026-12-29T16:24:32.033Z","id":"gw13-live-TLG-CRA-a1-fb-feed","state":"claimed","kind":"livePenalty","scorer":{"playerId":243936,"kind":"penalty"},"at":"2026-12-29T16:20:43.193Z"}
+{"ts":"2026-12-29T16:24:37.369Z","id":"gw13-live-TLG-CRA-a1-fb-feed","state":"published","postId":"1236455056218105_122134642761405259","remoteId":"122134642761405259","kind":"livePenalty","scorer":{"playerId":243936,"kind":"penalty"},"at":"2026-12-29T16:20:43.193Z"}
