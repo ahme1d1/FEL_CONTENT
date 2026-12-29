@@ -492,3 +492,4 @@
 {"type":"read","site":"Yallakora","story":580133,"ts":"2026-12-29T17:30:53.279Z"}
 {"type":"read","site":"Yallakora","story":580134,"ts":"2026-12-29T17:30:53.279Z"}
 {"type":"read","site":"Yallakora","story":580136,"ts":"2026-12-29T17:30:53.279Z"}
+{"type":"set","mode":"on","key":"137:AVAILABLE:","playerId":137,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5ina003e1vo6efcfy51w"],"ts":"2026-12-29T17:31:03.159Z"}
