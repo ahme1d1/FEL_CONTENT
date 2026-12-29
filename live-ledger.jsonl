@@ -148,3 +148,4 @@
 {"ts":"2026-12-29T15:51:35.660Z","id":"gw13-live-WDY-ASY-a1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":244708,"kind":"goal"},"at":"2026-12-29T15:46:02.290Z"}
 {"ts":"2026-12-29T15:51:40.551Z","id":"gw13-live-WDY-ASY-a1-fb-feed","state":"published","postId":"1236455056218105_122134641207405259","remoteId":"122134641207405259","kind":"liveGoal","scorer":{"playerId":244708,"kind":"goal"},"at":"2026-12-29T15:46:02.290Z"}
 {"ts":"2026-12-29T16:17:22.267Z","id":"gw13-live-TLG-CRA-h1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":247131,"kind":"goal"},"at":"2026-12-29T16:12:43.193Z"}
+{"ts":"2026-12-29T16:17:27.332Z","id":"gw13-live-TLG-CRA-h1-fb-feed","state":"published","postId":"1236455056218105_122134642407405259","remoteId":"122134642407405259","kind":"liveGoal","scorer":{"playerId":247131,"kind":"goal"},"at":"2026-12-29T16:12:43.193Z"}
