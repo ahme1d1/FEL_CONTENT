@@ -1665,6 +1665,60 @@
       "caption": "آخر يوم في الجولة 13 ⚽\nعندك مين من الماتشات دي؟ 👀",
       "link": null,
       "dependsOn": null
+    },
+    {
+      "id": "gw13-d5-1600-fb-feed",
+      "publishAt": "2026-12-29T14:00:00Z",
+      "slotCairo": "2026-12-29 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "preview",
+      "media": {
+        "file": "1600-preview-8ce5a040.jpg",
+        "sha256": "8ce5a04092ec29a8a2e31ed19c7f0aa413c76a3ea6691823f4b315c2f04fd119",
+        "bytes": 547563,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_PREVIEW",
+        "engine": "v2",
+        "slug": "preview",
+        "data": {
+          "gameweek": "الجولة 13",
+          "when": "التلات 29 ديسمبر · ‎8:00 PM‎",
+          "time": "8:00 PM",
+          "home": {
+            "club": "MOD",
+            "name": "مودرن",
+            "position": 6,
+            "points": 21,
+            "form": [
+              "W",
+              "W",
+              "D"
+            ],
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72"
+          },
+          "away": {
+            "club": "MAS",
+            "name": "المصري",
+            "position": 10,
+            "points": 17,
+            "form": [
+              "W",
+              "D",
+              "D"
+            ],
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9"
+          }
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ماتش النهارده: مودرن والمصري 🔥\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
     }
   ]
 }
