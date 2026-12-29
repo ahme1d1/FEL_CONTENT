@@ -145,3 +145,4 @@
 {"ts":"2026-12-29T15:49:29.471Z","id":"gw13-live-WDY-ASY-ht-fb-feed","state":"published","postId":"1236455056218105_122134640823405259","remoteId":"122134640823405259","kind":"halfTime","homeScore":1,"awayScore":1}
 {"ts":"2026-12-29T15:49:41.780Z","id":"gw13-live-TLG-CRA-ht-fb-feed","state":"claimed","kind":"halfTime","homeScore":0,"awayScore":0}
 {"ts":"2026-12-29T15:49:46.585Z","id":"gw13-live-TLG-CRA-ht-fb-feed","state":"published","postId":"1236455056218105_122134640919405259","remoteId":"122134640919405259","kind":"halfTime","homeScore":0,"awayScore":0}
+{"ts":"2026-12-29T15:51:35.660Z","id":"gw13-live-WDY-ASY-a1-fb-feed","state":"claimed","kind":"liveGoal","scorer":{"playerId":244708,"kind":"goal"},"at":"2026-12-29T15:46:02.290Z"}
