@@ -518,3 +518,6 @@
 {"type":"set","mode":"on","key":"87:AVAILABLE:","playerId":87,"newsStatus":"AVAILABLE","news":null,"sources":["https://fantasyeg.com/fixtures/cmswi5in5003a1vo6n9mkgap7"],"ts":"2026-12-29T20:31:00.158Z"}
 {"type":"read","site":"Yallakora","story":580166,"ts":"2026-12-29T21:01:27.261Z"}
 {"type":"read","site":"Yallakora","story":580170,"ts":"2026-12-29T21:01:27.261Z"}
+{"type":"read","site":"FilGoal","story":545186,"ts":"2026-12-29T21:30:45.469Z"}
+{"type":"read","site":"Yallakora","story":580171,"ts":"2026-12-29T21:30:52.298Z"}
+{"type":"read","site":"Yallakora","story":580173,"ts":"2026-12-29T21:30:52.298Z"}
