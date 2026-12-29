@@ -136,3 +136,4 @@
 {"ts":"2026-12-28T20:51:09.090Z","id":"gw13-round-ranking-1228-fb-feed","state":"claimed","kind":"roundRanking"}
 {"ts":"2026-12-28T20:51:09.090Z","id":"gw13-round-ranking-1228-fb-feed","state":"published","postId":"1236455056218105_122134563039405259","remoteId":"122134563039405259","kind":"roundRanking"}
 {"ts":"2026-12-29T14:37:49.745Z","id":"gw13-live-TLG-CRA-lineup-both-fb-feed","state":"claimed","kind":"lineup"}
+{"ts":"2026-12-29T14:37:55.611Z","id":"gw13-live-TLG-CRA-lineup-both-fb-feed","state":"published","postId":"1236455056218105_122134636329405259","remoteId":"122134636329405259","kind":"lineup"}
