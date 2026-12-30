@@ -5,6 +5,172 @@
   "mediaBase": "https://media.fantasyeg.com/gw14",
   "posts": [
     {
+      "id": "gw14-o1231-1600-fb-feed",
+      "publishAt": "2026-12-31T14:00:00Z",
+      "slotCairo": "2026-12-31 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "bestPicks",
+      "media": {
+        "file": "1600-best-picks-60f8bf98.jpg",
+        "sha256": "60f8bf98a1edf2381238d204f63a9eb35427872449f238b2460b64c9e72d8d0d",
+        "bytes": 746352,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_BEST_PICKS",
+        "engine": "v2",
+        "slug": "best-picks",
+        "data": {
+          "label": "الجولة 14",
+          "gameweek": "الجولة 14",
+          "picks": [
+            {
+              "name": "أحمد الشناوي",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "حارس",
+              "price": "5.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/19.jpg?v=df97135b",
+              "form": "8.8"
+            },
+            {
+              "name": "محمود الحلواني",
+              "club": "MOD",
+              "clubName": "مودرن",
+              "pos": "دفاع",
+              "price": "5.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/461.jpg?v=13a5ae7e",
+              "form": "8.4"
+            },
+            {
+              "name": "احمد شوشة",
+              "club": "GHZ",
+              "clubName": "المحلة",
+              "pos": "وسط",
+              "price": "7.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/59.jpg?v=ab76ce02",
+              "form": "8.4"
+            },
+            {
+              "name": "حسام غانم",
+              "club": "ENP",
+              "clubName": "إنبي",
+              "pos": "هجوم",
+              "price": "4.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5",
+              "form": "8.0"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أقوى لاعب في كل مركز 🔥\nلو محتار تجيب مين، ابدأ من هنا ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-o1231-1800-fb-feed",
+      "publishAt": "2026-12-31T16:00:00Z",
+      "slotCairo": "2026-12-31 18:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "quiz",
+      "media": {
+        "file": "1800-quiz-76ae5ce0.jpg",
+        "sha256": "76ae5ce00fa39903cfb415b46c0098705b2a6705759acd971da6f019fbd6b822",
+        "bytes": 409948,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_QUIZ",
+        "engine": "v2",
+        "slug": "quiz",
+        "data": {
+          "playerId": 1169,
+          "answerAt": "‎10:30 PM‎",
+          "clues": [
+            {
+              "n": 1,
+              "text": "وسط وسعره 5.5"
+            },
+            {
+              "n": 2,
+              "text": "نقطه في الفانتازي الموسم ده: 37"
+            },
+            {
+              "n": 3,
+              "text": "أهدافه: 2 · أسيستاته: 1"
+            },
+            {
+              "n": 4,
+              "text": "بيلعب في دجلة"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "فزورة النهارده 🧩\nاللي عارفه يكتب اسمه في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-o1231-2230-fb-feed",
+      "publishAt": "2026-12-31T20:30:00Z",
+      "slotCairo": "2026-12-31 22:30 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "quizAnswer",
+      "media": {
+        "file": "2230-quiz-answer-d0b28213.jpg",
+        "sha256": "d0b282136d6017c7f801a3f0d2dc83483bf97d0d6c246db9ff1e51184d7f845b",
+        "bytes": 567376,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_QUIZ_ANSWER",
+        "engine": "v2",
+        "slug": "quiz-answer",
+        "data": {
+          "playerId": 1169,
+          "name": "زياد أسامة زيزو",
+          "club": "WDY",
+          "clubName": "دجلة",
+          "pos": "وسط",
+          "price": "5.5",
+          "photo": "https://api.fantasyeg.com/api/v1/assets/players/1169.jpg?v=f81222d4",
+          "clues": [
+            {
+              "n": 1,
+              "text": "وسط وسعره 5.5"
+            },
+            {
+              "n": 2,
+              "text": "نقطه في الفانتازي الموسم ده: 37"
+            },
+            {
+              "n": 3,
+              "text": "أهدافه: 2 · أسيستاته: 1"
+            },
+            {
+              "n": 4,
+              "text": "بيلعب في دجلة"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "إجابة فزورة النهارده ✅",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
