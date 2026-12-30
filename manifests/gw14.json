@@ -119,6 +119,32 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o1231-2100-fb-feed",
+      "publishAt": "2026-12-31T19:00:00Z",
+      "slotCairo": "2026-12-31 21:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "joinApp",
+      "media": {
+        "file": "2100-join-app-a06f3e33.jpg",
+        "sha256": "a06f3e334d83ba2fac1f670582cf66d88bfb9f47234434350fa5cbe8ebdc2b70",
+        "bytes": 531382,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_JOIN_APP",
+        "engine": "v2",
+        "slug": "join-app",
+        "data": {},
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "اعمل فريقك والعب معانا ⚽\nأندرويد: https://play.google.com/store/apps/details?id=com.fantasyeg.app\nآيفون: https://apps.apple.com/app/id6830727446",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-o1231-2230-fb-feed",
       "publishAt": "2026-12-31T20:30:00Z",
       "slotCairo": "2026-12-31 22:30 Africa/Cairo",
