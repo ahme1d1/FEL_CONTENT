@@ -5,6 +5,43 @@
   "mediaBase": "https://media.fantasyeg.com/gw14",
   "posts": [
     {
+      "id": "gw14-o1231-1200-fb-feed",
+      "publishAt": "2026-12-31T10:00:00Z",
+      "slotCairo": "2026-12-31 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "predict",
+      "media": {
+        "file": "1200-predict-e0c658bd.jpg",
+        "sha256": "e0c658bde966302eded62f2141a8e16c789758989016a45159ec979f848ab60a",
+        "bytes": 542513,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_PREDICT",
+        "engine": "v2",
+        "slug": "predict",
+        "data": {
+          "label": "الجولة 14",
+          "home": {
+            "club": "PYR",
+            "name": "بيراميدز"
+          },
+          "away": {
+            "club": "MOK",
+            "name": "مقاولون"
+          },
+          "when": "الاتنين 4 يناير · ‎5:00 PM‎"
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "بيراميدز ومقاولون ⚽\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-o1231-1600-fb-feed",
       "publishAt": "2026-12-31T14:00:00Z",
       "slotCairo": "2026-12-31 16:00 Africa/Cairo",
