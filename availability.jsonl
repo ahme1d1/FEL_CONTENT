@@ -615,3 +615,17 @@
 {"type":"read","site":"Yallakora","story":580322,"ts":"2026-12-30T21:01:07.027Z"}
 {"type":"read","site":"FilGoal","story":545257,"ts":"2026-12-30T21:31:09.952Z"}
 {"type":"read","site":"FilGoal","story":545258,"ts":"2026-12-30T21:31:09.952Z"}
+{"type":"read","site":"FilGoal","story":545259,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545260,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545261,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545262,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545263,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545264,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545265,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"FilGoal","story":545266,"ts":"2026-12-31T08:00:41.603Z"}
+{"type":"read","site":"Yallakora","story":580326,"ts":"2026-12-31T08:00:48.738Z"}
+{"type":"read","site":"Yallakora","story":580331,"ts":"2026-12-31T08:00:48.738Z"}
+{"type":"read","site":"Yallakora","story":580343,"ts":"2026-12-31T08:00:48.738Z"}
+{"type":"claim","ts":"2026-12-31T08:00:48.738Z","story":580345,"playerId":2,"club":"AHL","name":"محمد هاني","state":"back","isOfficial":false,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580345/x","title":"ملف يلا كورة.. موعد ومكان السوبر.. جاهزية ثنائي الأهلي.. وقرار لصالح الزمالك","at":"2026-12-31T00:05:00.000Z"}
+{"type":"claim","ts":"2026-12-31T08:00:48.738Z","story":580345,"playerId":6,"club":"AHL","name":"أحمد زيزو","state":"back","isOfficial":false,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580345/x","title":"ملف يلا كورة.. موعد ومكان السوبر.. جاهزية ثنائي الأهلي.. وقرار لصالح الزمالك","at":"2026-12-31T00:05:00.000Z"}
+{"type":"read","site":"Yallakora","story":580345,"ts":"2026-12-31T08:00:48.738Z"}
