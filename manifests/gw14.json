@@ -314,6 +314,209 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0101-1400-fb-feed",
+      "publishAt": "2027-01-01T12:00:00Z",
+      "slotCairo": "2027-01-01 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "assistLeaders",
+      "media": {
+        "file": "1400-leaders-assists-6f6acc19.jpg",
+        "sha256": "6f6acc190067b459c1267a1560c55dc6fd9544c2f6523c7b5bd4e0d9e5c78831",
+        "bytes": 707471,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_LEADERS",
+        "engine": "v2",
+        "slug": "leaders-assists",
+        "data": {
+          "title": "ملوك الأسيست",
+          "tag": "الأسيست",
+          "unit": "أسيست",
+          "tone": "cyan",
+          "label": "بعد 13 جولة",
+          "photos": [
+            {
+              "name": "أشرف بنشرقي",
+              "club": "AHL",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c"
+            },
+            {
+              "name": "محمود بنتايك",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/234.jpg?v=7b11b006"
+            },
+            {
+              "name": "أحمد كهربا",
+              "club": "MOK",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/1105.jpg?v=f6b80e23"
+            }
+          ],
+          "rows": [
+            {
+              "name": "أشرف بنشرقي",
+              "club": "AHL",
+              "pos": "هجوم",
+              "value": 4,
+              "points": 61
+            },
+            {
+              "name": "محمود بنتايك",
+              "club": "ZAM",
+              "pos": "دفاع",
+              "value": 4,
+              "points": 61
+            },
+            {
+              "name": "أحمد كهربا",
+              "club": "MOK",
+              "pos": "دفاع",
+              "value": 4,
+              "points": 60
+            },
+            {
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "pos": "وسط",
+              "value": 3,
+              "points": 78
+            },
+            {
+              "name": "محمد الشيبي",
+              "club": "PYR",
+              "pos": "دفاع",
+              "value": 3,
+              "points": 77
+            },
+            {
+              "name": "مهند لاشين",
+              "club": "PYR",
+              "pos": "وسط",
+              "value": 3,
+              "points": 62
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أكتر لاعيبة عملوا أسيست في الدوري 🎯\nكل أسيست بـ 3 نقط في فريقك ⚡",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-o0101-1600-fb-feed",
+      "publishAt": "2027-01-01T14:00:00Z",
+      "slotCairo": "2027-01-01 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "difficulty",
+      "media": {
+        "file": "1600-difficulty-02afeb7f.jpg",
+        "sha256": "02afeb7f9578008bddbdf5e62d92cafc0c692d7aab3b7e0f2760b2a825cfd565",
+        "bytes": 720232,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_DIFFICULTY",
+        "engine": "v2",
+        "slug": "difficulty",
+        "data": {
+          "label": "الجولة 14",
+          "rows": [
+            {
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "homeDifficulty": 2,
+              "away": "MOK",
+              "awayName": "مقاولون",
+              "awayDifficulty": 5
+            },
+            {
+              "home": "SMC",
+              "homeName": "سموحة",
+              "homeDifficulty": 2,
+              "away": "MOD",
+              "awayName": "مودرن",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "ZAM",
+              "homeName": "الزمالك",
+              "homeDifficulty": 2,
+              "away": "WDY",
+              "awayName": "دجلة",
+              "awayDifficulty": 5
+            },
+            {
+              "home": "GON",
+              "homeName": "الجونة",
+              "homeDifficulty": 5,
+              "away": "AHL",
+              "awayName": "الأهلي",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "PTJ",
+              "homeName": "بتروجيت",
+              "homeDifficulty": 2,
+              "away": "ENP",
+              "awayName": "إنبي",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "GHZ",
+              "homeName": "المحلة",
+              "homeDifficulty": 2,
+              "away": "ZED",
+              "awayName": "زد",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "ABQ",
+              "homeName": "أبو قير",
+              "homeDifficulty": 2,
+              "away": "QAN",
+              "awayName": "القناة",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "ASY",
+              "homeName": "أسيوط",
+              "homeDifficulty": 2,
+              "away": "TLG",
+              "awayName": "الطلائع",
+              "awayDifficulty": 2
+            },
+            {
+              "home": "MAS",
+              "homeName": "المصري",
+              "homeDifficulty": 4,
+              "away": "CRA",
+              "awayName": "سيراميكا",
+              "awayDifficulty": 4
+            },
+            {
+              "home": "NBE",
+              "homeName": "البنك",
+              "homeDifficulty": 4,
+              "away": "ITT",
+              "awayName": "الاتحاد",
+              "awayDifficulty": 2
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أسهل وأصعب ماتشات الجولة 14 🗓️\nاختار لاعيبتك من اللي ماتشاتهم سهلة ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
