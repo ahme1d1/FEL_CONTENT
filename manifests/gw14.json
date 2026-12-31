@@ -653,6 +653,71 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0101-2100-fb-feed",
+      "publishAt": "2027-01-01T19:00:00Z",
+      "slotCairo": "2027-01-01 21:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "leaderboard",
+      "media": {
+        "file": "2100-leaderboard-7cd575dd.jpg",
+        "sha256": "7cd575ddd2be268f656c04b9e19c4a21c1273d941505f3a23fb1f594041f06c4",
+        "bytes": 477944,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_LEADERBOARD",
+        "engine": "v2",
+        "slug": "leaderboard",
+        "data": {
+          "label": "لحد 13 جولة",
+          "rows": [
+            {
+              "rank": 1,
+              "team": "Smsm",
+              "manager": "Mohamed Samy",
+              "points": 725,
+              "movement": 0
+            },
+            {
+              "rank": 2,
+              "team": "Äbø ĘŁĩãş",
+              "manager": "Eslam Ramadan",
+              "points": 667,
+              "movement": 1
+            },
+            {
+              "rank": 3,
+              "team": "Ahmed TohaFc",
+              "manager": "Ahmed Abdelfattah Elsayed",
+              "points": 665,
+              "movement": -1
+            },
+            {
+              "rank": 4,
+              "team": "Fantasy Egyptian league",
+              "manager": "احمد محمود احمد عثمان",
+              "points": 665,
+              "movement": 0
+            },
+            {
+              "rank": 5,
+              "team": "الجنرال",
+              "manager": "Maher",
+              "points": 659,
+              "movement": 1
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أعلى 5 في الترتيب العام 🏆\nلسه فاضل 6 جولات في المرحلة الأولى، يعني لسه قدامك فرصة 💪",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
