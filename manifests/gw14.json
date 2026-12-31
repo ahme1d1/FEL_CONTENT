@@ -234,6 +234,86 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0101-1300-fb-feed",
+      "publishAt": "2027-01-01T11:00:00Z",
+      "slotCairo": "2027-01-01 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "mostSelected",
+      "media": {
+        "file": "1300-most-selected-07f2a189.jpg",
+        "sha256": "07f2a1896b70578b0310368a42d8f537c1e5db207fd369625f3677686d5e58d6",
+        "bytes": 578353,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_MOST_SELECTED",
+        "engine": "v2",
+        "slug": "most-selected",
+        "data": {
+          "label": "الجولة 14",
+          "rows": [
+            {
+              "name": "محمد الشيبي",
+              "club": "PYR",
+              "clubName": "بيراميدز",
+              "pos": "دفاع",
+              "price": "7.2",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/966.jpg?v=9f509c99",
+              "sel": "65.8",
+              "share": 65.8
+            },
+            {
+              "name": "أشرف بنشرقي",
+              "club": "AHL",
+              "clubName": "الأهلي",
+              "pos": "هجوم",
+              "price": "10.2",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/9.jpg?v=dda3b71c",
+              "sel": "62.4",
+              "share": 62.4
+            },
+            {
+              "name": "محمود ممدوح",
+              "club": "MOD",
+              "clubName": "مودرن",
+              "pos": "هجوم",
+              "price": "6.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72",
+              "sel": "60.5",
+              "share": 60.5
+            },
+            {
+              "name": "احمد بلحاج",
+              "club": "CRA",
+              "clubName": "سيراميكا",
+              "pos": "وسط",
+              "price": "7.9",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/43.jpg?v=81ed96f0",
+              "sel": "49.5",
+              "share": 49.5
+            },
+            {
+              "name": "أحمد زيزو",
+              "club": "AHL",
+              "clubName": "الأهلي",
+              "pos": "وسط",
+              "price": "9.3",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/6.jpg?v=3e9334e2",
+              "sel": "48.6",
+              "share": 48.6
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أكتر لاعيبة المدربين اختاروهم 📈",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
