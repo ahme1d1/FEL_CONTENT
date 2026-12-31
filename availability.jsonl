@@ -630,3 +630,6 @@
 {"type":"claim","ts":"2026-12-31T08:00:48.738Z","story":580345,"playerId":6,"club":"AHL","name":"أحمد زيزو","state":"back","isOfficial":false,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580345/x","title":"ملف يلا كورة.. موعد ومكان السوبر.. جاهزية ثنائي الأهلي.. وقرار لصالح الزمالك","at":"2026-12-31T00:05:00.000Z"}
 {"type":"read","site":"Yallakora","story":580345,"ts":"2026-12-31T08:00:48.738Z"}
 {"type":"told","key":"disagree:2:FilGoal: injured|Yallakora: back","ts":"2026-12-31T08:00:58.630Z"}
+{"type":"read","site":"FilGoal","story":545267,"ts":"2026-12-31T09:00:47.603Z"}
+{"type":"read","site":"FilGoal","story":545268,"ts":"2026-12-31T09:00:47.603Z"}
+{"type":"read","site":"Yallakora","story":580353,"ts":"2026-12-31T09:00:53.384Z"}
