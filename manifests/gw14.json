@@ -577,6 +577,82 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0101-2000-fb-feed",
+      "publishAt": "2027-01-01T18:00:00Z",
+      "slotCairo": "2027-01-01 20:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "compare",
+      "media": {
+        "file": "2000-compare-796b216d.jpg",
+        "sha256": "796b216d50f55b9617eccb946f7b1da140cc965eab84b0673fcde9e0b36c51ed",
+        "bytes": 627227,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_COMPARE",
+        "engine": "v2",
+        "slug": "compare",
+        "data": {
+          "label": "قبل الجولة 14",
+          "a": {
+            "name": "محمود الحلواني",
+            "club": "MOD",
+            "clubName": "مودرن",
+            "pos": "دفاع",
+            "price": "5.0",
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/461.jpg?v=13a5ae7e"
+          },
+          "b": {
+            "name": "حسام غانم",
+            "club": "ENP",
+            "clubName": "إنبي",
+            "pos": "هجوم",
+            "price": "4.0",
+            "photo": "https://api.fantasyeg.com/api/v1/assets/players/811.jpg?v=5ef1eec5"
+          },
+          "rows": [
+            {
+              "label": "السعر",
+              "a": "5.0",
+              "b": "4.0",
+              "win": ""
+            },
+            {
+              "label": "متوسط النقط",
+              "a": "8.4",
+              "b": "8.0",
+              "win": "a"
+            },
+            {
+              "label": "نقاط الموسم",
+              "a": "76",
+              "b": "58",
+              "win": "a"
+            },
+            {
+              "label": "في فرق المدربين",
+              "a": "21.2%",
+              "b": "10.3%",
+              "win": ""
+            },
+            {
+              "label": "الماتش الجاي",
+              "a": "سموحة",
+              "b": "بتروجيت",
+              "win": ""
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "اتنين لاعيبة، وانت تختار واحد 🤔\nاكتب اسمه في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
