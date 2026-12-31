@@ -517,6 +517,66 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0101-1800-fb-feed",
+      "publishAt": "2027-01-01T16:00:00Z",
+      "slotCairo": "2027-01-01 18:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "clubScorers",
+      "media": {
+        "file": "1800-scorers-zam-4846bb6d.jpg",
+        "sha256": "4846bb6ddc86476f29cc73ed7b12503463a9b808b76ead4374f159ce6570fb03",
+        "bytes": 548032,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_CLUB_SCORERS",
+        "engine": "v2",
+        "slug": "scorers-zam",
+        "data": {
+          "club": "ZAM",
+          "label": "بعد 13 جولة",
+          "clubName": "الزمالك",
+          "rows": [
+            {
+              "name": "عدي الدباغ",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/17.jpg?v=a0976c09",
+              "goals": 3,
+              "assists": 3
+            },
+            {
+              "name": "شيكو بانزا",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/260.jpg?v=4ba33957",
+              "goals": 3,
+              "assists": 1
+            },
+            {
+              "name": "أحمد شريف",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/18.jpg?v=5e3fbd59",
+              "goals": 3,
+              "assists": 0
+            },
+            {
+              "name": "حسام أشرف",
+              "club": "ZAM",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/777.jpg?v=be8df79c",
+              "goals": 2,
+              "assists": 0
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "هدافين الزمالك في الدوري ⚽\nأول تلاتة متساويين في الأهداف 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
