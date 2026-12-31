@@ -673,3 +673,13 @@
 {"type":"read","site":"FilGoal","story":545297,"ts":"2026-12-31T15:31:05.014Z"}
 {"type":"read","site":"FilGoal","story":545298,"ts":"2026-12-31T16:01:03.191Z"}
 {"type":"read","site":"FilGoal","story":545299,"ts":"2026-12-31T16:01:03.191Z"}
+{"type":"read","site":"FilGoal","story":545300,"ts":"2026-12-31T16:30:41.369Z"}
+{"type":"read","site":"FilGoal","story":545301,"ts":"2026-12-31T16:30:41.369Z"}
+{"type":"read","site":"FilGoal","story":545302,"ts":"2026-12-31T16:30:41.369Z"}
+{"type":"read","site":"FilGoal","story":545303,"ts":"2026-12-31T16:30:41.369Z"}
+{"type":"read","site":"Yallakora","story":580430,"ts":"2026-12-31T16:30:47.662Z"}
+{"type":"read","site":"Yallakora","story":580434,"ts":"2026-12-31T16:30:47.662Z"}
+{"type":"claim","ts":"2026-12-31T16:30:47.662Z","story":580439,"playerId":966,"club":"PYR","name":"محمد الشيبي","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580439/x","title":"عقوبات الدوري.. إيقاف الشيبي وكهربا وثنائي الزمالك.. وتغريم عدي الدباغ","at":"2026-12-31T15:31:00.000Z"}
+{"type":"claim","ts":"2026-12-31T16:30:47.662Z","story":580439,"playerId":956,"club":"ZAM","name":"عمر جابر","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580439/x","title":"عقوبات الدوري.. إيقاف الشيبي وكهربا وثنائي الزمالك.. وتغريم عدي الدباغ","at":"2026-12-31T15:31:00.000Z"}
+{"type":"claim","ts":"2026-12-31T16:30:47.662Z","story":580439,"playerId":14,"club":"ZAM","name":"محمد شحاتة","state":"suspended","isOfficial":true,"cause":"third_yellow","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580439/x","title":"عقوبات الدوري.. إيقاف الشيبي وكهربا وثنائي الزمالك.. وتغريم عدي الدباغ","at":"2026-12-31T15:31:00.000Z"}
+{"type":"read","site":"Yallakora","story":580439,"ts":"2026-12-31T16:30:47.662Z"}
