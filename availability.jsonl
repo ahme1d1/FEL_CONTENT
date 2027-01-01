@@ -728,3 +728,10 @@
 {"type":"read","site":"FilGoal","story":545334,"ts":"2027-01-01T10:30:33.014Z"}
 {"type":"read","site":"FilGoal","story":545335,"ts":"2027-01-01T11:31:01.791Z"}
 {"type":"read","site":"FilGoal","story":545336,"ts":"2027-01-01T12:00:36.273Z"}
+{"type":"read","site":"FilGoal","story":545337,"ts":"2027-01-01T12:30:33.858Z"}
+{"type":"read","site":"FilGoal","story":545338,"ts":"2027-01-01T12:30:33.858Z"}
+{"type":"read","site":"Yallakora","story":580510,"ts":"2027-01-01T12:30:39.543Z"}
+{"type":"claim","ts":"2027-01-01T12:30:39.543Z","story":580512,"playerId":260,"club":"ZAM","name":"شيكو بانزا","state":"suspended","isOfficial":false,"cause":"third_yellow","matches":null,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580512/x","title":"إنذار شيكو بانزا غير صحيح و5 أخطاء.. لجنة الحكام تعلن التحليل التحكيمي للجولتين الـ12 و13 من الدوري","at":"2027-01-01T12:11:00.000Z"}
+{"type":"claim","ts":"2027-01-01T12:30:39.543Z","story":580512,"playerId":18,"club":"ZAM","name":"أحمد شريف","state":"suspended","isOfficial":false,"cause":"red","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580512/x","title":"إنذار شيكو بانزا غير صحيح و5 أخطاء.. لجنة الحكام تعلن التحليل التحكيمي للجولتين الـ12 و13 من الدوري","at":"2027-01-01T12:11:00.000Z"}
+{"type":"read","site":"Yallakora","story":580512,"ts":"2027-01-01T12:30:39.543Z"}
+{"type":"read","site":"Yallakora","story":580513,"ts":"2027-01-01T12:30:39.543Z"}
