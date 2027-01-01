@@ -735,3 +735,6 @@
 {"type":"claim","ts":"2027-01-01T12:30:39.543Z","story":580512,"playerId":18,"club":"ZAM","name":"أحمد شريف","state":"suspended","isOfficial":false,"cause":"red","matches":1,"isLong":false,"site":"Yallakora","url":"https://www.yallakora.com/egyptian-league/3031/news/580512/x","title":"إنذار شيكو بانزا غير صحيح و5 أخطاء.. لجنة الحكام تعلن التحليل التحكيمي للجولتين الـ12 و13 من الدوري","at":"2027-01-01T12:11:00.000Z"}
 {"type":"read","site":"Yallakora","story":580512,"ts":"2027-01-01T12:30:39.543Z"}
 {"type":"read","site":"Yallakora","story":580513,"ts":"2027-01-01T12:30:39.543Z"}
+{"type":"read","site":"FilGoal","story":545339,"ts":"2027-01-01T13:00:39.419Z"}
+{"type":"read","site":"FilGoal","story":545340,"ts":"2027-01-01T13:00:39.419Z"}
+{"type":"read","site":"Yallakora","story":580514,"ts":"2027-01-01T13:00:45.272Z"}
