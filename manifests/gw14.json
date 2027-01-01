@@ -778,6 +778,67 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0102-1300-fb-feed",
+      "publishAt": "2027-01-02T11:00:00Z",
+      "slotCairo": "2027-01-02 13:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "differentials",
+      "media": {
+        "file": "1300-differentials-69b69034.jpg",
+        "sha256": "69b690343656e7b2f7730deaf038949e98c67a3a99f32babc3b23c1927c66386",
+        "bytes": 800288,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_DIFFERENTIALS",
+        "engine": "v2",
+        "slug": "differentials",
+        "data": {
+          "label": "الجولة 14",
+          "ceiling": "5%",
+          "rows": [
+            {
+              "name": "مصطفى مخلوف",
+              "club": "MOD",
+              "clubName": "مودرن",
+              "pos": "حارس",
+              "price": "4.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/443.jpg?v=1d1e9c01",
+              "sel": "4.4%",
+              "form": "7.2"
+            },
+            {
+              "name": "أحمد كهربا",
+              "club": "MOK",
+              "clubName": "مقاولون",
+              "pos": "دفاع",
+              "price": "5.0",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/1105.jpg?v=f6b80e23",
+              "sel": "3.6%",
+              "form": "7.2"
+            },
+            {
+              "name": "محمد شيكا",
+              "club": "ABQ",
+              "clubName": "أبو قير",
+              "pos": "حارس",
+              "price": "4.5",
+              "photo": "https://api.fantasyeg.com/api/v1/assets/players/687.jpg?v=013d19c5",
+              "sel": "0.1%",
+              "form": "6.8"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "لاعيبة نقطهم عالية ومحدش واخدهم 💎",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
