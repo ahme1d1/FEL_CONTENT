@@ -839,6 +839,126 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0102-1400-fb-feed",
+      "publishAt": "2027-01-02T12:00:00Z",
+      "slotCairo": "2027-01-02 14:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "clubNext",
+      "media": {
+        "file": "1400-next-ahl-304d3acd.jpg",
+        "sha256": "304d3acd8e3933053a76d3f32005d3cd8e7f1d4aac5e0a4a510dc91ba391c4b7",
+        "bytes": 719397,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_CLUB_FIXTURES",
+        "engine": "v2",
+        "slug": "next-ahl",
+        "data": {
+          "club": "AHL",
+          "label": "من الجولة 14",
+          "clubName": "الأهلي",
+          "rows": [
+            {
+              "opponent": "GON",
+              "opponentName": "الجونة",
+              "round": "الجولة 14",
+              "day": "التلات 5 يناير",
+              "time": "5:00 PM"
+            },
+            {
+              "opponent": "PTJ",
+              "opponentName": "بتروجيت",
+              "round": "الجولة 15",
+              "day": "الخميس 28 يناير",
+              "time": "8:00 PM"
+            },
+            {
+              "opponent": "NBE",
+              "opponentName": "البنك",
+              "round": "الجولة 16",
+              "day": "الاتنين 1 فبراير",
+              "time": "8:00 PM"
+            },
+            {
+              "opponent": "MAS",
+              "opponentName": "المصري",
+              "round": "الجولة 17",
+              "day": "السبت 6 فبراير",
+              "time": "8:00 PM"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ماتشات الأهلي الجاية في الدوري 🗓️\nظبّط تبديلاتك عليها ⚽",
+      "link": null,
+      "dependsOn": null
+    },
+    {
+      "id": "gw14-o0102-1600-fb-feed",
+      "publishAt": "2027-01-02T14:00:00Z",
+      "slotCairo": "2027-01-02 16:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "goldenMatch",
+      "media": {
+        "file": "1600-golden-match-041cccc1.jpg",
+        "sha256": "041cccc1b116f73d77942f89053d8289227615c53de309b232517a812b3e4763",
+        "bytes": 870492,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_GOLDEN_MATCH",
+        "engine": "v2",
+        "slug": "golden-match",
+        "data": {
+          "label": "الجولة 14",
+          "rows": [
+            {
+              "n": 1,
+              "home": "PYR",
+              "homeName": "بيراميدز",
+              "away": "MOK",
+              "awayName": "مقاولون",
+              "when": "الاتنين ‎5:00 PM‎",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/22.jpg?v=f90ebcaf",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/507.jpg?v=20e0ab36"
+            },
+            {
+              "n": 2,
+              "home": "SMC",
+              "homeName": "سموحة",
+              "away": "MOD",
+              "awayName": "مودرن",
+              "when": "الاتنين ‎8:00 PM‎",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/869.jpg?v=0dfdfe28",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/462.jpg?v=57054f72"
+            },
+            {
+              "n": 3,
+              "home": "MAS",
+              "homeName": "المصري",
+              "away": "CRA",
+              "awayName": "سيراميكا",
+              "when": "الأربع ‎8:00 PM‎",
+              "homePhoto": "https://api.fantasyeg.com/api/v1/assets/players/795.jpg?v=a7139ed9",
+              "awayPhoto": "https://api.fantasyeg.com/api/v1/assets/players/43.jpg?v=81ed96f0"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "أقوى 3 ماتشات في الجولة 14 🔥\nاكتب رقم الماتش اللي مستنيه في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
