@@ -959,6 +959,66 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0102-1800-fb-feed",
+      "publishAt": "2027-01-02T16:00:00Z",
+      "slotCairo": "2027-01-02 18:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "clubNext",
+      "media": {
+        "file": "1800-next-zam-fc48015c.jpg",
+        "sha256": "fc48015c08d751fa9eccde46219ab7b501a51f967648be15640a6d8020e029fc",
+        "bytes": 620963,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_CLUB_FIXTURES",
+        "engine": "v2",
+        "slug": "next-zam",
+        "data": {
+          "club": "ZAM",
+          "label": "من الجولة 14",
+          "clubName": "الزمالك",
+          "rows": [
+            {
+              "opponent": "WDY",
+              "opponentName": "دجلة",
+              "round": "الجولة 14",
+              "day": "الاتنين 4 يناير",
+              "time": "8:00 PM"
+            },
+            {
+              "opponent": "ZED",
+              "opponentName": "زد",
+              "round": "الجولة 15",
+              "day": "الأربع 27 يناير",
+              "time": "8:00 PM"
+            },
+            {
+              "opponent": "MOD",
+              "opponentName": "مودرن",
+              "round": "الجولة 16",
+              "day": "الأحد 31 يناير",
+              "time": "5:00 PM"
+            },
+            {
+              "opponent": "CRA",
+              "opponentName": "سيراميكا",
+              "round": "الجولة 17",
+              "day": "الجمعة 5 فبراير",
+              "time": "8:00 PM"
+            }
+          ]
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "ماتشات الزمالك الجاية في الدوري 🗓️\nهيرجع يلعب في الدوري بعد يومين ⏰",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-d2-2000-fb-feed",
       "publishAt": "2027-01-03T18:00:00Z",
       "slotCairo": "2027-01-03 20:00 Africa/Cairo",
