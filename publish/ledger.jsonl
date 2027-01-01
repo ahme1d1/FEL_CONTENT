@@ -808,3 +808,5 @@
 {"ts":"2027-01-01T14:03:42.960Z","id":"gw14-o0102-1400-fb-feed","state":"scheduled","remoteId":"122134945395405259","scheduledFor":"2027-01-02T12:00:00Z"}
 {"ts":"2027-01-01T14:03:42.969Z","id":"gw14-o0102-1600-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"041cccc1b116f73d77942f89053d8289227615c53de309b232517a812b3e4763"}
 {"ts":"2027-01-01T14:03:45.406Z","id":"gw14-o0102-1600-fb-feed","state":"scheduled","remoteId":"122134945443405259","scheduledFor":"2027-01-02T14:00:00Z"}
+{"ts":"2027-01-01T16:33:24.883Z","id":"gw14-o0102-1800-fb-feed","state":"claimed","strategy":"fb-scheduled","mediaSha256":"fc48015c08d751fa9eccde46219ab7b501a51f967648be15640a6d8020e029fc"}
+{"ts":"2027-01-01T16:33:27.443Z","id":"gw14-o0102-1800-fb-feed","state":"scheduled","remoteId":"122134957863405259","scheduledFor":"2027-01-02T16:00:00Z"}
