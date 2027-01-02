@@ -778,6 +778,43 @@
       "dependsOn": null
     },
     {
+      "id": "gw14-o0102-1200-fb-feed",
+      "publishAt": "2027-01-02T10:00:00Z",
+      "slotCairo": "2027-01-02 12:00 Africa/Cairo",
+      "platform": "facebook",
+      "strategy": "fb-scheduled",
+      "kind": "predict",
+      "media": {
+        "file": "1200-predict-f2c60612.jpg",
+        "sha256": "f2c606127a23faa25669fa1efca7f6eafa0a5b71f0c997c7a684e2c2ad39c3f9",
+        "bytes": 467610,
+        "mime": "image/jpeg",
+        "width": 1638,
+        "height": 2048
+      },
+      "source": {
+        "card": "V2_PREDICT",
+        "engine": "v2",
+        "slug": "predict",
+        "data": {
+          "label": "الجولة 14",
+          "home": {
+            "club": "ZAM",
+            "name": "الزمالك"
+          },
+          "away": {
+            "club": "WDY",
+            "name": "دجلة"
+          },
+          "when": "الاتنين 4 يناير · ‎8:00 PM‎"
+        },
+        "design": "2026-12-27-app-colours"
+      },
+      "caption": "الزمالك ودجلة ⚽\nاكتب توقعك في الكومنتات 👀",
+      "link": null,
+      "dependsOn": null
+    },
+    {
       "id": "gw14-o0102-1300-fb-feed",
       "publishAt": "2027-01-02T11:00:00Z",
       "slotCairo": "2027-01-02 13:00 Africa/Cairo",
